@@ -37,26 +37,28 @@ def bass_N(t, m, p, q, tau):
     return m * bass_F(np.maximum(t + tau, 0), p, q)
 
 
-def fit_bass(t: np.ndarray, y: np.ndarray):
+def fit_bass(t: np.ndarray, y: np.ndarray, start=None):
+    """Multi-start least squares; with `start` (bootstrap refits) a single warm start."""
     ymax = float(y.max())
     best = None
-    for m0 in (1.5, 3, 6, 12):
-        for q0 in (0.05, 0.15, 0.4):
-            p0 = [ymax * m0, 0.005, q0, 5.0]
-            try:
-                with warnings.catch_warnings():
-                    warnings.simplefilter("ignore")
-                    par, _ = curve_fit(bass_N, t, y, p0=p0, maxfev=20000,
-                                       bounds=([ymax * 0.9, 1e-5, 1e-4, 0.0], [ymax * 200, 0.2, 2.0, 400.0]))
-            except (RuntimeError, ValueError):
-                continue
-            sse = float(((bass_N(t, *par) - y) ** 2).sum())
-            if best is None or sse < best[1]:
-                best = (par, sse)
+    starts = [list(start)] if start is not None else [[ymax * m0, 0.005, q0, 5.0] for m0 in (1.5, 3, 6, 12)
+                                                      for q0 in (0.05, 0.15, 0.4)]
+    for p0 in starts:
+        p0 = [max(p0[0], ymax * 0.91), min(max(p0[1], 1.1e-5), 0.19), min(max(p0[2], 1.1e-4), 1.9), min(max(p0[3], 0.0), 399.0)]
+        try:
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore")
+                par, _ = curve_fit(bass_N, t, y, p0=p0, maxfev=20000,
+                                   bounds=([ymax * 0.9, 1e-5, 1e-4, 0.0], [ymax * 200, 0.2, 2.0, 400.0]))
+        except (RuntimeError, ValueError):
+            continue
+        sse = float(((bass_N(t, *par) - y) ** 2).sum())
+        if best is None or sse < best[1]:
+            best = (par, sse)
     return None if best is None else best[0]
 
 
-def fit_loglin(t: np.ndarray, y: np.ndarray):
+def fit_loglin(t: np.ndarray, y: np.ndarray, start=None):
     b, a = np.polyfit(t, np.log(y), 1)
     return np.array([a, b])
 
@@ -82,7 +84,7 @@ def _boot(name: str, t: np.ndarray, y: np.ndarray, tf: np.ndarray, n: int = BOOT
     for _ in range(n):
         r = RNG.choice(resid, size=len(resid), replace=True)
         yb = yhat * np.exp(r) if kind == "log" else np.maximum(yhat + r, 1e-9)
-        pb = fit(t, yb)
+        pb = fit(t, yb, start=par)
         if pb is None:
             continue
         f = fn(tf, *pb)

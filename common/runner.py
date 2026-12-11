@@ -17,6 +17,18 @@ log = logging.getLogger("runner")
 
 async def every(pool, name: str, interval_s: float, fn: Callable[[], Awaitable[int | tuple[int, dict]]],
                 initial_delay_s: float = 0.0) -> None:
+    # Resume the schedule across restarts: if this task succeeded recently, wait out the rest of its interval.
+    try:
+        async with pool.connection() as conn:
+            cur = await conn.execute("select extract(epoch from now() - max(ts)) from collector_runs where task = %s and ok",
+                                     (name,))
+            row = await cur.fetchone()
+        since = float(row[0]) if row and row[0] is not None else None
+    except Exception:  # noqa: BLE001
+        since = None
+    if since is not None and since < interval_s:
+        initial_delay_s = max(initial_delay_s, interval_s - since)
+        log.info("task=%s last ok %.0fs ago; next run in %.0fs", name, since, initial_delay_s)
     if initial_delay_s:
         await asyncio.sleep(initial_delay_s)
     while True:

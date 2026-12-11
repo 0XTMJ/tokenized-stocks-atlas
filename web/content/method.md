@@ -45,6 +45,7 @@ A token's supply on each chain looks like an easy way to split value by chain, b
 - **Liquidity history** exists only from our own pool snapshots (every 6 hours since 11 Dec 2026). CoinGecko has no reserve history.
 - **Asset history** (`/rwas/{id}/market_chart`) starts on 1 Jul 2025. Without it we sum issuer tokens' `/coins/{id}/market_chart` (365 days), which misses tokens CoinGecko has no price history for; the coverage count is shown with the chart.
 - **Order-book venues are not in CoinGecko pool data.** Many Ondo tokens on Solana trade on Manifest order books rather than AMM pools, so they show little or no liquidity here. The "AMM gap" card measures AMM coverage, not total liquidity.
+- **Outlier pool-days:** a single pool's day above 100× that pool's median daily volume (and over $1M) is excluded from venue and off-hours figures and listed in `csv/ohlcv_outliers.csv`. The largest is SPCX/USDC on ZeroFi on 2 Nov 2026, reported at $893M against a $2.3M median. It may be a real event, but we cannot verify it and it would dominate every total.
 - **Pools per token** are the first page CoinGecko returns (its top pools); very small pools can be missed.
 - **Holder counts** depend on CoinGecko's indexer and may lag by hours.
 

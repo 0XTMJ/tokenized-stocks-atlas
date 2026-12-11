@@ -245,12 +245,37 @@ def liquidity_history(d, mints: set[str]) -> pd.DataFrame:
 
 
 # ------------------------------------------------------------------------------------------------- venues over time / weekend
-def venue_daily(d, pools: pd.DataFrame) -> pd.DataFrame:
-    """Daily Solana DEX volume by venue from pool OHLCV (top pools by volume)."""
+OUTLIER_X = 100  # a pool-day above this multiple of the pool's median daily volume is excluded (and listed)
+
+
+def ohlcv_outliers(d) -> pd.DataFrame:
+    """Pool-days whose volume exceeds OUTLIER_X times that pool's median daily volume (data glitches or one-off events
+    we cannot verify). Excluded from venue and off-hours figures and published as a CSV."""
+    o = d.ohlcv
+    if o.empty:
+        return pd.DataFrame(columns=["pool_address", "day", "v_usd", "pool_median", "multiple"])
+    day = o[o.tf == "day"].copy()
+    day["day"] = pd.to_datetime(day.t, utc=True).dt.date
+    med = day.groupby("pool_address").v_usd.median()
+    day["pool_median"] = day.pool_address.map(med)
+    day["multiple"] = day.v_usd / day.pool_median.replace(0, np.nan)
+    return day[(day.multiple > OUTLIER_X) & (day.v_usd > 1e6)][["pool_address", "day", "v_usd", "pool_median", "multiple"]]
+
+
+def _drop_outliers(o: pd.DataFrame, out: pd.DataFrame) -> pd.DataFrame:
+    if out is None or out.empty or o.empty:
+        return o
+    key = set(zip(out.pool_address, out.day))
+    days = pd.to_datetime(o.t, utc=True).dt.date
+    return o[[(a, b) not in key for a, b in zip(o.pool_address, days)]]
+
+
+def venue_daily(d, pools: pd.DataFrame, outliers: pd.DataFrame | None = None) -> pd.DataFrame:
+    """Daily Solana DEX volume by venue from pool OHLCV (top pools by volume), outlier pool-days excluded."""
     o = d.ohlcv
     if o.empty or pools is None or len(pools) == 0:
         return pd.DataFrame()
-    o = o[(o.tf == "day") & o.pool_address.isin(pools.pool_address)]
+    o = _drop_outliers(o[(o.tf == "day") & o.pool_address.isin(pools.pool_address)], outliers)
     o = o.merge(pools[["pool_address", "dex"]], on="pool_address", how="left")
     o["d"] = pd.to_datetime(o.t, utc=True).dt.tz_convert(None).dt.normalize()
     return o.groupby(["d", "dex"]).v_usd.sum().reset_index()
@@ -267,12 +292,12 @@ def nyse_open(ts_utc: pd.Series) -> pd.Series:
     return (et.dt.weekday < 5) & ~day.isin(NYSE_HOLIDAYS) & (mid >= 9 * 60 + 30) & (mid < close)
 
 
-def off_hours(d, pools: pd.DataFrame, weeks: int = 4) -> dict:
+def off_hours(d, pools: pd.DataFrame, weeks: int = 4, outliers: pd.DataFrame | None = None) -> dict:
     """Share of Solana tokenized-stock DEX volume traded while the NYSE is closed (hourly pool OHLCV)."""
     o = d.ohlcv
     if o.empty or pools is None or len(pools) == 0:
         return {}
-    o = o[(o.tf == "hour") & o.pool_address.isin(pools.pool_address)].copy()
+    o = _drop_outliers(o[(o.tf == "hour") & o.pool_address.isin(pools.pool_address)], outliers).copy()
     if o.empty:
         return {}
     o["t"] = pd.to_datetime(o.t, utc=True)

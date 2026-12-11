@@ -98,8 +98,9 @@ def build(out_dir: pathlib.Path) -> dict:
     mints = set(d.tokens[d.tokens.rwa_id.isin(rwas.rwa_id)].solana_mint.dropna())
     liq_hist = M.liquidity_history(d, mints)
     top_pools = sol["pools"].sort_values("volume_h24", ascending=False).head(150) if len(sol.get("pools", [])) else pd.DataFrame()
-    venues = M.venue_daily(d, sol.get("pools"))
-    offh = M.off_hours(d, sol.get("pools"))
+    outl = M.ohlcv_outliers(d)
+    venues = M.venue_daily(d, sol.get("pools"), outl)
+    offh = M.off_hours(d, sol.get("pools"), outliers=outl)
     tk = M.tickers(d)
     vs = M.venue_summary(tk, rwas)
     if vs:
@@ -274,6 +275,11 @@ def build(out_dir: pathlib.Path) -> dict:
         "offhours_profile": offh.get("profile", pd.DataFrame()),
         "csv_offhours": w.csv("offhours_profile", offh["profile"]) if len(offh.get("profile", [])) else None,
         "n_mints": sol.get("n_mints"),
+        "ohlcv_outliers": {"rule": f"pool-days above {M.OUTLIER_X}x the pool's median daily volume (and > $1M) are excluded",
+                           "n": int(len(outl)), "excluded_volume": float(outl.v_usd.sum()) if len(outl) else 0.0,
+                           "csv": w.csv("ohlcv_outliers", outl.merge(sol["pools"][["pool_address", "name", "dex"]],
+                                                                       on="pool_address", how="left")
+                                        if len(outl) and len(sol.get("pools", [])) else outl)},
     })
 
     # ---------------------------------------------------------------- forecasts

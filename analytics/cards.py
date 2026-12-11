@@ -142,8 +142,8 @@ def build_cards(c: dict, w) -> list[dict]:
     if tail:
         cards.append(_card(
             "long-tail", "The long tail is very long",
-            f"The 10 most-traded of {tail['n']} tokenized stocks and ETFs take {pct(tail['top10_share'])} of volume; the bottom "
-            f"{tail['bottom60_n']} have a median of {usd(tail['bottom60_median'], 0)} traded in 24 h, and {tail['under_1k']} trade under $1k.",
+            f"The 10 most-traded of {tail['n']:,} tokenized stocks and ETFs take {pct(tail['top10_share'])} of volume; the bottom "
+            f"{tail['bottom60_n']:,} have a median of {usd(tail['bottom60_median'], 0)} traded in 24 h, and {tail['under_1k']:,} trade under $1k.",
             {"type": "lorenz", "x": "rank_pct", "y": "cum_volume_share", "data": tail["lorenz"]},
             w.csv("card_long_tail", rwas[["rwa_id", "symbol", "name", "asset_type", "volume", "market_cap"]]),
             "CoinGecko /rwas/markets tokenized_market_data.total_volume"))
@@ -167,12 +167,12 @@ def build_cards(c: dict, w) -> list[dict]:
         cv = cov[cov.mints >= 5].copy()
         cv["share_10k"] = cv.with_10k_pool / cv.mints
         if len(cv):
-            low = cv.sort_values("share_10k").iloc[0]
-            high = cv.sort_values("share_10k").iloc[-1]
+            cv = cv.sort_values(["share_10k", "mints"], ascending=[True, False])
+            low, high = cv.iloc[0], cv.iloc[-1]
             cards.append(_card(
                 "amm-gap", "Listed on Solana, but where is the liquidity?",
-                f"Only {int(low.with_10k_pool)} of {low.issuer}'s {int(low.mints)} Solana tokens have an AMM pool with $10k+ of liquidity, "
-                f"against {int(high.with_10k_pool)} of {int(high.mints)} for {high.issuer}.",
+                f"{int(low.with_10k_pool)} of {low.issuer}'s {int(low.mints):,} Solana tokens have an AMM pool with $10k+ of liquidity "
+                f"({pct(low.share_10k)}), against {int(high.with_10k_pool)} of {int(high.mints):,} for {high.issuer} ({pct(high.share_10k)}).",
                 {"type": "bar_pair", "x": "issuer", "series": [["mints", "Solana tokens"], ["with_10k_pool", "With a $10k+ AMM pool"]],
                  "data": cv[["issuer", "mints", "with_10k_pool"]]},
                 w.csv("card_amm_gap", cov), "CoinGecko onchain pools per Solana mint",

@@ -214,9 +214,12 @@ def build_note(c: dict, now: dt.datetime) -> dict:
                 K.m("bt_cov", bt["coverage_80"], "pct")
                 K.m("fc_model", "Bass diffusion" if s["preferred"] == "bass" else "log-linear trend", "text")
                 K.m("band", 0.8, "pct")
+                K.m("cal_k", mm.get("calibration", {}).get("factor", 1.0), "x")
+                tail_txt = (" and the raw band caught only {{metric:bt_cov}} of actuals, so we widened it {{metric:cal_k}}."
+                            if bt["coverage_80"] < 0.8 else " and the band caught {{metric:bt_cov}} of actuals.")
                 K.add("Outlook", "The {{metric:fc_model}} model puts the market between {{metric:fc_low}} and {{metric:fc_high}} by "
                       "{{metric:fc_date}} ({{metric:band}} band); over the last eight weeks its forecasts missed by {{metric:bt_mape}} "
-                      "on average and the band caught {{metric:bt_cov}} of actuals.", lambda: last["p10"] <= last["p90"], 2.8,
+                      "on average," + tail_txt, lambda: last["p10"] <= last["p50"] <= last["p90"], 2.8,
                       "forecast", "/forecasts")
 
     items = sorted(K.items, key=lambda x: -x["score"])

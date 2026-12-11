@@ -41,7 +41,7 @@ A token's supply on each chain looks like an easy way to split value by chain, b
 
 ## Coverage gaps (stated, not hidden)
 
-- **Holder history is a CoinGecko beta endpoint** (`holders_chart`, Analyst plan). Until it is available we build holder history from our own daily snapshots, starting on 11 Dec 2026.
+- **Holder history is a CoinGecko beta endpoint** (`holders_chart`, Analyst plan). We fetch it for Solana tokens worth $10k or more and other chains' tokens worth $1M or more; smaller deployments have current counts only. Histories are forward-filled per deployment before summing, so a token joining the data does not look like a jump in holders.
 - **Liquidity history** exists only from our own pool snapshots (every 6 hours since 11 Dec 2026). CoinGecko has no reserve history.
 - **Asset history** (`/rwas/{id}/market_chart`) starts on 1 Jul 2025. Without it we sum issuer tokens' `/coins/{id}/market_chart` (365 days), which misses tokens CoinGecko has no price history for; the coverage count is shown with the chart.
 - **Order-book venues are not in CoinGecko pool data.** Many Ondo tokens on Solana trade on Manifest order books rather than AMM pools, so they show little or no liquidity here. The "AMM gap" card measures AMM coverage, not total liquidity.
@@ -51,8 +51,10 @@ A token's supply on each chain looks like an easy way to split value by chain, b
 ## Forecasts
 
 - Weekly series (last value of each week). Two models: **Bass diffusion** (an S-curve with an innovation rate *p*, an imitation rate *q* and a saturation level *m*, shifted so the series can start mid-adoption) and a **log-linear trend** (constant growth rate) as the baseline.
-- **Bands** are the 10th–90th percentiles of a residual bootstrap: refit on resampled residuals 200 times and add one draw of observation noise, so they are prediction intervals, not just parameter uncertainty. Low / base / high scenarios are those percentiles.
+- **Bands** are the 10th–90th percentiles of a moving-block residual bootstrap (4-week blocks, because weekly errors are autocorrelated): refit on resampled residuals 200 times and add one draw of observation noise, so they are prediction intervals, not just parameter uncertainty. Low / base / high scenarios are those percentiles.
 - **Backtest:** each model is refitted on data up to eight weeks before the end and asked to forecast those eight weeks. We publish the mean absolute percentage error and how many actuals fell inside the 80% band. If the error is large, that is the result.
+- **Calibration:** in practice the bootstrap bands are too narrow (model error dominates noise), and the backtest shows it. We publish the raw coverage, then widen the band around its median by the smallest factor that puts 80% of the held-out weeks inside, and use that widened band going forward. Because the factor is fitted on the same eight weeks, it is a correction, not an independent test; both the factor and the raw coverage are shown.
+- Series start on 1 Jul 2025, when CoinGecko's RWA history starts; earlier holder data covers only a handful of tokens.
 - We lead with whichever model had the lower backtest error. We never publish a single-number target.
 - Market-cap forecasts are also shown at **today's prices** (each asset's supply × its latest price), so share-price moves are not mistaken for adoption.
 

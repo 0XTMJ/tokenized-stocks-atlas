@@ -109,9 +109,23 @@ def _boot(name: str, t: np.ndarray, y: np.ndarray, tf: np.ndarray, n: int = BOOT
             "p90": np.percentile(paths, 90, axis=0)}
 
 
+START = pd.Timestamp("2025-07-01")  # CoinGecko RWA history starts here; earlier holder data is a handful of tokens
+
+
+def calibration_factor(bt: dict, target: float = 0.8, cap: float = 10.0) -> float:
+    """Smallest widening k (>= 1) of the backtest band around its median so that `target` of held-out actuals fall
+    inside. Calibrated on the same eight weeks it is checked on, so it is a correction, not an independent test."""
+    for k in np.arange(1.0, cap + 0.01, 0.05):
+        lo = bt["p50"] - k * (bt["p50"] - bt["p10"])
+        hi = bt["p50"] + k * (bt["p90"] - bt["p50"])
+        if np.mean((bt["actual"] >= lo) & (bt["actual"] <= hi)) >= target:
+            return float(round(k, 2))
+    return cap
+
+
 def forecast(s: pd.Series, name: str, unit: str = "usd") -> dict:
     """Fit both models on a daily series; return history, forecasts with bands, backtest and parameters."""
-    w = weekly(s)
+    w = weekly(s[s.index >= START])
     out: dict = {"name": name, "unit": unit, "n_weeks": int(len(w))}
     if len(w) < HOLDOUT + 8:
         out["status"] = f"not enough history ({len(w)} weeks; need {HOLDOUT + 8})"
@@ -129,10 +143,18 @@ def forecast(s: pd.Series, name: str, unit: str = "usd") -> dict:
         tr, te = t[:-HOLDOUT], t[-HOLDOUT:]
         bt = _boot(mname, tr, y[:-HOLDOUT], te, n=120)
         res: dict = {}
+        k = 1.0
+        if bt is not None:
+            bt["actual"] = y[-HOLDOUT:]
+            k = calibration_factor(bt)
         if full is not None:
             res["fitted"] = [{"d": str(i.date()), "y": float(v)} for i, v in zip(w.index, full["fitted"])]
-            res["forecast"] = [{"d": str(dd.date()), "p10": float(a), "p50": float(b), "p90": float(c)}
+            # p10/p90 = calibrated band (nominal band widened by k); p10_nominal/p90_nominal = the raw bootstrap band
+            res["forecast"] = [{"d": str(dd.date()), "p10": float(max(0.0, b - k * (b - a))), "p50": float(b),
+                                "p90": float(b + k * (c - b)), "p10_nominal": float(a), "p90_nominal": float(c)}
                                for dd, a, b, c in zip(dates_f, full["p10"], full["p50"], full["p90"])]
+            res["calibration"] = {"factor": k, "method": "band widened around the median until 80% of the 8 held-out "
+                                  "weeks fall inside; calibrated on the backtest weeks themselves (not an independent test)"}
             res["params"] = [float(x) for x in full["params"]]
             if mname == "bass":
                 m, p, q, tau = full["params"]

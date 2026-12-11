@@ -23,6 +23,7 @@ type Model = {
     bias?: number | null;
     points?: { d: string; actual?: number | null; p10?: number | null; p50?: number | null; p90?: number | null }[] | null;
   } | null;
+  calibration?: { factor?: number | null; method?: string | null } | null;
   error?: string | null;
 };
 export type SeriesProps = {
@@ -95,7 +96,13 @@ export default function ForecastView({ s }: { s: SeriesProps }) {
           By {fmtDate(end.d)}: 80% band <b>{fmtBy(f, end.p10)}</b> to <b>{fmtBy(f, end.p90)}</b> (median path {fmtBy(f, end.p50)}).
         </p>
       )}
-      <p className="mt-1 text-[11px] text-muted-foreground">No single-number targets; bands are 10th–90th percentile of a residual bootstrap.</p>
+      <p className="mt-1 text-[11px] text-muted-foreground">
+        No single-number targets. Bands are the 10th–90th percentile of a block bootstrap
+        {model.calibration?.factor != null && Number(model.calibration.factor) > 1 ? (
+          <>, widened {fmtNum(model.calibration.factor, 2)}× so that 80% of the backtest weeks fall inside (calibrated on those same weeks, so not an independent test)</>
+        ) : null}
+        .
+      </p>
 
       <div className="mt-5 grid gap-4 lg:grid-cols-2">
         <div className="rounded-md border p-3">

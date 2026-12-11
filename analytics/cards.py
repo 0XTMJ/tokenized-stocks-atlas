@@ -49,7 +49,9 @@ def build_cards(c: dict, w) -> list[dict]:
                 v = bps / 100
                 return f"{v:.1f}%" if v >= 1 else f"{v:.2f}%" if v >= 0.01 else f"{v:.4f}%"
             big = s[s.company_market_cap >= 5e11]
-            sentence = (f"{t['name']}'s tokens are worth {p(t['share_bps'])} of the company's market value, the highest of "
+            iss = (f" ({pct(t['top_issuer_share'])} of it from {t['top_issuer']})"
+                   if ok(t.get("top_issuer_share")) and t.get("top_issuer") else "")
+            sentence = (f"{t['name']}'s tokens are worth {p(t['share_bps'])} of the company's market value{iss}, the highest of "
                         f"{len(s)} listed companies; the median is {p(med)}")
             if len(big):
                 sentence += f", and for the {len(big)} companies worth over $500B it is {p(big.share_bps.median())}"
@@ -57,9 +59,12 @@ def build_cards(c: dict, w) -> list[dict]:
                 "crypto-overbuys", "Which stocks does crypto over-buy?", sentence + ".",
                 {"type": "bar", "x": "symbol", "y": "share_bps", "ylabel": "Tokenized mcap, basis points of company mcap",
                  "data": s.head(15)[["symbol", "share_bps"]]},
-                w.csv("card_crypto_overbuys", s[["symbol", "name", "market_cap", "company_market_cap", "share_bps", "as_of"]]),
-                "CoinGecko /rwas/markets; company market caps: see reference_external",
-                caveat=f"Company market caps as of {s.as_of.iloc[0]}; basis points = 1/100 of a percent."))
+                w.csv("card_crypto_overbuys", s[["symbol", "name", "market_cap", "company_market_cap", "share_bps", "top_issuer",
+                                                 "top_issuer_share", "as_of"]]),
+                "CoinGecko /rwas/markets + /coins/markets; company market caps from Nasdaq.com",
+                caveat=(f"Company market caps as of {s.as_of.iloc[0]} (Nasdaq.com). Tokenized market cap is CoinGecko's "
+                        "circulating supply × price; where an issuer counts unsold inventory as circulating, this overstates "
+                        "what investors hold. Basis points = 1/100 of a percent.")))
     else:
         cards.append(_card("crypto-overbuys", "Which stocks does crypto over-buy?", None, None, None, None, status="pending",
                            detail="Needs company market caps (external source)."))
@@ -84,17 +89,19 @@ def build_cards(c: dict, w) -> list[dict]:
         mix = chain_mix[chain_mix.network.isin(chains.head(5).network)].copy()
         tot = mix.groupby("network").holders.transform("sum")
         mix["share"] = mix.holders / tot
+        nname = dict(zip(chains.network, chains.network_name))
+        mix["network_name"] = mix.network.map(nname)
         lead = mix.sort_values("share", ascending=False).drop_duplicates("network")
         sol_lead = lead[lead.network == "solana"]
         others = lead[lead.network != "solana"]
         if len(sol_lead):
             sentence = (f"On Solana, {sol_lead.issuer_name.iloc[0]} holds {pct(sol_lead.share.iloc[0])} of holder positions"
-                        + ("; " + "; ".join(f"on {r.network} the leader is {r.issuer_name} ({pct(r.share)})" for r in others.head(2).itertuples())
+                        + ("; " + "; ".join(f"on {r.network_name} the leader is {r.issuer_name} ({pct(r.share)})" for r in others.head(2).itertuples())
                            if len(others) else "") + ".")
             cards.append(_card(
                 "one-issuer-per-chain", "One issuer per chain?", sentence,
-                {"type": "stacked_share", "x": "network", "stack": "issuer_name", "y": "share",
-                 "data": mix[["network", "issuer_name", "share", "holders"]]},
+                {"type": "stacked_share", "x": "network_name", "stack": "issuer_name", "y": "share",
+                 "data": mix[["network_name", "issuer_name", "share", "holders"]]},
                 w.csv("card_issuer_by_chain", mix), "CoinGecko /rwas/{id} tokens + onchain holders",
                 caveat="Shares of holder positions per chain."))
 
@@ -130,10 +137,13 @@ def build_cards(c: dict, w) -> list[dict]:
     q = sol.get("quote_pools", pd.DataFrame())
     if len(q):
         byq = q.groupby("quote").agg(pools=("pool_address", "count"), volume=("volume_h24", "sum")).reset_index().sort_values("pools", ascending=False)
+        bydex = q.dex.value_counts()
+        top3 = ", ".join(f"{k} {v:,}" for k, v in bydex.head(3).items())
         cards.append(_card(
             "stocks-as-quote", "Stocks as quote currency",
-            f"{len(q)} Solana pools price another token in a tokenized stock, led by {byq.iloc[0]['quote']} ({int(byq.iloc[0]['pools'])} pools); "
-            f"together they traded {usd(q.volume_h24.sum())} in 24 h.",
+            f"{len(q):,} Solana pools price another token, mostly new memecoins, in a tokenized stock ({top3}); "
+            f"{byq.iloc[0]['quote']} is the most used quote ({int(byq.iloc[0]['pools'])} pools), and together they traded "
+            f"{usd(q.volume_h24.sum())} in 24 h.",
             {"type": "bar", "x": "quote", "y": "pools", "ylabel": "Pools quoted in this stock", "data": byq.head(10)},
             w.csv("card_stocks_as_quote", q), "CoinGecko onchain pools per Solana mint",
             caveat="Only pools found from tokenized-stock mints (first page of pools per mint)."))
@@ -164,7 +174,7 @@ def build_cards(c: dict, w) -> list[dict]:
     # 10. The AMM gap on Solana ----------------------------------------------------------------------------------
     cov = sol.get("coverage", pd.DataFrame())
     if len(cov):
-        cv = cov[cov.mints >= 5].copy()
+        cv = cov[cov.mints >= 20].copy()  # issuers with a real Solana line-up
         cv["share_10k"] = cv.with_10k_pool / cv.mints
         if len(cv):
             cv = cv.sort_values(["share_10k", "mints"], ascending=[True, False])

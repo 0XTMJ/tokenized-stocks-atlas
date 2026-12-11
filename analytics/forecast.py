@@ -4,7 +4,7 @@ Rules (mirrored on /method):
   * weekly series (last daily value of each ISO week), fitted in weeks since the first observation;
   * Bass: N(t) = m * F(t + tau), F(x) = (1 - e^{-(p+q)x}) / (1 + (q/p) e^{-(p+q)x}); tau lets the series start mid-adoption;
   * log-linear: log N = a + b t (constant growth rate);
-  * intervals: residual bootstrap (refit on resampled residuals), 10/50/90 percentiles = low / base / high scenarios;
+  * intervals: moving-block residual bootstrap (4-week blocks; refit on resampled residuals), 10/50/90 percentiles = low / base / high scenarios;
   * backtest: fit on everything up to 8 weeks before the end, forecast those 8 weeks, report MAPE and interval coverage.
 No single-number targets are published.
 """
@@ -67,6 +67,16 @@ def loglin_N(t, a, b):
     return np.exp(a + b * t)
 
 
+BLOCK = 4
+
+
+def block_resample(resid: np.ndarray, block: int = BLOCK) -> np.ndarray:
+    """Moving-block bootstrap: weekly residuals are autocorrelated, so resample runs of `block` weeks, not single weeks."""
+    n = len(resid)
+    starts = RNG.integers(0, max(1, n - block + 1), size=n // block + 1)
+    return np.concatenate([resid[s:s + block] for s in starts])[:n]
+
+
 MODELS = {
     "bass": (fit_bass, bass_N, "additive"),
     "loglinear": (fit_loglin, loglin_N, "log"),
@@ -82,14 +92,14 @@ def _boot(name: str, t: np.ndarray, y: np.ndarray, tf: np.ndarray, n: int = BOOT
     resid = (np.log(y) - np.log(yhat)) if kind == "log" else (y - yhat)
     paths = []
     for _ in range(n):
-        r = RNG.choice(resid, size=len(resid), replace=True)
+        r = block_resample(resid)
         yb = yhat * np.exp(r) if kind == "log" else np.maximum(yhat + r, 1e-9)
         pb = fit(t, yb, start=par)
         if pb is None:
             continue
         f = fn(tf, *pb)
         # add one draw of observation noise so the band is a prediction interval, not just parameter uncertainty
-        noise = RNG.choice(resid, size=len(tf), replace=True)
+        noise = np.resize(block_resample(resid), len(tf))
         paths.append(f * np.exp(noise) if kind == "log" else np.maximum(f + noise, 0))
     if not paths:
         return None

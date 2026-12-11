@@ -31,7 +31,7 @@ class Claims:
         self.dropped: list[dict] = []
 
     def m(self, key: str, value, kind: str) -> str:
-        shown = {"usd": usd, "pct": pct, "spct": lambda v: pct(v, 1, signed=True), "x": times, "num": num,
+        shown = {"usd": usd, "pct": pct, "pct1": lambda v: pct(v, 1), "spct": lambda v: pct(v, 1, signed=True), "x": times, "num": num,
                  "int": lambda v: f"{int(v):,}", "text": str, "date": str}[kind](value)
         self.metrics[key] = {"value": value, "kind": kind, "shown": shown}
         return "{{metric:%s}}" % key
@@ -113,14 +113,15 @@ def build_note(c: dict, now: dt.datetime) -> dict:
         st = streak(g)
         lvl = K.m("mcap_now", float(g.iloc[-1]), "usd")
         if ch7 is not None:
-            t7 = K.m("mcap_7d", ch7, "spct")
+            t7 = K.m("mcap_7d", abs(ch7), "pct1")
             K.m("asof", str(g.index[-1].date()), "date")
             verb = "grew" if ch7 > 0 else "shrank"
             K.add("Size", f"Tokenized stocks and ETFs {verb} {t7} in the week to {{{{metric:asof}}}}, to {lvl}.",
                   lambda: (g.iloc[-1] / g.iloc[-8] - 1 > 0) == (ch7 > 0), 3 + abs(z7 or 0), "growth", "/forecasts")
         if ch30 is not None:
             t30 = K.m("mcap_30d", ch30, "spct")
-            K.add("Size", f"Over 30 days the change is {t30}.", lambda: True, 1.5, "growth", "/forecasts")
+            K.m("window30", "thirty", "text")
+            K.add("Size", f"Over {{{{metric:window30}}}} days the change is {t30}.", lambda: True, 1.5, "growth", "/forecasts")
         if rec == "high":
             K.m("record_days", back, "int")
             K.add("Size", "That is the highest level in the {{metric:record_days}} days of history we hold.",
@@ -212,9 +213,11 @@ def build_note(c: dict, now: dt.datetime) -> dict:
                 K.m("bt_mape", bt["mape"], "pct")
                 K.m("bt_cov", bt["coverage_80"], "pct")
                 K.m("fc_model", "Bass diffusion" if s["preferred"] == "bass" else "log-linear trend", "text")
+                K.m("band", 0.8, "pct")
                 K.add("Outlook", "The {{metric:fc_model}} model puts the market between {{metric:fc_low}} and {{metric:fc_high}} by "
-                      "{{metric:fc_date}} (80% band); over the last eight weeks its forecasts missed by {{metric:bt_mape}} on average "
-                      "and the band caught {{metric:bt_cov}} of actuals.", lambda: last["p10"] <= last["p90"], 2.8, "forecast", "/forecasts")
+                      "{{metric:fc_date}} ({{metric:band}} band); over the last eight weeks its forecasts missed by {{metric:bt_mape}} "
+                      "on average and the band caught {{metric:bt_cov}} of actuals.", lambda: last["p10"] <= last["p90"], 2.8,
+                      "forecast", "/forecasts")
 
     items = sorted(K.items, key=lambda x: -x["score"])
     order = ["Size", "Movers", "Perps vs spot", "Holders", "When it trades", "The tail", "Outlook"]

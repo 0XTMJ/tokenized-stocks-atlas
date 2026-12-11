@@ -340,7 +340,17 @@ def holder_series(d, dep: pd.DataFrame, rwas: pd.DataFrame) -> pd.DataFrame:
     else:
         return pd.DataFrame()
     h = h.merge(dd, on=["network", "k"], how="inner")
-    out = h.groupby(["d", "network"]).agg(holders=("holders", "sum"), tokens=("k", "nunique")).reset_index()
+    # Panel: one column per deployment, daily, forward-filled (charts mix weekly and daily points), zero before a
+    # deployment's first observation (it did not exist or had no holders yet). Summing raw rows instead would create
+    # jumps whenever a deployment's history starts or skips a day.
+    h = h.assign(col=h.network + ":" + h.k)
+    wide = h.pivot_table(index="d", columns="col", values="holders", aggfunc="max").sort_index()
+    wide = wide.reindex(pd.date_range(wide.index.min(), wide.index.max(), freq="D")).ffill().fillna(0)
+    net_of = h.drop_duplicates("col").set_index("col").network
+    out = (wide.T.groupby(net_of).sum().T.stack().rename("holders").reset_index()
+           .rename(columns={"level_0": "d", "col": "network"}))
+    out.columns = ["d", "network", "holders"]
+    out["tokens"] = out.network.map(net_of.value_counts())
     out["source"] = src
     return out
 

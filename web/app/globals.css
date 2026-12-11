@@ -1,0 +1,260 @@
+@import "tailwindcss";
+
+@custom-variant light (&:where(.light, .light *));
+
+:root {
+  --background: 240 10% 4%;
+  --foreground: 0 0% 95%;
+  --card: 240 10% 6%;
+  --card-foreground: 0 0% 95%;
+  --primary: 142 76% 45%;
+  --primary-foreground: 240 10% 4%;
+  --secondary: 240 4% 16%;
+  --muted: 240 4% 16%;
+  --border: 240 4% 16%;
+  --muted-foreground: 240 5% 65%;
+  --accent: 24 100% 50%;
+  --accent-foreground: 240 10% 4%;
+  --destructive: 0 84% 60%;
+  --chart-positive: 142 76% 45%;
+  --chart-negative: 0 84% 60%;
+  --chart-neutral: 240 5% 65%;
+  --radius: 0.5rem;
+
+  /* chart categorical palette (validated for this surface) */
+  --solana: #9945ff;
+  --cat-1: #338ced;
+  --cat-2: #00a888;
+  --cat-3: #d28e05;
+  --cat-4: #e24d8b;
+  --cat-other: #5b5b66;
+  --grid: hsl(240 4% 14%);
+  --axis: hsl(240 5% 55%);
+  color-scheme: dark;
+}
+
+.light {
+  --background: 216 20% 95%;
+  --foreground: 222 47% 11%;
+  --card: 0 0% 100%;
+  --card-foreground: 222 47% 11%;
+  --primary: 142 76% 36%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 217 12% 90%;
+  --muted: 217 12% 90%;
+  --border: 217 12% 84%;
+  --muted-foreground: 220 9% 46%;
+  --accent: 24 100% 46%;
+  --accent-foreground: 0 0% 100%;
+  --chart-positive: 142 76% 36%;
+  --chart-neutral: 220 9% 46%;
+
+  --cat-1: #257de0;
+  --cat-2: #00b894;
+  --cat-3: #f2a600;
+  --cat-4: #ee7fac;
+  --cat-other: #b4b8c2;
+  --grid: hsl(217 12% 88%);
+  --axis: hsl(220 9% 40%);
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-border: hsl(var(--border));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-positive: hsl(var(--chart-positive));
+  --color-negative: hsl(var(--chart-negative));
+  --color-neutral: hsl(var(--chart-neutral));
+  --color-solana: var(--solana);
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
+  html {
+    background: hsl(var(--background));
+    color: hsl(var(--foreground));
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-family: var(--font-mono);
+    font-variant-ligatures: contextual common-ligatures;
+    font-feature-settings: "liga" 1, "calt" 1;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+  a {
+    text-underline-offset: 3px;
+  }
+  ::selection {
+    background: hsl(var(--primary) / 0.3);
+  }
+}
+
+@layer components {
+  .surface {
+    background: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+    border-radius: var(--radius);
+  }
+  .eyebrow {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: hsl(var(--muted-foreground));
+  }
+  .link {
+    color: hsl(var(--primary));
+  }
+  .link:hover {
+    text-decoration: underline;
+  }
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+  .data-table th {
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: hsl(var(--muted-foreground));
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 1px solid hsl(var(--border));
+    white-space: nowrap;
+    position: sticky;
+    top: 0;
+    background: hsl(var(--card));
+  }
+  .data-table td {
+    padding: 7px 10px;
+    border-bottom: 1px solid hsl(var(--border) / 0.6);
+    white-space: nowrap;
+  }
+  .data-table tbody tr:hover {
+    background: hsl(var(--muted) / 0.5);
+  }
+  .data-table .num {
+    text-align: right;
+  }
+  .data-table tr.solana-row td:first-child {
+    box-shadow: inset 2px 0 0 var(--solana);
+  }
+  .prose-method h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0 0 1rem;
+  }
+  .prose-method h2 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 2rem 0 0.75rem;
+  }
+  .prose-method h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin: 1.5rem 0 0.5rem;
+  }
+  .prose-method p,
+  .prose-method li {
+    font-size: 14px;
+    line-height: 1.7;
+    color: hsl(var(--foreground) / 0.9);
+  }
+  .prose-method p {
+    margin: 0 0 0.9rem;
+  }
+  .prose-method ul,
+  .prose-method ol {
+    margin: 0 0 1rem 1.25rem;
+  }
+  .prose-method ul {
+    list-style: disc;
+  }
+  .prose-method ol {
+    list-style: decimal;
+  }
+  .prose-method a {
+    color: hsl(var(--primary));
+    text-decoration: underline;
+  }
+  .prose-method code {
+    background: hsl(var(--muted));
+    padding: 1px 4px;
+    border-radius: 4px;
+    font-size: 0.9em;
+  }
+  .prose-method pre {
+    background: hsl(var(--muted) / 0.6);
+    padding: 12px;
+    border-radius: var(--radius);
+    overflow-x: auto;
+    margin-bottom: 1rem;
+    font-size: 13px;
+  }
+  .prose-method pre code {
+    background: none;
+    padding: 0;
+  }
+  .prose-method table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-bottom: 1rem;
+    display: block;
+    overflow-x: auto;
+  }
+  .prose-method th,
+  .prose-method td {
+    border: 1px solid hsl(var(--border));
+    padding: 6px 8px;
+    text-align: left;
+  }
+  .prose-method blockquote {
+    border-left: 2px solid hsl(var(--border));
+    padding-left: 12px;
+    color: hsl(var(--muted-foreground));
+  }
+}
+
+/* Recharts: recessive axes and grid, legible tooltip */
+.recharts-cartesian-axis-tick-value {
+  fill: var(--axis);
+  font-size: 11px;
+}
+.recharts-cartesian-grid line {
+  stroke: var(--grid);
+}
+.recharts-tooltip-wrapper {
+  outline: none;
+}
+.recharts-surface:focus,
+.recharts-wrapper:focus,
+.recharts-sector:focus,
+.recharts-rectangle:focus {
+  outline: none;
+}
+.recharts-legend-item-text {
+  color: hsl(var(--muted-foreground)) !important;
+  font-size: 11px;
+}

@@ -1,0 +1,1098 @@
+rwa_id,symbol,name,asset_type,image,market_cap,volume,mcap_chg_24h,perp_volume,perp_oi,perp_x_spot,turnover,n_tokens,n_issuers,n_chains,n_solana_tokens,issuer_hhi,top_issuer,top_issuer_share,holders_all,holders_solana,solana_holders_share,dex_volume_all,dex_volume_solana,solana_dex_volume_share,dex_liquidity_all,dex_liquidity_solana,solana_dex_liquidity_share,chain_hhi_holders,pre_ipo,has_detail
+nvidia,NVDA,Nvidia,stock,https://coin-images.coingecko.com/coins/images/102173743/small/nvidia-tokenized-bStocks-nvdab.png?1781196662,424522026.0,154275053.0,0.87542,7852464150.800796,1799683873.8808584,50.89911815360579,0.36340883052320117,14.0,13.0,17.0,4.0,,Anchored Capital Ltd (BVI),,,,,,,,,,,,False,True
+spacex,SPCX,SpaceX,stock,https://coin-images.coingecko.com/coins/images/102173888/small/bstocks_spacex.png?1781280362,295633442.0,78151318.0,1.71117,2412519075.2332606,635943499.2419049,30.86984502594391,0.2643520890982286,14.0,13.0,13.0,4.0,,EQX SPC Ltd.,,,,,,,,,,,,False,True
+circle-internet-group,CRCL,Circle Internet Group,stock,https://coin-images.coingecko.com/coins/images/102173742/small/circle-internet-group-tokenized-bStocks-crclb.png?1781196448,291323581.0,23898577.0,-2.35396,1468020338.9186447,269921649.6429225,61.427102497301185,0.08203447492292085,12.0,11.0,13.0,4.0,,Reality,,,,,,,,,,,,False,True
+spdr-s-p-500-etf-trust,SPY,SPDR S&P 500 ETF Trust,etf,https://coin-images.coingecko.com/coins/images/66695/small/Ticker_SPX__Company_Name_SP500__size_200x200_2x.png?1750266819,201716263.0,38950912.0,2.68359,1281291260.1380887,260038071.21989125,32.895025927456814,0.19309752927556464,10.0,9.0,13.0,3.0,,xStocks,,,,,,,,,,,,False,True
+alphabet-class-a,GOOGL,Alphabet Class A,stock,https://coin-images.coingecko.com/coins/images/102174363/small/googlb-bstocks.png?1783451303,198627314.0,48457646.0,1.96793,1969250418.6392653,697674628.2466447,40.638590216273926,0.24396265057483485,13.0,12.0,15.0,4.0,,Anchored Capital Ltd (BVI),,,,,,,,,,,,False,True
+invesco-qqq-etf,QQQ,Invesco QQQ ETF,etf,https://coin-images.coingecko.com/coins/images/66696/small/QQQx.png?1750266952,154254286.0,24014083.0,-0.18396,2970303004.883027,519169957.7466277,123.6900449158532,0.15567854626742753,10.0,9.0,13.0,3.0,,Ondo Finance,,,,,,,,,,,,False,True
+strategy-pp-variable,STRC,Strategy PP Variable,stock,https://coin-images.coingecko.com/coins/images/71033/small/Ticker_STRCx__Company_Name_Strategy_PP_Variable__size_200x200.png?1765380234,139355490.0,357263.0,-0.96385,24367503.723599218,60945828.80900865,68.2060659055072,0.0025636808424268037,5.0,5.0,6.0,3.0,,xStocks,,,,,,,,,,,,False,True
+microstrategy,MSTR,Strategy,stock,https://coin-images.coingecko.com/coins/images/55631/small/Ticker_MSTR__Company_Name_MicroStrategy__size_200x200_2x.png?1746862528,130559439.0,33783773.0,-3.95251,1354922672.6141524,198225977.465578,40.105723911125985,0.25876162810411585,12.0,11.0,12.0,3.0,,Anchored Capital Ltd (BVI),,,,,,,,,,,,False,True
+tesla,TSLA,Tesla,stock,https://coin-images.coingecko.com/coins/images/55638/small/Ticker_TSLA__Company_Name_Tesla_Inc.__size_200x200_2x.png?1746863299,115687944.0,28062320.0,-0.73558,1164775181.9489827,230359351.1995282,41.50673151574719,0.24256909605031965,13.0,12.0,15.0,4.0,,Ondo Finance,,,,,,,,,,,,False,True
+micron-technology,MU,Micron Technology,stock,https://coin-images.coingecko.com/coins/images/102173741/small/micron-technology-tokenized-bStocks-mub.png?1781196189,91996437.0,51720703.0,0.65219,4968893833.169456,508285591.99839824,96.07166076550536,0.5622033275049554,11.0,10.0,11.0,3.0,,Anchored Capital Ltd (BVI),,,,,,,,,,,,False,True
+anthropic,ANT,Anthropic,stock,https://coin-images.coingecko.com/coins/images/102180104/small/ANTx.png?1793861573,75525095.0,46503517.0,0.0997,3887399648.945215,1365419205.2855506,83.59366989264952,0.6157359616694292,8.0,8.0,15.0,2.0,,xStocks,,,,,,,,,,,,False,True
+direxion-daily-semi-bull-3x-etf,SOXL,Direxion Daily Semi Bull 3X ETF,etf,https://coin-images.coingecko.com/coins/images/102174369/small/soxlb-bstocks.png?1783453750,75339476.0,132568049.0,-0.11537,19428338415.446346,1143292005.1984713,146.553702509768,1.759609384594074,7.0,7.0,15.0,3.0,,Reality,,,,,,,,,,,,False,True
+intel,INTC,Intel,stock,https://coin-images.coingecko.com/coins/images/102176876/small/intcb.png?1788940550,67811480.0,6840186.0,-0.85982,1258907792.685643,196012559.0331733,184.0458421285098,0.10087061954701475,11.0,10.0,12.0,3.0,,xStocks,,,,,,,,,,,,False,True
+ishares-core-s-p-500-etf,IVV,iShares Core S&P 500 ETF,etf,https://coin-images.coingecko.com/coins/images/68650/small/ivvon_160x160.png?1756156270,60465285.0,7250.48,-0.97723,3718.494310651931,302518.07180000003,0.512861811997541,0.00011991145001631928,2.0,2.0,6.0,1.0,,Ondo Finance,,,,,,,,,,,,False,True
+nebius-group,NBIS,Nebius Group,stock,https://coin-images.coingecko.com/coins/images/102174367/small/nbisb-bstocks.png?1783453205,40854845.0,4889613.0,-6.98302,707958032.0343393,182385534.08818358,144.78815236182072,0.11968257375594009,7.0,7.0,14.0,3.0,,xStocks,,,,,,,,,,,,False,True
+openai-pre-ipo,OPENAI,OpenAI (Pre-IPO),stock,https://coin-images.coingecko.com/coins/images/102173503/small/preopaireal.png?1779848125,40226651.0,2322703.0,0.41235,286334354.33002716,89014807.27565634,123.27635273645713,0.057740402003636844,5.0,5.0,2.0,3.0,,Gate,,,,,,,,,,,,True,True
+meta-platforms,META,Meta Platforms,stock,https://coin-images.coingecko.com/coins/images/55628/small/Ticker_META__Company_Name_Meta_Platforms_Inc.__size_200x200_2x.png?1746862467,40006229.0,30361980.0,5.05058,810032551.7415271,127765678.25969397,26.679174142843355,0.7589313154209061,13.0,12.0,14.0,4.0,,Stove Finance,,,,,,,,,,,,False,True
+apple,AAPL,Apple,stock,https://coin-images.coingecko.com/coins/images/55586/small/Ticker_AAPL__Company_Name_Apple_Inc.__size_200x200_2x.png?1746807196,38747100.0,14120894.0,-1.26243,1022230596.7538912,295630880.42949986,72.39135119588684,0.36443744176983567,13.0,12.0,14.0,4.0,,xStocks,,,,,,,,,,,,False,True
+amazon,AMZN,Amazon,stock,https://coin-images.coingecko.com/coins/images/55590/small/Ticker_AMZN__Company_Name_Amazon.com_Inc.__size_200x200_2x.png?1746809003,36124954.0,20225972.0,2.04467,529343526.41851866,83392183.11419365,26.171475290211944,0.5598892112084074,13.0,12.0,15.0,4.0,,Ondo Finance,,,,,,,,,,,,False,True
+sandisk,SNDK,SanDisk,stock,https://coin-images.coingecko.com/coins/images/102172849/small/sndkx.png?1776231942,34982404.0,43606093.0,-3.55799,7216427977.685436,536047087.60274774,165.4912761316506,1.2465150479652571,10.0,9.0,11.0,3.0,,Anchored Capital Ltd (BVI),,,,,,,,,,,,False,True
+proshares-ultrapro-qqq,TQQQ,ProShares UltraPro QQQ,etf,https://coin-images.coingecko.com/coins/images/102174767/small/proshares.png?1784798078,33563260.0,28533192.0,0.5082,1309943754.9037828,99800743.04662181,45.909471148681256,0.850131721412044,6.0,6.0,9.0,2.0,,Dinari,,,,,,,,,,,,False,True
+sk-hynix,SKHY,SK Hynix - ADR,stock,https://coin-images.coingecko.com/coins/images/102174549/small/skhynix.png?1784001947,31992455.0,13098413.0,-1.78422,2458386027.5970516,279491947.0250387,187.68579274428527,0.4094219402668535,10.0,9.0,11.0,3.0,,BTech Holdings Limited,,,,,,,,,,,,False,True
+coinbase,COIN,Coinbase,stock,https://coin-images.coingecko.com/coins/images/102174362/small/coinb-bstocks.png?1783450762,31774446.0,10316358.0,-0.42665,265096138.93334797,45209613.96381813,25.696678899021144,0.32467467725479776,11.0,10.0,11.0,3.0,,Stove Finance,,,,,,,,,,,,False,True
+tradr-2x-long-sndk-daily-etf,SNXX,Tradr 2X Long SNDK Daily ETF,etf,https://coin-images.coingecko.com/coins/images/102177256/small/SNXX.png?1789117319,27252819.0,4892602.0,130.88536,898544294.7827497,58522008.10303665,183.65366624604854,0.17952645559345623,3.0,3.0,11.0,1.0,,Reality,,,,,,,,,,,,False,True
+ishares-0-3-month-treasury-bond-etf,SGOV,iShares 0-3 Month Treasury Bond ETF,etf,https://coin-images.coingecko.com/coins/images/71432/small/sgovon_160x160.png?1767882893,26094607.0,150735.0,-0.79477,1197968.6006425612,726047.170533,7.947514516486292,0.0057764809410618834,5.0,5.0,12.0,2.0,,Ondo Finance,,,,,,,,,,,,False,True
+spdr-gold-shares,GLD,SPDR Gold Shares,etf,https://coin-images.coingecko.com/coins/images/71467/small/gldon_160x160.png?1767891536,25406464.0,3867704.0,-1.45521,3818333.0165631054,1477238.2318546553,0.9872350667380713,0.15223306950546128,6.0,6.0,10.0,2.0,,xStocks,,,,,,,,,,,,False,True
+ishares-silver-trust,SLV,iShares Silver Trust,etf,https://coin-images.coingecko.com/coins/images/68651/small/slvon_160x160.png?1756156286,25363912.0,1455932.0,1.88761,1443804.8354598377,3785707.508784844,0.9916705144607287,0.05740171311113207,6.0,6.0,11.0,2.0,,xStocks,,,,,,,,,,,,False,True
+microsoft,MSFT,Microsoft,stock,https://coin-images.coingecko.com/coins/images/55630/small/Ticker_MSFT__Company_Name_Microsoft_Inc.__size_200x200_2x.png?1746862508,24023158.0,6984589.0,-1.79516,360390768.2469692,88074483.83258535,51.597992129095815,0.29074399793732364,12.0,11.0,15.0,3.0,,xStocks,,,,,,,,,,,,False,True
+taiwan-semiconductor-manufacturing,TSM,Taiwan Semiconductor Manufacturing - ADR,stock,https://coin-images.coingecko.com/coins/images/68598/small/tsmon_160x160.png?1756129915,23872109.0,2010204.0,0.76563,303626028.90924054,89043874.57991298,151.0423961494657,0.08420722274684654,8.0,7.0,10.0,2.0,,BTech Holdings Limited,,,,,,,,,,,,False,True
+broadcom,AVGO,Broadcom,stock,https://coin-images.coingecko.com/coins/images/102174587/small/avgob-bstocks.png?1784149630,23276261.0,5487444.0,6.92318,538874857.9026599,63956300.62796777,98.20143183286424,0.2357528127047553,11.0,10.0,12.0,3.0,,Anchored Capital Ltd (BVI),,,,,,,,,,,,False,True
+securitize,SECZ,Securitize,stock,https://coin-images.coingecko.com/coins/images/102174282/small/secz_logo.png?1782923675,22908732.0,1230749.0,-8.38732,6617247.33122293,15312418.393694438,5.376601834511286,0.05372401231111351,2.0,2.0,3.0,1.0,,BTech Holdings Limited,,,,,,,,,,,,False,True
+cea-industries,BNC,CEA Industries,stock,https://coin-images.coingecko.com/coins/images/102178415/small/CEA_bstock.png?1789526108,21906270.0,10193214.0,-4.60547,17458687.437551204,19467114.23791766,1.712775522769482,0.46531034265532195,2.0,2.0,2.0,0.0,,Reality,,,,,,,,,,,,False,True
+bitmine-immersion-technologies,BMNR,BitMine Immersion Technologies,stock,https://coin-images.coingecko.com/coins/images/102175305/small/BMNRB.png?1786083822,20495814.0,2609383.0,-0.28977,200731342.55655566,44512015.816766195,76.9267457312919,0.1273129722976604,8.0,7.0,9.0,2.0,,Robinhood Assets (Jersey) Limited,,,,,,,,,,,,False,True
+ishares-20-year-treasury-bond-etf,TLT,iShares 20+ Year Treasury Bond ETF,etf,https://coin-images.coingecko.com/coins/images/68647/small/tlton_160x160.png?1756156198,20393425.0,142698.0,0.81538,30539431.068580344,24360026.259710763,214.01442955458623,0.006997255242804972,4.0,4.0,9.0,1.0,,Reality,,,,,,,,,,,,False,True
+marvell-technology,MRVL,Marvell Technology,stock,https://coin-images.coingecko.com/coins/images/68560/small/mrvlon_160x160.png?1756105919,20134368.0,1882842.0,-2.96994,325010580.84589857,85895527.02986942,172.61702301409176,0.09351383663991837,9.0,9.0,9.0,3.0,,BTech Holdings Limited,,,,,,,,,,,,False,True
+hims-hers-health,HIMS,Hims & Hers Health,stock,https://coin-images.coingecko.com/coins/images/68553/small/himson_160x160.png?1756105686,19833680.0,3303683.0,-2.46805,14207130.16851856,14728077.171621306,4.300391462655031,0.1665693406367351,9.0,9.0,14.0,3.0,,xStocks,,,,,,,,,,,,False,True
+ishares-treasury-bond-0-1yr-ucits-etf,IB01.L,iShares $ Treasury Bond 0-1yr UCITS ETF,etf,https://coin-images.coingecko.com/coins/images/31755/small/200p_bIB01_3.png?1740504175,18960097.0,0.0,,,,,0.0,1.0,1.0,7.0,0.0,,xStocks,,,,,,,,,,,,False,True
+amd,AMD,Advanced Micro Devices,stock,https://coin-images.coingecko.com/coins/images/69642/small/Ticker_AMDx__Company_Name_AMD__size_200x200.png?1759233775,17594742.0,9679051.0,-1.62345,1047992657.3089101,101990803.61152951,108.27431917745966,0.5501104250349337,10.0,10.0,11.0,3.0,,Robinhood Assets (Jersey) Limited,,,,,,,,,,,,False,True
+ishares-core-msci-eafe-etf,IEFA,iShares Core MSCI EAFE ETF,etf,,16150788.0,256084.0,-1.37517,,,,0.015855820781004618,,,,,,,,,,,,,,,,,,False,False
+oracle,ORCL,Oracle,stock,,15604303.0,6328007.0,-3.40997,,,,0.4055296157732902,,,,,,,,,,,,,,,,,,False,False
+robinhood-markets,HOOD,Robinhood Markets,stock,,14713326.0,10547152.0,-3.39949,,,,0.7168434927629551,,,,,,,,,,,,,,,,,,False,False
+ishares-core-us-aggregate-bond-etf,AGG,iShares Core US Aggregate Bond ETF,etf,,14393489.0,122780.0,0.32073,,,,0.008530245863251086,,,,,,,,,,,,,,,,,,False,False
+direxion-daily-semi-bear-3x-etf,SOXS,Direxion Daily Semi Bear 3X ETF,etf,,13964215.0,39192970.0,-24.03894,,,,2.8066719110239995,,,,,,,,,,,,,,,,,,False,False
+pdd-holdings,PDD,PDD Holdings,stock,,13923991.0,453805.0,0.9116,,,,0.03259158958088956,,,,,,,,,,,,,,,,,,False,False
+ishares-msci-south-korea-etf,EWY,iShares MSCI South Korea ETF,etf,,13629654.0,6874346.0,11.8322,,,,0.5043668753440109,,,,,,,,,,,,,,,,,,False,False
+roundhill-memory-etf,DRAM,Roundhill Memory ETF,etf,,13252319.0,3449214.0,-0.89318,,,,0.26027248514014795,,,,,,,,,,,,,,,,,,False,False
+cypherpunk-technologies,CYPH,Cypherpunk Technologies,stock,,12765542.0,682679.0,630.0778,,,,0.053478262027573914,,,,,,,,,,,,,,,,,,False,False
+ishares-us-equity-factor-rotation-active-etf,DYNF,iShares US Equity Factor Rotation Active ETF,etf,,12681042.0,861.71,,,,,6.79526177738391e-05,,,,,,,,,,,,,,,,,,False,False
+ishares-core-s-p-total-us-stock-market-etf,ITOT,iShares Core S&P Total US Stock Market ETF,etf,,11682131.0,108.92,-0.98812,,,,9.323641380155728e-06,,,,,,,,,,,,,,,,,,False,False
+ishares-international-country-rotation-active-etf,CORO,iShares International Country Rotation Active ETF,etf,,11300394.0,778.2,,,,,6.886485550857785e-05,,,,,,,,,,,,,,,,,,False,False
+alibaba,BABA,Alibaba - ADR,stock,,11062689.0,3356405.0,3.6025,,,,0.30339865831896745,,,,,,,,,,,,,,,,,,False,False
+palantir-technologies,PLTR,Palantir Technologies,stock,,11041555.0,5363639.0,-1.25094,,,,0.48576844475257336,,,,,,,,,,,,,,,,,,False,False
+ishares-tips-bond-etf,TIP,iShares TIPS Bond ETF,etf,,11017455.0,27.54,-0.30682,,,,2.4996698420824045e-06,,,,,,,,,,,,,,,,,,False,False
+gamestop,GME,GameStop,stock,,10819401.0,4416639.0,-6.85726,,,,0.40821474312672207,,,,,,,,,,,,,,,,,,False,False
+ishares-msci-eafe-etf,EFA,iShares MSCI EAFE ETF,etf,,10524300.0,2067.62,-1.61739,,,,0.00019646152238153605,,,,,,,,,,,,,,,,,,False,False
+ishares-core-msci-emerging-markets-etf,IEMG,iShares Core MSCI Emerging Markets ETF,etf,,8931958.0,20312.0,-0.77615,,,,0.00227408145000234,,,,,,,,,,,,,,,,,,False,False
+sofi-technologies,SOFI,SoFi Technologies,stock,,8705570.0,339841.0,-1.20725,,,,0.03903719113165479,,,,,,,,,,,,,,,,,,False,False
+coherent,COHR,Coherent,stock,,8645563.0,689512.0,3.34719,,,,0.07975327922542465,,,,,,,,,,,,,,,,,,False,False
+direxion-daily-msci-south-korea-bull-3x-etf,KORU,Direxion Daily MSCI South Korea Bull 3X ETF,etf,,8291356.0,22257709.0,-4.04656,,,,2.6844473931646404,,,,,,,,,,,,,,,,,,False,False
+ishares-russell-1000-growth-etf,IWF,iShares Russell 1000 Growth ETF,etf,,8071927.0,3.92,1.15482,,,,4.856337278570532e-07,,,,,,,,,,,,,,,,,,False,False
+ishares-us-industry-rotation-active-etf,INRO,iShares US Industry Rotation Active ETF,etf,,7225524.0,494.36,,,,,6.841856729006782e-05,,,,,,,,,,,,,,,,,,False,False
+ishares-large-cap-core-active-etf,BLCR,iShares Large Cap Core Active ETF,etf,,7097151.0,498.57,,,,,7.02493155352056e-05,,,,,,,,,,,,,,,,,,False,False
+applied-optoelectronics,AAOI,Applied Optoelectronics,stock,,6942401.0,1323569.0,-0.98603,,,,0.19065003591696877,,,,,,,,,,,,,,,,,,False,False
+netflix,NFLX,Netflix,stock,,6336426.0,2661753.0,2.37599,,,,0.42007166184849315,,,,,,,,,,,,,,,,,,False,False
+ishares-msci-emerging-markets-etf,EEM,iShares MSCI Emerging Markets ETF,etf,,6305859.0,720.98,-0.93653,,,,0.00011433493834860564,,,,,,,,,,,,,,,,,,False,False
+united-states-oil-fund,USO,United States Oil Fund,etf,,6118737.0,2835359.0,0.29078,,,,0.46338958513824013,,,,,,,,,,,,,,,,,,False,False
+ibm,IBM,IBM,stock,,5989488.0,433129.0,1.34188,,,,0.07231486230542578,,,,,,,,,,,,,,,,,,False,False
+iren,IREN,IREN,stock,,5795332.0,1575479.0,-6.29519,,,,0.2718531052233073,,,,,,,,,,,,,,,,,,False,False
+cerebras-systems,CBRS,Cerebras Systems,stock,,5784004.0,1770919.0,-4.45399,,,,0.3061752723545834,,,,,,,,,,,,,,,,,,False,False
+direxion-daily-mu-bull-2x-shares,MUU,Direxion Daily MU Bull 2X Shares,etf,,5604748.0,5817359.0,8.74141,,,,1.0379340873131138,,,,,,,,,,,,,,,,,,False,False
+take-two-interactive-software,TTWO,Take-Two Interactive Software,stock,,5518530.0,4238574.0,1.66234,,,,0.7680621469847949,,,,,,,,,,,,,,,,,,False,False
+alphabet-class-c,GOOG,Alphabet Class C,stock,,5384705.0,7860.65,-3.17701,,,,0.001459810704578988,,,,,,,,,,,,,,,,,,False,False
+asml-holding-nv,ASML,ASML Holding NV,stock,,5321297.0,363081.0,-16.94339,,,,0.06823167359386255,,,,,,,,,,,,,,,,,,False,False
+mcdonald-s,MCD,McDonald's,stock,,5116396.0,1276031.0,-1.55135,,,,0.2494003591590643,,,,,,,,,,,,,,,,,,False,False
+proshares-ultrapro-short-qqq,SQQQ,ProShares UltraPro Short QQQ,etf,,5080055.0,3755224.0,7.73346,,,,0.7392093195841384,,,,,,,,,,,,,,,,,,False,False
+ishares-russell-2000-value-etf,IWN,iShares Russell 2000 Value ETF,etf,,4982904.0,5.26,-1.24007,,,,1.0556093394534593e-06,,,,,,,,,,,,,,,,,,False,False
+qualcomm,QCOM,Qualcomm,stock,,4910478.0,596852.0,1.2501,,,,0.12154661929042346,,,,,,,,,,,,,,,,,,False,False
+applovin,APP,AppLovin,stock,,4841009.0,553784.0,2.08435,,,,0.11439433390848891,,,,,,,,,,,,,,,,,,False,False
+ishares-a-i-innovation-and-tech-active-etf,BAI,iShares A.I. Innovation and Tech Active ETF,etf,,4696988.0,6.17,-1.721,,,,1.3136077843928919e-06,,,,,,,,,,,,,,,,,,False,False
+axe-compute,AGPU,Axe Compute,stock,,4674567.0,383942.0,-1.816,,,,0.0821342383155488,,,,,,,,,,,,,,,,,,False,False
+ishares-bitcoin-trust,IBIT,iShares Bitcoin Trust,etf,,4582071.0,51833.0,-1.48957,,,,0.01131213374912785,,,,,,,,,,,,,,,,,,False,False
+eli-lilly,LLY,Eli Lilly,stock,,4362992.0,1280798.0,1.33994,,,,0.2935595572946272,,,,,,,,,,,,,,,,,,False,False
+ast-spacemobile,ASTS,AST SpaceMobile,stock,,4119407.0,567718.0,-0.17672,,,,0.13781546712912804,,,,,,,,,,,,,,,,,,False,False
+ishares-russell-2000-etf,IWM,iShares Russell 2000 ETF,etf,,4101718.0,14100.65,16.63467,,,,0.003437742428904181,,,,,,,,,,,,,,,,,,False,False
+anthropic-pre-ipo,ANTHROPIC,Anthropic (Pre-IPO),stock,,3982976.0,173162.0,-0.31031,,,,0.04347553186361153,,,,,,,,,,,,,,,,,,True,False
+rocket-lab,RKLB,Rocket Lab,stock,,3967346.0,898368.0,-6.77232,,,,0.2264405474087715,,,,,,,,,,,,,,,,,,False,False
+coreweave,CRWV,CoreWeave,stock,,3885660.0,1320859.0,-9.09242,,,,0.3399316975751867,,,,,,,,,,,,,,,,,,False,False
+bloom-energy,BE,Bloom Energy,stock,,3765794.0,2153448.0,-2.62034,,,,0.5718443441144152,,,,,,,,,,,,,,,,,,False,False
+moderna,MRNA,Moderna,stock,,3688594.0,1391280.0,11.81627,,,,0.37718436889503154,,,,,,,,,,,,,,,,,,False,False
+t-rex-2x-long-mstr-daily-target-etf,MSTU,T-Rex 2X Long MSTR Daily Target ETF,etf,,3674591.0,925857.0,-5.41576,,,,0.2519619190271788,,,,,,,,,,,,,,,,,,False,False
+cisco-systems,CSCO,Cisco Systems,stock,,3661528.0,363468.0,-0.89104,,,,0.09926675420753303,,,,,,,,,,,,,,,,,,False,False
+berkshire-hathaway,BRK.B,Berkshire Hathaway,stock,,3650363.0,683372.0,-8.5,,,,0.1872065873996641,,,,,,,,,,,,,,,,,,False,False
+currenc-group-inc,CURR,CURRENC Group,stock,,3538490.0,0.0,-17.74512,,,,0.0,,,,,,,,,,,,,,,,,,False,False
+arm-holdings-plc,ARM,Arm Holdings plc,stock,,3449139.0,426897.0,-2.57266,,,,0.12376914934422764,,,,,,,,,,,,,,,,,,False,False
+graniteshares-2x-long-intc-daily-etf,INTW,GraniteShares 2X Long INTC Daily ETF,etf,,3223601.0,1402763.0,3.78788,,,,0.43515404046592615,,,,,,,,,,,,,,,,,,False,False
+ishares-china-large-cap-etf,FXI,iShares China Large-Cap ETF,etf,,3220057.0,9343308.0,-6.27906,,,,2.9015970835298877,,,,,,,,,,,,,,,,,,False,False
+amc-entertainment,AMC,AMC Entertainment,stock,,3151397.0,1576559.0,-2.27878,,,,0.5002730535061117,,,,,,,,,,,,,,,,,,False,False
+chevron,CVX,Chevron,stock,,3018393.0,407529.0,-5.68285,,,,0.13501522167590502,,,,,,,,,,,,,,,,,,False,False
+vaneck-semiconductor-etf,SMH,VanEck Semiconductor ETF,etf,,2977155.0,613052.0,2.4763,,,,0.20591873785543582,,,,,,,,,,,,,,,,,,False,False
+ishares-core-s-p-midcap-etf,IJH,iShares Core S&P MidCap ETF,etf,,2913333.0,1.75,-1.55857,,,,6.006865675842755e-07,,,,,,,,,,,,,,,,,,False,False
+visa,V,Visa,stock,,2909810.0,1832.21,1.33575,,,,0.0006296665418016984,,,,,,,,,,,,,,,,,,False,False
+ishares-semiconductor-etf,SOXX,iShares Semiconductor ETF,etf,,2879397.0,1283270.0,3.27555,,,,0.4456731739319031,,,,,,,,,,,,,,,,,,False,False
+super-micro-computer,SMCI,Super Micro Computer,stock,,2842195.0,305469.0,-5.13479,,,,0.10747643986425984,,,,,,,,,,,,,,,,,,False,False
+corning,GLW,Corning,stock,,2829232.0,439815.0,1.42694,,,,0.15545384754590644,,,,,,,,,,,,,,,,,,False,False
+strive-preferred,SATA,Strive Preferred,stock,,2791489.0,11677.19,-4.04763,,,,0.0041831402523886,,,,,,,,,,,,,,,,,,False,False
+novo-nordisk,NVO,Novo Nordisk,stock,,2674223.0,189469.0,5.56472,,,,0.07085011235039113,,,,,,,,,,,,,,,,,,False,False
+vanguard-total-stock-market-etf,VTI,Vanguard Total Stock Market ETF,etf,,2614125.0,96620.0,2.25593,,,,0.036960742122124995,,,,,,,,,,,,,,,,,,False,False
+ishares-total-return-active-etf,BRTR,iShares Total Return Active ETF,etf,,2592940.0,450.01,,,,,0.00017355202974230025,,,,,,,,,,,,,,,,,,False,False
+western-digital,WDC,Western Digital,stock,,2575845.0,446624.0,-2.3747,,,,0.17338931496266274,,,,,,,,,,,,,,,,,,False,False
+freedom-holding-corp,FRHC,Freedom Holding Corp.,stock,,2554758.0,316751.0,6.84081,,,,0.12398473749764166,,,,,,,,,,,,,,,,,,False,False
+ishares-treasury-bond-1-3yr-ucits-etf,IBTA.L,iShares $ Treasury Bond 1-3yr UCITS ETF,etf,,2463937.0,0.0,,,,,0.0,,,,,,,,,,,,,,,,,,False,False
+ge-vernova,GEV,GE Vernova,stock,,2440745.0,391790.0,-2.77734,,,,0.16052066069990925,,,,,,,,,,,,,,,,,,False,False
+reddit,RDDT,Reddit,stock,,2438054.0,435672.0,1.61005,,,,0.17869661623573554,,,,,,,,,,,,,,,,,,False,False
+kraneshares-sse-star-market-50-index-etf,KSTR,KraneShares SSE STAR Market 50 Index ETF,etf,,2428633.0,542050.0,-12.61093,,,,0.2231914002650874,,,,,,,,,,,,,,,,,,False,False
+nokia,NOK,Nokia,stock,,2323872.0,513246.0,2.98995,,,,0.22085811955219564,,,,,,,,,,,,,,,,,,False,False
+axt,AXTI,AXT,stock,,2207453.0,2436366.0,-4.03627,,,,1.1037000561280352,,,,,,,,,,,,,,,,,,False,False
+toyota,TM,Toyota - ADR,stock,,2200611.0,73.16,1.16189,,,,3.324531232462257e-05,,,,,,,,,,,,,,,,,,False,False
+blackberry,BB,BlackBerry,stock,,2186449.0,358313.0,-0.10712,,,,0.16387896539091468,,,,,,,,,,,,,,,,,,False,False
+starbucks,SBUX,Starbucks,stock,,2088680.0,110060.0,-0.10358,,,,0.052693567229063334,,,,,,,,,,,,,,,,,,False,False
+costco,COST,Costco,stock,,2083737.0,396207.0,1.86447,,,,0.19014251798571508,,,,,,,,,,,,,,,,,,False,False
+trump-media-technology-group,DJT,Trump Media & Technology Group,stock,,2031354.0,1061768.0,2.78545,,,,0.5226897921287968,,,,,,,,,,,,,,,,,,False,False
+applied-materials,AMAT,Applied Materials,stock,,2025104.0,280580.0,0.85642,,,,0.13855090899035308,,,,,,,,,,,,,,,,,,False,False
+nike,NKE,Nike,stock,,2019589.0,224120.0,-7.77645,,,,0.11097307422450806,,,,,,,,,,,,,,,,,,False,False
+crowdstrike,CRWD,CrowdStrike,stock,,2009777.0,163459.0,-1.92736,,,,0.0813319089630342,,,,,,,,,,,,,,,,,,False,False
+petrobras,PBR,Petrobras,stock,,1928025.0,226338.0,-5.21306,,,,0.11739370599447621,,,,,,,,,,,,,,,,,,False,False
+ishares-gold-trust,IAU,iShares Gold Trust,etf,,1919402.0,324748.0,-0.41537,,,,0.16919227967877495,,,,,,,,,,,,,,,,,,False,False
+lumentum,LITE,Lumentum,stock,,1914347.0,2688380.0,-2.40637,,,,1.4043326523352349,,,,,,,,,,,,,,,,,,False,False
+kalshi-pre-ipo,KALSHI,Kalshi (Pre-IPO),stock,,1849661.0,64288.0,-0.02716,,,,0.0347566391895596,,,,,,,,,,,,,,,,,,True,False
+palo-alto-networks,PANW,Palo Alto Networks,stock,,1827252.0,159200.0,0.9229,,,,0.08712536639719097,,,,,,,,,,,,,,,,,,False,False
+dell,DELL,Dell,stock,,1822537.0,662272.0,-8.456,,,,0.3633791796819488,,,,,,,,,,,,,,,,,,False,False
+paypal,PYPL,PayPal,stock,,1801755.0,292318.0,-8.2607,,,,0.16224070420229164,,,,,,,,,,,,,,,,,,False,False
+linde-plc,LIN,Linde plc,stock,,1796252.0,6954.84,-0.60892,,,,0.0038718620772586476,,,,,,,,,,,,,,,,,,False,False
+general-electric,GE,General Electric,stock,,1736143.0,162989.0,5.70535,,,,0.09387993961326918,,,,,,,,,,,,,,,,,,False,False
+minimax-group,100.HK,MiniMax Group,stock,,1733113.0,2105958.0,40.59451,,,,1.2151302309774377,,,,,,,,,,,,,,,,,,False,False
+airbnb,ABNB,Airbnb,stock,,1701105.0,212777.0,0.78039,,,,0.12508163811169798,,,,,,,,,,,,,,,,,,False,False
+adobe,ADBE,Adobe,stock,,1697316.0,257656.0,-0.97168,,,,0.15180202154460337,,,,,,,,,,,,,,,,,,False,False
+unitedhealth,UNH,UnitedHealth,stock,,1666417.0,271966.0,-2.1867,,,,0.16320404796638535,,,,,,,,,,,,,,,,,,False,False
+coca-cola,KO,Coca-Cola,stock,,1630102.0,475541.0,-0.58452,,,,0.2917246896206495,,,,,,,,,,,,,,,,,,False,False
+salesforce,CRM,Salesforce,stock,,1628112.0,209113.0,-2.078,,,,0.12843895260276933,,,,,,,,,,,,,,,,,,False,False
+equinix,EQIX,Equinix,stock,,1608240.0,148595.0,-1.69879,,,,0.09239603541759936,,,,,,,,,,,,,,,,,,False,False
+mara-holdings,MARA,MARA Holdings,stock,,1590769.0,192456.0,287.55483,,,,0.12098299627412905,,,,,,,,,,,,,,,,,,False,False
+mastercard,MA,Mastercard,stock,,1588559.0,310412.0,-0.44801,,,,0.1954047662063543,,,,,,,,,,,,,,,,,,False,False
+robostrategy,BOT,RoboStrategy,stock,,1572871.0,318118.0,2.25696,,,,0.2022530773343777,,,,,,,,,,,,,,,,,,False,False
+abbott,ABT,Abbott,stock,,1571655.0,230599.0,2.10312,,,,0.14672367663386685,,,,,,,,,,,,,,,,,,False,False
+vistra,VST,Vistra,stock,,1564973.0,510924.0,-3.66406,,,,0.3264746420545275,,,,,,,,,,,,,,,,,,False,False
+spacex-pre-ipo,SPACEX,SpaceX (Pre-IPO),stock,,1487737.0,214359.0,0.26077,,,,0.14408393418998117,,,,,,,,,,,,,,,,,,True,False
+accenture,ACN,Accenture,stock,,1477733.0,389367.0,-4.31321,,,,0.26348941249873964,,,,,,,,,,,,,,,,,,False,False
+iboxx-high-yield-corporate-bond-etf,HYG,iBoxx $ High Yield Corporate Bond ETF,etf,,1459130.0,3.97,,,,,2.720799380452736e-06,,,,,,,,,,,,,,,,,,False,False
+anduril-pre-ipo,ANDURIL,Anduril (Pre-IPO),stock,,1455876.0,1340.76,0.30324,,,,0.0009209300792100426,,,,,,,,,,,,,,,,,,True,False
+constellation-energy,CEG,Constellation Energy,stock,,1436436.0,194424.0,11.94159,,,,0.1353516620301914,,,,,,,,,,,,,,,,,,False,False
+eaton,ETN,Eaton,stock,,1431033.0,257382.0,-0.89034,,,,0.17985748756317987,,,,,,,,,,,,,,,,,,False,False
+vertiv,VRT,Vertiv,stock,,1409892.0,260606.0,-4.69276,,,,0.18484110839695522,,,,,,,,,,,,,,,,,,False,False
+proshares-ultra-vix-short-term-futures-etf,UVXY,ProShares Ultra VIX Short-Term Futures ETF,etf,,1381906.0,1339465.0,1.90784,,,,0.9692880702450094,,,,,,,,,,,,,,,,,,False,False
+disney,DIS,Disney,stock,,1332117.0,177185.0,0.95667,,,,0.13301008845319143,,,,,,,,,,,,,,,,,,False,False
+ishares-investment-grade-systematic-bond-etf,IGEB,iShares Investment Grade Systematic Bond ETF,etf,,1317553.0,675.09,,,,,0.0005123816651018973,,,,,,,,,,,,,,,,,,False,False
+jd-com,JD,JD.com,stock,,1292979.0,190426.0,0.53155,,,,0.1472769472667383,,,,,,,,,,,,,,,,,,False,False
+global-x-copper-miners-etf,COPX,Global X Copper Miners ETF,etf,,1290834.0,170294.0,-6.26079,,,,0.13192556130377725,,,,,,,,,,,,,,,,,,False,False
+uber,UBER,Uber,stock,,1284479.0,226327.0,-1.60811,,,,0.17620140150208763,,,,,,,,,,,,,,,,,,False,False
+chipotle,CMG,Chipotle,stock,,1250841.0,158536.0,4.30346,,,,0.12674352695506463,,,,,,,,,,,,,,,,,,False,False
+boeing,BA,Boeing,stock,,1242487.0,197651.0,2.17083,,,,0.1590769158952971,,,,,,,,,,,,,,,,,,False,False
+wells-fargo,WFC,Wells Fargo,stock,,1221813.0,147.4,,,,,0.00012064039259690313,,,,,,,,,,,,,,,,,,False,False
+goldman-sachs,GS,Goldman Sachs,stock,,1197335.0,995667.0,-44.85178,,,,0.8315692767688241,,,,,,,,,,,,,,,,,,False,False
+mercadolibre,MELI,MercadoLibre,stock,,1180826.0,24520.0,1.81866,,,,0.02076512542914875,,,,,,,,,,,,,,,,,,False,False
+graniteshares-2x-long-mrvl-daily-etf,MVLL,GraniteShares 2X Long MRVL Daily ETF,etf,,1174762.0,382770.0,-1.99795,,,,0.3258276995680827,,,,,,,,,,,,,,,,,,False,False
+jpmorgan-chase,JPM,JPMorgan Chase,stock,,1173519.0,2866303.0,-67.72964,,,,2.4424853794442187,,,,,,,,,,,,,,,,,,False,False
+arista-networks,ANET,Arista Networks,stock,,1172675.0,330065.0,0.85171,,,,0.2814633210395037,,,,,,,,,,,,,,,,,,False,False
+procter-gamble,PG,Procter & Gamble,stock,,1138515.0,194593.0,-5.67068,,,,0.17091825755479725,,,,,,,,,,,,,,,,,,False,False
+servicenow,NOW,ServiceNow,stock,,1126127.0,163227.0,-4.09094,,,,0.1449454635223203,,,,,,,,,,,,,,,,,,False,False
+ishares-flexible-income-active-etf,BINC,iShares Flexible Income Active ETF,etf,,1100246.0,399.94,,,,,0.0003635005262459486,,,,,,,,,,,,,,,,,,False,False
+quantinuum,QNT,Quantinuum,stock,,1092101.0,2195691.0,0.77725,,,,2.0105200892591437,,,,,,,,,,,,,,,,,,False,False
+usa-rare-earth,USAR,USA Rare Earth,stock,,1085880.0,643901.0,-2.36537,,,,0.5929762036320773,,,,,,,,,,,,,,,,,,False,False
+sharonai,SHAZ,SharonAI,stock,,1084920.0,555168.0,-10.53732,,,,0.5117133060502157,,,,,,,,,,,,,,,,,,False,False
+franklin-income-equity-focus-etf,INCE,Franklin Income Equity Focus ETF,etf,,1033187.0,197.66,,,,,0.000191310963068641,,,,,,,,,,,,,,,,,,False,False
+ishares-aaa-a-rated-corporate-bond-etf,QLTA,iShares Aaa - A Rated Corporate Bond ETF,etf,,1026440.0,1.79,-0.37469,,,,1.743891508514867e-06,,,,,,,,,,,,,,,,,,False,False
+baidu,BIDU,Baidu,stock,,1019596.0,262720.0,7.63057,,,,0.25767068525180564,,,,,,,,,,,,,,,,,,False,False
+s-p-global,SPGI,S&P Global,stock,,1003098.0,9.5,-1.43701,,,,9.470659895643298e-06,,,,,,,,,,,,,,,,,,False,False
+ishares-systematic-alternatives-active-etf,IALT,iShares Systematic Alternatives Active ETF,etf,,984758.0,51.8,,,,,5.260175596440953e-05,,,,,,,,,,,,,,,,,,False,False
+futu-holdings,FUTU,Futu Holdings,stock,,983257.0,218709.0,-0.95239,,,,0.22243319905172299,,,,,,,,,,,,,,,,,,False,False
+credo-technology-group-holding,CRDO,Credo Technology Group Holding,stock,,963555.0,370357.0,2.31552,,,,0.38436518932494773,,,,,,,,,,,,,,,,,,False,False
+ishares-ethereum-trust,ETHA,iShares Ethereum Trust,etf,,956814.0,105.59,-1.78951,,,,0.00011035582673330449,,,,,,,,,,,,,,,,,,False,False
+franklin-us-large-cap-multifactor-index-etf,FLQL,Franklin US Large Cap Multifactor Index ETF,etf,,952001.0,5.26,,,,,5.525204280247604e-06,,,,,,,,,,,,,,,,,,False,False
+astera-labs,ALAB,Astera Labs,stock,,938446.0,459490.0,-0.82595,,,,0.48962859876860254,,,,,,,,,,,,,,,,,,False,False
+spdr-bloomberg-1-3-month-t-bill-etf,BIL,SPDR Bloomberg 1-3 Month T-Bill ETF,etf,,929528.0,162349.0,0.06997,,,,0.1746574605606286,,,,,,,,,,,,,,,,,,False,False
+tencent,700.HK,Tencent,stock,,919289.0,210649.0,1.12237,,,,0.22914339233907943,,,,,,,,,,,,,,,,,,False,False
+neuralink-pre-ipo,NEURALINK,Neuralink (Pre-IPO),stock,,917232.0,11799.13,-1.32937,,,,0.01286384469796082,,,,,,,,,,,,,,,,,,True,False
+fluence-energy,FLNC,Fluence Energy,stock,,916518.0,114606.0,-2.56524,,,,0.12504500729936563,,,,,,,,,,,,,,,,,,False,False
+invesco-short-term-treasury-etf,TBLL,Invesco Short Term Treasury ETF,etf,,910645.0,23.51,,,,,2.5816866067457684e-05,,,,,,,,,,,,,,,,,,False,False
+wendy-s,WEN,Wendy's,stock,,901272.0,91459.0,1.87663,,,,0.10147768931021933,,,,,,,,,,,,,,,,,,False,False
+american-express,AXP,American Express,stock,,884494.0,154159.0,2.12814,,,,0.17429061135519291,,,,,,,,,,,,,,,,,,False,False
+graniteshares-2x-short-sk-hynix-daily-etf,SKDD,GraniteShares 2x Short SK Hynix Daily ETF,etf,,878114.0,595603.0,-4.91161,,,,0.6782752581099948,,,,,,,,,,,,,,,,,,False,False
+strive,ASST,Strive,stock,,868742.0,20113.0,-4.42267,,,,0.02315186787331567,,,,,,,,,,,,,,,,,,False,False
+ishares-broad-usd-high-yield-corporate-bond-etf,USHY,iShares Broad USD High Yield Corporate Bond ETF,etf,,866087.0,3.97,,,,,4.583835111253258e-06,,,,,,,,,,,,,,,,,,False,False
+ishares-msci-japan-etf,EWJ,iShares MSCI Japan ETF,etf,,852978.0,1055370.0,5.64156,,,,1.237276928596048,,,,,,,,,,,,,,,,,,False,False
+doordash,DASH,DoorDash,stock,,826315.0,14464.15,3.16119,,,,0.017504402074269496,,,,,,,,,,,,,,,,,,False,False
+vanguard-s-p-500-etf,VOO,Vanguard S&P 500 ETF,etf,,823143.0,10567.95,-1.70538,,,,0.012838534738192514,,,,,,,,,,,,,,,,,,False,False
+johnson-johnson,JNJ,Johnson & Johnson,stock,,817965.0,15770.79,1.12819,,,,0.019280519337624473,,,,,,,,,,,,,,,,,,False,False
+nio,NIO,NIO,stock,,798355.0,205883.0,-2.16436,,,,0.2578840240244002,,,,,,,,,,,,,,,,,,False,False
+pepsico,PEP,PepsiCo,stock,,770340.0,156995.0,-69.39757,,,,0.203799620946595,,,,,,,,,,,,,,,,,,False,False
+roblox,RBLX,Roblox,stock,,755540.0,1006554.0,3.75865,,,,1.3322312518198904,,,,,,,,,,,,,,,,,,False,False
+proshares-short-bitcoin-etf,BITI,ProShares Short Bitcoin ETF,etf,,735382.0,65065.0,1.93033,,,,0.08847782513034042,,,,,,,,,,,,,,,,,,False,False
+exxon-mobil,XOM,Exxon Mobil,stock,,732887.0,323700.0,-3.41198,,,,0.44167791214743884,,,,,,,,,,,,,,,,,,False,False
+pfizer,PFE,Pfizer,stock,,731299.0,96854.0,7.87022,,,,0.13244103984827,,,,,,,,,,,,,,,,,,False,False
+ciena,CIEN,Ciena,stock,,729104.0,153644.0,1.29328,,,,0.21072988215672936,,,,,,,,,,,,,,,,,,False,False
+arteris,AIP,Arteris,stock,,724269.0,24.13,-2.88543,,,,3.331635069290553e-05,,,,,,,,,,,,,,,,,,False,False
+apollo-global-management,APO,Apollo Global Management,stock,,705743.0,6.65,-0.99292,,,,9.422693530081063e-06,,,,,,,,,,,,,,,,,,False,False
+shopify,SHOP,Shopify,stock,,702591.0,218322.0,6.70841,,,,0.3107383954534003,,,,,,,,,,,,,,,,,,False,False
+spotify,SPOT,Spotify,stock,,687389.0,152944.0,1.67964,,,,0.2224999236240324,,,,,,,,,,,,,,,,,,False,False
+global-x-nasdaq-100-covered-call-etf,QYLD,Global X NASDAQ 100 Covered Call ETF,etf,,683540.0,4.9,-0.48694,,,,7.168563653919303e-06,,,,,,,,,,,,,,,,,,False,False
+janus-henderson-aaa-clo-etf,JAAA,Janus Henderson AAA CLO ETF,etf,,665537.0,34.38,-0.0313,,,,5.165753369083913e-05,,,,,,,,,,,,,,,,,,False,False
+t-rex-2x-inverse-mstr-daily-target-etf,MSTZ,T-Rex 2X Inverse MSTR Daily Target ETF,etf,,654451.0,2706.53,8.948,,,,0.004135573175073459,,,,,,,,,,,,,,,,,,False,False
+intuit,INTU,Intuit,stock,,653291.0,146706.0,0.47286,,,,0.22456455086630614,,,,,,,,,,,,,,,,,,False,False
+fabrinet,FN,Fabrinet,stock,,645360.0,190999.0,-0.85683,,,,0.2959572951530928,,,,,,,,,,,,,,,,,,False,False
+global-x-s-p-500-covered-call-etf,XYLD,Global X S&P 500 Covered Call ETF,etf,,636507.0,303.17,,,,,0.00047630269580695893,,,,,,,,,,,,,,,,,,False,False
+seagate,STX,Seagate,stock,,628170.0,288359.0,-13.0622,,,,0.4590461180890523,,,,,,,,,,,,,,,,,,False,False
+snowflake,SNOW,Snowflake,stock,,626122.0,201656.0,-7.34124,,,,0.3220714173914988,,,,,,,,,,,,,,,,,,False,False
+lam-research,LRCX,Lam Research,stock,,616706.0,199460.0,-2.66686,,,,0.3234280191858033,,,,,,,,,,,,,,,,,,False,False
+vanguard-total-world,VT,Vanguard Total World,etf,,590169.0,13.57,,,,,2.2993413750976417e-05,,,,,,,,,,,,,,,,,,False,False
+knowledge-atlas-technology,2513.HK,Knowledge Atlas Technology (Zhipu),stock,,589291.0,219795.0,2.49646,,,,0.3729821090089616,,,,,,,,,,,,,,,,,,False,False
+global-x-uranium-etf,URA,Global X Uranium ETF,etf,,572448.0,155497.0,3.13714,,,,0.27163515288724915,,,,,,,,,,,,,,,,,,False,False
+oklo,OKLO,Oklo,stock,,550267.0,261295.0,-2.31392,,,,0.4748512994600803,,,,,,,,,,,,,,,,,,False,False
+global-x-data-center-digital-infrastructure-etf,DTCR,Global X Data Center & Digital Infrastructure ETF,etf,,548135.0,123.32,-0.9152,,,,0.00022498107218112324,,,,,,,,,,,,,,,,,,False,False
+ionq,IONQ,IonQ,stock,,547233.0,165439.0,-3.61967,,,,0.30231912183658516,,,,,,,,,,,,,,,,,,False,False
+state-street-energy-select-sector-spdr-fund,XLE,State Street Energy Select Sector SPDR Fund,etf,,531764.0,98.26,0.99725,,,,0.0001847812187361311,,,,,,,,,,,,,,,,,,False,False
+bitgo-holdings,BTGO,BitGo Holdings,stock,,499446.0,1568.18,-16.98698,,,,0.0031398389415472345,,,,,,,,,,,,,,,,,,False,False
+kla,KLAC,KLA,stock,,495497.0,737.47,0.52811,,,,0.0014883440263008657,,,,,,,,,,,,,,,,,,False,False
+forward-industries,FWDI,Forward Industries,stock,,493195.0,111660.0,2.73833,,,,0.2264013219923154,,,,,,,,,,,,,,,,,,False,False
+franklin-high-yield-corporate-etf,FLHY,Franklin High Yield Corporate ETF,etf,,491757.0,143.94,-0.61577,,,,0.000292705543591652,,,,,,,,,,,,,,,,,,False,False
+nu,NU,Nu,stock,,480519.0,45199.0,5.16436,,,,0.09406287784666163,,,,,,,,,,,,,,,,,,False,False
+ishares-msci-taiwan-etf,EWT,Ishares Msci Taiwan ETF,etf,,470533.0,189553.0,5.8335,,,,0.40284740921465656,,,,,,,,,,,,,,,,,,False,False
+abrdn-physical-palladium-shares-etf,PALL,abrdn Physical Palladium Shares ETF,etf,,456258.0,804.35,-7.99341,,,,0.0017629279924954741,,,,,,,,,,,,,,,,,,False,False
+galaxy-digital,GLXY,Galaxy Digital,stock,,456061.0,84136.0,-6.05813,,,,0.18448409313666372,,,,,,,,,,,,,,,,,,False,False
+direxion-daily-20-year-treasury-bull-3x-etf,TMF,Direxion Daily 20+ Year Treasury Bull 3X ETF,etf,,450709.0,8888.89,2.07635,,,,0.01972201575739557,,,,,,,,,,,,,,,,,,False,False
+penguin-solutions,PENG,Penguin Solutions,stock,,449908.0,124910.0,-5.59239,,,,0.2776345386167839,,,,,,,,,,,,,,,,,,False,False
+defi-development-corp,DFDV,DeFi Development Corp.,stock,,445079.0,66604.0,-3.93227,,,,0.14964534386030345,,,,,,,,,,,,,,,,,,False,False
+terawulf,WULF,Terawulf,stock,,444762.0,57888.0,19.0991,,,,0.13015500424946375,,,,,,,,,,,,,,,,,,False,False
+intuitive-surgical,ISRG,Intuitive Surgical,stock,,442185.0,158553.0,1.89518,,,,0.3585671155737983,,,,,,,,,,,,,,,,,,False,False
+texas-instruments,TXN,Texas Instruments,stock,,440001.0,151458.0,1.6639,,,,0.3442219449501251,,,,,,,,,,,,,,,,,,False,False
+franklin-responsibly-sourced-gold-etf,FGDL,Franklin Responsibly Sourced Gold ETF,etf,,434852.0,1.093,,,,,2.513498845584245e-06,,,,,,,,,,,,,,,,,,False,False
+figma-ord-shs,FIG,Figma,stock,,434356.0,6394.75,0.43907,,,,0.01472237059002293,,,,,,,,,,,,,,,,,,False,False
+cloudflare,NET,Cloudflare,stock,,425262.0,223094.0,-3.05134,,,,0.5246036560990637,,,,,,,,,,,,,,,,,,False,False
+franklin-focused-growth-etf,FFOG,Franklin Focused Growth ETF,etf,,422735.0,623.89,,,,,0.0014758418394502466,,,,,,,,,,,,,,,,,,False,False
+ishares-expanded-tech-software-etf,IGV,iShares Expanded Tech-Software ETF,etf,,419371.0,15085.87,-56.84416,,,,0.035972611363208236,,,,,,,,,,,,,,,,,,False,False
+hewlett-packard-enterprise,HPE,Hewlett Packard Enterprise,stock,,414934.0,110952.0,-8.80248,,,,0.2673967426144881,,,,,,,,,,,,,,,,,,False,False
+newmont,NEM,Newmont,stock,,414215.0,251603.0,-57.75821,,,,0.6074212667334596,,,,,,,,,,,,,,,,,,False,False
+mp-materials,MP,MP Materials,stock,,413842.0,232506.0,-8.34705,,,,0.561823111235689,,,,,,,,,,,,,,,,,,False,False
+riot-platforms,RIOT,Riot Platforms,stock,,409051.0,146281.0,-5.12517,,,,0.3576106646848437,,,,,,,,,,,,,,,,,,False,False
+polymarket-pre-ipo,POLYMARKET,Polymarket (Pre-IPO),stock,,408341.0,5002.18,-0.32097,,,,0.012250006734567434,,,,,,,,,,,,,,,,,,True,False
+ishares-7-10-year-treasury-bond-etf,IEF,iShares 7-10 Year Treasury Bond ETF,etf,,400603.0,26164.0,-1.00307,,,,0.0653115428491549,,,,,,,,,,,,,,,,,,False,False
+zoom,ZM,Zoom,stock,,399368.0,82384.0,-2.50731,,,,0.2062859317722001,,,,,,,,,,,,,,,,,,False,False
+bank-of-america,BAC,Bank of America,stock,,395995.0,231366.0,123.58814,,,,0.5842649528403137,,,,,,,,,,,,,,,,,,False,False
+d-wave-quantum,QBTS,D-Wave Quantum,stock,,394996.0,182809.0,-7.667,,,,0.4628122816433584,,,,,,,,,,,,,,,,,,False,False
+cipher-mining,CIFR,Cipher Mining,stock,,392276.0,4946.1,-8.69849,,,,0.012608724469506165,,,,,,,,,,,,,,,,,,False,False
+ishares-short-duration-bond-active-etf,NEAR,iShares Short Duration Bond Active ETF,etf,,387978.0,2.42,-0.38626,,,,6.237467072875266e-06,,,,,,,,,,,,,,,,,,False,False
+mongodb,MDB,MongoDB,stock,,386461.0,82790.0,-5.56232,,,,0.21422601504420885,,,,,,,,,,,,,,,,,,False,False
+stablecoinx,USDE,Stablecoinx,stock,,384997.0,1127984.0,-2.06498,,,,2.9298514014394916,,,,,,,,,,,,,,,,,,False,False
+abbvie,ABBV,AbbVie,stock,,384753.0,41884.0,9.97152,,,,0.10885945008875825,,,,,,,,,,,,,,,,,,False,False
+bending-spoons,BSP,Bending Spoons,stock,,377069.0,102825.0,1.5348,,,,0.27269544831317344,,,,,,,,,,,,,,,,,,False,False
+tencent-holdings,TCEHY,Tencent - ADR,stock,,374893.0,36792.0,1.35158,,,,0.09814000261407922,,,,,,,,,,,,,,,,,,False,False
+ishares-1-3-year-treasury-bond-etf,SHY,iShares 1-3 Year Treasury Bond ETF,etf,,370298.0,2284.38,-0.23748,,,,0.006169031428741176,,,,,,,,,,,,,,,,,,False,False
+lululemon,LULU,Lululemon Athletica,stock,,361937.0,24210.0,7.08727,,,,0.06689009413240425,,,,,,,,,,,,,,,,,,False,False
+vanguard-real-estate-etf,VNQ,Vanguard Real Estate ETF,etf,,352415.0,5.41,,,,,1.5351219442986253e-05,,,,,,,,,,,,,,,,,,False,False
+ishares-msci-brazil-etf,EWZ,iShares MSCI Brazil ETF,etf,,350511.0,3751.32,-29.45311,,,,0.010702431592731754,,,,,,,,,,,,,,,,,,False,False
+gopro,GPRO,GoPro,stock,,349612.0,90820.0,0.64239,,,,0.2597736919785362,,,,,,,,,,,,,,,,,,False,False
+aehr-test-systems,AEHR,Aehr Test Systems,stock,,329498.0,212619.0,-18.4453,,,,0.6452816102070422,,,,,,,,,,,,,,,,,,False,False
+walmart,WMT,Walmart,stock,,319926.0,186880.0,0.64858,,,,0.5841350812375362,,,,,,,,,,,,,,,,,,False,False
+quantum-computing,QUBT,Quantum Computing,stock,,317531.0,198392.0,5.56484,,,,0.6247956892397908,,,,,,,,,,,,,,,,,,False,False
+rivian-automotive,RIVN,Rivian Automotive,stock,,314488.0,198870.0,4.21877,,,,0.6323611711734629,,,,,,,,,,,,,,,,,,False,False
+graniteshares-2x-long-sk-hynix-daily-etf,SKUU,GraniteShares 2x Long SK Hynix Daily ETF,etf,,289045.0,57402.0,-3.02113,,,,0.19859191475375806,,,,,,,,,,,,,,,,,,False,False
+draftkings,DKNG,DraftKings,stock,,284631.0,23596.0,6.20433,,,,0.08290031655020008,,,,,,,,,,,,,,,,,,False,False
+lockheed,LMT,Lockheed,stock,,282902.0,82774.0,-1.93996,,,,0.292588953065019,,,,,,,,,,,,,,,,,,False,False
+rockwell-automation,ROK,Rockwell Automation,stock,,275768.0,11082.17,-0.66287,,,,0.04018656987032578,,,,,,,,,,,,,,,,,,False,False
+lattice-semiconductor,LSCC,Lattice Semiconductor,stock,,272655.0,2334.88,2.78907,,,,0.00856349599310484,,,,,,,,,,,,,,,,,,False,False
+symbotic,SYM,Symbotic,stock,,268626.0,2538.85,-2.91603,,,,0.00945124448117457,,,,,,,,,,,,,,,,,,False,False
+snap,SNAP,Snap,stock,,267593.0,45942.0,7.51314,,,,0.17168610539139664,,,,,,,,,,,,,,,,,,False,False
+sharplink-gaming-inc,SBET,SharpLink Gaming,stock,,244548.0,165523.0,2.70299,,,,0.6768528059930975,,,,,,,,,,,,,,,,,,False,False
+abrdn-physical-platinum-shares-etf,PPLT,abrdn Physical Platinum Shares ETF,etf,,236296.0,625.8,-5.10184,,,,0.002648373226800284,,,,,,,,,,,,,,,,,,False,False
+proshares-ultra-crc,CRCA,Proshares Ultra CRC,etf,,234145.0,5432.95,-4.53423,,,,0.023203356894232207,,,,,,,,,,,,,,,,,,False,False
+quanta-services,PWR,Quanta Services,stock,,230025.0,3537.63,-1.91003,,,,0.015379328333876754,,,,,,,,,,,,,,,,,,False,False
+enphase-energy,ENPH,Enphase Energy,stock,,221986.0,131768.0,1.59348,,,,0.5935869829628896,,,,,,,,,,,,,,,,,,False,False
+bilibili,BILI,Bilibili,stock,,220735.0,30074.0,3.39069,,,,0.13624481844745961,,,,,,,,,,,,,,,,,,False,False
+comcast,CMCSA,Comcast,stock,,216778.0,23469.0,1.71791,,,,0.10826283109909678,,,,,,,,,,,,,,,,,,False,False
+ton,TONX,TON,stock,,214004.0,85.93,-14.16363,,,,0.00040153455075606065,,,,,,,,,,,,,,,,,,False,False
+schwab-international-equity-etf,SCHF,Schwab International Equity ETF,etf,,209590.0,940.51,-1.92953,,,,0.004487380123097476,,,,,,,,,,,,,,,,,,False,False
+sp-funds-s-p-500-sharia-etf,SPUS,SP Funds S&P 500 Sharia ETF,etf,,206504.0,132.4,-0.61404,,,,0.0006411498082361601,,,,,,,,,,,,,,,,,,False,False
+t-rowe-price-technology-etf,TTEQ,T Rowe Price Technology ETF,etf,,206482.0,181520.0,0.48851,,,,0.8791081062756075,,,,,,,,,,,,,,,,,,False,False
+pop-mart-international,9992.HK,Pop Mart International,stock,,205177.0,27758.0,1.12291,,,,0.13528806835074106,,,,,,,,,,,,,,,,,,False,False
+merck,MRK,Merck,stock,,204434.0,128.68,7.06957,,,,0.000629445199917822,,,,,,,,,,,,,,,,,,False,False
+hut-8,HUT,Hut 8,stock,,197947.0,3650.01,-3.7206,,,,0.0184393297195714,,,,,,,,,,,,,,,,,,False,False
+hyperliquid-strategies,PURR,Hyperliquid Strategies,stock,,191814.0,17018.17,1.70658,,,,0.0887222517647304,,,,,,,,,,,,,,,,,,False,False
+invesco-db-commodity-index-tracking-fund,DBC,Invesco DB Commodity Index Tracking Fund,etf,,189531.0,6598.96,-5.88224,,,,0.03481731220750168,,,,,,,,,,,,,,,,,,False,False
+vaneck-rare-earth-and-strategic-metals-etf,REMX,VanEck Rare Earth and Strategic Metals ETF,etf,,185275.0,1.86,-1.67499,,,,1.0039131021454596e-05,,,,,,,,,,,,,,,,,,False,False
+ups,UPS,UPS,stock,,182707.0,6208.76,0.24764,,,,0.033982058706015644,,,,,,,,,,,,,,,,,,False,False
+redwire,RDW,Redwire,stock,,181591.0,150463.0,-3.11983,,,,0.8285818129753126,,,,,,,,,,,,,,,,,,False,False
+ondas-holdings,ONDS,Ondas Holdings,stock,,173281.0,185643.0,-2.98943,,,,1.0713407701940778,,,,,,,,,,,,,,,,,,False,False
+danaher,DHR,Danaher,stock,,171413.0,16719.68,0.72526,,,,0.09754032657966433,,,,,,,,,,,,,,,,,,False,False
+applied-digital,APLD,Applied Digital,stock,,169319.0,216791.0,0.68953,,,,1.280370188815195,,,,,,,,,,,,,,,,,,False,False
+graniteshares-2x-long-coin-daily-etf,CONL,GraniteShares 2x Long COIN Daily ETF,etf,,166479.0,213292.0,32.58413,,,,1.2811946251479165,,,,,,,,,,,,,,,,,,False,False
+rigetti-computing,RGTI,Rigetti Computing,stock,,163011.0,325887.0,-10.50322,,,,1.999171835029538,,,,,,,,,,,,,,,,,,False,False
+li-auto,LI,Li Auto,stock,,161277.0,21728.0,7.17348,,,,0.1347247282625545,,,,,,,,,,,,,,,,,,False,False
+grindr,GRND,Grindr,stock,,159827.0,14295.57,3.85808,,,,0.08944402385078866,,,,,,,,,,,,,,,,,,False,False
+entegris,ENTG,Entegris,stock,,159231.0,27.67,,,,,0.00017377269501541787,,,,,,,,,,,,,,,,,,False,False
+vida-global,VIDA,Vida Global,stock,,158641.0,4279.18,6.34096,,,,0.02697398528753601,,,,,,,,,,,,,,,,,,False,False
+state-street-spdr-portfolio-s-p-500-etf,SPYM,State Street SPDR Portfolio S&P 500 ETF,etf,,153689.0,6591.83,0.71138,,,,0.042890707858077026,,,,,,,,,,,,,,,,,,False,False
+amber,AMBR,Amber,stock,,152703.0,651.82,-6.09853,,,,0.004268547441766043,,,,,,,,,,,,,,,,,,False,False
+intuitive-machines,LUNR,Intuitive Machines,stock,,149578.0,162505.0,-7.05999,,,,1.0864231370923532,,,,,,,,,,,,,,,,,,False,False
+roundhill-t-rex-2x-long-dram-daily-target-etf,RAM,Roundhill T-REX 2X Long DRAM Daily Target ETF,etf,,149085.0,564085.0,-12.67894,,,,3.78364691283496,,,,,,,,,,,,,,,,,,False,False
+macom-technology-solutions-holdings,MTSI,MACOM Technology Solutions Holdings,stock,,148245.0,712.48,1.0151,,,,0.004806098013423725,,,,,,,,,,,,,,,,,,False,False
+fgi-industries,FGI,FGI Industries,stock,,147536.0,103.21,-0.75239,,,,0.0006995580739616094,,,,,,,,,,,,,,,,,,False,False
+tower-semiconductor,TSEM,Tower Semiconductor,stock,,139977.0,29354.0,-0.6592,,,,0.20970588025175566,,,,,,,,,,,,,,,,,,False,False
+proshares-ultra-qqq,QLD,ProShares Ultra QQQ,etf,,139655.0,60582.0,-2.27594,,,,0.4337975725895958,,,,,,,,,,,,,,,,,,False,False
+us-brent-oil-fund,BNO,US Brent Oil Fund,etf,,139152.0,695.63,865.00247,,,,0.00499906576980568,,,,,,,,,,,,,,,,,,False,False
+trip-com-group,TCOM,Trip.com Group,stock,,135685.0,54.87,-2.61007,,,,0.00040439252680841655,,,,,,,,,,,,,,,,,,False,False
+xiaomi,1810.HK,Xiaomi,stock,,133664.0,166058.0,1.60489,,,,1.242353962173809,,,,,,,,,,,,,,,,,,False,False
+invesco-qqq-trust-series-1,QQQI,"Invesco QQQ Trust, Series 1",etf,,131431.0,2468.56,1.89023,,,,0.01878217467720705,,,,,,,,,,,,,,,,,,False,False
+philip-morris,PM,Philip Morris,stock,,127523.0,26.23,0.01003,,,,0.000205688385624554,,,,,,,,,,,,,,,,,,False,False
+abrdn-physical-silver-etf,SIVR,abrdn Physical Silver ETF,etf,,125172.0,24.98,-3.58295,,,,0.00019956539801233502,,,,,,,,,,,,,,,,,,False,False
+webull,BULL,Webull,stock,,124608.0,3578.33,-1.97066,,,,0.02871669555726759,,,,,,,,,,,,,,,,,,False,False
+bit-digital,BTBT,Bit Digital,stock,,121211.0,325.67,-1.86806,,,,0.0026868023529217646,,,,,,,,,,,,,,,,,,False,False
+global-x-silver-miners-etf,SIL,Global X Silver Miners ETF,etf,,120063.0,5.41,-2.05718,,,,4.505967700290681e-05,,,,,,,,,,,,,,,,,,False,False
+astrazeneca,AZN,AstraZeneca,stock,,118440.0,243.94,-1.74335,,,,0.0020596082404593045,,,,,,,,,,,,,,,,,,False,False
+kraneshares-csi-china-internet-etf,KWEB,KraneShares CSI China Internet ETF,etf,,114430.0,70883.0,32.94488,,,,0.6194442016953596,,,,,,,,,,,,,,,,,,False,False
+nano-nuclear-energy,NNE,Nano Nuclear Energy,stock,,113675.0,103.98,-3.52182,,,,0.0009147129975808226,,,,,,,,,,,,,,,,,,False,False
+thermo-fisher-scientific,TMO,Thermo Fisher Scientific,stock,,113216.0,534.17,-4.6928,,,,0.004718149378179762,,,,,,,,,,,,,,,,,,False,False
+invesco-nasdaq-100-etf,QQQM,Invesco NASDAQ 100 ETF,etf,,111953.0,1658.95,0.1919,,,,0.014818271953409021,,,,,,,,,,,,,,,,,,False,False
+grab-holdings,GRAB,Grab Holdings,stock,,109490.0,94.84,175.79972,,,,0.0008661978262855056,,,,,,,,,,,,,,,,,,False,False
+core-scientific,CORZ,Core Scientific,stock,,106597.0,181265.0,-6.12947,,,,1.7004699944651351,,,,,,,,,,,,,,,,,,False,False
+ford-motor,F,Ford Motor,stock,,105482.0,12182.33,3.26741,,,,0.1154920270757096,,,,,,,,,,,,,,,,,,False,False
+wolfspeed,WOLF,Wolfspeed,stock,,95085.0,22.62,-2.49918,,,,0.0002378924120523742,,,,,,,,,,,,,,,,,,False,False
+ishares-msci-india-etf,INDA,iShares MSCI India ETF,etf,,94922.0,7569.39,-7.74344,,,,0.07974326288953036,,,,,,,,,,,,,,,,,,False,False
+american-airlines-group,AAL,American Airlines Group,stock,,93594.0,244948.0,10.40454,,,,2.6171335769386928,,,,,,,,,,,,,,,,,,False,False
+joby-aviation,JOBY,Joby Aviation,stock,,91148.0,48867.0,-2.45286,,,,0.5361280554702242,,,,,,,,,,,,,,,,,,False,False
+honeywell,HON,Honeywell,stock,,91003.0,37644.0,-0.83748,,,,0.4136566926365065,,,,,,,,,,,,,,,,,,False,False
+aurora-innovation,AUR,Aurora Innovation,stock,,90680.0,703.96,-2.85323,,,,0.007763123070136745,,,,,,,,,,,,,,,,,,False,False
+on-semiconductor,ON,ON Semiconductor,stock,,90617.0,2773.45,1.8726,,,,0.030606288003354777,,,,,,,,,,,,,,,,,,False,False
+schwab-us-dividend-equity-etf,SCHD,Schwab US Dividend Equity ETF,etf,,83004.0,8953.09,-7.62101,,,,0.1078633559828442,,,,,,,,,,,,,,,,,,False,False
+opendoor-technologies,OPEN,Opendoor Technologies,stock,,74245.0,766.59,-98.11064,,,,0.010325139740049836,,,,,,,,,,,,,,,,,,False,False
+occidental-petroleum,OXY,Occidental Petroleum,stock,,73373.0,1591.83,-6.52971,,,,0.02169503768416175,,,,,,,,,,,,,,,,,,False,False
+krispy-kreme,DNUT,Krispy Kreme,stock,,72133.0,318.8,0.99596,,,,0.004419613769010023,,,,,,,,,,,,,,,,,,False,False
+grayscale-ethereum-staking-etf,ETHE,Grayscale Ethereum Staking ETF,etf,,69893.0,14445.8,,,,,0.20668450345528164,,,,,,,,,,,,,,,,,,False,False
+netapp,NTAP,NetApp,stock,,69165.0,26192.0,-15.00178,,,,0.37868864309983374,,,,,,,,,,,,,,,,,,False,False
+target,TGT,Target,stock,,69011.0,176.7,,,,,0.0025604613757227107,,,,,,,,,,,,,,,,,,False,False
+us-natural-gas-fund,UNG,US Natural Gas Fund,etf,,68948.0,188191.0,-5.79165,,,,2.729462783547021,,,,,,,,,,,,,,,,,,False,False
+palatin-technologies,PTN,Palatin Technologies,stock,,67809.0,3310.11,-2.83883,,,,0.04881520152192187,,,,,,,,,,,,,,,,,,False,False
+datadog,DDOG,Datadog,stock,,67118.0,28571.0,-5.29241,,,,0.4256831252421109,,,,,,,,,,,,,,,,,,False,False
+rtx,RTX,RTX,stock,,64695.0,15322.74,280.41541,,,,0.23684581497797355,,,,,,,,,,,,,,,,,,False,False
+sony-group,SONY,Sony Group,stock,,64603.0,540.69,-1.96876,,,,0.008369425568472054,,,,,,,,,,,,,,,,,,False,False
+home-depot,HD,Home Depot,stock,,64094.0,22351.0,-48.00351,,,,0.3487221892844884,,,,,,,,,,,,,,,,,,False,False
+poet-technologies,POET,POET Technologies,stock,,64055.0,30687.0,18.5996,,,,0.47907267192256653,,,,,,,,,,,,,,,,,,False,False
+1-800-flowers-com,FLWS,1-800-Flowers.Com,stock,,63755.0,2.68,-4.41144,,,,4.203591875147048e-05,,,,,,,,,,,,,,,,,,False,False
+invesco-s-p-500-momentum-etf,SPMO,Invesco S&P 500 Momentum ETF,etf,,59974.0,4783.07,-0.97769,,,,0.07975239270350484,,,,,,,,,,,,,,,,,,False,False
+rumble,RUM,Rumble,stock,,57110.0,10845.98,7.14997,,,,0.1899138504640168,,,,,,,,,,,,,,,,,,False,False
+ase-technology,ASX,ASE Technology - ADR,stock,,56801.0,46018.0,9.29381,,,,0.8101617929261808,,,,,,,,,,,,,,,,,,False,False
+sp-funds-s-p-global-technology-etf,SPTE,SP Funds S&P Global Technology ETF,etf,,55418.0,11.36,-1.0617,,,,0.00020498754917174923,,,,,,,,,,,,,,,,,,False,False
+state-street-technology-select-sector-spdr-etf,XLK,State Street Technology Select Sector SPDR ETF,etf,,54791.0,65323.0,-6.40389,,,,1.1922213502217518,,,,,,,,,,,,,,,,,,False,False
+amkor-technology,AMKR,Amkor Technology,stock,,54655.0,189612.0,-28.83614,,,,3.469252584393011,,,,,,,,,,,,,,,,,,False,False
+jpmorgan-nasdaq-equity-premium-income-etf,JEPQ,JPMorgan Nasdaq Equity Premium Income ETF,etf,,54562.0,45838.0,-13.84089,,,,0.8401085004215388,,,,,,,,,,,,,,,,,,False,False
+caterpillar,CAT,Caterpillar,stock,,54121.0,145618.0,-0.82207,,,,2.690600691044142,,,,,,,,,,,,,,,,,,False,False
+mobileye-global,MBLY,Mobileye Global,stock,,52889.0,423.64,7.50092,,,,0.00800998317230426,,,,,,,,,,,,,,,,,,False,False
+ero-copper,ERO,Ero Copper,stock,,52486.0,1540.09,-1.08569,,,,0.029342872385016955,,,,,,,,,,,,,,,,,,False,False
+whitefiber,WYFI,WhiteFiber,stock,,51778.0,532.17,-9.54035,,,,0.010277917262157672,,,,,,,,,,,,,,,,,,False,False
+hubbell,HUBB,Hubbell,stock,,51743.0,755.14,-0.35164,,,,0.014594051369267341,,,,,,,,,,,,,,,,,,False,False
+vaneck-gold-miners-etf,GDX,VanEck Gold Miners ETF,etf,,50453.0,1786.91,1.87267,,,,0.03541731908905318,,,,,,,,,,,,,,,,,,False,False
+samsung-electronics,005930.KS,Samsung Electronics,stock,,50223.0,995.24,-11.75824,,,,0.019816418772275652,,,,,,,,,,,,,,,,,,False,False
+figure-technology-solutions,FIGR,Figure Technology Solutions,stock,,49809.0,9340.34,4.97913,,,,0.18752313838864462,,,,,,,,,,,,,,,,,,False,False
+nuscale-power,SMR,NuScale Power,stock,,49166.0,148356.0,-5.54231,,,,3.017451084082496,,,,,,,,,,,,,,,,,,False,False
+sp-funds-s-p-world-ex-us-etf,SPWO,SP Funds S&P World (ex-US) ETF,etf,,48445.0,157.39,,,,,0.0032488388894622764,,,,,,,,,,,,,,,,,,False,False
+hertz-global-holdings,HTZ,Hertz Global Holdings,stock,,47969.0,7670.28,6.77995,,,,0.1599007692468052,,,,,,,,,,,,,,,,,,False,False
+marathon-petroleum,MPC,Marathon Petroleum,stock,,45940.0,11745.21,,,,,0.25566412712233344,,,,,,,,,,,,,,,,,,False,False
+hesai-group,HSAI,Hesai Group,stock,,45892.0,568.01,2.27827,,,,0.012377102763008803,,,,,,,,,,,,,,,,,,False,False
+mgm-resorts-international,MGM,MGM Resorts International,stock,,44337.0,154.07,1.51654,,,,0.003474975753885017,,,,,,,,,,,,,,,,,,False,False
+teradyne,TER,Teradyne,stock,,42952.0,164151.0,-4.29258,,,,3.821731234866828,,,,,,,,,,,,,,,,,,False,False
+schwab-us-reit-etf,SCHH,Schwab US REIT ETF,etf,,42869.0,1109.37,0.80407,,,,0.02587814038116121,,,,,,,,,,,,,,,,,,False,False
+talen-energy,TLN,Talen Energy,stock,,42624.0,575.35,0.77188,,,,0.01349826388888889,,,,,,,,,,,,,,,,,,False,False
+bitdeer-technologies,BTDR,Bitdeer Technologies,stock,,42271.0,402.77,-11.34472,,,,0.009528281800761752,,,,,,,,,,,,,,,,,,False,False
+oura-pre-ipo,OURA,Oura (Pre-IPO),stock,,42117.0,6.14,-0.01026,,,,0.00014578436260892275,,,,,,,,,,,,,,,,,,True,False
+nvent-electric,NVT,nVent Electric,stock,,41925.0,616.75,-0.91524,,,,0.014710793082886106,,,,,,,,,,,,,,,,,,False,False
+altria,MO,Altria,stock,,41156.0,1201.94,-1.83887,,,,0.029204490232286908,,,,,,,,,,,,,,,,,,False,False
+sk-hynix-inc,000660.KS,SK Hynix,stock,,41141.0,22227.0,5.79362,,,,0.540263970248657,,,,,,,,,,,,,,,,,,False,False
+the-travelers-companies,TRV,The Travelers Companies,stock,,40814.0,10321.35,,,,,0.2528874895869065,,,,,,,,,,,,,,,,,,False,False
+fiserv,FISV,Fiserv,stock,,40779.0,18014.6,526.594,,,,0.4417616910664803,,,,,,,,,,,,,,,,,,False,False
+conocophillips,COP,ConocoPhillips,stock,,40588.0,276695.0,-30.53495,,,,6.8171627081896125,,,,,,,,,,,,,,,,,,False,False
+southwest-airlines,LUV,Southwest Airlines,stock,,40310.0,20444.0,9.53218,,,,0.5071694368643017,,,,,,,,,,,,,,,,,,False,False
+mks-inc,MKSI,MKS,stock,,39518.0,5221.44,,,,,0.132128144136849,,,,,,,,,,,,,,,,,,False,False
+archer-aviation,ACHR,Archer Aviation,stock,,39278.0,178745.0,-8.16732,,,,4.550766332297979,,,,,,,,,,,,,,,,,,False,False
+cheniere-energy,LNG,Cheniere Energy,stock,,38784.0,70540.0,3.38602,,,,1.8187912541254125,,,,,,,,,,,,,,,,,,False,False
+mckesson,MCK,McKesson,stock,,38375.0,105.47,0.29217,,,,0.002748403908794788,,,,,,,,,,,,,,,,,,False,False
+interactive-brokers-group,IBKR,Interactive Brokers Group,stock,,37289.0,11581.75,-15.26174,,,,0.31059427713266646,,,,,,,,,,,,,,,,,,False,False
+ouster,OUST,Ouster,stock,,37003.0,208.0,-3.14372,,,,0.005621165851417453,,,,,,,,,,,,,,,,,,False,False
+twilio,TWLO,Twilio,stock,,36820.0,4250.21,-4.67023,,,,0.11543210211841391,,,,,,,,,,,,,,,,,,False,False
+unilever,UL,Unilever,stock,,36772.0,284.87,,,,,0.007746927009681279,,,,,,,,,,,,,,,,,,False,False
+hp,HPQ,HP,stock,,36347.0,2988.53,-17.41074,,,,0.0822221916526811,,,,,,,,,,,,,,,,,,False,False
+sphere-entertainment,SPHR,Sphere Entertainment,stock,,36042.0,4048.34,-8.77079,,,,0.11232284556905832,,,,,,,,,,,,,,,,,,False,False
+ishares-3-7-year-treasury-bond-etf,IEI,iShares 3-7 Year Treasury Bond ETF,etf,,35064.0,24.76,,,,,0.0007061373488478212,,,,,,,,,,,,,,,,,,False,False
+globalfoundries,GFS,GlobalFoundries,stock,,35009.0,192859.0,-2.3056,,,,5.508840583849867,,,,,,,,,,,,,,,,,,False,False
+keel-infrastructure,KEEL,Keel Infrastructure,stock,,33436.0,153035.0,-6.64218,,,,4.576952984806795,,,,,,,,,,,,,,,,,,False,False
+us-copper-index-fund,CPER,US Copper Index Fund,etf,,33307.0,22.6,-0.84492,,,,0.0006785360434743448,,,,,,,,,,,,,,,,,,False,False
+bullish,BLSH,Bullish,stock,,33240.0,4757.62,63.42949,,,,0.14312936221419975,,,,,,,,,,,,,,,,,,False,False
+firefly-aerospace,FLY,Firefly Aerospace,stock,,32990.0,40979.0,-10.74494,,,,1.2421642922097604,,,,,,,,,,,,,,,,,,False,False
+anheuser-busch-inbev-sa,BUD,Anheuser-Busch Inbev SA,stock,,32623.0,6.71,,,,,0.00020568310701039145,,,,,,,,,,,,,,,,,,False,False
+american-electric-power,AEP,American Electric Power,stock,,32319.0,343.95,,,,,0.010642346607258888,,,,,,,,,,,,,,,,,,False,False
+freeport-mcmoran,FCX,Freeport-McMoRan,stock,,32227.0,183052.0,-8.59074,,,,5.680081918887889,,,,,,,,,,,,,,,,,,False,False
+red-cat-holdings,RCAT,Red Cat Holdings,stock,,31858.0,897.3,2.07855,,,,0.0281656098939042,,,,,,,,,,,,,,,,,,False,False
+valero-energy,VLO,Valero Energy,stock,,31259.0,131017.0,-3.60319,,,,4.191336894974247,,,,,,,,,,,,,,,,,,False,False
+proshares-ultrapro-s-p500-etf,UPRO,ProShares UltraPro S&P500 ETF,etf,,30525.0,4743.29,15.40765,,,,0.1553903357903358,,,,,,,,,,,,,,,,,,False,False
+northrop-grumman,NOC,Northrop Grumman,stock,,30432.0,127.18,-1.34778,,,,0.004179153522607781,,,,,,,,,,,,,,,,,,False,False
+first-trust-nasdaq-cybersecurity-etf,CIBR,First Trust NASDAQ Cybersecurity ETF,etf,,29933.0,33967.0,-45.9903,,,,1.1347676477466342,,,,,,,,,,,,,,,,,,False,False
+okta,OKTA,Okta,stock,,29907.0,52630.0,28.18492,,,,1.7597886782358645,,,,,,,,,,,,,,,,,,False,False
+banco-santander-sa,SAN,Banco Santander SA,stock,,29352.0,19.77,,,,,0.0006735486508585445,,,,,,,,,,,,,,,,,,False,False
+carnival-corporation,CCL,Carnival Corporation,stock,,28743.0,15212.18,11790.65916,,,,0.5292481647705528,,,,,,,,,,,,,,,,,,False,False
+workday,WDAY,Workday,stock,,28150.0,47.9,0.03739,,,,0.0017015985790408525,,,,,,,,,,,,,,,,,,False,False
+coupang,CPNG,Coupang,stock,,27407.0,163007.0,17.06476,,,,5.947641113584121,,,,,,,,,,,,,,,,,,False,False
+infosys-limited,INFY,Infosys Limited,stock,,26149.0,34534.0,234143.68635,,,,1.3206623580251635,,,,,,,,,,,,,,,,,,False,False
+fidelity-wise-origin-bitcoin-fund,FBTC,Fidelity Wise Origin Bitcoin Fund,etf,,25772.0,9514.71,,,,,0.3691878783175539,,,,,,,,,,,,,,,,,,False,False
+motorola-solutions,MSI,Motorola Solutions,stock,,25513.0,395.87,-0.36562,,,,0.01551640340218712,,,,,,,,,,,,,,,,,,False,False
+duke-energy,DUK,Duke Energy,stock,,25451.0,272.82,,,,,0.010719421633727555,,,,,,,,,,,,,,,,,,False,False
+amgen,AMGN,Amgen,stock,,25343.0,167033.0,-9.62404,,,,6.590892948743242,,,,,,,,,,,,,,,,,,False,False
+weride,WRD,WeRide,stock,,25324.0,7.12,,,,,0.00028115621544779656,,,,,,,,,,,,,,,,,,False,False
+uranium-energy,UEC,Uranium Energy,stock,,24901.0,905.67,-29.35308,,,,0.0363708284807839,,,,,,,,,,,,,,,,,,False,False
+boston-scientific,BSX,Boston Scientific,stock,,24538.0,10.77,4.07994,,,,0.0004389110766973673,,,,,,,,,,,,,,,,,,False,False
+lightwave-logic,LWLG,Lightwave Logic,stock,,24128.0,6425.92,-37.16885,,,,0.2663262599469496,,,,,,,,,,,,,,,,,,False,False
+sunrun,RUN,Sunrun,stock,,24095.0,184.65,-0.94206,,,,0.007663415646399668,,,,,,,,,,,,,,,,,,False,False
+ttm-technologies,TTMI,TTM Technologies,stock,,23977.0,153144.0,-8.12183,,,,6.3871209909496605,,,,,,,,,,,,,,,,,,False,False
+united-microelectronics,UMC,United Microelectronics - ADR,stock,,23752.0,8411.77,0.82925,,,,0.35414996631862583,,,,,,,,,,,,,,,,,,False,False
+cameco,CCJ,Cameco,stock,,23065.0,2.59,-0.5609,,,,0.00011229135053110773,,,,,,,,,,,,,,,,,,False,False
+vertex-pharmaceuticals,VRTX,Vertex Pharmaceuticals,stock,,22471.0,935.14,220.63943,,,,0.04161541542432468,,,,,,,,,,,,,,,,,,False,False
+vanguard-high-dividend-yield-etf,VYM,Vanguard High Dividend Yield ETF,etf,,22248.0,36.95,-0.39493,,,,0.0016608234448040275,,,,,,,,,,,,,,,,,,False,False
+carvana,CVNA,Carvana,stock,,22022.0,34611.0,148.89734,,,,1.5716556171101626,,,,,,,,,,,,,,,,,,False,False
+morgan-stanley,MS,Morgan Stanley,stock,,21997.0,11042.83,9.85063,,,,0.5020152748102014,,,,,,,,,,,,,,,,,,False,False
+blackrock-inc,BLK,Blackrock,stock,,21936.0,158788.0,-26.81847,,,,7.238694383661561,,,,,,,,,,,,,,,,,,False,False
+infleqtion,INFQ,Infleqtion,stock,,21705.0,3841.47,-11.04776,,,,0.17698548721492743,,,,,,,,,,,,,,,,,,False,False
+analog-devices,ADI,Analog Devices,stock,,21535.0,197394.0,7.21347,,,,9.166194566983979,,,,,,,,,,,,,,,,,,False,False
+agnc-investment-corp,AGNC,AGNC Investment Corp.,stock,,21385.0,79.15,2.53308,,,,0.00370119242459668,,,,,,,,,,,,,,,,,,False,False
+vale-sa,VALE,Vale SA,stock,,21244.0,11692.75,-4.94611,,,,0.5504024665787988,,,,,,,,,,,,,,,,,,False,False
+sp-funds-s-p-global-reit-sharia-etf,SPRE,SP Funds S&P Global REIT Sharia ETF,etf,,21109.0,10.01,,,,,0.0004742053152683689,,,,,,,,,,,,,,,,,,False,False
+roundhill-photonics-optics-etf,LYTE,Roundhill Photonics & Optics ETF,etf,,20340.0,33048.0,-23.37519,,,,1.6247787610619469,,,,,,,,,,,,,,,,,,False,False
+united-states-antimony,UAMY,United States Antimony,stock,,20107.0,489.37,2.26439,,,,0.024338290147709753,,,,,,,,,,,,,,,,,,False,False
+navitas-semiconductor,NVTS,Navitas Semiconductor,stock,,19737.46,61.86,0.90218,,,,0.0031341418804648625,,,,,,,,,,,,,,,,,,False,False
+alnylam-pharmaceuticals,ALNY,Alnylam Pharmaceuticals,stock,,19695.35,2298.41,-0.95223,,,,0.11669810386715646,,,,,,,,,,,,,,,,,,False,False
+vanguard-energy-etf,VDE,Vanguard Energy ETF,etf,,19656.46,77.96,0.47413,,,,0.00396612614885895,,,,,,,,,,,,,,,,,,False,False
+plug-power,PLUG,Plug Power,stock,,19034.62,146308.0,1.288,,,,7.686415594322345,,,,,,,,,,,,,,,,,,False,False
+aerovironment,AVAV,AeroVironment,stock,,18857.29,18923.83,-37.67957,,,,1.0035286088297948,,,,,,,,,,,,,,,,,,False,False
+monolithic-power-systems,MPWR,Monolithic Power Systems,stock,,18687.28,411.26,-17.36098,,,,0.0220074831650192,,,,,,,,,,,,,,,,,,False,False
+echostar,ECHO,EchoStar,stock,,18226.17,6276.71,2.69584,,,,0.3443789891129075,,,,,,,,,,,,,,,,,,False,False
+ishares-biotechnology-etf,IBB,iShares Biotechnology ETF,etf,,18180.14,881.63,0.37243,,,,0.048494126007830526,,,,,,,,,,,,,,,,,,False,False
+himax-technologies,HIMX,Himax Technologies,stock,,18119.68,141.77,0.74272,,,,0.007824089608646511,,,,,,,,,,,,,,,,,,False,False
+vicor,VICR,Vicor,stock,,17423.05,295.15,30.29274,,,,0.016940202777355286,,,,,,,,,,,,,,,,,,False,False
+lennar,LEN,Lennar,stock,,17385.93,11877.15,50.73172,,,,0.6831472345741643,,,,,,,,,,,,,,,,,,False,False
+global-x-robotics-artificial-intelligence-etf,BOTZ,Global X Robotics & Artificial Intelligence ETF,etf,,16719.71,13118.71,-98.12525,,,,0.7846254510395216,,,,,,,,,,,,,,,,,,False,False
+sprott-uranium-miners-etf,URNM,Sprott Uranium Miners ETF,etf,,16474.14,870.05,-5.54249,,,,0.05281307552321396,,,,,,,,,,,,,,,,,,False,False
+akamai-technologies,AKAM,Akamai Technologies,stock,,16266.96,43258.0,280.60204,,,,2.6592553249039774,,,,,,,,,,,,,,,,,,False,False
+celestica,CLS,Celestica,stock,,16059.77,13660.11,-52.56056,,,,0.8505794292197211,,,,,,,,,,,,,,,,,,False,False
+vinfast-auto,VFS,VinFast Auto,stock,,15713.92,4418.98,1.70113,,,,0.2812143628069889,,,,,,,,,,,,,,,,,,False,False
+uipath,PATH,UiPath,stock,,15629.26,282.98,,,,,0.018105783639148623,,,,,,,,,,,,,,,,,,False,False
+direxion-daily-small-cap-bear-3x-shares-etf,TZA,Direxion Daily Small Cap Bear 3X Shares ETF,etf,,15462.27,171.35,2.2014,,,,0.011081813989795805,,,,,,,,,,,,,,,,,,False,False
+regeneron-pharmaceuticals,REGN,Regeneron Pharmaceuticals,stock,,15391.43,156981.0,-41.52438,,,,10.19924724343352,,,,,,,,,,,,,,,,,,False,False
+fortinet,FTNT,Fortinet ,stock,,15303.31,1384.2,-51.31357,,,,0.0904510200734351,,,,,,,,,,,,,,,,,,False,False
+utilities-select-sector-spdr-fund,XLU,Utilities Select Sector SPDR Fund,etf,,15213.69,2901.76,-1.19748,,,,0.19073347754555273,,,,,,,,,,,,,,,,,,False,False
+ark-innovation-etf,ARKK,ARK Innovation ETF,etf,,15189.98,35492.0,90.62976,,,,2.3365402719424253,,,,,,,,,,,,,,,,,,False,False
+vanguard-information-technology-etf,VGT,Vanguard Information Technology ETF,etf,,14708.56,145.72,-0.20564,,,,0.009907156105016399,,,,,,,,,,,,,,,,,,False,False
+first-solar,FSLR,First Solar,stock,,13824.66,55.29,0.86955,,,,0.003999375029837985,,,,,,,,,,,,,,,,,,False,False
+state-street-spdr-dow-jones-industrial-average-etf-trust,DIA,State Street SPDR Dow Jones Industrial Average ETF Trust,etf,,13721.08,1247.45,18.91824,,,,0.09091485509886978,,,,,,,,,,,,,,,,,,False,False
+sp-funds-dow-jones-global-sukuk-etf,SPSK,SP Funds Dow Jones Global Sukuk ETF,etf,,13413.85,22.86,-1.94026,,,,0.0017042087096545734,,,,,,,,,,,,,,,,,,False,False
+sprott-nickel-miners-etf,NIKL,Sprott Nickel Miners ETF,etf,,13280.14,14.01,,,,,0.001054958757964901,,,,,,,,,,,,,,,,,,False,False
+wisdomtree-floating-rate-treasury-fund,USFR,WisdomTree Floating Rate Treasury Fund,etf,,13190.52,121.41,-99.65599,,,,0.00920433766068358,,,,,,,,,,,,,,,,,,False,False
+powell-industries,POWL,Powell Industries,stock,,13072.57,181.97,-1.91754,,,,0.013919986659088458,,,,,,,,,,,,,,,,,,False,False
+strategy-stride-preferred,STRD,Strategy Stride Preferred,stock,,13014.17,97.82,-1.15416,,,,0.007516422484107707,,,,,,,,,,,,,,,,,,False,False
+sea,SE,Sea,stock,,12803.05,2857.42,-17.34236,,,,0.22318275723362793,,,,,,,,,,,,,,,,,,False,False
+netease,NTES,NetEase,stock,,12729.04,34.75,-0.19575,,,,0.002729978065902849,,,,,,,,,,,,,,,,,,False,False
+rio-tinto,RIO,Rio Tinto,stock,,12676.25,12547.87,5.24508,,,,0.9898723991716794,,,,,,,,,,,,,,,,,,False,False
+generac-holdings,GNRC,Generac Holdings,stock,,12327.76,20231.0,-30.75575,,,,1.6410929479483702,,,,,,,,,,,,,,,,,,False,False
+grayscale-bitcoin-trust-etf,GBTC,Grayscale Bitcoin Trust ETF,etf,,12281.21,0.977608,,,,,7.960192847447443e-05,,,,,,,,,,,,,,,,,,False,False
+invesco-optimum-yld-dvsfd-cmd-str-no-k-1-etf,PDBC,Invesco Optimum Yld Dvsfd Cmd Str No K-1 ETF,etf,,12234.78,14.97,,,,,0.0012235610284778312,,,,,,,,,,,,,,,,,,False,False
+vanguard-ftse-emerging-markets-etf,VWO,Vanguard FTSE Emerging Markets ETF,etf,,12203.45,152.08,,,,,0.012462049666282896,,,,,,,,,,,,,,,,,,False,False
+direxion-daily-avgo-bull-2x-shares,AVL,Direxion Daily AVGO Bull 2X Shares,etf,,11724.11,0.00179888,,,,,1.534342478874729e-07,,,,,,,,,,,,,,,,,,False,False
+ishares-us-aerospace-and-defense-etf,ITA,iShares US Aerospace and Defense ETF,etf,,11696.59,398.4,0.49606,,,,0.03406120929262289,,,,,,,,,,,,,,,,,,False,False
+fidelity-total-bond-etf,FBND,Fidelity Total Bond ETF,etf,,11296.57,5.02,0.3511,,,,0.0004443826754492735,,,,,,,,,,,,,,,,,,False,False
+cheesecake-factory,CAKE,Cheesecake Factory,stock,,11235.33,306.19,,,,,0.0272524260524613,,,,,,,,,,,,,,,,,,False,False
+novartis-ag,NVS,Novartis AG,stock,,11182.68,11192.64,268.36807,,,,1.0008906630610908,,,,,,,,,,,,,,,,,,False,False
+virgin-galactic,SPCE,Virgin Galactic,stock,,11134.93,29.98,0.01395,,,,0.002692428241578528,,,,,,,,,,,,,,,,,,False,False
+everpure,P,Everpure,stock,,11122.2,1409.91,2.70923,,,,0.12676538814263366,,,,,,,,,,,,,,,,,,False,False
+stmicroelectronics,STM,STMicroelectronics,stock,,11035.4,20688.0,100.17403,,,,1.8746941660474474,,,,,,,,,,,,,,,,,,False,False
+rubrik,RBRK,Rubrik,stock,,10877.93,199.14,,,,,0.018306791825282935,,,,,,,,,,,,,,,,,,False,False
+shell,SHEL,Shell,stock,,10845.71,51.4,-4.99409,,,,0.0047392010297158975,,,,,,,,,,,,,,,,,,False,False
+first-trust-global-tactical-commodity-strategy-fund,FTGC,First Trust Global Tactical Commodity Strategy Fund,etf,,10514.59,5.0,,,,,0.000475529716327503,,,,,,,,,,,,,,,,,,False,False
+tootsie-roll-industries,TR,Tootsie Roll Industries,stock,,10373.67,2330.73,9.44643,,,,0.22467747672713706,,,,,,,,,,,,,,,,,,False,False
+marriott-international,MAR,Marriott International,stock,,10033.99,16124.99,12.3918,,,,1.6070366823168052,,,,,,,,,,,,,,,,,,False,False
+brightspring-health-services,BTSG,BrightSpring Health Services,stock,,9987.22,10211.21,,,,,1.0224276625527424,,,,,,,,,,,,,,,,,,False,False
+invesco-phlx-semiconductor-etf,SOXQ,Invesco PHLX Semiconductor ETF,etf,,9933.87,47.62,,,,,0.004793700743013548,,,,,,,,,,,,,,,,,,False,False
+becton-dickinson,BDX,Becton Dickinson,stock,,9901.12,7375.41,,,,,0.7449066368249248,,,,,,,,,,,,,,,,,,False,False
+proshares-ultrapro-short-s-p-500,SPXU,ProShares UltraPro Short S&P 500,etf,,9782.45,12.87,1.31389,,,,0.001315621342301775,,,,,,,,,,,,,,,,,,False,False
+fundrise-innovation-fund,VCX,Fundrise Innovation Fund,stock,,9675.25,6513.25,-0.37093,,,,0.67318673936074,,,,,,,,,,,,,,,,,,False,False
+waterdrop,WDH,Waterdrop,stock,,9236.55,2.25,,,,,0.00024359744709875441,,,,,,,,,,,,,,,,,,False,False
+tencent-music-entertainment-group,TME,Tencent Music Entertainment Group,stock,,9121.39,486.19,,,,,0.053302183110249646,,,,,,,,,,,,,,,,,,False,False
+comfort-systems-usa,FIX,Comfort Systems USA,stock,,9054.19,370.14,-15.03332,,,,0.04088052051039353,,,,,,,,,,,,,,,,,,False,False
+gilead-sciences,GILD,Gilead Sciences,stock,,8839.12,7685.15,-47.82687,,,,0.869447411054494,,,,,,,,,,,,,,,,,,False,False
+synopsys,SNPS,Synopsys,stock,,8369.76,39993.0,-10.51052,,,,4.778273212135115,,,,,,,,,,,,,,,,,,False,False
+bigbear-ai-holdings,BBAI,BigBear.ai Holdings,stock,,8366.13,46.17,-1.72345,,,,0.0055186806803145545,,,,,,,,,,,,,,,,,,False,False
+sprott-funds-trust-sprott-junior-uranium-miners-etf,URNJ,Sprott Funds Trust Sprott Junior Uranium Miners ETF,etf,,8338.07,9.56,-1.88162,,,,0.0011465483019451744,,,,,,,,,,,,,,,,,,False,False
+energy-fuels,UUUU,Energy Fuels,stock,,8285.44,7.48,-0.80997,,,,0.000902788506102271,,,,,,,,,,,,,,,,,,False,False
+tempus-ai,TEM,Tempus AI,stock,,8232.56,423.75,-2.13007,,,,0.051472445994927465,,,,,,,,,,,,,,,,,,False,False
+vanguard-total-international-stock-etf,VXUS,Vanguard Total International Stock ETF,etf,,8226.9,19022.42,1.10994,,,,2.312222100669754,,,,,,,,,,,,,,,,,,False,False
+camtek,CAMT,Camtek,stock,,8094.76,5999.49,,,,,0.7411572424630254,,,,,,,,,,,,,,,,,,False,False
+booking,BKNG,Booking,stock,,8067.84,5443.72,7.94902,,,,0.6747431778518166,,,,,,,,,,,,,,,,,,False,False
+sterling-infrastructure,STRL,Sterling Infrastructure,stock,,7918.7,253.05,,,,,0.03195600287926049,,,,,,,,,,,,,,,,,,False,False
+veeva-systems,VEEV,Veeva Systems,stock,,7835.72,8638.68,132.25613,,,,1.1024743099549243,,,,,,,,,,,,,,,,,,False,False
+clover-health-investments,CLOV,Clover Health Investments,stock,,7805.32,48.03,-1.52945,,,,0.006153495308328166,,,,,,,,,,,,,,,,,,False,False
+tron,TRON,Tron,stock,,7757.41,12.21,-2.67095,,,,0.0015739789440032178,,,,,,,,,,,,,,,,,,False,False
+victoria-s-secret,VSXY,Victoria's Secret,stock,,7742.36,78.93,,,,,0.010194565997964446,,,,,,,,,,,,,,,,,,False,False
+solaredge-technologies,SEDG,SolarEdge Technologies,stock,,7580.67,23.73,1.2734,,,,0.003130330168705405,,,,,,,,,,,,,,,,,,False,False
+sellas-life-sciences-group,SLS,Sellas Life Sciences Group,stock,,7545.5,40.65,-3.23313,,,,0.005387316943873832,,,,,,,,,,,,,,,,,,False,False
+kohls,KSS,Kohls,stock,,7500.0,1.63,-0.00583,,,,0.00021733333333333332,,,,,,,,,,,,,,,,,,False,False
+gitlab,GTLB,Gitlab,stock,,7464.56,1087.12,-35.93198,,,,0.14563751915719075,,,,,,,,,,,,,,,,,,False,False
+crispr-therapeutics,CRSP,CRISPR Therapeutics,stock,,7440.52,53.94,,,,,0.007249493314983361,,,,,,,,,,,,,,,,,,False,False
+playboy,PLBY,Playboy,stock,,7179.84,268.0,-10.54681,,,,0.0373267370860632,,,,,,,,,,,,,,,,,,False,False
+vanguard-dividend-appreciation-etf,VIG,Vanguard Dividend Appreciation ETF,etf,,7131.63,6.28,,,,,0.0008805841020916677,,,,,,,,,,,,,,,,,,False,False
+maxlinear,MXL,MaxLinear,stock,,7019.91,153762.0,293.67359,,,,21.903699620080598,,,,,,,,,,,,,,,,,,False,False
+on-holding-ag,ONON,On Holding AG,stock,,6987.77,28.42,,,,,0.004067105814873701,,,,,,,,,,,,,,,,,,False,False
+tema-space-innovators-etf,NASA,Tema Space Innovators ETF,etf,,6987.19,137.67,,,,,0.019703199712616946,,,,,,,,,,,,,,,,,,False,False
+soundhound-ai,SOUN,SoundHound AI,stock,,6811.06,141432.0,-5.80764,,,,20.765049786670502,,,,,,,,,,,,,,,,,,False,False
+franklin-bitcoin-etf,EZBC,Franklin Bitcoin ETF,etf,,6806.97,566.96,-9.17815,,,,0.08329109721359136,,,,,,,,,,,,,,,,,,False,False
+jpmorgan-equity-premium-income-etf,JEPI,JPMorgan Equity Premium Income ETF,etf,,6710.62,39.59,0.03231,,,,0.005899603911412061,,,,,,,,,,,,,,,,,,False,False
+proshares-bitcoin-etf,BITO,ProShares Bitcoin ETF,etf,,6691.47,21318.0,-88.639,,,,3.1858470560280474,,,,,,,,,,,,,,,,,,False,False
+strategy-strife-preferred,STRF,Strategy Strife Preferred,stock,,6502.71,489.73,,,,,0.07531167774666254,,,,,,,,,,,,,,,,,,False,False
+unity-software,U,Unity Software,stock,,6468.38,4998.78,,,,,0.7728024636771494,,,,,,,,,,,,,,,,,,False,False
+ishares-euro-high-yield-corporate-bond-usd-hedged-etf,EUHY,iShares Euro High Yield Corporate Bond USD Hedged ETF,etf,,5920.49,2.29,,,,,0.00038679230942033517,,,,,,,,,,,,,,,,,,False,False
+e-l-f-beauty,ELF,e.l.f. Beauty,stock,,5879.2,278.34,23.61389,,,,0.047343175942305075,,,,,,,,,,,,,,,,,,False,False
+celsius,CELH,Celsius,stock,,5857.8,10.13,592.51745,,,,0.0017293181740585203,,,,,,,,,,,,,,,,,,False,False
+aaon,AAON,AAON,stock,,5857.08,6.98,-1.01342,,,,0.0011917201062645552,,,,,,,,,,,,,,,,,,False,False
+zebra-technologies,ZBRA,Zebra Technologies,stock,,5826.73,653.41,,,,,0.11214008543385398,,,,,,,,,,,,,,,,,,False,False
+bp-plc,BP,BP PLC,stock,,5762.59,104012.0,-26.597,,,,18.049522870792472,,,,,,,,,,,,,,,,,,False,False
+ishares-s-p-small-cap-600-value-etf,IJS,iShares S&P Small-Cap 600 Value ETF,etf,,5756.17,3.3,-0.89323,,,,0.0005732978699378232,,,,,,,,,,,,,,,,,,False,False
+humana,HUM,Humana,stock,,5699.52,149.85,,,,,0.026291687721071245,,,,,,,,,,,,,,,,,,False,False
+2x-ether-etf,ETHU,2x Ether ETF,etf,,5697.11,31.18,-3.11927,,,,0.00547295032042562,,,,,,,,,,,,,,,,,,False,False
+stellantis-n-v,STLA,Stellantis N.V.,stock,,5639.48,18.04,,,,,0.0031988764921588517,,,,,,,,,,,,,,,,,,False,False
+direxion-daily-ftse-china-bull-3x-etf,YINN,Direxion Daily FTSE China Bull 3X ETF,etf,,5572.45,6312.97,83.10932,,,,1.1328894830819478,,,,,,,,,,,,,,,,,,False,False
+sitime,SITM,SiTime,stock,,5482.26,65001.0,27.56747,,,,11.856606581957076,,,,,,,,,,,,,,,,,,False,False
+forgent-power-solutions,FPS,Forgent Power Solutions,stock,,5442.29,13.75,-0.64412,,,,0.0025265099801737873,,,,,,,,,,,,,,,,,,False,False
+dow,DOW,Dow,stock,,5391.68,672.1,,,,,0.12465502403703484,,,,,,,,,,,,,,,,,,False,False
+huntington-ingalls-industries,HII,Huntington Ingalls Industries,stock,,5293.16,48.16,,,,,0.00909853471272359,,,,,,,,,,,,,,,,,,False,False
+graniteshares-etf-trust-graniteshares-2x-short-nvda-daily-etf,NVD,GraniteShares ETF Trust GraniteShares 2x Short NVDA Daily ETF,etf,,5278.61,18537.42,14.76063,,,,3.5117995078249766,,,,,,,,,,,,,,,,,,False,False
+proshares-short-qqq,PSQ,ProShares Short QQQ,etf,,5229.55,466.96,-0.93682,,,,0.08929257775525618,,,,,,,,,,,,,,,,,,False,False
+abcellera-biologics,ABCL,Abcellera Biologics,stock,,5200.27,40.19,,,,,0.007728444869208713,,,,,,,,,,,,,,,,,,False,False
+ark-21-bitcoin-etf,ARKB,ARK 21 Bitcoin ETF,etf,,5178.53,0.992017,,,,,0.00019156343595576352,,,,,,,,,,,,,,,,,,False,False
+listed-funds-trust-wahed-ftse-usa-shariah-etf,HLAL,Listed Funds Trust Wahed FTSE USA Shariah ETF,etf,,5115.28,86.15,,,,,0.016841697815173366,,,,,,,,,,,,,,,,,,False,False
+denison-mines,DNN,Denison Mines,stock,,5077.82,48.87,,,,,0.009624208814018615,,,,,,,,,,,,,,,,,,False,False
+cohu,COHU,Cohu,stock,,5043.11,6.13,,,,,0.0012155197883845484,,,,,,,,,,,,,,,,,,False,False
+vaneck-steel-etf,SLX,VanEck Steel ETF,etf,,4927.0,9.9,,,,,0.002009336310127867,,,,,,,,,,,,,,,,,,False,False
+2x-bitcoin-strategy-etf,BITX,2x Bitcoin Strategy ETF,etf,,4827.13,1153.82,27.10344,,,,0.23902815958965262,,,,,,,,,,,,,,,,,,False,False
+roundhill-magnificent-seven-etf,MAGS,Roundhill Magnificent Seven ETF,etf,,4769.32,5.53,-0.33031,,,,0.0011594944352654047,,,,,,,,,,,,,,,,,,False,False
+spdr-s-p-biotech-etf,XBI,SPDR S&P Biotech ETF,etf,,4718.04,14.84,,,,,0.003145373926460988,,,,,,,,,,,,,,,,,,False,False
+the-cigna,CI,The Cigna,stock,,4633.8,199.77,,,,,0.04311148517415512,,,,,,,,,,,,,,,,,,False,False
+global-x-msci-argentina-etf,ARGT,Global X MSCI Argentina ETF,etf,,4628.04,15.69,,,,,0.0033902040604662015,,,,,,,,,,,,,,,,,,False,False
+permian-resources,PR,Permian Resources,stock,,4588.75,12.18,,,,,0.0026543176246254427,,,,,,,,,,,,,,,,,,False,False
+devon-energy,DVN,Devon Energy,stock,,4563.56,46.54,,,,,0.010198178614940967,,,,,,,,,,,,,,,,,,False,False
+viasat,VSAT,Viasat ,stock,,4535.25,503.23,-7.65843,,,,0.11095970453668486,,,,,,,,,,,,,,,,,,False,False
+venture-global-lng-inc,VG,Venture Global LNG Inc,stock,,4483.79,4440.62,,,,,0.9903719844149703,,,,,,,,,,,,,,,,,,False,False
+nasdaq-inc,NDAQ,Nasdaq Inc.,stock,,4463.34,13.68,0.13961,,,,0.00306496928309293,,,,,,,,,,,,,,,,,,False,False
+the-trade-desk,TTD,The Trade Desk,stock,,4452.34,7.82,-0.00507,,,,0.0017563797913007543,,,,,,,,,,,,,,,,,,False,False
+amplify-cwp-enhanced-dividend-income-etf,DIVO,Amplify CWP Enhanced Dividend Income ETF,etf,,4425.22,80.12,,,,,0.018105314538034267,,,,,,,,,,,,,,,,,,False,False
+l3harris-technologies,LHX,L3Harris Technologies,stock,,4321.92,12.36,-0.71732,,,,0.00285984007107952,,,,,,,,,,,,,,,,,,False,False
+destiny-tech100,DXYZ,Destiny Tech100,stock,,4321.32,1054.2,-10.12853,,,,0.2439532365110661,,,,,,,,,,,,,,,,,,False,False
+homwet-aerospace,HWM,Howmet Aerospace,stock,,4313.2,544.15,,,,,0.12615923212464064,,,,,,,,,,,,,,,,,,False,False
+yieldmax-mstr-option-income-strategy-etf,MSTY,YieldMax MSTR Option Income Strategy ETF,etf,,4220.19,1.52,,,,,0.00036017335712373145,,,,,,,,,,,,,,,,,,False,False
+global-x-defense-tech-etf,SHLD,Global X Defense Tech ETF,etf,,4178.0,205.7,,,,,0.04923408329344184,,,,,,,,,,,,,,,,,,False,False
+zoetis,ZTS,Zoetis,stock,,4089.78,41.21,3.02918,,,,0.010076336624463908,,,,,,,,,,,,,,,,,,False,False
+charles-schwab,SCHW,Charles Schwab,stock,,4027.61,24.64,,,,,0.006117772078230018,,,,,,,,,,,,,,,,,,False,False
+vishay-intertechnology,VSH,Vishay Intertechnology,stock,,4025.82,14.33,,,,,0.003559523277245381,,,,,,,,,,,,,,,,,,False,False
+zscaler,ZS,Zscaler,stock,,4003.83,370.16,-5.45665,,,,0.0924514777100926,,,,,,,,,,,,,,,,,,False,False
+at-t,T,AT&T,stock,,3971.32,3.76,0.79394,,,,0.0009467884733539477,,,,,,,,,,,,,,,,,,False,False
+capital-one,COF,Capital One,stock,,3959.63,12.98,,,,,0.003278084063409965,,,,,,,,,,,,,,,,,,False,False
+global-x-blockchain-etf,BKCH,Global X Blockchain ETF,etf,,3954.76,1044.52,,,,,0.26411716513770744,,,,,,,,,,,,,,,,,,False,False
+lennox-international,LII,Lennox International,stock,,3895.1,1980.47,0.63376,,,,0.5084516443737003,,,,,,,,,,,,,,,,,,False,False
+fold-holdings,FLD,Fold Holdings,stock,,3855.01,142.75,-2.71178,,,,0.03702973533142586,,,,,,,,,,,,,,,,,,False,False
+silicon-motion-technology,SIMO,Silicon Motion Technology,stock,,3726.23,2.1,,,,,0.0005635722969328249,,,,,,,,,,,,,,,,,,False,False
+breakwave-tanker-shipping-etf,BWET,Breakwave Tanker Shipping ETF,etf,,3670.56,686.21,-10.34195,,,,0.18694967525391223,,,,,,,,,,,,,,,,,,False,False
+twenty-one-capital,XXI,Twenty One Capital,stock,,3622.51,1.98,-0.23875,,,,0.0005465823420777306,,,,,,,,,,,,,,,,,,False,False
+block,XYZ,Block,stock,,3599.92,4.98,,,,,0.001383364074757217,,,,,,,,,,,,,,,,,,False,False
+vaneck-bitcoin-etf,HODL,VanEck Bitcoin ETF,etf,,3599.55,2.1,,,,,0.0005834062591157228,,,,,,,,,,,,,,,,,,False,False
+planet-labs,PL,Planet Labs,stock,,3584.21,160217.0,-11.19496,,,,44.70078483124593,,,,,,,,,,,,,,,,,,False,False
+american-bitcoin,ABTC,American Bitcoin,stock,,3483.2,269.48,-7.0391,,,,0.0773656407900781,,,,,,,,,,,,,,,,,,False,False
+first-majestic-silver,AG,First Majestic Silver,stock,,3474.85,144366.0,-1.35569,,,,41.545966012921426,,,,,,,,,,,,,,,,,,False,False
+ishares-high-yield-corporate-bond-bw-strat-etf,HYGW,iShares High Yield Corporate Bond BW Strat ETF,etf,,3472.35,1.37,,,,,0.0003945454807263093,,,,,,,,,,,,,,,,,,False,False
+vaneck-oil-services-etf,OIH,VanEck Oil Services ETF,etf,,3440.06,0.956638,,,,,0.00027808759149549716,,,,,,,,,,,,,,,,,,False,False
+hive-digital-technologies,HIVE,HIVE Digital Technologies,stock,,3419.63,4.29,-9.7523,,,,0.0012545216880188793,,,,,,,,,,,,,,,,,,False,False
+parker-hannifin,PH,Parker-Hannifin,stock,,3390.46,1.47,,,,,0.0004335694861464226,,,,,,,,,,,,,,,,,,False,False
+netcapital,NCPL,Netcapital,stock,,3374.54,1339.6,20.794,,,,0.3969726244169575,,,,,,,,,,,,,,,,,,False,False
+advanced-energy-industries,AEIS,Advanced Energy Industries,stock,,3310.41,363.65,,,,,0.1098504414860999,,,,,,,,,,,,,,,,,,False,False
+kratos-defense-and-security-solutions,KTOS,Kratos Defense and Security Solutions,stock,,3250.62,18.52,-0.20996,,,,0.00569737465468126,,,,,,,,,,,,,,,,,,False,False
+digitalOcean-holdings,DOCN,DigitalOcean Holdings,stock,,3241.83,26.59,,,,,0.008202157423430593,,,,,,,,,,,,,,,,,,False,False
+strategy-pp-fixed,STRK,Strategy PP Fixed,stock,,3224.06,2.14,-0.17723,,,,0.0006637593593171343,,,,,,,,,,,,,,,,,,False,False
+warner-bros-discovery,WBD,Warner Bros. Discovery,stock,,3176.52,10.81,,,,,0.003403095211111531,,,,,,,,,,,,,,,,,,False,False
+bwx-technologies,BWXT,BWX Technologies,stock,,3084.52,648.27,,,,,0.21016884312632111,,,,,,,,,,,,,,,,,,False,False
+sap,SAP,SAP,stock,,3053.49,106.71,-2.70787,,,,0.03494689682952949,,,,,,,,,,,,,,,,,,False,False
+verizon,VZ,Verizon,stock,,3039.62,12.41,1.04191,,,,0.004082747185503451,,,,,,,,,,,,,,,,,,False,False
+t-mobile-us,TMUS,T-Mobile US,stock,,2975.8,16.83,,,,,0.0056556220176087095,,,,,,,,,,,,,,,,,,False,False
+t1-energy,TE,T1 Energy,stock,,2920.88,213.83,-1.07052,,,,0.07320738955383309,,,,,,,,,,,,,,,,,,False,False
+southern-copper,SCCO,Southern Copper,stock,,2917.82,2.2,-2.82245,,,,0.0007539875660595924,,,,,,,,,,,,,,,,,,False,False
+navan,NAVN,Navan,stock,,2862.02,12.38,-0.96185,,,,0.004325616173192361,,,,,,,,,,,,,,,,,,False,False
+defiance-ai-power-infrastructure-etf,AIPO,Defiance AI & Power Infrastructure ETF,etf,,2839.2,224.39,,,,,0.07903282614821076,,,,,,,,,,,,,,,,,,False,False
+direxion-daily-small-cap-bull-3x-etf,TNA,Direxion Daily Small Cap Bull 3x ETF,etf,,2821.28,18819.02,,,,,6.670383655645664,,,,,,,,,,,,,,,,,,False,False
+nxp-semiconductors,NXPI,NXP Semiconductors,stock,,2811.66,3493.33,0.04908,,,,1.2424439654865809,,,,,,,,,,,,,,,,,,False,False
+albemarle,ALB,Albemarle,stock,,2801.94,1.14,-0.66272,,,,0.0004068609606201417,,,,,,,,,,,,,,,,,,False,False
+aptiv-plc,APTV,Aptiv PLC,stock,,2801.12,258.02,-0.08138,,,,0.09211315473810476,,,,,,,,,,,,,,,,,,False,False
+innodata,INOD,Innodata,stock,,2750.71,268.44,,,,,0.09758934965881536,,,,,,,,,,,,,,,,,,False,False
+rambus,RMBS,Rambus,stock,,2733.04,119.22,296.27767,,,,0.04362175452975441,,,,,,,,,,,,,,,,,,False,False
+veon,VEON,VEON,stock,,2728.41,52.85,,,,,0.01937025593660777,,,,,,,,,,,,,,,,,,False,False
+pimco-0-5-year-high-yield-corporate-bond-index-etf,HYS,PIMCO 0-5 Year High Yield Corporate Bond Index ETF,etf,,2725.2,1.042,,,,,0.0003823572581828857,,,,,,,,,,,,,,,,,,False,False
+ceva,CEVA,CEVA,stock,,2724.6,103.41,,,,,0.03795419511120898,,,,,,,,,,,,,,,,,,False,False
+arqit-quantum,ARQQ,Arqit Quantum,stock,,2696.75,41.47,-1.3433,,,,0.015377769537406136,,,,,,,,,,,,,,,,,,False,False
+global-x-us-infrastructure-development-etf,PAVE,Global X US Infrastructure Development ETF,etf,,2681.0,3002.57,,,,,1.1199440507273406,,,,,,,,,,,,,,,,,,False,False
+pentair-plc,PNR,Pentair plc,stock,,2678.85,1018.2,,,,,0.3800884707990369,,,,,,,,,,,,,,,,,,False,False
+ypf-sociedad-anonima,YPF,YPF Sociedad Anónima,stock,,2642.67,2254.52,-17.27621,,,,0.8531220318844199,,,,,,,,,,,,,,,,,,False,False
+fair-isaac,FICO,Fair Isaac,stock,,2611.97,39.81,,,,,0.015241369540997793,,,,,,,,,,,,,,,,,,False,False
+ambarella,AMBA,Ambarella,stock,,2565.66,19.0,-0.00095,,,,0.0074055018981470655,,,,,,,,,,,,,,,,,,False,False
+eqt,EQT,EQT,stock,,2535.37,2227.37,71.18112,,,,0.878518717189207,,,,,,,,,,,,,,,,,,False,False
+emerson-electric,EMR,Emerson Electric,stock,,2527.22,26.56,,,,,0.01050957178243287,,,,,,,,,,,,,,,,,,False,False
+cognex,CGNX,Cognex,stock,,2522.25,69434.0,-94.46343,,,,27.52859550004956,,,,,,,,,,,,,,,,,,False,False
+vanguard-value-etf,VTV,Vanguard Value ETF,etf,,2481.91,299.81,-98.67464,,,,0.1207980950155324,,,,,,,,,,,,,,,,,,False,False
+citigroup,C,Citigroup,stock,,2453.35,1153.73,-76.14017,,,,0.4702671856848799,,,,,,,,,,,,,,,,,,False,False
+ishares-trust-ishares-core-high-dividend,HDV,Ishares Trust Ishares Core High Dividend,etf,,2447.81,49.46,0.89105,,,,0.020205816627924554,,,,,,,,,,,,,,,,,,False,False
+procure-etf-trust-ii-procure-space-etf,UFO,Procure ETF Trust II Procure Space ETF,etf,,2433.3,1.53,,,,,0.0006287757366539267,,,,,,,,,,,,,,,,,,False,False
+invesco-exchange-traded-fund-trust-invesco-water-resources-etf,PHO,Invesco Exchange-Traded Fund Trust Invesco Water Resources ETF,etf,,2371.11,54.84,,,,,0.023128408213874515,,,,,,,,,,,,,,,,,,False,False
+adecoagro,AGRO,Adecoagro,stock,,2359.67,34.4,,,,,0.014578309678895778,,,,,,,,,,,,,,,,,,False,False
+cleanspark,CLSK,CleanSpark,stock,,2243.07,0.0,-26.99011,,,,0.0,,,,,,,,,,,,,,,,,,False,False
+amphenol,APH,Amphenol,stock,,2234.9,79.18,-3.216,,,,0.03542887824958611,,,,,,,,,,,,,,,,,,False,False
+health-care-select-sector-spdr-fund,XLV,Health Care Select Sector SPDR Fund,etf,,2185.65,79.51,2.26544,,,,0.03637819412989271,,,,,,,,,,,,,,,,,,False,False
+one-stop-systems,OSS,One Stop Systems,stock,,2175.18,7812.36,,,,,3.5915924199376605,,,,,,,,,,,,,,,,,,False,False
+cognizant-technology-solutions,CTSH,Cognizant Technology Solutions,stock,,2157.05,39.98,,,,,0.018534572680280935,,,,,,,,,,,,,,,,,,False,False
+b2gold,BTG,B2Gold,stock,,2132.77,15.72,,,,,0.007370696324498188,,,,,,,,,,,,,,,,,,False,False
+cme-group,CME,CME Group,stock,,2130.91,2375.19,,,,,1.1146364698649873,,,,,,,,,,,,,,,,,,False,False
+formfactor,FORM,FormFactor,stock,,2128.85,143.4,2222.19917,,,,0.06736031190548888,,,,,,,,,,,,,,,,,,False,False
+teucrium-wheat-fund,WEAT,Teucrium Wheat Fund,etf,,2100.07,1.47,,,,,0.0006999766674444185,,,,,,,,,,,,,,,,,,False,False
+beigene-ltd,ONC,BeOne Medicines AG (Beigene) - ADR,stock,,2008.32,998.41,,,,,0.4971369104525175,,,,,,,,,,,,,,,,,,False,False
+nextera-energy,NEE,NextEra Energy,stock,,2007.67,28.17,-3.89125,,,,0.014031190384874008,,,,,,,,,,,,,,,,,,False,False
+jersey-mike-s-subs,JMKE,Jersey Mike's Subs,stock,,1965.35,1753.52,5387.66712,,,,0.8922176711527209,,,,,,,,,,,,,,,,,,False,False
+leverage-shares-2x-short-spacex-daily-etf,SSPC,Leverage Shares 2X Short SpaceX Daily ETF,etf,,1962.71,19857.66,-90.63171,,,,10.117470232484676,,,,,,,,,,,,,,,,,,False,False
+ishares-aaa-clo-active-etf,CLOA,iShares AAA CLO Active ETF,etf,,1941.16,9.75,-2.13862,,,,0.005022769890168765,,,,,,,,,,,,,,,,,,False,False
+copart,CPRT,Copart,stock,,1940.4,60.37,0.12279,,,,0.031112141826427537,,,,,,,,,,,,,,,,,,False,False
+waste-management,WM,Waste Management,stock,,1921.76,20.22,1.24907,,,,0.010521605195237697,,,,,,,,,,,,,,,,,,False,False
+fuelcell-energy,FCEL,FuelCell Energy,stock,,1906.57,151414.0,-3.35915,,,,79.41696344744751,,,,,,,,,,,,,,,,,,False,False
+realty-income,O,Realty Income,stock,,1853.24,98.67,1.14044,,,,0.05324188987934644,,,,,,,,,,,,,,,,,,False,False
+capricor-therapeutics,CAPR,Capricor Therapeutics,stock,,1840.99,7503.78,0.52745,,,,4.075948266965057,,,,,,,,,,,,,,,,,,False,False
+oscar-health,OSCR,Oscar Health,stock,,1778.48,5193.88,69.09586,,,,2.9204039404435247,,,,,,,,,,,,,,,,,,False,False
+bitwise-bitcoin-etf,BITB,Bitwise Bitcoin ETF,etf,,1764.0,943.48,-0.06727,,,,0.5348526077097506,,,,,,,,,,,,,,,,,,False,False
+peloton-interactive,PTON,Peloton Interactive,stock,,1750.74,69.16,,,,,0.039503295749226036,,,,,,,,,,,,,,,,,,False,False
+union-pacific-corporation,UNP,Union Pacific Corporation,stock,,1708.91,101.3,,,,,0.05927755118759911,,,,,,,,,,,,,,,,,,False,False
+kinder-morgan,KMI,Kinder Morgan,stock,,1612.8,999.62,,,,,0.6198040674603175,,,,,,,,,,,,,,,,,,False,False
+quantumscape,QS,Quantumscape,stock,,1588.03,5.02,-2.02713,,,,0.0031611493485639436,,,,,,,,,,,,,,,,,,False,False
+axon-enterprise,AXON,Axon Enterprise,stock,,1573.38,197.68,,,,,0.12564034117632103,,,,,,,,,,,,,,,,,,False,False
+abrdn-physical-precious-metals-basket-shares-etf,GLTR,abrdn Physical Precious Metals Basket Shares ETF,etf,,1558.1,1.095,,,,,0.000702779025736474,,,,,,,,,,,,,,,,,,False,False
+revolution-medicines,RVMD,Revolution Medicines,stock,,1552.82,52.96,,,,,0.03410569158047939,,,,,,,,,,,,,,,,,,False,False
+gemini-space-station,GEMI,Gemini Space Station,stock,,1505.92,49.72,-75.89495,,,,0.03301636209094772,,,,,,,,,,,,,,,,,,False,False
+clorox,CLX,Clorox,stock,,1487.88,143.41,,,,,0.09638546119310697,,,,,,,,,,,,,,,,,,False,False
+vishay-precision-group,VPG,Vishay Precision Group,stock,,1476.15,57.97,,,,,0.039271076787589336,,,,,,,,,,,,,,,,,,False,False
+elbit-systems-ltd,ESLT,Elbit Systems Ltd,stock,,1453.99,1496.31,,,,,1.0291061148976264,,,,,,,,,,,,,,,,,,False,False
+halliburton,HAL,Halliburton,stock,,1432.15,28.23,2.00394,,,,0.01971162238592326,,,,,,,,,,,,,,,,,,False,False
+pershing-square-holdings-ltd,PS,"Pershing Square Holdings, Ltd.",stock,,1409.78,1539.06,-3.46507,,,,1.0917022514151145,,,,,,,,,,,,,,,,,,False,False
+medtronic,MDT,Medtronic,stock,,1393.68,7550.17,-60.77933,,,,5.4174344182308705,,,,,,,,,,,,,,,,,,False,False
+vici-properties,VICI,VICI Properties,stock,,1393.05,99.44,,,,,0.07138293672158214,,,,,,,,,,,,,,,,,,False,False
+global-x-space-tech-etf,ORBX,Global X Space Tech ETF,etf,,1387.95,4.76,,,,,0.003429518354407579,,,,,,,,,,,,,,,,,,False,False
+dexcom,DXCM,DexCom,stock,,1379.05,99.71,,,,,0.072303397266234,,,,,,,,,,,,,,,,,,False,False
+garmin-ltd,GRMN,Garmin Ltd.,stock,,1349.73,247.65,,,,,0.18348114067257895,,,,,,,,,,,,,,,,,,False,False
+enlivex-therapeutics,ENLV,Enlivex Therapeutics,stock,,1301.81,30.3,-8.89551,,,,0.023275285948026213,,,,,,,,,,,,,,,,,,False,False
+hdfc-bank,HDB,HDFC Bank,stock,,1296.86,59.45,,,,,0.045841494070292865,,,,,,,,,,,,,,,,,,False,False
+main-street-capital,MAIN,Main Street Capital,stock,,1289.03,24.58,-0.90832,,,,0.019068601972025475,,,,,,,,,,,,,,,,,,False,False
+the-toronto-dominion-bank,TD,The Toronto-Dominion Bank,stock,,1235.65,28.69,,,,,0.023218548941852466,,,,,,,,,,,,,,,,,,False,False
+ark-space-defense-innovation-etf,ARKX,ARK Space & Defense Innovation ETF,etf,,1203.98,3.31,,,,,0.0027492151032409177,,,,,,,,,,,,,,,,,,False,False
+prologis-inc,PLD,Prologis,stock,,1194.74,82.91,,,,,0.06939585181713176,,,,,,,,,,,,,,,,,,False,False
+ipath-series-b-s-p-500-vix-short-term-futures-etn,VXX,iPath Series B S&P 500 VIX Short-Term Futures ETN,etf,,1194.39,6.02,3.03721,,,,0.005040229740704459,,,,,,,,,,,,,,,,,,False,False
+diageo-plc,DEO,Diageo plc,stock,,1186.66,1168.37,,,,,0.984586992061753,,,,,,,,,,,,,,,,,,False,False
+xpeng,XPEV,Xpeng,stock,,1138.81,90.94,-78.17223,,,,0.07985528753699037,,,,,,,,,,,,,,,,,,False,False
+monster,MNST,Monster,stock,,1126.81,1154.87,-4.021,,,,1.0249021574178432,,,,,,,,,,,,,,,,,,False,False
+lightpath-technologies,LPTH,LightPath Technologies,stock,,1123.06,146.69,,,,,0.1306163517532456,,,,,,,,,,,,,,,,,,False,False
+prospect-capital,PSEC,Prospect Capital,stock,,1114.12,61.39,,,,,0.055101784367931644,,,,,,,,,,,,,,,,,,False,False
+fifth-third-bancorp,FITB,Fifth Third Bancorp,stock,,1080.33,9.95,,,,,0.00921014875084465,,,,,,,,,,,,,,,,,,False,False
+atlassian,TEAM,Atlassian,stock,,1079.28,4555.69,-1.79581,,,,4.221045511822696,,,,,,,,,,,,,,,,,,False,False
+taskus,TASK,TaskUs,stock,,1063.21,13.63,,,,,0.012819668739007346,,,,,,,,,,,,,,,,,,False,False
+ishares-msci-eafe-value-etf,EFV,iShares MSCI EAFE Value ETF,etf,,1059.69,1.63,-1.43709,,,,0.001538185695816701,,,,,,,,,,,,,,,,,,False,False
+invesco-galaxy-bitcoin-etf,BTCO,Invesco Galaxy Bitcoin ETF,etf,,1059.32,4.97,,,,,0.004691689008042895,,,,,,,,,,,,,,,,,,False,False
+amprius-technologies,AMPX,Amprius Technologies,stock,,1015.88,60.35,,,,,0.05940662282946805,,,,,,,,,,,,,,,,,,False,False
+direxion-daily-ftse-china-bear-3x-etf,YANG,Direxion Daily FTSE China Bear 3X ETF,etf,,1009.42,10.91,-3.90674,,,,0.010808186879594223,,,,,,,,,,,,,,,,,,False,False
+annaly-capital-management,NLY,Annaly Capital Management.,stock,,1005.85,17.34,,,,,0.01723915096684396,,,,,,,,,,,,,,,,,,False,False
+fidelity-national-information-services,FIS,Fidelity National Information Services,stock,,1000.58,45.39,,,,,0.045363689060345,,,,,,,,,,,,,,,,,,False,False
+lpl-financial,LPLA,LPL Financial,stock,,978.49,200.4,,,,,0.20480536336600272,,,,,,,,,,,,,,,,,,False,False
+xanadu-quantum,XNDU,Xanadu Quantum,stock,,970.28,48.87,,,,,0.05036690439873026,,,,,,,,,,,,,,,,,,False,False
+southern,SO,Southern,stock,,953.78,9.84,0.76945,,,,0.010316844555348193,,,,,,,,,,,,,,,,,,False,False
+pg-e,PCG,PG&E,stock,,930.84,579.34,-38.4656,,,,0.6223840831936746,,,,,,,,,,,,,,,,,,False,False
+invesco-solar-etf,TAN,Invesco Solar ETF,etf,,915.99,98.98,,,,,0.10805794823087589,,,,,,,,,,,,,,,,,,False,False
+pan-american-silver-corp,PAAS,Pan American Silver Corp.,stock,,867.49,88.06,-6.47373,,,,0.1015112566139091,,,,,,,,,,,,,,,,,,False,False
+monday-com,MNDY,monday.com,stock,,839.18,76.32,,,,,0.09094592340141566,,,,,,,,,,,,,,,,,,False,False
+natera,NTRA,Natera,stock,,829.04,49.93,40.35982,,,,0.060226285824568175,,,,,,,,,,,,,,,,,,False,False
+centene,CNC,Centene,stock,,826.79,321.92,,,,,0.38936126465003207,,,,,,,,,,,,,,,,,,False,False
+deere,DE,Deere,stock,,798.71,4484.51,-34.61906,,,,5.614691189543138,,,,,,,,,,,,,,,,,,False,False
+kyivstar-group,KYIV,Kyivstar Group,stock,,790.88,12.47,,,,,0.015767246611369613,,,,,,,,,,,,,,,,,,False,False
+digi-power-x,DGXX,Digi Power X,stock,,789.73,40.3,0.93912,,,,0.051030098894558895,,,,,,,,,,,,,,,,,,False,False
+ishares-msci-chile-etf,ECH,iShares MSCI Chile ETF,etf,,787.58,57.95,-0.37013,,,,0.07357982681124457,,,,,,,,,,,,,,,,,,False,False
+kimberly-clark,KMB,Kimberly-Clark,stock,,778.67,11.88,,,,,0.015256784003493137,,,,,,,,,,,,,,,,,,False,False
+ark-autonomous-technology-robotics-etf,ARKQ,ARK Autonomous Technology & Robotics ETF,etf,,766.99,0.0,-1.56351,,,,0.0,,,,,,,,,,,,,,,,,,False,False
+tsakos-energy-navigation,TEN,Tsakos Energy Navigation,stock,,757.4,11.37,-4.77965,,,,0.015011882756799577,,,,,,,,,,,,,,,,,,False,False
+jabil,JBL,Jabil,stock,,745.16,7.38,,,,,0.009903913253529444,,,,,,,,,,,,,,,,,,False,False
+deckers-outdoor,DECK,Deckers Outdoor,stock,,744.49,1595.7,0.94736,,,,2.1433464519335383,,,,,,,,,,,,,,,,,,False,False
+direxion-daily-s-p-biotech-bull-3x-shares-etf,LABU,Direxion Daily S&P Biotech Bull 3x Shares ETF,etf,,729.11,90.86,,,,,0.12461768457434406,,,,,,,,,,,,,,,,,,False,False
+cvs-health,CVS,CVS Health,stock,,728.93,337.13,,,,,0.4624998285157697,,,,,,,,,,,,,,,,,,False,False
+rocket,RKT,Rocket,stock,,728.02,23.39,0.94373,,,,0.03212823823521332,,,,,,,,,,,,,,,,,,False,False
+anglogold-ashanti,AU,AngloGold Ashanti,stock,,714.44,199.71,,,,,0.2795336207379206,,,,,,,,,,,,,,,,,,False,False
+microchip-technology,MCHP,Microchip Technology,stock,,710.98,3.67,,,,,0.00516188922332555,,,,,,,,,,,,,,,,,,False,False
+keysight-technologies,KEYS,Keysight Technologies,stock,,709.77,9.63,,,,,0.013567775476562832,,,,,,,,,,,,,,,,,,False,False
+extreme-networks,EXTR,Extreme Networks,stock,,708.34,24.56,,,,,0.03467261484597792,,,,,,,,,,,,,,,,,,False,False
+te-connectivity,TEL,TE Connectivity,stock,,706.43,1216.02,,,,,1.7213595119120084,,,,,,,,,,,,,,,,,,False,False
+atkore,ATKR,Atkore,stock,,692.62,30.16,,,,,0.04354480090092692,,,,,,,,,,,,,,,,,,False,False
+ferrari,RACE,Ferrari,stock,,690.79,11.14,,,,,0.01612646390364655,,,,,,,,,,,,,,,,,,False,False
+nakamoto,NAKA,Nakamoto,stock,,656.92,16.16,-13.15106,,,,0.024599646836753336,,,,,,,,,,,,,,,,,,False,False
+agnico-eagle,AEM,Agnico Eagle,stock,,650.67,195.09,,,,,0.2998294066116465,,,,,,,,,,,,,,,,,,False,False
+franklin-ftse-south-korea-etf,FLKR,Franklin FTSE South Korea ETF,etf,,650.05,0.0,-3.05015,,,,0.0,,,,,,,,,,,,,,,,,,False,False
+direxion-daily-s-p-biotech-bear-3x-shares-etf,LABD,Direxion Daily S&P Biotech Bear 3x Shares ETF,etf,,636.73,99.08,,,,,0.15560755736340362,,,,,,,,,,,,,,,,,,False,False
+exodus-movement,EXOD,Exodus Movement,stock,,619.32,30.58,-7.96329,,,,0.049376735774720654,,,,,,,,,,,,,,,,,,False,False
+fox-corporation-class-a,FOXA,Fox Corporation (Class A),stock,,615.34,70.46,,,,,0.1145058016706211,,,,,,,,,,,,,,,,,,False,False
+stryker,SYK,Stryker,stock,,614.93,10.05,-0.18946,,,,0.01634332363033191,,,,,,,,,,,,,,,,,,False,False
+illumina,ILMN,Illumina,stock,,614.11,2643.57,-1.54949,,,,4.3047173959062714,,,,,,,,,,,,,,,,,,False,False
+global-x-lithium-battery-tech-etf,LIT,Global X Lithium & Battery Tech ETF,etf,,607.6,119.53,,,,,0.196724818959842,,,,,,,,,,,,,,,,,,False,False
+kaspi-kz-jsc,KSPI,Kaspi.kz JSC,stock,,601.78,99.07,,,,,0.16462826946724715,,,,,,,,,,,,,,,,,,False,False
+ishares-securitized-income-active-etf,SECU,iShares Securitized Income Active ETF,etf,,587.76,336.78,,,,,0.5729889750918742,,,,,,,,,,,,,,,,,,False,False
+spdr-bridgewater-all-weather-etf,ALLW,SPDR Bridgewater All Weather ETF,etf,,580.54,0.0,-0.85364,,,,0.0,,,,,,,,,,,,,,,,,,False,False
+harmonic,HLIT,Harmonic,stock,,571.05,1.077,,,,,0.001885999474651957,,,,,,,,,,,,,,,,,,False,False
+moody-s,MCO,Moody's,stock,,563.94,20.23,,,,,0.03587261056140724,,,,,,,,,,,,,,,,,,False,False
+f5,FFIV,F5,stock,,558.57,549.02,,,,,0.9829027695723006,,,,,,,,,,,,,,,,,,False,False
+kraneshares-wahed-alternative-income-index-etf,KWIN,KraneShares Wahed Alternative Income Index ETF,etf,,547.98,275.49,,,,,0.5027373261797876,,,,,,,,,,,,,,,,,,False,False
+global-x-artificial-intelligence-technology-etf,AIQ,Global X Artificial Intelligence & Technology ETF,etf,,545.94,0.0,-1.55538,,,,0.0,,,,,,,,,,,,,,,,,,False,False
+onto-innovation,ONTO,Onto Innovation,stock,,538.89,6.6,-0.17193,,,,0.01224739742804654,,,,,,,,,,,,,,,,,,False,False
+ab-ultra-short-income-etf,YEAR,AB Ultra Short Income ETF,etf,,536.13,18.53,,,,,0.034562512823382394,,,,,,,,,,,,,,,,,,False,False
+ichor-holdings,ICHR,Ichor Holdings,stock,,530.99,95.9,,,,,0.18060603777848924,,,,,,,,,,,,,,,,,,False,False
+franklin-us-treasury-bond-etf,FLGV,Franklin US Treasury Bond ETF,etf,,530.01,858.19,430.85257,,,,1.619195864228977,,,,,,,,,,,,,,,,,,False,False
+cummins,CMI,Cummins,stock,,528.17,99.61,23.32765,,,,0.18859458129011494,,,,,,,,,,,,,,,,,,False,False
+ishares-high-yield-active-etf,BRHY,iShares High Yield Active ETF,etf,,517.05,9.75,,,,,0.018856977081520163,,,,,,,,,,,,,,,,,,False,False
+gen-digital,GEN,Gen Digital,stock,,511.37,514.24,,,,,1.0056123746015606,,,,,,,,,,,,,,,,,,False,False
+direxion-shares-etf-trust-direxion-daily-tsla-bull-2x-etf,TSLL,Direxion Shares ETF Trust Direxion Daily TSLA Bull 2X ETF,etf,,506.97,21.0,-3.98294,,,,0.04142256938280371,,,,,,,,,,,,,,,,,,False,False
+bakkt,BKKT,Bakkt,stock,,502.52,3.74,-5.32378,,,,0.007442489851150203,,,,,,,,,,,,,,,,,,False,False
+ascendis-pharma-a-s,ASND,Ascendis Pharma A/S,stock,,496.54,498.58,,,,,1.0041084303379384,,,,,,,,,,,,,,,,,,False,False
+fomento-economico-mexicano-femsa,FMX,Fomento Económico Mexicano (FEMSA),stock,,494.79,488.72,,,,,0.9877321692030963,,,,,,,,,,,,,,,,,,False,False
+nutrien,NTR,Nutrien,stock,,486.01,233.41,-1.03763,,,,0.48025760786815086,,,,,,,,,,,,,,,,,,False,False
+ebay,EBAY,eBay,stock,,480.44,5492.83,,,,,11.43291566064441,,,,,,,,,,,,,,,,,,False,False
+verisign,VRSN,VeriSign,stock,,475.25,5.92,-0.8569,,,,0.012456601788532352,,,,,,,,,,,,,,,,,,False,False
+midcap-financial-investment,MFIC,MidCap Financial Investment,stock,,475.19,11.31,-0.66364,,,,0.023801005913424104,,,,,,,,,,,,,,,,,,False,False
+westlake,WLK,Westlake,stock,,473.82,0.982564,,,,,0.0020737073150141404,,,,,,,,,,,,,,,,,,False,False
+general-dynamics,GD,General Dynamics,stock,,473.24,107.02,-18.66086,,,,0.22614318316287718,,,,,,,,,,,,,,,,,,False,False
+kanzhun,BZ,Kanzhun,stock,,472.42,278.43,-38.75761,,,,0.5893696287202066,,,,,,,,,,,,,,,,,,False,False
+gold-fields-limited,GFI,Gold Fields Limited,stock,,466.74,353.23,-40.73701,,,,0.7568025024638986,,,,,,,,,,,,,,,,,,False,False
+ishares-us-technology-etf,IYW,iShares US Technology ETF,etf,,462.86,861.87,-64.87448,,,,1.8620533206585144,,,,,,,,,,,,,,,,,,False,False
+axcelis-technologies,ACLS,Axcelis Technologies,stock,,460.43,2.41,,,,,0.005234237560541233,,,,,,,,,,,,,,,,,,False,False
+guardant-health,GH,Guardant Health,stock,,433.22,431.99,,,,,0.9971607959004662,,,,,,,,,,,,,,,,,,False,False
+ishares-global-government-bond-usd-hedged-active-etf,GGOV,iShares Global Government Bond USD Hedged Active ETF,etf,,421.94,34.88,0.07391,,,,0.08266578186472011,,,,,,,,,,,,,,,,,,False,False
+progressive,PGR,Progressive,stock,,415.79,99.88,,,,,0.240217417446307,,,,,,,,,,,,,,,,,,False,False
+novavax,NVAX,Novavax,stock,,414.12,236.17,,,,,0.5702936346952574,,,,,,,,,,,,,,,,,,False,False
+alpha-and-omega-semiconductor,AOSL,Alpha and Omega Semiconductor,stock,,406.62,0.895307,,,,,0.0022018272588657712,,,,,,,,,,,,,,,,,,False,False
+firstenergy,FE,FirstEnergy,stock,,404.98,404.6,,,,,0.9990616820583733,,,,,,,,,,,,,,,,,,False,False
+royalty-pharma,RPRX,Royalty Pharma,stock,,400.63,394.64,,,,,0.9850485485360557,,,,,,,,,,,,,,,,,,False,False
+tidal-trust-ii-defiance-oil-enhanced-options-income-etf,USOY,Tidal Trust II Defiance Oil Enhanced Options Income ETF,etf,,396.87,1.99,21.13982,,,,0.005014236399828659,,,,,,,,,,,,,,,,,,False,False
+okeanis-eco-tankers,ECO,Okeanis Eco Tankers,stock,,395.65,4.72,,,,,0.011929735877669658,,,,,,,,,,,,,,,,,,False,False
+cadence-design-systems,CDNS,Cadence Design Systems,stock,,391.75,1049.69,,,,,2.679489470325463,,,,,,,,,,,,,,,,,,False,False
+truist-financial,TFC,Truist Financial,stock,,384.39,98.26,,,,,0.25562579671687613,,,,,,,,,,,,,,,,,,False,False
+realloys,ALOY,REalloys,stock,,383.39,7.96,,,,,0.020762148204178512,,,,,,,,,,,,,,,,,,False,False
+vaneck-digital-transformation-etf,DAPP,VanEck Digital Transformation ETF,etf,,382.84,1.47,-1.37286,,,,0.0038397241667537355,,,,,,,,,,,,,,,,,,False,False
+blacksky-technology,BKSY,BlackSky Technology,stock,,382.49,10.92,,,,,0.02854976600695443,,,,,,,,,,,,,,,,,,False,False
+vaneck-clo-etf,CLOI,VanEck CLO ETF,etf,,380.71,3.01,,,,,0.007906280370885976,,,,,,,,,,,,,,,,,,False,False
+trane-technologies,TT,Trane Technologies,stock,,377.34,0.986673,,,,,0.002614811575767213,,,,,,,,,,,,,,,,,,False,False
+fidelity-solana-fund,FSOL,Fidelity Solana Fund,etf,,376.92,17.82,,,,,0.04727793696275071,,,,,,,,,,,,,,,,,,False,False
+wesco-international,WCC,WESCO International,stock,,374.46,11.29,,,,,0.03015008278587833,,,,,,,,,,,,,,,,,,False,False
+huntington-bancshares,HBAN,Huntington Bancshares,stock,,372.64,380.03,,,,,1.0198314727350795,,,,,,,,,,,,,,,,,,False,False
+mondelez-international,MDLZ,Mondelez International,stock,,368.22,0.00019989,,,,,5.428548150562164e-07,,,,,,,,,,,,,,,,,,False,False
+burlington-stores,BURL,Burlington Stores,stock,,366.17,269.72,,,,,0.7365977551410547,,,,,,,,,,,,,,,,,,False,False
+ubiquiti-inc,UI,Ubiquiti Inc,stock,,360.83,349.08,,,,,0.9674361887869634,,,,,,,,,,,,,,,,,,False,False
+waters,WAT,Waters,stock,,358.88,15.82,,,,,0.044081587160053504,,,,,,,,,,,,,,,,,,False,False
+cbre,CBRE,CBRE,stock,,348.83,358.5,,,,,1.0277212395722846,,,,,,,,,,,,,,,,,,False,False
+coinshares-bitcoin-etf-common-of-beneficial-interest,BRRR,Coinshares Bitcoin ETF Common of Beneficial Interest,etf,,326.63,7.77,,,,,0.023788384410495054,,,,,,,,,,,,,,,,,,False,False
+teledyne-technologies,TDY,Teledyne Technologies,stock,,322.78,133.87,,,,,0.4147406902534234,,,,,,,,,,,,,,,,,,False,False
+ambev-s-a,ABEV,Ambev S.A.,stock,,319.42,296.95,,,,,0.9296537474171935,,,,,,,,,,,,,,,,,,False,False
+opera,OPRA,Opera,stock,,312.03,18.13,,,,,0.05810338749479217,,,,,,,,,,,,,,,,,,False,False
+woodward,WWD,Woodward,stock,,310.24,308.79,,,,,0.9953261990716865,,,,,,,,,,,,,,,,,,False,False
+ishares-global-clean-energy-etf,ICLN,iShares Global Clean Energy ETF,etf,,306.67,120.17,,,,,0.3918544363648221,,,,,,,,,,,,,,,,,,False,False
+aercap-holdings-n-v,AER,AerCap Holdings N.V.,stock,,306.01,299.77,,,,,0.9796085095258324,,,,,,,,,,,,,,,,,,False,False
+the-kraft-heinz,KHC,The Kraft Heinz,stock,,302.41,305.49,,,,,1.0101848483846434,,,,,,,,,,,,,,,,,,False,False
+metlife,MET,MetLife,stock,,301.72,303.06,,,,,1.00444120376508,,,,,,,,,,,,,,,,,,False,False
+msci,MSCI,MSCI,stock,,299.51,1994.1,-0.13132,,,,6.6578745283963805,,,,,,,,,,,,,,,,,,False,False
+tema-photonics-optical-etf,LAZR,Tema Photonics & Optical ETF,etf,,298.45,400.71,,,,,1.3426369576143407,,,,,,,,,,,,,,,,,,False,False
+morgan-stanley-direct-lending-fund,MSDL,Morgan Stanley Direct Lending Fund,stock,,296.08,1.19,0.08967,,,,0.004019184004323156,,,,,,,,,,,,,,,,,,False,False
+quest-diagnostics,DGX,Quest Diagnostics,stock,,293.78,203.58,186.18241,,,,0.6929675267206754,,,,,,,,,,,,,,,,,,False,False
+best-buy,BBY,Best Buy,stock,,290.56,111.8,23.32309,,,,0.38477422907488984,,,,,,,,,,,,,,,,,,False,False
+nova,NVMI,Nova,stock,,281.3,1.065,,,,,0.003785993601137575,,,,,,,,,,,,,,,,,,False,False
+williams,WMB,Williams,stock,,274.9,9.34,-0.2442,,,,0.033975991269552565,,,,,,,,,,,,,,,,,,False,False
+nordic-american-tankers,NAT,Nordic American Tankers,stock,,267.43,6.96,,,,,0.0260255020005235,,,,,,,,,,,,,,,,,,False,False
+skyworks-solutions,SWKS,Skyworks Solutions,stock,,265.78,0.971617,,,,,0.0036557190157272936,,,,,,,,,,,,,,,,,,False,False
+wisdomtree-bitcoin-fund,BTCW,WisdomTree Bitcoin Fund,etf,,263.52,2.31,,,,,0.008765938069216758,,,,,,,,,,,,,,,,,,False,False
+ishares-defense-industrials-active-etf,IDEF,iShares Defense Industrials Active ETF,etf,,257.56,47.1,,,,,0.1828700108712533,,,,,,,,,,,,,,,,,,False,False
+nucor,NUE,Nucor,stock,,253.67,1868.6,-88.34213,,,,7.366263255410573,,,,,,,,,,,,,,,,,,False,False
+yum-brands,YUM,Yum! Brands,stock,,250.62,215.62,1.81352,,,,0.8603463410741361,,,,,,,,,,,,,,,,,,False,False
+iridium-communications,IRDM,Iridium Communications,stock,,250.61,3.32,0.27521,,,,0.013247675671361876,,,,,,,,,,,,,,,,,,False,False
+biontech-se,BNTX,BioNTech SE,stock,,248.57,193.61,-0.94837,,,,0.7788952810073622,,,,,,,,,,,,,,,,,,False,False
+digital-realty-trust,DLR,Digital Realty Trust,stock,,248.18,29.11,-1.73373,,,,0.11729389958900797,,,,,,,,,,,,,,,,,,False,False
+darden-restaurants,DRI,Darden Restaurants,stock,,247.79,122.73,43.02829,,,,0.49529843819363173,,,,,,,,,,,,,,,,,,False,False
+mastec,MTZ,MasTec,stock,,246.19,199.88,462.00723,,,,0.8118932531784394,,,,,,,,,,,,,,,,,,False,False
+leonardo-drs,DRS,Leonardo DRS,stock,,246.09,18.14,,,,,0.07371286927546833,,,,,,,,,,,,,,,,,,False,False
+hormel-foods-corporation,HRL,Hormel Foods Corporation,stock,,244.4,11.56,,,,,0.04729950900163666,,,,,,,,,,,,,,,,,,False,False
+scorpio-tankers,STNG,Scorpio Tankers,stock,,243.12,14.44,-3.25658,,,,0.059394537676867386,,,,,,,,,,,,,,,,,,False,False
+cleveland-cliffs,CLF,Cleveland-Cliffs,stock,,242.61,24.05,,,,,0.09913029141420386,,,,,,,,,,,,,,,,,,False,False
+valkyrie-etf-trust-ii-coin-bitcoin-mining-etf,WGMI,Valkyrie ETF Trust II Coin Bitcoin Mining ETF,etf,,241.02,26.69,-5.29981,,,,0.11073769811633889,,,,,,,,,,,,,,,,,,False,False
+kinross-gold,KGC,Kinross Gold,stock,,238.8,20.43,,,,,0.08555276381909548,,,,,,,,,,,,,,,,,,False,False
+kopin,KOPN,Kopin,stock,,238.71,3.69,,,,,0.015458087218801054,,,,,,,,,,,,,,,,,,False,False
+canadian-solar,CSIQ,Canadian Solar,stock,,237.7,49.41,,,,,0.20786705931846866,,,,,,,,,,,,,,,,,,False,False
+pt-telkom-indonesia-persero-tbk,TLK,PT Telkom Indonesia (Persero) Tbk,stock,,236.42,236.45,,,,,1.0001268928178666,,,,,,,,,,,,,,,,,,False,False
+ppl,PPL,PPL,stock,,234.28,33.02,,,,,0.1409424620112686,,,,,,,,,,,,,,,,,,False,False
+teekay-tankers,TNK,Teekay Tankers,stock,,233.6,1.024,,,,,0.004383561643835617,,,,,,,,,,,,,,,,,,False,False
+international-seaways,INSW,International Seaways,stock,,232.14,2.7,,,,,0.011630912380460068,,,,,,,,,,,,,,,,,,False,False
+duolingo,DUOL,Duolingo,stock,,229.27,988.9,,,,,4.313255114057661,,,,,,,,,,,,,,,,,,False,False
+emcor,EME,EMCOR,stock,,229.17,10.14,44.81697,,,,0.044246629139939785,,,,,,,,,,,,,,,,,,False,False
+intercontinental-exchange,ICE,Intercontinental Exchange,stock,,226.87,10.99,,,,,0.0484418389385992,,,,,,,,,,,,,,,,,,False,False
+ishares-j-p-morgan-em-local-currency-bond-etf,LEMB,iShares J.P. Morgan EM Local Currency Bond ETF,etf,,223.07,20.37,,,,,0.09131662706773659,,,,,,,,,,,,,,,,,,False,False
+qxo,QXO,QXO,stock,,218.7,223.86,33554551.36454,,,,1.0235939643347052,,,,,,,,,,,,,,,,,,False,False
+blackstone-secured-lending-fund,BXSL,Blackstone Secured Lending Fund,stock,,217.07,4.96,,,,,0.022849771962961257,,,,,,,,,,,,,,,,,,False,False
+klarna-group-plc,KLAR,Klarna Group PLC,stock,,213.39,44.45,,,,,0.20830404423824925,,,,,,,,,,,,,,,,,,False,False
+ishares-floating-rate-loan-active-etf,BRLN,iShares Floating Rate Loan Active ETF,etf,,208.04,20.39,,,,,0.09800999807729284,,,,,,,,,,,,,,,,,,False,False
+flex,FLEX,Flex,stock,,203.72,5319.55,-84.50847,,,,26.112065580208128,,,,,,,,,,,,,,,,,,False,False
+the-hartford-insurance,HIG,The Hartford Insurance,stock,,199.83,200.8,,,,,1.004854126007106,,,,,,,,,,,,,,,,,,False,False
+assurant,AIZ,Assurant,stock,,198.4,202.89,,,,,1.0226310483870966,,,,,,,,,,,,,,,,,,False,False
+bancolombia-s-a,CIB,BanColombia S.A.,stock,,197.17,13.72,,,,,0.0695846224070599,,,,,,,,,,,,,,,,,,False,False
+xylem,XYL,Xylem,stock,,189.06,91.77,-25.2527,,,,0.48540145985401456,,,,,,,,,,,,,,,,,,False,False
+automatic-data-processing,ADP,Automatic Data Processing,stock,,186.84,291.83,,,,,1.5619246414044101,,,,,,,,,,,,,,,,,,False,False
+nlight,LASR,nLIGHT,stock,,184.95,13.65,,,,,0.07380373073803731,,,,,,,,,,,,,,,,,,False,False
+performance-food,PFGC,Performance Food,stock,,184.4,26.8,13.22814,,,,0.14533622559652928,,,,,,,,,,,,,,,,,,False,False
+worthington-steel,WS,Worthington Steel,stock,,182.47,0.952085,,,,,0.005217761823861456,,,,,,,,,,,,,,,,,,False,False
+steel-dynamics,STLD,Steel Dynamics,stock,,179.77,18.17,,,,,0.10107359403682484,,,,,,,,,,,,,,,,,,False,False
+modine-manufacturing,MOD,Modine Manufacturing,stock,,179.48,1221.71,-0.63756,,,,6.806942277691109,,,,,,,,,,,,,,,,,,False,False
+lincoln-electric,LECO,Lincoln Electric,stock,,179.3,14.94,,,,,0.08332403792526491,,,,,,,,,,,,,,,,,,False,False
+udr,UDR,UDR,stock,,178.11,13.97,33.69978,,,,0.07843467520071866,,,,,,,,,,,,,,,,,,False,False
+primoris-services,PRIM,Primoris Services,stock,,177.82,2.7,,,,,0.015183893825216512,,,,,,,,,,,,,,,,,,False,False
+liberty-media,FWONK,Liberty Media,stock,,167.68,87.11,106.98152,,,,0.5195014312977099,,,,,,,,,,,,,,,,,,False,False
+archer-daniels-midland,ADM,Archer-Daniels-Midland,stock,,167.66,2034.71,,,,,12.135929858046046,,,,,,,,,,,,,,,,,,False,False
+oceaneering-international,OII,Oceaneering International,stock,,166.2,0.969214,,,,,0.005831612515042118,,,,,,,,,,,,,,,,,,False,False
+edison-international,EIX,Edison International,stock,,164.78,10.07,-2.20264,,,,0.061111785410850834,,,,,,,,,,,,,,,,,,False,False
+casey-s-general-stores,CASY,Casey's General Stores,stock,,163.88,14.92,,,,,0.09104222601903832,,,,,,,,,,,,,,,,,,False,False
+sempra,SRE,Sempra,stock,,163.56,209.92,,,,,1.2834433846906332,,,,,,,,,,,,,,,,,,False,False
+defiance-quantum-etf,QTUM,Defiance Quantum ETF,etf,,161.96,0.0,-2.18041,,,,0.0,,,,,,,,,,,,,,,,,,False,False
+regal-rexnord,RRX,Regal Rexnord,stock,,160.33,157.83,,,,,0.9844071602320215,,,,,,,,,,,,,,,,,,False,False
+latam-airlines-group-s-a,LTM,LATAM Airlines Group S.A.,stock,,159.89,161.3,,,,,1.008818562761899,,,,,,,,,,,,,,,,,,False,False
+general-mills,GIS,General Mills,stock,,159.04,163.33,,,,,1.0269743460764589,,,,,,,,,,,,,,,,,,False,False
+enbridge,ENB,Enbridge,stock,,158.34,301.16,,,,,1.9019830743968675,,,,,,,,,,,,,,,,,,False,False
+labcorp-holdings,LH,Labcorp Holdings,stock,,156.24,2039.34,-92.68923,,,,13.052611367127495,,,,,,,,,,,,,,,,,,False,False
+twist-bioscience,TWST,Twist Bioscience,stock,,155.91,157610.0,-0.36029,,,,1010.9037265088833,,,,,,,,,,,,,,,,,,False,False
+investment-managers-series-trust-ii-tradr-2x-short-tsla-daily-etf,TSLQ,Investment Managers Series Trust II Tradr 2X Short TSLA Daily ETF,etf,,152.36,18.53,10.1546,,,,0.12161984772906274,,,,,,,,,,,,,,,,,,False,False
+ulta-beauty,ULTA,Ulta Beauty,stock,,147.94,13.26,23.73419,,,,0.08963093145869948,,,,,,,,,,,,,,,,,,False,False
+dollar-general,DG,Dollar General,stock,,140.42,94.78,,,,,0.6749750747756731,,,,,,,,,,,,,,,,,,False,False
+coca-cola-consolidated,COKE,Coca-Cola Consolidated,stock,,137.1,401.75,276.66423,,,,2.930342815463166,,,,,,,,,,,,,,,,,,False,False
+hilton-worldwide,HLT,Hilton Worldwide,stock,,136.16,15030.47,-66.74468,,,,110.38829318448883,,,,,,,,,,,,,,,,,,False,False
+nvr,NVR,NVR,stock,,135.67,21.19,22.63702,,,,0.15618780865335005,,,,,,,,,,,,,,,,,,False,False
+ametek,AME,AMETEK,stock,,133.44,10672.97,,,,,79.98328836930455,,,,,,,,,,,,,,,,,,False,False
+rentokil-initial-plc,RTO,Rentokil Initial plc,stock,,132.96,90.36,-24.26359,,,,0.6796028880866426,,,,,,,,,,,,,,,,,,False,False
+american-water-works,AWK,American Water Works,stock,,132.91,131.7,,,,,0.9908960951019486,,,,,,,,,,,,,,,,,,False,False
+myr-group,MYRG,MYR Group,stock,,132.59,13.28,,,,,0.10015838298514217,,,,,,,,,,,,,,,,,,False,False
+british-american-tobacco,BTI,British American Tobacco,stock,,130.9,14.84,,,,,0.11336898395721924,,,,,,,,,,,,,,,,,,False,False
+acm-research,ACMR,ACM Research,stock,,129.49,1.035,,,,,0.007992895204262876,,,,,,,,,,,,,,,,,,False,False
+power-integrations,POWI,Power Integrations,stock,,127.29,17.06,,,,,0.13402466808076044,,,,,,,,,,,,,,,,,,False,False
+cenovus-energy-inc,CVE,Cenovus Energy Inc.,stock,,125.55,99.9,,,,,0.7956989247311829,,,,,,,,,,,,,,,,,,False,False
+royal-caribbean,RCL,Royal Caribbean,stock,,124.82,79.71,-31.33641,,,,0.6385995834000961,,,,,,,,,,,,,,,,,,False,False
+wisdomtree-us-quality-dividend-growth-fund,DGRW,WisdomTree US Quality Dividend Growth Fund,etf,,124.69,10.87,,,,,0.08717619696848183,,,,,,,,,,,,,,,,,,False,False
+franklin-u-s-equity-index,USPX,Franklin U.S. Equity Index,etf,,122.84,20.12,,,,,0.1637902963204168,,,,,,,,,,,,,,,,,,False,False
+ares-capital,ARCC,Ares Capital,stock,,122.3,123.94,,,,,1.0134096484055601,,,,,,,,,,,,,,,,,,False,False
+goldman-sachs-bdc,GSBD,Goldman Sachs BDC,stock,,121.01,4.95,-0.33705,,,,0.04090571027187836,,,,,,,,,,,,,,,,,,False,False
+proshares-short-s-p500,SH,ProShares Short S&P500,etf,,120.65,24.94,,,,,0.20671363447990054,,,,,,,,,,,,,,,,,,False,False
+pinterest,PINS,Pinterest,stock,,119.04,47.71,,,,,0.4007896505376344,,,,,,,,,,,,,,,,,,False,False
+leidos,LDOS,Leidos,stock,,115.12,137.07,,,,,1.1906706045865183,,,,,,,,,,,,,,,,,,False,False
+ecolab,ECL,Ecolab,stock,,113.65,20.39,,,,,0.17941047074351077,,,,,,,,,,,,,,,,,,False,False
+methode-electronics,MEI,Methode Electronics,stock,,112.69,1146.51,23.36314,,,,10.174017215369599,,,,,,,,,,,,,,,,,,False,False
+phillips-66,PSX,Phillips 66,stock,,112.67,50.11,,,,,0.4447501553208485,,,,,,,,,,,,,,,,,,False,False
+autozone,AZO,AutoZone,stock,,111.95,237.07,,,,,2.117641804376954,,,,,,,,,,,,,,,,,,False,False
+logitech-international-s-a,LOGI,Logitech International S.A.,stock,,111.41,109.39,,,,,0.9818687730006284,,,,,,,,,,,,,,,,,,False,False
+equity-lifestyle-properties,ELS,Equity Lifestyle Properties,stock,,110.72,51.29,24.18,,,,0.46324060693641617,,,,,,,,,,,,,,,,,,False,False
+general-motors,GM,General Motors,stock,,109.29,0.00798902,,,,,7.309927715252996e-05,,,,,,,,,,,,,,,,,,False,False
+zimmer-biomet,ZBH,Zimmer Biomet,stock,,108.0,20.05,26.31529,,,,0.18564814814814815,,,,,,,,,,,,,,,,,,False,False
+franklin-us-core-bond-etf,FLCB,Franklin US Core Bond ETF,etf,,105.17,4.99,5.08885,,,,0.0474469905866692,,,,,,,,,,,,,,,,,,False,False
+yum-china-holdings,YUMC,Yum China Holdings,stock,,102.3,25.76,0.15228,,,,0.25180840664711635,,,,,,,,,,,,,,,,,,False,False
+ultra-clean-holdings,UCTT,Ultra Clean Holdings,stock,,101.67,1.057,,,,,0.010396380446542735,,,,,,,,,,,,,,,,,,False,False
+sun-communities,SUI,Sun Communities,stock,,101.08,89.28,29.26471,,,,0.8832607835377919,,,,,,,,,,,,,,,,,,False,False
+aegon-ltd,AEG,Aegon Ltd.,stock,,101.05,103.82,,,,,1.0274121721919842,,,,,,,,,,,,,,,,,,False,False
+nextpower,NXT,Nextpower,stock,,100.9,9.99,,,,,0.09900891972249752,,,,,,,,,,,,,,,,,,False,False
+rpm-international,RPM,RPM International,stock,,99.28,98.94,,,,,0.9965753424657534,,,,,,,,,,,,,,,,,,False,False
+ati,ATI,ATI,stock,,98.0,98.89,,,,,1.0090816326530612,,,,,,,,,,,,,,,,,,False,False
+james-hardie-industries-plc,JHX,James Hardie Industries plc,stock,,96.99,73.96,-1.82918,,,,0.7625528404990205,,,,,,,,,,,,,,,,,,False,False
+solventum-corporation,SOLV,Solventum Corporation,stock,,91.51,85.93,,,,,0.9390230575893346,,,,,,,,,,,,,,,,,,False,False
+plus-korea-defense-industry-index-etf,KDEF,PLUS Korea Defense Industry Index ETF,etf,,90.15,11.34,,,,,0.12579034941763725,,,,,,,,,,,,,,,,,,False,False
+telus-corporation,TU,TELUS Corporation,stock,,88.16,89.03,,,,,1.0098684210526316,,,,,,,,,,,,,,,,,,False,False
+hashdex-commodities-trust,DEFI,Hashdex Commodities Trust,etf,,86.65,6.68,,,,,0.07709174841315637,,,,,,,,,,,,,,,,,,False,False
+the-cooper-companies,COO,The Cooper Companies,stock,,81.32,81.54,,,,,1.002705361534678,,,,,,,,,,,,,,,,,,False,False
+invitation-homes,INVH,Invitation Homes,stock,,79.97,80.62,-0.00486,,,,1.0081280480180068,,,,,,,,,,,,,,,,,,False,False
+woori-financial-group-inc,WF,Woori Financial Group Inc.,stock,,79.45,78.87,,,,,0.9926998112020139,,,,,,,,,,,,,,,,,,False,False
+autodesk,ADSK,Autodesk,stock,,76.29,721.39,,,,,9.455891991086641,,,,,,,,,,,,,,,,,,False,False
+hca-healthcare,HCA,HCA Healthcare,stock,,73.19,716.11,,,,,9.78426014482853,,,,,,,,,,,,,,,,,,False,False
+dick-s-sporting-goods,DKS,Dick's Sporting Goods,stock,,73.11,73.95,,,,,1.0114895363151417,,,,,,,,,,,,,,,,,,False,False
+brown-brown,BRO,Brown & Brown,stock,,72.35,71.58,1.12656,,,,0.9893572909467865,,,,,,,,,,,,,,,,,,False,False
+neurocrine-biosciences,NBIX,Neurocrine Biosciences,stock,,69.88,37.0,,,,,0.5294791070406412,,,,,,,,,,,,,,,,,,False,False
+wisdomtree,WT,WisdomTree,stock,,69.01,145.51,,,,,2.108534994928271,,,,,,,,,,,,,,,,,,False,False
+graco,GGG,Graco,stock,,68.59,69.3,,,,,1.010351363172474,,,,,,,,,,,,,,,,,,False,False
+exelixis,EXEL,Exelixis,stock,,63.95,110.39,,,,,1.726192337763878,,,,,,,,,,,,,,,,,,False,False
+marqeta,MQ,Marqeta,stock,,62.91,4.88,,,,,0.07757113336512478,,,,,,,,,,,,,,,,,,False,False
+teva-pharmaceutical-industries-ltd,TEVA,Teva Pharmaceutical Industries Ltd.,stock,,60.6,37.19,1.35434,,,,0.6136963696369636,,,,,,,,,,,,,,,,,,False,False
+bunge,BG,Bunge,stock,,60.53,45.21,,,,,0.7469023624648934,,,,,,,,,,,,,,,,,,False,False
+bristol-myers-squibb,BMY,Bristol-Myers Squibb,stock,,60.43,47.77,,,,,0.7905014065861328,,,,,,,,,,,,,,,,,,False,False
+brookfield-renewable-corporation,BEPC,Brookfield Renewable Corporation,stock,,59.75,60.07,,,,,1.0053556485355648,,,,,,,,,,,,,,,,,,False,False
+ishares-global-timber-forestry-etf,WOOD,iShares Global Timber & Forestry ETF,etf,,57.59,27.25,,,,,0.47317242576836255,,,,,,,,,,,,,,,,,,False,False
+first-citizens-bancshares,FCNCA,First Citizens BancShares,stock,,54.06,54.61,,,,,1.010173880873104,,,,,,,,,,,,,,,,,,False,False
+edwards-lifesciences,EW,Edwards Lifesciences,stock,,53.71,49.41,,,,,0.9199404207782536,,,,,,,,,,,,,,,,,,False,False
+jones-lang-lasalle,JLL,Jones Lang LaSalle,stock,,53.62,49.89,,,,,0.9304364043267438,,,,,,,,,,,,,,,,,,False,False
+texas-pacific-land,TPL,Texas Pacific Land,stock,,53.17,53.12,,,,,0.9990596200865148,,,,,,,,,,,,,,,,,,False,False
+ishares-systematic-bond-etf,SYSB,iShares Systematic Bond ETF,etf,,52.53,187.32,,,,,3.565962307252998,,,,,,,,,,,,,,,,,,False,False
+brookfield-asset-management,BAM,Brookfield Asset Management,stock,,50.19,49.47,,,,,0.9856545128511656,,,,,,,,,,,,,,,,,,False,False
+regency-centers,REG,Regency Centers,stock,,49.98,50.3,,,,,1.0064025610244098,,,,,,,,,,,,,,,,,,False,False
+etoro-group,ETOR,eToro Group,stock,,49.02,1.66,-2.28955,,,,0.03386372909016727,,,,,,,,,,,,,,,,,,False,False
+proshares-ultrashort-20-year-treasury,TBT,ProShares UltraShort 20+ Year Treasury,etf,,48.7,0.0,-1.73177,,,,0.0,,,,,,,,,,,,,,,,,,False,False
+glaxosmithkline,GSK,GlaxoSmithKline,stock,,48.65,1647.82,,,,,33.870914696813976,,,,,,,,,,,,,,,,,,False,False
+companhia-de-saneamento-basico-do-estado-de-sao-paulo-sabesp,SBS,Companhia de Saneamento Básico do Estado de São Paulo (Sabesp),stock,,46.59,43.88,,,,,0.9418330113758318,,,,,,,,,,,,,,,,,,False,False
+erock,EROC,ERock,stock,,46.13,42.18,,,,,0.9143724257533058,,,,,,,,,,,,,,,,,,False,False
+jbs-s-a,JBS,JBS S.A.,stock,,45.88,44.94,,,,,0.9795117698343504,,,,,,,,,,,,,,,,,,False,False
+biomarin-pharmaceutical-inc,BMRN,BioMarin Pharmaceutical Inc.,stock,,42.38,22.2,-32.58856,,,,0.5238319962246342,,,,,,,,,,,,,,,,,,False,False
+banco-santander-brasil-s-a,BSBR,Banco Santander (Brasil) S.A.,stock,,38.74,37.16,,,,,0.9592152813629322,,,,,,,,,,,,,,,,,,False,False
+davita-inc,DVA,DaVita Inc.,stock,,38.36,38.5,,,,,1.0036496350364963,,,,,,,,,,,,,,,,,,False,False
+yieldmax-universe-fund-of-option-income-etfs,YMAX,YieldMax Universe Fund of Option Income ETFs,etf,,36.14,9.98,-0.32159,,,,0.27614831211953517,,,,,,,,,,,,,,,,,,False,False
+cboe-global-markets,CBOE,Cboe Global Markets,stock,,36.04,5.16,,,,,0.14317425083240845,,,,,,,,,,,,,,,,,,False,False
+coeur-mining,CDE,Coeur Mining,stock,,35.94,858.88,-1.87803,,,,23.897607122982752,,,,,,,,,,,,,,,,,,False,False
+relx-plc,RELX,RELX PLC,stock,,34.14,34.45,,,,,1.0090802577621558,,,,,,,,,,,,,,,,,,False,False
+alpha-architect-1-3-month-box-etf,BOXX,Alpha Architect 1-3 Month Box ETF,etf,,32.2,85.03,-0.00808,,,,2.640683229813664,,,,,,,,,,,,,,,,,,False,False
+chubb-ltd,CB,Chubb Ltd,stock,,31.79,0.0149846,,,,,0.0004713620635419944,,,,,,,,,,,,,,,,,,False,False
+fedex,FDX,FedEx,stock,,31.2,30.64,,,,,0.9820512820512821,,,,,,,,,,,,,,,,,,False,False
+paychex,PAYX,Paychex,stock,,30.97,201.86,,,,,6.517920568291896,,,,,,,,,,,,,,,,,,False,False
+godaddy-inc,GDDY,GoDaddy Inc.,stock,,30.3,10.03,,,,,0.331023102310231,,,,,,,,,,,,,,,,,,False,False
+wipro-limited,WIT,Wipro Limited,stock,,29.61,29.48,,,,,0.9956095913542723,,,,,,,,,,,,,,,,,,False,False
+welltower,WELL,Welltower,stock,,29.33,10.76,,,,,0.3668598704398227,,,,,,,,,,,,,,,,,,False,False
+dte-energy,DTE,DTE Energy,stock,,29.13,0.00849179,,,,,0.0002915135599038792,,,,,,,,,,,,,,,,,,False,False
+apa,APA,APA,stock,,28.48,745.19,,,,,26.16537921348315,,,,,,,,,,,,,,,,,,False,False
+barings-bdc,BBDC,Barings BDC,stock,,28.01,4.97,,,,,0.17743662977508032,,,,,,,,,,,,,,,,,,False,False
+delta-air-lines,DAL,Delta Air Lines,stock,,27.35,0.00779523,0.74976,,,,0.00028501755027422304,,,,,,,,,,,,,,,,,,False,False
+new-mountain-finance,NMFC,New Mountain Finance,stock,,27.31,1.97,,,,,0.07213474917612596,,,,,,,,,,,,,,,,,,False,False
+tjx-companies,TJX,TJX Companies,stock,,27.08,9472.72,3.83364,,,,349.8050221565731,,,,,,,,,,,,,,,,,,False,False
+lowe-s,LOW,Lowe's,stock,,27.0,13.97,,,,,0.5174074074074074,,,,,,,,,,,,,,,,,,False,False
+amer-sports,AS,Amer Sports,stock,,26.89,10.0,,,,,0.3718854592785422,,,,,,,,,,,,,,,,,,False,False
+guidewire-software,GWRE,Guidewire Software,stock,,26.18,131.01,,,,,5.004201680672269,,,,,,,,,,,,,,,,,,False,False
+air-products-and-chemicals,APD,Air Products and Chemicals,stock,,26.15,12.43,,,,,0.47533460803059274,,,,,,,,,,,,,,,,,,False,False
+carlyle-secured-lending,CGBD,Carlyle Secured Lending,stock,,26.07,9.98,0.56696,,,,0.3828154967395474,,,,,,,,,,,,,,,,,,False,False
+bain-capital-specialty-finance,BCSF,Bain Capital Specialty Finance,stock,,25.94,1.99,,,,,0.07671549730146492,,,,,,,,,,,,,,,,,,False,False
+telefonica-brasil-s-a,VIV,Telefonica Brasil S.A.,stock,,24.36,24.57,,,,,1.0086206896551724,,,,,,,,,,,,,,,,,,False,False
+nomura-holdings,NMR,Nomura Holdings,stock,,23.93,42.96,,,,,1.795236105307146,,,,,,,,,,,,,,,,,,False,False
+ul-solutions-inc,ULS,UL Solutions Inc.,stock,,23.81,24.02,,,,,1.008819823603528,,,,,,,,,,,,,,,,,,False,False
+keurig-dr-pepper,KDP,Keurig Dr Pepper,stock,,23.05,62.66,-77.48317,,,,2.7184381778741864,,,,,,,,,,,,,,,,,,False,False
+aci-worldwide,ACIW,ACI Worldwide,stock,,21.33,1.03,,,,,0.04828879512423817,,,,,,,,,,,,,,,,,,False,False
+capital-southwest,CSWC,Capital Southwest,stock,,21.29,2.09,,,,,0.09816815406294034,,,,,,,,,,,,,,,,,,False,False
+cemex-s-a-b-de-c-v,CX,"Cemex, S.A.B. de C.V.",stock,,20.99,20.87,,,,,0.9942829919009053,,,,,,,,,,,,,,,,,,False,False
+restaurant-brands-international,QSR,Restaurant Brands International,stock,,20.88,75.03,,,,,3.593390804597701,,,,,,,,,,,,,,,,,,False,False
+takeda-pharmaceutical-company-limited,TAK,Takeda Pharmaceutical Company Limited,stock,,20.74,19.92,,,,,0.9604628736740599,,,,,,,,,,,,,,,,,,False,False
+tenaris-s-a,TS,Tenaris S.A.,stock,,20.68,20.66,,,,,0.9990328820116054,,,,,,,,,,,,,,,,,,False,False
+steris-plc,STE,STERIS plc,stock,,20.58,20.75,,,,,1.0082604470359573,,,,,,,,,,,,,,,,,,False,False
+revvity,RVTY,Revvity,stock,,20.24,5893.53,,,,,291.18231225296444,,,,,,,,,,,,,,,,,,False,False
+amentum-holdings,AMTM,Amentum Holdings,stock,,20.03,225.67,,,,,11.266600099850223,,,,,,,,,,,,,,,,,,False,False
+the-hershey,HSY,The Hershey,stock,,19.92,10.38,,,,,0.5210843373493976,,,,,,,,,,,,,,,,,,False,False
+wise-plc,WSE,Wise plc,stock,,19.82,19.29,,,,,0.9732593340060545,,,,,,,,,,,,,,,,,,False,False
+vulcan-materials,VMC,Vulcan Materials,stock,,19.79,51.77,,,,,2.615967660434563,,,,,,,,,,,,,,,,,,False,False
+liquidia,LQDA,Liquidia,stock,,18.04,3591.74,,,,,199.09866962305986,,,,,,,,,,,,,,,,,,False,False
+teck-resources-limited,TECK,Teck Resources Limited,stock,,17.11,17.24,,,,,1.0075978959672705,,,,,,,,,,,,,,,,,,False,False
+c-h-robinson-worldwide,CHRW,C.H. Robinson Worldwide,stock,,16.62,0.00339719,,,,,0.0002044037304452467,,,,,,,,,,,,,,,,,,False,False
+simon-property,SPG,Simon Property,stock,,14.88,201.66,,,,,13.552419354838708,,,,,,,,,,,,,,,,,,False,False
+w-r-berkley,WRB,W.R. Berkley,stock,,14.28,14.97,,,,,1.0483193277310925,,,,,,,,,,,,,,,,,,False,False
+colgate-palmolive,CL,Colgate-Palmolive,stock,,13.1,10.15,,,,,0.7748091603053435,,,,,,,,,,,,,,,,,,False,False
+centerpoint-energy,CNP,CenterPoint Energy,stock,,12.73,12.76,,,,,1.0023566378633149,,,,,,,,,,,,,,,,,,False,False
+3m,MMM,3M,stock,,12.34,40.32,,,,,3.26742301458671,,,,,,,,,,,,,,,,,,False,False
+charter-communications,CHTR,Charter Communications,stock,,10.94,45.79,,,,,4.1855575868372945,,,,,,,,,,,,,,,,,,False,False
+brookfield-infrastructure-partners-l-p,BIP,Brookfield Infrastructure Partners L.P.,stock,,10.78,10.43,,,,,0.9675324675324676,,,,,,,,,,,,,,,,,,False,False
+franklin-resources,BEN,Franklin Resources,stock,,10.54,10.84,,,,,1.0284629981024669,,,,,,,,,,,,,,,,,,False,False
+live-nation-entertainment,LYV,Live Nation Entertainment,stock,,10.38,10.07,,,,,0.9701348747591522,,,,,,,,,,,,,,,,,,False,False
+molina-healthcare,MOH,Molina Healthcare,stock,,10.38,51.17,,,,,4.929672447013488,,,,,,,,,,,,,,,,,,False,False
+cms-energy,CMS,CMS Energy,stock,,10.34,79.36,,,,,7.67504835589942,,,,,,,,,,,,,,,,,,False,False
+woodside-energy-group-ltd,WDS,Woodside Energy Group Ltd,stock,,10.28,10.35,,,,,1.0068093385214008,,,,,,,,,,,,,,,,,,False,False
+american-tower,AMT,American Tower,stock,,9.97,29.64,,,,,2.972918756268806,,,,,,,,,,,,,,,,,,False,False
+evercore,EVR,Evercore,stock,,9.93,10.01,,,,,1.0080563947633434,,,,,,,,,,,,,,,,,,False,False
+markel,MKL,Markel,stock,,9.89,9.66,,,,,0.9767441860465116,,,,,,,,,,,,,,,,,,False,False
+cantor-equity-partners-i,CEPO,Cantor Equity Partners I,stock,,9.89,1.5,,,,,0.15166835187057634,,,,,,,,,,,,,,,,,,False,False
+suncor-energy,SU,Suncor Energy,stock,,9.36,9.51,,,,,1.016025641025641,,,,,,,,,,,,,,,,,,False,False
+kkr,KKR,KKR,stock,,9.0,0.623722,,,,,0.06930244444444444,,,,,,,,,,,,,,,,,,False,False
+ross-stores,ROST,Ross Stores,stock,,8.78,272.06,,,,,30.986332574031895,,,,,,,,,,,,,,,,,,False,False
+boyd-gaming,BYD,Boyd Gaming,stock,,7.82,2.98,,,,,0.38107416879795397,,,,,,,,,,,,,,,,,,False,False
+state-street-spdr-nuveen-ice-high-yield-municipal-bond-etf,HYMB,State Street SPDR Nuveen ICE High Yield Municipal Bond ETF,etf,,6.86,1.78,,,,,0.2594752186588921,,,,,,,,,,,,,,,,,,False,False
+banco-de-chile,BCH,Banco de Chile,stock,,6.17,79.89,,,,,12.948136142625607,,,,,,,,,,,,,,,,,,False,False
+fastly,FSLY,Fastly,stock,,5.81,105.06,,,,,18.08261617900172,,,,,,,,,,,,,,,,,,False,False
+gpgi,GPGI,GPGI,stock,,5.8,3.51,,,,,0.6051724137931034,,,,,,,,,,,,,,,,,,False,False
+reliance,RS,Reliance,stock,,4.71,7907.54,,,,,1678.8832271762208,,,,,,,,,,,,,,,,,,False,False
+corebridge-financial,CRBG,Corebridge Financial,stock,,4.64,196.78,,,,,42.40948275862069,,,,,,,,,,,,,,,,,,False,False
+eog-resources,EOG,EOG Resources,stock,,4.53,0.00349836,,,,,0.0007722649006622515,,,,,,,,,,,,,,,,,,False,False
+ralph-lauren,RL,Ralph Lauren,stock,,4.43,99.01,,,,,22.349887133182847,,,,,,,,,,,,,,,,,,False,False
+t-rex-2x-inverse-tesla-daily-target-etf,TSLZ,T-Rex 2x Inverse Tesla Daily Target ETF,etf,,3.91,0.0,4.91228,,,,0.0,,,,,,,,,,,,,,,,,,False,False
+allstate,ALL,Allstate,stock,,3.28,14.79,,,,,4.509146341463414,,,,,,,,,,,,,,,,,,False,False
+crh-plc,CRH,CRH PLC,stock,,2.55,21.72,,,,,8.51764705882353,,,,,,,,,,,,,,,,,,False,False
+martin-marietta-materials,MLM,Martin Marietta Materials,stock,,2.54,5018.1,,,,,1975.6299212598426,,,,,,,,,,,,,,,,,,False,False
+elevance-health,ELV,Elevance Health,stock,,2.32,94.4,,,,,40.6896551724138,,,,,,,,,,,,,,,,,,False,False
+texas-roadhouse,TXRH,Texas Roadhouse,stock,,2.05,3981.54,,,,,1942.2146341463417,,,,,,,,,,,,,,,,,,False,False
+chaince-digital-holdings-inc-adr,CD,Chaince Digital Holdings Inc - ADR,stock,,1.96,0.0,-0.38119,,,,0.0,,,,,,,,,,,,,,,,,,False,False
+toast,TOST,Toast,stock,,1.8,290.54,,,,,161.41111111111113,,,,,,,,,,,,,,,,,,False,False
+slb,SLB,SLB,stock,,1.72,0.00379479,,,,,0.0022062732558139537,,,,,,,,,,,,,,,,,,False,False
+insmed,INSM,Insmed,stock,,1.68,15.78,,,,,9.392857142857142,,,,,,,,,,,,,,,,,,False,False
+banco-bradesco-s-a-pref,BBD,Banco Bradesco S.A. (Pref),stock,,1.56,162.92,,,,,104.43589743589743,,,,,,,,,,,,,,,,,,False,False
+credicorp,BAP,Credicorp,stock,,1.5,481.98,,,,,321.32,,,,,,,,,,,,,,,,,,False,False
+amplitech-group,AMPG,AmpliTech Group,stock,,1.49,48.6,,,,,32.61744966442953,,,,,,,,,,,,,,,,,,False,False
+agilent-technologies,A,Agilent Technologies,stock,,0.905105,202.07,,,,,223.25586534159018,,,,,,,,,,,,,,,,,,False,False
+honeywell-aerospace,HONA,Honeywell Aerospace,stock,,0.900229,11.27,,,,,12.519036822852852,,,,,,,,,,,,,,,,,,False,False
+united-airlines,UAL,United Airlines,stock,,0.744679,0.055957,,,,,0.07514244392550347,,,,,,,,,,,,,,,,,,False,False
+affirm-holdings,AFRM,Affirm Holdings,stock,,0.70311,0.00509357,,,,,0.00724434299042824,,,,,,,,,,,,,,,,,,False,False
+docusign,DOCU,DocuSign,stock,,0.697975,29.57,,,,,42.36541423403417,,,,,,,,,,,,,,,,,,False,False
+tyson-foods,TSN,Tyson Foods,stock,,0.673455,31.75,,,,,47.14494658143454,,,,,,,,,,,,,,,,,,False,False
+fastenal,FAST,Fastenal,stock,,0.566219,172.1,,,,,303.94599969269836,,,,,,,,,,,,,,,,,,False,False
+purecycle-technologies,PCT,Purecycle Technologies,stock,,0.445797,0.0,-5.70071,,,,0.0,,,,,,,,,,,,,,,,,,False,False
+constellation-brands,STZ,Constellation Brands,stock,,0.431667,174.03,,,,,403.15798983939004,,,,,,,,,,,,,,,,,,False,False
+exelon,EXC,Exelon,stock,,0.37589,53.25,,,,,141.66378461784032,,,,,,,,,,,,,,,,,,False,False
+westinghouse-air-brake-technologies,WAB,Westinghouse Air Brake Technologies,stock,,0.285423,670.66,,,,,2349.705524782516,,,,,,,,,,,,,,,,,,False,False
+nutanix,NTNX,Nutanix,stock,,0.259268,693.27,,,,,2673.9512782140487,,,,,,,,,,,,,,,,,,False,False
+ferguson-enterprises,FERG,Ferguson Enterprises,stock,,0.230939,31.65,,,,,137.04917748842766,,,,,,,,,,,,,,,,,,False,False
+clearwater-paper,CLW,Clearwater Paper,stock,,0.211883,70.05,,,,,330.60698593091473,,,,,,,,,,,,,,,,,,False,False
+cf-industries,CF,CF Industries,stock,,0.157549,430.12,,,,,2730.0712794114847,,,,,,,,,,,,,,,,,,False,False
+medline,MDLN,Medline,stock,,0.153882,0.00119977,,,,,0.0077966883716094155,,,,,,,,,,,,,,,,,,False,False
+roper-technologies,ROP,Roper Technologies,stock,,0.139601,10.55,,,,,75.57252455211639,,,,,,,,,,,,,,,,,,False,False
+crown-castle,CCI,Crown Castle,stock,,0.118691,36.73,,,,,309.4590154266119,,,,,,,,,,,,,,,,,,False,False
+aflac,AFL,Aflac,stock,,0.090958,0.01129779,,,,,0.1242088656302909,,,,,,,,,,,,,,,,,,False,False
+las-vegas-sands,LVS,Las Vegas Sands,stock,,0.089867,1086.33,,,,,12088.197002236637,,,,,,,,,,,,,,,,,,False,False
+idexx-laboratories,IDXX,IDEXX Laboratories,stock,,0.079415,40.25,,,,,506.8312031732041,,,,,,,,,,,,,,,,,,False,False
+rollins,ROL,Rollins,stock,,0.076358,66.82,,,,,875.0883993818591,,,,,,,,,,,,,,,,,,False,False
+tapestry,TPR,Tapestry,stock,,0.063887,128.31,,,,,2008.3898132640443,,,,,,,,,,,,,,,,,,False,False
+sysco,SYY,Sysco,stock,,0.05255,156.48,-99.96032,,,,2977.7354900095147,,,,,,,,,,,,,,,,,,False,False
+wheaton-precious-metals,WPM,Wheaton Precious Metals,stock,,0.03405895,30.53,,,,,896.3869995992244,,,,,,,,,,,,,,,,,,False,False
+fresenius-medical-care-ag,FMS,Fresenius Medical Care AG,stock,,0.0289881,0.00129959,,,,,0.0448318447914834,,,,,,,,,,,,,,,,,,False,False
+carpenter-technology,CRS,Carpenter Technology,stock,,0.02896216,231.91,,,,,8007.344756054106,,,,,,,,,,,,,,,,,,False,False
+west-pharmaceutical-services,WST,West Pharmaceutical Services,stock,,0.00978328,80.84,,,,,8263.077413709922,,,,,,,,,,,,,,,,,,False,False
+cincinnati-financial,CINF,Cincinnati Financial,stock,,0.00579199,1283.31,,,,,221566.3355772368,,,,,,,,,,,,,,,,,,False,False
+trinity-capital,TRIN,Trinity Capital,stock,,0.00418524,0.29726,,,,,71.02579541436096,,,,,,,,,,,,,,,,,,False,False
+international-paper,IP,International Paper,stock,,0.00357401,1934.25,,,,,541198.8214918257,,,,,,,,,,,,,,,,,,False,False
+bridgebio-pharma,BBIO,BridgeBio Pharma,stock,,0.00298302,982.72,,,,,329437.9521424597,,,,,,,,,,,,,,,,,,False,False
+flutter-entertainment-plc,FLUT,Flutter Entertainment plc,stock,,0.00260599,102.32,,,,,39263.38934531598,,,,,,,,,,,,,,,,,,False,False
+hf-sinclair-corporation,DINO,HF Sinclair Corporation,stock,,0.00226064,948.98,,,,,419783.7780451554,,,,,,,,,,,,,,,,,,False,False
+gfl-environmental-inc,GFL,GFL Environmental Inc.,stock,,0.00114852,49.56,,,,,43151.18587399436,,,,,,,,,,,,,,,,,,False,False
+ally-financial,ALLY,Ally Financial,stock,,0.00111868,1379.09,,,,,1232783.280294633,,,,,,,,,,,,,,,,,,False,False
+ke-holdings-inc,BEKE,KE Holdings Inc.,stock,,0.00034319,181.84,,,,,529852.2684227396,,,,,,,,,,,,,,,,,,False,False
+weyerhaeuser,WY,Weyerhaeuser,stock,,9.947e-05,20.84,,,,,209510.4051472806,,,,,,,,,,,,,,,,,,False,False
+mccormick,MKC,McCormick,stock,,9.526e-05,9.992e-05,,,,,1.0489187486878018,,,,,,,,,,,,,,,,,,False,False
+lamar-advertising,LAMR,Lamar Advertising,stock,,1.24e-06,9.97,0.31442,,,,8040322.580645162,,,,,,,,,,,,,,,,,,False,False
+international-flavors-fragrances,IFF,International Flavors & Fragrances,stock,,7.87445e-07,146.89,,,,,186540012.3183206,,,,,,,,,,,,,,,,,,False,False
+global-payments,GPN,Global Payments,stock,,7.43139e-07,97.51,,,,,131213676.04176338,,,,,,,,,,,,,,,,,,False,False
+align-technology,ALGN,Align Technology,stock,,7.31248e-07,56.5,,,,,77265168.58849528,,,,,,,,,,,,,,,,,,False,False
+check-point-software-technologies-ltd,CHKP,Check Point Software Technologies Ltd.,stock,,7.20166e-07,452.44,,,,,628244043.7343612,,,,,,,,,,,,,,,,,,False,False
+old-dominion-freight-line,ODFL,Old Dominion Freight Line,stock,,5.27138e-07,1105.41,,,,,2097003061.81683,,,,,,,,,,,,,,,,,,False,False
+genmab-a-s,GMAB,Genmab A/S,stock,,4.05113e-07,20.05,,,,,49492363.85897268,,,,,,,,,,,,,,,,,,False,False
+fidelity-national-financial,FNF,Fidelity National Financial,stock,,3.42829e-07,67.68,,,,,197416204.580126,,,,,,,,,,,,,,,,,,False,False
+toll-brothers,TOL,Toll Brothers,stock,,2.86805e-07,87.25,,,,,304213664.33639586,,,,,,,,,,,,,,,,,,False,False
+h-world-group-limited-huazhu,HTHT,H World Group Limited (Huazhu),stock,,2.14229e-07,10.94,,,,,51066849.02604222,,,,,,,,,,,,,,,,,,False,False
+textron,TXT,Textron,stock,,1.64149e-07,16.76,,,,,102102358.22332151,,,,,,,,,,,,,,,,,,False,False
+serve-robotics,SERV,Serve Robotics,stock,,0.0,0.0,,,,,,,,,,,,,,,,,,,,,,,False,False
+petco-health-and-wellness-company,WOOF,Petco Health and Wellness Company,stock,,0.0,0.0,,,,,,,,,,,,,,,,,,,,,,,False,False
+propetro-holding,PUMP,Propetro Holding,stock,,0.0,0.0,,,,,,,,,,,,,,,,,,,,,,,False,False
+proshares-ultrashort-s-p500,SDS,ProShares UltraShort S&P500,etf,,0.0,0.0,,,,,,,,,,,,,,,,,,,,,,,False,False
+public-service-enterprise,PEG,Public Service Enterprise,stock,,0.0,33.4,,,,,,,,,,,,,,,,,,,,,,,False,False
+rackspace-technology,RXT,Rackspace Technology,stock,,0.0,0.0,,,,,,,,,,,,,,,,,,,,,,,False,False
+ramaco-resources-class-a,METC,Ramaco Resources Class A,stock,,0.0,0.0,,,,,,,,,,,,,,,,,,,,,,,False,False
+recursion-pharmaceuticals,RXRX,Recursion Pharmaceuticals,stock,,0.0,0.0,,,,,,,,,,,,,,,,,,,,,,,False,False
+roundhill-meme-stock-etf,MEME,Roundhill Meme Stock ETF,etf,,0.0,0.0,,,,,,,,,,,,,,,,,,,,,,,False,False
+newegg-commerce,NEGG,Newegg Commerce,stock,,0.0,0.0,,,,,,,,,,,,,,,,,,,,,,,False,False
+state-street-spdr-s-p-oil-gas-exploration-production-etf,XOP,State Street SPDR S&P Oil & Gas Exploration & Production ETF,etf,,0.0,15.27,,,,,,,,,,,,,,,,,,,,,,,False,False
+t-rowe-price,TROW,T. Rowe Price,stock,,0.0,144866.0,,,,,,,,,,,,,,,,,,,,,,,False,False
+tradr-2x-short-spacex-daily-etf,SPCG,Tradr 2X Short SpaceX Daily ETF,etf,,0.0,0.0,,,,,,,,,,,,,,,,,,,,,,,False,False
+transunion,TRU,TransUnion,stock,,0.0,62.28,,,,,,,,,,,,,,,,,,,,,,,False,False
+viper-energy,VNOM,Viper Energy,stock,,0.0,22.43,,,,,,,,,,,,,,,,,,,,,,,False,False
+waton-financial-ltd,WTF,Waton Financial Ltd,stock,,0.0,0.0,,,,,,,,,,,,,,,,,,,,,,,False,False
+willis-towers-watson-plc,WTW,Willis Towers Watson plc,stock,,0.0,70.69,,,,,,,,,,,,,,,,,,,,,,,False,False
+world-acceptance,WRLD,World Acceptance,stock,,0.0,0.0,,,,,,,,,,,,,,,,,,,,,,,False,False
+xerox-holdings,XRX,Xerox Holdings,stock,,0.0,0.0,,,,,,,,,,,,,,,,,,,,,,,False,False
+oruka-therapeutics,ORKA,Oruka Therapeutics,stock,,0.0,0.0,,,,,,,,,,,,,,,,,,,,,,,False,False
+td-synnex,SNX,TD Synnex,stock,,0.0,116973.0,,,,,,,,,,,,,,,,,,,,,,,False,False
+mixue,2097.HK,Mixue,stock,,0.0,194.98,,,,,,,,,,,,,,,,,,,,,,,False,False
+madrigal-pharmaceuticals,MDGL,Madrigal Pharmaceuticals,stock,,0.0,3730.38,,,,,,,,,,,,,,,,,,,,,,,False,False
+better-home-finance-holding-co,BETR,Better Home & Finance Holding Co,stock,,0.0,0.0,,,,,,,,,,,,,,,,,,,,,,,False,False
+c3-ai,AI,C3.ai,stock,,0.0,0.0,,,,,,,,,,,,,,,,,,,,,,,False,False
+crown-holdings,CCK,Crown Holdings,stock,,0.0,898.64,,,,,,,,,,,,,,,,,,,,,,,False,False
+defiance-daily-target-2x-long-mrna-etf,MRNX,Defiance Daily Target 2X Long MRNA ETF,etf,,0.0,0.0,,,,,,,,,,,,,,,,,,,,,,,False,False
+diamondback-energy,FANG,Diamondback Energy,stock,,0.0,99.94,,,,,,,,,,,,,,,,,,,,,,,False,False
+ecopetrol-sa,EC,Ecopetrol SA,stock,,0.0,22.79,,,,,,,,,,,,,,,,,,,,,,,False,False
+franklin-us-equity-bitcoin-drip-index-etf,FBEQ,Franklin US Equity Bitcoin Drip Index ETF,etf,,0.0,19.85,,,,,,,,,,,,,,,,,,,,,,,False,False
+genedx-holdings,WGS,GeneDx Holdings,stock,,0.0,0.0,,,,,,,,,,,,,,,,,,,,,,,False,False
+graniteshares-2x-short-coin-daily-etf,CONI,GraniteShares 2x Short COIN Daily ETF,etf,,0.0,0.0,,,,,,,,,,,,,,,,,,,,,,,False,False
+groupon-inc-common-stock,GRPN,Groupon Inc Common Stock,stock,,0.0,0.0,,,,,,,,,,,,,,,,,,,,,,,False,False
+immunitybio,IBRX,Immunitybio ,stock,,0.0,0.0,,,,,,,,,,,,,,,,,,,,,,,False,False
+indie-semiconductor,INDI,indie Semiconductor,stock,,0.0,0.0,,,,,,,,,,,,,,,,,,,,,,,False,False
+ishares-high-yield-systematic-bond-etf,HYDB,iShares High Yield Systematic Bond ETF,etf,,0.0,1.88,,,,,,,,,,,,,,,,,,,,,,,False,False
+itt,ITT,ITT,stock,,0.0,24.73,,,,,,,,,,,,,,,,,,,,,,,False,False
+kb-financial-group-inc,KB,KB Financial Group Inc.,stock,,0.0,1983.42,,,,,,,,,,,,,,,,,,,,,,,False,False
+korea-electric-power-corporation-kepco,KEP,Korea Electric Power Corporation (KEPCO),stock,,0.0,26.88,,,,,,,,,,,,,,,,,,,,,,,False,False
+lucid-group,LCID,Lucid Group,stock,,0.0,0.0,,,,,,,,,,,,,,,,,,,,,,,False,False
+xponential-fitness,XPOF,Xponential Fitness,stock,,0.0,0.0,,,,,,,,,,,,,,,,,,,,,,,False,False

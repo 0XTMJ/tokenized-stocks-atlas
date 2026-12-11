@@ -49,7 +49,7 @@ def clean(v):
         return None if pd.isna(v) else v.isoformat()
     if isinstance(v, dt.date):
         return v.isoformat()
-    if v is pd.NaT:
+    if v is pd.NaT or v is pd.NA:
         return None
     return v
 

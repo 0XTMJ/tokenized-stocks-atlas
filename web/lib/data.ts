@@ -1,0 +1,503 @@
+import fs from "node:fs";
+import path from "node:path";
+
+// Typed, failure-tolerant loaders for the ETL output. Files are read at request
+// time from DATA_DIR (default ./data) and cached in memory keyed by mtime, so a new
+// snapshot appears without a rebuild. Every field may be null or missing.
+
+export type Num = number | null | undefined;
+export type Str = string | null | undefined;
+export type Row = Record<string, unknown>;
+
+export function dataDir(): string {
+  return path.resolve(process.env.DATA_DIR || path.join(process.cwd(), "data"));
+}
+
+const cache = new Map<string, { mtimeMs: number; size: number; value: unknown }>();
+
+/** Resolve a relative path inside DATA_DIR; null if it escapes the directory. */
+export function safeDataPath(rel: string): string | null {
+  const root = dataDir();
+  const full = path.resolve(root, rel);
+  if (full !== root && !full.startsWith(root + path.sep)) return null;
+  return full;
+}
+
+export function readJson<T>(rel: string): T | null {
+  const full = safeDataPath(rel);
+  if (!full) return null;
+  try {
+    const st = fs.statSync(full);
+    const hit = cache.get(full);
+    if (hit && hit.mtimeMs === st.mtimeMs && hit.size === st.size) return hit.value as T;
+    const value = JSON.parse(fs.readFileSync(full, "utf8")) as T;
+    cache.set(full, { mtimeMs: st.mtimeMs, size: st.size, value });
+    return value;
+  } catch {
+    return null;
+  }
+}
+
+export function dataFileExists(rel: string | null | undefined): boolean {
+  if (!rel) return false;
+  const full = safeDataPath(rel);
+  if (!full) return false;
+  try {
+    return fs.statSync(full).isFile();
+  } catch {
+    return false;
+  }
+}
+
+/** Public URL for a data file (csv/json) served by the /data route. */
+export function dataUrl(rel: string | null | undefined): string | null {
+  if (!rel) return null;
+  return `/data/${rel.replace(/^\/+/, "")}`;
+}
+
+function arr<T>(v: unknown): T[] {
+  return Array.isArray(v) ? (v as T[]) : [];
+}
+
+// ---------------------------------------------------------------- types
+
+export interface Attribution {
+  text?: Str;
+  url?: Str;
+}
+
+export interface Coverage {
+  generated_at?: Str;
+  markets_snapshot?: Str;
+  counts?: Record<string, Num>;
+  growth_source?: Str;
+  holder_history_source?: Str;
+  key_tier?: Str;
+  collector_last_ok?: Record<string, Str> | null;
+  attribution?: Attribution | null;
+  [k: string]: unknown;
+}
+
+export interface Kpis {
+  stock_mcap?: Num;
+  etf_mcap?: Num;
+  stock_volume?: Num;
+  etf_volume?: Num;
+  n_stocks?: Num;
+  n_etfs?: Num;
+  n_issuer_tokens?: Num;
+  n_issuers?: Num;
+  n_chains?: Num;
+  perp_volume?: Num;
+  perp_spot_ratio?: Num;
+  holder_positions?: Num;
+  solana_holder_share?: Num;
+  solana_dex_volume_share?: Num;
+  solana_dex_liquidity_share?: Num;
+  stocks_on_solana?: Num;
+  max_issuers_one_stock?: Num;
+  offhours_share?: Num;
+  offhours_hours_share?: Num;
+  tail_bottom60_median?: Num;
+  tail_top10_share?: Num;
+  mcap_30d_change?: Num;
+}
+
+export interface StockRow {
+  rwa_id: string;
+  symbol?: Str;
+  name?: Str;
+  asset_type?: Str;
+  image?: Str;
+  market_cap?: Num;
+  volume?: Num;
+  mcap_chg_24h?: Num | string;
+  perp_volume?: Num;
+  perp_oi?: Num;
+  perp_x_spot?: Num;
+  turnover?: Num;
+  n_tokens?: Num;
+  n_issuers?: Num;
+  n_chains?: Num;
+  n_solana_tokens?: Num;
+  issuer_hhi?: Num;
+  top_issuer?: Str;
+  top_issuer_share?: Num;
+  holders_all?: Num;
+  holders_solana?: Num;
+  solana_holders_share?: Num;
+  dex_volume_all?: Num;
+  dex_volume_solana?: Num;
+  solana_dex_volume_share?: Num;
+  dex_liquidity_all?: Num;
+  dex_liquidity_solana?: Num;
+  solana_dex_liquidity_share?: Num;
+  chain_hhi_holders?: Num;
+  pre_ipo?: boolean | null;
+  has_detail?: boolean | null;
+}
+
+export interface Overview {
+  kpis?: Kpis | null;
+  coverage?: Coverage | null;
+  growth?: { d: string; market_cap?: Num; volume?: Num; n?: Num }[] | null;
+  csv_growth?: Str;
+  top_stocks?: StockRow[] | null;
+}
+
+export type ChartType = "bar" | "bar_pair" | "stacked_share" | "lorenz" | string;
+
+export interface ChartSpec {
+  type?: ChartType;
+  x?: string;
+  y?: string;
+  series?: [string, string][] | null;
+  stack?: string;
+  data?: Row[] | null;
+  log?: boolean | null;
+  ylabel?: Str;
+}
+
+export interface Card {
+  id: string;
+  title?: Str;
+  sentence?: Str;
+  chart?: ChartSpec | null;
+  csv?: Str;
+  source?: Str;
+  status?: "ok" | "pending" | string | null;
+  detail?: Str;
+  caveat?: Str;
+}
+
+export interface Token {
+  token_id?: Str;
+  name?: Str;
+  token_symbol?: Str;
+  issuer_id?: Str;
+  issuer_name?: Str;
+  price?: Num;
+  market_cap?: Num;
+  volume?: Num;
+  solana_mint?: Str;
+  perp_volume?: Num;
+  perp_oi?: Num;
+}
+
+export interface Deployment {
+  token_id?: Str;
+  issuer_name?: Str;
+  network?: Str;
+  network_name?: Str;
+  address?: Str;
+  holders?: Num;
+  top10_pct?: Num;
+  volume_h24?: Num;
+  reserve_usd?: Num;
+}
+
+export interface Pool {
+  pool_address?: Str;
+  name?: Str;
+  dex?: Str;
+  issuer?: Str;
+  reserve_usd?: Num;
+  volume_h24?: Num;
+  tx_h24?: Num;
+  token_id?: Str;
+  quote?: Str;
+  quote_mint?: Str;
+}
+
+export interface StockDetail {
+  stock?: StockRow | null;
+  tokens?: Token[] | null;
+  deployments?: Deployment[] | null;
+  pools?: Pool[] | null;
+  history?: { d: string; market_cap?: Num; volume?: Num }[] | null;
+  history_source?: Str;
+}
+
+export interface IssuerRow {
+  issuer_id?: Str;
+  issuer_name?: Str;
+  n_tokens?: Num;
+  n_rwas?: Num;
+  market_cap?: Num;
+  volume?: Num;
+  n_solana?: Num;
+  n_chains?: Num;
+  chains?: string[] | null;
+  holders?: Num;
+  holders_solana?: Num;
+  dex_volume_solana?: Num;
+  dex_liquidity_solana?: Num;
+  mcap_share?: Num;
+}
+
+export interface ChainRow {
+  network: string;
+  network_name?: Str;
+  deployments?: Num;
+  rwas?: Num;
+  issuers?: Num;
+  holders?: Num;
+  dex_volume?: Num;
+  dex_liquidity?: Num;
+  holders_share?: Num;
+  dex_volume_share?: Num;
+  dex_liquidity_share?: Num;
+  deployments_share?: Num;
+}
+
+export interface ChainMix {
+  network?: Str;
+  issuer_name?: Str;
+  holders?: Num;
+  dex_volume?: Num;
+  dex_liquidity?: Num;
+  deployments?: Num;
+}
+
+export interface HolderTop {
+  token_id?: Str;
+  rwa_id?: Str;
+  issuer_name?: Str;
+  network?: Str;
+  network_name?: Str;
+  holders?: Num;
+  top10_pct?: Num;
+  p11_20_pct?: Num;
+  p21_40_pct?: Num;
+  rest_pct?: Num;
+  symbol?: Str;
+  name?: Str;
+}
+
+export interface Holders {
+  top?: HolderTop[] | null;
+  csv_top?: Str;
+  series?: Row[] | null;
+  series_source?: Str;
+  csv_series?: Str;
+  concentration?: { median_top10_pct?: Num; by_network?: Record<string, Num> | null; n?: Num } | null;
+}
+
+export interface Offhours {
+  closed_share?: Num;
+  closed_hours_share?: Num;
+  weekend_share?: Num;
+  weekend_hours_share?: Num;
+  window_start?: Str;
+  window_end?: Str;
+  pools?: Num;
+  total_volume?: Num;
+  by_bucket?: Record<string, Num> | null;
+}
+
+export interface Liquidity {
+  by_dex?: { dex?: Str; pools?: Num; liquidity?: Num; volume_h24?: Num; volume_share?: Num; liquidity_share?: Num; turnover?: Num }[] | null;
+  csv_by_dex?: Str;
+  coverage?: { issuer?: Str; mints?: Num; with_any_pool?: Num; with_10k_pool?: Num; liquidity?: Num }[] | null;
+  csv_coverage?: Str;
+  quote_pools?: Pool[] | null;
+  top_pools?: Pool[] | null;
+  venue_daily?: Row[] | null;
+  csv_venue_daily?: Str;
+  liquidity_history?: Row[] | null;
+  csv_liquidity_history?: Str;
+  offhours?: Offhours | null;
+  offhours_profile?: { dow?: Num; hour?: Num; v_usd?: Num; share?: Num }[] | null;
+  csv_offhours?: Str;
+  n_mints?: Num;
+}
+
+export interface Perps {
+  n?: Num;
+  perp_volume?: Num;
+  perp_oi?: Num;
+  spot_volume?: Num;
+  tokenized_mcap?: Num;
+  ratio?: Num;
+  oi_over_mcap?: Num;
+  median_ratio?: Num;
+  share_perps_bigger?: Num;
+  rows?: StockRow[] | null;
+  csv?: Str;
+}
+
+export interface Tail {
+  n?: Num;
+  total_volume?: Num;
+  top10_share?: Num;
+  top50_share?: Num;
+  bottom60_n?: Num;
+  bottom60_median?: Num;
+  bottom60_share?: Num;
+  under_1k?: Num;
+  under_10k?: Num;
+  zero?: Num;
+  median?: Num;
+  lorenz?: Row[] | null;
+  csv?: Str;
+}
+
+export interface Backtest {
+  fit_end?: Str;
+  weeks?: Num;
+  mape?: Num;
+  coverage_80?: Num;
+  bias?: Num;
+  points?: { d: string; actual?: Num; p10?: Num; p50?: Num; p90?: Num }[] | null;
+}
+
+export interface ForecastModel {
+  fitted?: { d: string; y?: Num }[] | null;
+  forecast?: { d: string; p10?: Num; p50?: Num; p90?: Num }[] | null;
+  params?: Num[] | null;
+  param_names?: string[] | null;
+  saturation?: Num;
+  share_of_saturation_now?: Num;
+  peak_adoption_week?: Str;
+  weekly_growth?: Num;
+  in_sample_mape?: Num;
+  backtest?: Backtest | null;
+  error?: Str;
+}
+
+export interface ForecastSeries {
+  name?: Str;
+  unit?: Str;
+  status?: Str;
+  n_weeks?: Num;
+  history?: { d: string; y?: Num }[] | null;
+  preferred?: Str;
+  models?: Record<string, ForecastModel> | null;
+}
+
+export interface Forecasts {
+  series?: ForecastSeries[] | null;
+  growth_source?: Str;
+}
+
+export interface NoteSentence {
+  text?: Str;
+  source?: Str;
+  link?: Str;
+}
+
+export interface Note {
+  week?: Str;
+  title?: Str;
+  generated_at?: Str;
+  summary?: Str;
+  sections?: { heading?: Str; sentences?: NoteSentence[] | null }[] | null;
+  metrics?: Record<string, { value?: unknown; kind?: Str; shown?: Str }> | null;
+  dropped?: unknown[] | null;
+  thread?: string[] | null;
+  polished?: unknown;
+  attribution?: Str;
+}
+
+export interface WalletMint {
+  mint: string;
+  token_id?: Str;
+  rwa_id?: Str;
+  symbol?: Str;
+  name?: Str;
+  issuer?: Str;
+  holders?: Num;
+  top10_pct?: Num;
+  p11_20_pct?: Num;
+  p21_40_pct?: Num;
+  rest_pct?: Num;
+  price?: Num;
+  multiplier?: Num;
+  top40_amounts?: number[] | null;
+}
+
+// ---------------------------------------------------------------- loaders
+
+export function getOverview(): Overview {
+  return readJson<Overview>("overview.json") ?? {};
+}
+
+export function getMeta(): Coverage {
+  return readJson<Coverage>("meta.json") ?? getOverview().coverage ?? {};
+}
+
+export function getCards(): Card[] {
+  const c = readJson<{ cards?: Card[] }>("cards.json");
+  return arr<Card>(c?.cards).filter((x) => x && typeof x.id === "string");
+}
+
+export function getCard(id: string): Card | null {
+  return getCards().find((c) => c.id === id) ?? null;
+}
+
+export function getStocks(): { rows: StockRow[]; csv?: Str; as_of?: Str } {
+  const s = readJson<{ rows?: StockRow[]; csv?: Str; as_of?: Str }>("stocks.json");
+  return { rows: arr<StockRow>(s?.rows).filter((r) => r && r.rwa_id), csv: s?.csv, as_of: s?.as_of };
+}
+
+const SAFE_ID = /^[a-z0-9][a-z0-9._-]{0,200}$/i;
+
+export function getStockDetail(id: string): StockDetail | null {
+  if (!SAFE_ID.test(id)) return null;
+  return readJson<StockDetail>(`stock/${id}.json`);
+}
+
+export function getIssuers(): { rows: IssuerRow[]; csv?: Str; hhi_mcap?: Num } {
+  const s = readJson<{ rows?: IssuerRow[]; csv?: Str; hhi_mcap?: Num }>("issuers.json");
+  return { rows: arr<IssuerRow>(s?.rows), csv: s?.csv, hhi_mcap: s?.hhi_mcap };
+}
+
+export function getChains(): { rows: ChainRow[]; mix: ChainMix[]; csv?: Str; csv_mix?: Str } {
+  const s = readJson<{ rows?: ChainRow[]; mix?: ChainMix[]; csv?: Str; csv_mix?: Str }>("chains.json");
+  return { rows: arr<ChainRow>(s?.rows).filter((r) => r && r.network), mix: arr<ChainMix>(s?.mix), csv: s?.csv, csv_mix: s?.csv_mix };
+}
+
+export function getHolders(): Holders {
+  return readJson<Holders>("holders.json") ?? {};
+}
+
+export function getLiquidity(): Liquidity {
+  return readJson<Liquidity>("liquidity.json") ?? {};
+}
+
+export function getPerps(): Perps {
+  return readJson<Perps>("perps.json") ?? {};
+}
+
+export function getTail(): Tail {
+  return readJson<Tail>("tail.json") ?? {};
+}
+
+export function getForecasts(): Forecasts {
+  return readJson<Forecasts>("forecasts.json") ?? {};
+}
+
+export function getNoteWeeks(): string[] {
+  const idx = readJson<{ weeks?: unknown[] }>("notes/index.json");
+  return arr<unknown>(idx?.weeks)
+    .map((w) => (typeof w === "string" ? w : (w as { week?: string })?.week))
+    .filter((w): w is string => typeof w === "string" && SAFE_ID.test(w))
+    .sort()
+    .reverse();
+}
+
+export function getNote(week: string): Note | null {
+  if (!SAFE_ID.test(week)) return null;
+  return readJson<Note>(`notes/${week}.json`);
+}
+
+export function getWalletMints(): { mints: WalletMint[]; note?: Str } {
+  const w = readJson<{ mints?: WalletMint[]; note?: Str }>("wallet_mints.json");
+  return { mints: arr<WalletMint>(w?.mints).filter((m) => m && typeof m.mint === "string"), note: w?.note };
+}
+
+/** As-of label for footers: markets snapshot date, else generation time. */
+export function asOf(): string | null {
+  const m = getMeta();
+  return (m.markets_snapshot as string) || (m.generated_at ? String(m.generated_at).slice(0, 16).replace("T", " ") + " UTC" : null);
+}

@@ -105,7 +105,11 @@ def rwa_table(d, dep: pd.DataFrame) -> pd.DataFrame:
         m["chain_hhi_holders"] = m.rwa_id.map(per_group(dep, "rwa_id", lambda x: hhi(x.groupby("network").holders.sum())))
     m["perp_x_spot"] = m.perp_volume / m.volume.replace(0, np.nan)
     m["turnover"] = m.volume / m.market_cap.replace(0, np.nan)
-    m["pre_ipo"] = [is_pre_ipo(r, n) for r, n in zip(m.rwa_id, m.name)]
+    m["pre_ipo"] = [t == "stock" and is_pre_ipo(r, n) for r, n, t in zip(m.rwa_id, m.name, m.asset_type)]
+    m["mcap_chg_24h"] = pd.to_numeric(m.mcap_chg_24h, errors="coerce")  # percent, as CoinGecko reports it
+    for c in ("n_tokens", "n_issuers", "n_solana_tokens", "n_chains"):
+        if c in m:
+            m[c] = m[c].astype("Int64")
     return m.sort_values("market_cap", ascending=False, na_position="last").reset_index(drop=True)
 
 

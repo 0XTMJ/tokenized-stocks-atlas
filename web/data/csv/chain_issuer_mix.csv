@@ -1,0 +1,52 @@
+network,issuer_name,holders,dex_volume,dex_liquidity,deployments
+arbitrum,Anchored Capital Ltd (BVI),0.0,0.0,0.0,27
+arbitrum,Dinari,0.0,0.0,0.0,25
+arbitrum,Reality,0.0,0.0,0.0,34
+arbitrum,Stove Finance,0.0,0.0,0.0,19
+arbitrum,xStocks,0.0,0.0,0.0,39
+avax,Dinari,0.0,0.0,0.0,25
+avax,Securitize,0.0,0.0,0.0,1
+avax,xStocks,0.0,0.0,0.0,1
+base,Anchored Capital Ltd (BVI),0.0,0.0,0.0,27
+base,Coinbase,0.0,0.0,0.0,20
+base,Dinari,0.0,0.0,0.0,25
+base,ST0x,0.0,0.0,0.0,7
+base,xStocks,0.0,0.0,0.0,1
+bsc,Anchored Capital Ltd (BVI),0.0,0.0,0.0,25
+bsc,BTech Holdings Limited,0.0,0.0,0.0,30
+bsc,Ondo Finance,0.0,0.0,0.0,33
+bsc,Stove Finance,0.0,0.0,0.0,15
+bsc,xStocks,0.0,0.0,0.0,26
+eth,Anchored Capital Ltd (BVI),0.0,0.0,0.0,27
+eth,Dinari,0.0,0.0,0.0,25
+eth,Ondo Finance,0.0,0.0,0.0,34
+eth,xStocks,0.0,0.0,0.0,34
+hyperevm,Dinari,0.0,0.0,0.0,12
+hyperevm,EQX SPC Ltd.,0.0,0.0,0.0,12
+hyperevm,Ondo Finance,0.0,0.0,0.0,20
+hyperevm,xStocks,0.0,0.0,0.0,8
+hyperliquid,Dinari,0.0,0.0,0.0,1
+hyperliquid,EQX SPC Ltd.,0.0,0.0,0.0,12
+hyperliquid,xStocks,0.0,0.0,0.0,5
+ink,xStocks,0.0,0.0,0.0,10
+mantle,xStocks,0.0,0.0,0.0,19
+monad,Anchored Capital Ltd (BVI),0.0,0.0,0.0,27
+monad,xStocks,0.0,0.0,0.0,8
+morph-l2,Reality,0.0,0.0,0.0,29
+optimism,xStocks,0.0,0.0,0.0,6
+pharos,Stove Finance,0.0,0.0,0.0,15
+polygon_pos,xStocks,0.0,0.0,0.0,1
+robinhood,Anchored Capital Ltd (BVI),0.0,0.0,0.0,27
+robinhood,Ondo Finance,0.0,0.0,0.0,11
+robinhood,Robinhood Assets (Jersey) Limited,0.0,0.0,0.0,28
+solana,Backpack Securities,0.0,0.0,0.0,23
+solana,Ondo Finance,0.0,0.0,0.0,33
+solana,PreStocks,0.0,0.0,0.0,1
+solana,Republic,0.0,0.0,0.0,1
+solana,Securitize,0.0,0.0,0.0,10
+solana,Tessera Tokenized Pre-IPO Assets,0.0,0.0,0.0,1
+solana,xStocks,0.0,0.0,0.0,32
+ton,xStocks,0.0,0.0,0.0,16
+tron,xStocks,0.0,0.0,0.0,1
+x-layer,xStocks,0.0,0.0,0.0,25
+xdai,xStocks,0.0,0.0,0.0,1

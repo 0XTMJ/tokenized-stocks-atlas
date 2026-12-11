@@ -1,0 +1,255 @@
+"""tokenized-stocks-atlas collector.
+
+Tasks (snapshots into Postgres):
+  rwa_daily   daily    /rwas/markets (all pages) + /rwas/{id} detail sweep -> tokens, issuers, chains, perps
+  pools       6 h      Solana pools for every Solana tokenized-stock mint (liquidity history starts here)
+  meta        6 h      Jupiter price v3 per Solana mint (price, liquidity, underlying stock price, multiplier)
+  holders     daily    holder-count history + top holders per Solana mint        (CoinGecko Analyst key only)
+  tickers     daily    venues per RWA (CEX + DEX, depth, spread)                  (CoinGecko paid key only)
+  history     daily    tokenized market cap / volume history backfill per RWA     (CoinGecko paid key only)
+
+Run: python -m collector.main            (needs DATABASE_URL)
+     python -m collector.main --dry-run   (no DB: a few calls, prints what it sees)
+"""
+from __future__ import annotations
+
+import argparse
+import asyncio
+import datetime as dt
+import logging
+import os
+import pathlib
+
+from common.coingecko import CoinGecko
+from common.db import insert_many, j, migrate, open_pool
+from common.http import Http
+from common.jupiter_meta import token_meta
+from common.runner import every
+
+log = logging.getLogger("collector")
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+
+
+def make_http() -> Http:
+    http = Http(os.getenv("HTTP_USER_AGENT", "tokenized-stocks-atlas/0.1 (hackathon research collector)"))
+    http.limit("jupiter", float(os.getenv("JUP_RPS", "0.5")))
+    return http
+
+
+def today() -> dt.date:
+    return dt.datetime.now(dt.timezone.utc).date()
+
+
+def _f(v):
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return None
+
+
+def _ts(v):
+    try:
+        return dt.datetime.fromisoformat(str(v).replace("Z", "+00:00")) if v else None
+    except ValueError:
+        return None
+
+
+# ------------------------------------------------------------------------------------------------- RWA daily
+async def task_rwa_daily(pool, cg: CoinGecko) -> tuple[int, dict]:
+    d = today()
+    markets = await cg.rwas_markets_all()
+    rows = []
+    for m in markets:
+        tm = m.get("tokenized_market_data") or {}
+        rows.append((d, m["id"], m.get("symbol"), m.get("name"), m.get("asset_type"), tm.get("current_price"),
+                     tm.get("market_cap"), tm.get("total_volume"), j(m)))
+    async with pool.connection() as conn:
+        async with conn.cursor() as cur:
+            await cur.executemany("""insert into rwa_markets_snap (snap_date, rwa_id, symbol, name, asset_type, price,
+                                     market_cap, volume, raw) values (%s,%s,%s,%s,%s,%s,%s,%s,%s)
+                                     on conflict (snap_date, rwa_id) do nothing""", rows)
+        cur = await conn.execute("select rwa_id from rwa_detail_snap where snap_date = %s", (d,))
+        done = {r[0] for r in await cur.fetchall()}
+    todo = [m for m in markets if m["id"] not in done]
+    # biggest first, so a partial sweep still covers what matters
+    todo.sort(key=lambda m: -((m.get("tokenized_market_data") or {}).get("market_cap") or 0))
+    n_tok = 0
+    for m in todo:
+        try:
+            det = await cg.rwa(m["id"])
+        except Exception as e:  # noqa: BLE001
+            log.warning("rwa detail %s failed: %s", m["id"], e)
+            continue
+        toks = []
+        for t in det.get("tokens") or []:
+            iss = t.get("issuer_details") or {}
+            plats = t.get("platforms") or {}
+            toks.append((d, m["id"], t.get("id"), (t.get("symbol") or "").upper(), iss.get("id"), iss.get("name"),
+                         j(plats), plats.get("solana"), j(t.get("perps_market_data"))))
+        async with pool.connection() as conn:
+            async with conn.cursor() as cur:
+                await cur.execute("insert into rwa_detail_snap (snap_date, rwa_id, raw) values (%s,%s,%s) on conflict do nothing",
+                                  (d, m["id"], j(det)))
+                if toks:
+                    await cur.executemany("""insert into rwa_tokens (snap_date, rwa_id, token_id, token_symbol, issuer_id,
+                                             issuer_name, platforms, solana_mint, perps) values (%s,%s,%s,%s,%s,%s,%s,%s,%s)
+                                             on conflict (snap_date, token_id) do nothing""", toks)
+        n_tok += len(toks)
+    return len(markets), {"markets": len(markets), "details_fetched": len(todo), "tokens": n_tok, "cg_tier": cg.tier}
+
+
+async def solana_mints(pool) -> list[tuple[str, str]]:
+    async with pool.connection() as conn:
+        cur = await conn.execute("""select distinct on (solana_mint) solana_mint, rwa_id from rwa_tokens
+                                    where solana_mint is not null order by solana_mint, snap_date desc""")
+        return [(r[0], r[1]) for r in await cur.fetchall()]
+
+
+# ------------------------------------------------------------------------------------------------- pools / meta
+def _pool_rows(mint: str, payload: dict) -> list[tuple]:
+    rows = []
+    for p in payload.get("data") or []:
+        a = p.get("attributes") or {}
+        rel = p.get("relationships") or {}
+        dex = ((rel.get("dex") or {}).get("data") or {}).get("id")
+        base = ((rel.get("base_token") or {}).get("data") or {}).get("id")
+        quote = ((rel.get("quote_token") or {}).get("data") or {}).get("id")
+        vol = a.get("volume_usd") or {}
+        rows.append((mint, a.get("address"), dex, a.get("name"), base, quote, _f(a.get("reserve_in_usd")),
+                     _f(vol.get("h24")), _f(a.get("pool_fee_percentage")), _f(a.get("base_token_liquidity_usd")),
+                     _f(a.get("quote_token_liquidity_usd")), _f(a.get("base_token_price_usd")),
+                     _ts(a.get("pool_created_at")), j(vol), j(a.get("transactions")), j(a)))
+    return rows
+
+
+POOL_COLS = ["mint", "pool_address", "dex", "name", "base_token", "quote_token", "reserve_usd", "volume_h24", "fee_pct",
+             "base_liq_usd", "quote_liq_usd", "price_usd", "pool_created_at", "volume", "transactions", "raw"]
+
+
+async def task_pools(pool, cg: CoinGecko) -> tuple[int, dict]:
+    mints = await solana_mints(pool)
+    n = 0
+    for mint, _ in mints:
+        try:
+            payload = await cg.token_pools("solana", mint)
+        except Exception as e:  # noqa: BLE001
+            log.warning("pools %s failed: %s", mint, e)
+            continue
+        n += await insert_many(pool, "pool_snap", POOL_COLS, _pool_rows(mint, payload))
+    return n, {"mints": len(mints), "source": "coingecko" if cg.has_onchain else "geckoterminal"}
+
+
+async def task_meta(pool, http: Http) -> int:
+    mints = [m for m, _ in await solana_mints(pool)]
+    meta = await token_meta(http, mints)
+    rows = [(m, v["usd_price"], v["decimals"], v["liquidity"], v["stock_price"], v["stock_source"], v["multiplier"],
+             v["new_multiplier"], j(v["raw"])) for m, v in meta.items()]
+    return await insert_many(pool, "token_meta", ["mint", "usd_price", "decimals", "liquidity", "stock_price",
+                                                  "stock_source", "multiplier", "new_multiplier", "raw"], rows)
+
+
+# ------------------------------------------------------------------------------------------------- paid-key tasks
+async def _save(pool, kind: str, key: str, payload) -> None:
+    await insert_many(pool, "raw_payloads", ["kind", "key", "payload"], [(kind, key, j(payload))])
+
+
+async def task_holders(pool, cg: CoinGecko) -> tuple[int, dict]:
+    if not cg.is_paid:
+        return 0, {"skipped": "needs CoinGecko Analyst key"}
+    n = 0
+    for mint, _ in await solana_mints(pool):
+        for kind, call in (("holders_chart_max", lambda: cg.holders_chart("solana", mint, "max")),
+                           ("holders_chart_30d", lambda: cg.holders_chart("solana", mint, "30")),
+                           ("top_holders", lambda: cg.top_holders("solana", mint, 40))):
+            try:
+                await _save(pool, kind, f"solana:{mint}", await call())
+                n += 1
+            except Exception as e:  # noqa: BLE001
+                log.warning("%s %s failed: %s", kind, mint, e)
+    return n, {}
+
+
+async def _rwa_ids_with_tokens(pool) -> list[str]:
+    async with pool.connection() as conn:
+        cur = await conn.execute("""select rwa_id from rwa_markets_snap where snap_date = (select max(snap_date) from rwa_markets_snap)
+                                    and coalesce(market_cap,0) > 0 order by market_cap desc""")
+        return [r[0] for r in await cur.fetchall()]
+
+
+async def task_tickers(pool, cg: CoinGecko) -> tuple[int, dict]:
+    if not cg.is_paid:
+        return 0, {"skipped": "needs CoinGecko paid key"}
+    n = 0
+    for rid in await _rwa_ids_with_tokens(pool):
+        for page in range(1, 20):
+            try:
+                d = await cg.rwa_tickers(rid, page)
+            except Exception as e:  # noqa: BLE001
+                log.warning("tickers %s p%d failed: %s", rid, page, e)
+                break
+            await _save(pool, "rwa_tickers", f"{rid}:{page}", d)
+            n += 1
+            if len(d.get("tickers") or []) < 100:
+                break
+    return n, {}
+
+
+async def task_history(pool, cg: CoinGecko) -> tuple[int, dict]:
+    if not cg.is_paid:
+        return 0, {"skipped": "needs CoinGecko paid key"}
+    async with pool.connection() as conn:
+        cur = await conn.execute("select distinct key from raw_payloads where kind = 'rwa_market_chart'")
+        have = {r[0] for r in await cur.fetchall()}
+    n = 0
+    for rid in await _rwa_ids_with_tokens(pool):
+        days = "2" if rid in have else "max"   # backfill once, then top up daily
+        try:
+            await _save(pool, "rwa_market_chart" if days == "max" else "rwa_market_chart_2d", rid, await cg.rwa_market_chart(rid, days))
+            n += 1
+        except Exception as e:  # noqa: BLE001
+            log.warning("history %s failed: %s", rid, e)
+    return n, {}
+
+
+# ------------------------------------------------------------------------------------------------- entry
+async def dry_run() -> None:
+    http = make_http()
+    cg = CoinGecko(http)
+    print("coingecko tier:", cg.tier)
+    mk = await cg.rwas_markets(1)
+    print("rwas page1:", len(mk), "first:", mk[0]["id"])
+    det = await cg.rwa("mcdonald-s")
+    sol = [(t["id"], (t.get("platforms") or {}).get("solana")) for t in det.get("tokens") or [] if (t.get("platforms") or {}).get("solana")]
+    print("mcdonald-s solana tokens:", sol)
+    if sol:
+        p = await cg.token_pools("solana", sol[-1][1])
+        rows = _pool_rows(sol[-1][1], p)
+        print("pools:", len(rows), [(r[2], r[6], r[7]) for r in rows[:3]])
+        meta = await token_meta(http, [s[1] for s in sol])
+        print("meta:", {k: {kk: vv for kk, vv in v.items() if kk != 'raw'} for k, v in meta.items()})
+    await http.aclose()
+
+
+async def main() -> None:
+    http = make_http()
+    cg = CoinGecko(http)
+    pool = await open_pool()
+    await migrate(pool, ROOT / "migrations")
+    log.info("atlas collector starting: coingecko tier=%s", cg.tier)
+    await asyncio.gather(
+        every(pool, "rwa_daily", 24 * 3600, lambda: task_rwa_daily(pool, cg)),
+        every(pool, "pools", 6 * 3600, lambda: task_pools(pool, cg), initial_delay_s=600),
+        every(pool, "meta", 6 * 3600, lambda: task_meta(pool, http), initial_delay_s=900),
+        every(pool, "holders", 24 * 3600, lambda: task_holders(pool, cg), initial_delay_s=1200),
+        every(pool, "tickers", 24 * 3600, lambda: task_tickers(pool, cg), initial_delay_s=1500),
+        every(pool, "history", 24 * 3600, lambda: task_history(pool, cg), initial_delay_s=1800),
+    )
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dry-run", action="store_true")
+    args = ap.parse_args()
+    logging.basicConfig(level=os.getenv("LOG_LEVEL", "INFO"), format="%(asctime)s %(levelname)s %(name)s %(message)s")
+    logging.getLogger("httpx").setLevel(logging.WARNING)
+    asyncio.run(dry_run() if args.dry_run else main())

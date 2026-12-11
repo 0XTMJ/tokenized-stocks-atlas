@@ -26,7 +26,7 @@ Built for the CoinGecko API × Superteam **Long Tail** hackathon (Analytics, Dat
 Every figure below is on the site with its CSV; the site updates hourly, so live numbers will differ.
 
 - **Perps eat spot.** Perpetual futures on the underlyings of 500 tokenized stocks traded **$55.1B** in 24 h, **73×** the $758M traded in the tokens themselves; perps were bigger for 97% of them.
-- **Solana is where the holders are, not where the volume is.** Solana has **41%** of 5.3M tokenized-stock holder positions (BNB Chain 33%, Robinhood chain 22%), but only **19%** of onchain DEX volume; Base has 41% of DEX volume through one venue.
+- **Solana is where the holders are, not where the volume is.** Solana has **41%** of 5.3M tokenized-stock holder positions (BNB Chain 33%, Robinhood chain 22%), but only **19%** of onchain DEX volume; Base has 41% of DEX volume.
 - **One issuer per chain.** xStocks holds 47% of holder positions on Solana; Coinbase has 98% on Base; Robinhood's own tokens are 100% of Robinhood chain.
 - **Listed on Solana is not liquid on Solana.** Only **4 of Ondo's 462** Solana tokens have an AMM pool with $10k+ of liquidity, against 67 of 78 for Backpack. Ondo's tokens trade on order books (Manifest) that CoinGecko's pool data doesn't cover, and we say so.
 - **Tokenized stocks trade with Wall Street, not against it.** 58% of Solana DEX volume came while the NYSE was closed, but closed hours are 81% of the week: volume is concentrated in market hours.

@@ -35,18 +35,27 @@ def build_cards(c: dict, w) -> list[dict]:
     # 2. Which stocks does crypto over-buy? --------------------------------------------------------------------
     caps = company_caps()
     if caps is not None and len(caps):
-        s = stocks[~stocks.pre_ipo].merge(caps, left_on="symbol", right_on="ticker", how="inner")
+        # common equity only: preferred shares (e.g. "Strategy PP Variable") have no comparable company value
+        common = stocks[~stocks.pre_ipo & ~stocks.name.str.contains(r"\bPP\b|Preferred", case=False, regex=True)]
+        s = common.merge(caps, left_on="symbol", right_on="ticker", how="inner")
         s = s[s.company_market_cap > 0].copy()
         s["share_bps"] = s.market_cap / s.company_market_cap * 1e4
         s = s.sort_values("share_bps", ascending=False)
         if len(s):
             t = s.iloc[0]
             med = s.share_bps.median()
+
+            def p(bps: float) -> str:  # basis points -> a readable percent
+                v = bps / 100
+                return f"{v:.1f}%" if v >= 1 else f"{v:.2f}%" if v >= 0.01 else f"{v:.4f}%"
+            big = s[s.company_market_cap >= 5e11]
+            sentence = (f"{t['name']}'s tokens are worth {p(t['share_bps'])} of the company's market value, the highest of "
+                        f"{len(s)} listed companies; the median is {p(med)}")
+            if len(big):
+                sentence += f", and for the {len(big)} companies worth over $500B it is {p(big.share_bps.median())}"
             cards.append(_card(
-                "crypto-overbuys", "Which stocks does crypto over-buy?",
-                f"{t['name']} is the most over-owned onchain: its tokenized market cap is {t['share_bps']:.2f} basis points of the "
-                f"company's value, against a median of {med:.3f} bp across {len(s)} listed companies.",
-                {"type": "bar", "x": "symbol", "y": "share_bps", "ylabel": "Tokenized mcap, bp of company mcap",
+                "crypto-overbuys", "Which stocks does crypto over-buy?", sentence + ".",
+                {"type": "bar", "x": "symbol", "y": "share_bps", "ylabel": "Tokenized mcap, basis points of company mcap",
                  "data": s.head(15)[["symbol", "share_bps"]]},
                 w.csv("card_crypto_overbuys", s[["symbol", "name", "market_cap", "company_market_cap", "share_bps", "as_of"]]),
                 "CoinGecko /rwas/markets; company market caps: see reference_external",

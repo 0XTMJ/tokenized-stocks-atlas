@@ -41,7 +41,7 @@ def main() -> None:
     rows = json.loads(src.read_text())["rows"]
     stocks = [r for r in rows if r.get("asset_type") == "stock" and not r.get("pre_ipo") and (r.get("market_cap") or 0) > 0]
     stocks.sort(key=lambda r: -(r.get("market_cap") or 0))
-    out, today = [], dt.date.today().isoformat()
+    out, today = [], dt.datetime.now(dt.timezone.utc).date().isoformat()
     with httpx.Client(headers={"User-Agent": UA, "Accept": "application/json"}, timeout=20) as client:
         for r in stocks[:limit]:
             t = (r.get("symbol") or "").upper()

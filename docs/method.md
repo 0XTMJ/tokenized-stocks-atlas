@@ -25,6 +25,16 @@ Everything on this site is computed from public data by the code in this reposit
 | Venue share (Solana) | Pool volume summed by DEX, for the top Solana pools of tokenized-stock mints | `/onchain/networks/solana/tokens/{mint}/pools`, pool OHLCV `day` |
 | Over-owned onchain | Tokenized market cap ÷ the company's market cap, in basis points (1 bp = 0.01%) | CoinGecko + Nasdaq.com quote summary (external, dated) |
 
+## Holder concentration after exclusions
+
+Raw "top-10 share" counts pools, issuer treasuries and exchanges as if they were owners. For Solana tokens worth $100k or more we take CoinGecko's top 40 holders (`top_holders`) and exclude:
+
+1. addresses CoinGecko itself labels (for example "LP");
+2. pool addresses we know from CoinGecko's pool data for the same token;
+3. addresses that appear in the top 40 of five or more different tokens. A wallet that is a top holder of many tokenized stocks at once is almost always a custodian, exchange or protocol, not an end owner.
+
+We publish the full exclusion list (address, reason, how many tokens) as a CSV, and show the top-10 share both before and after. Rule 3 is a heuristic: it can exclude a genuine large investor who holds many names, which would make concentration look lower than it is.
+
 ## Why we don't split market cap by chain
 
 A token's supply on each chain looks like an easy way to split value by chain, but it is wrong in practice. Issuers mint inventory before they sell it: one token had about 15 million units minted on Solana against about 0.2 million circulating. Some bridged deployments also report the maximum integer as supply. So we measure chains by holder positions, DEX volume and DEX liquidity, which are clean per chain.
@@ -58,6 +68,23 @@ The note is written by code, not by hand:
 ## Wallet ("Where do I sit?")
 
 Read-only. The site reads a Solana address's token accounts (SPL Token and Token-2022) from a public RPC, keeps tokenized-stock mints, values them with Jupiter's price and the Token-2022 multiplier, and places each holding against the token's holder count and supply distribution. Nothing is signed and nothing is stored.
+
+## Collection schedule and API budget
+
+| Task | Cadence | Main endpoints |
+| --- | --- | --- |
+| RWA universe + detail | daily | `/rwas/markets`, `/rwas/{id}` |
+| History | daily (backfill once, then 2-day top-ups) | `/rwas/{id}/market_chart` |
+| Venues | daily | `/rwas/{id}/tickers?depth=true` |
+| Holder history | daily (`max` once, then 30 days) | `holders_chart` (Solana tokens ≥ $10k, other chains ≥ $1M) |
+| Top holders | daily | `top_holders` (Solana tokens ≥ $100k) |
+| Holder counts + distribution | daily | token `info` (all Solana deployments + the 600 largest elsewhere) |
+| Solana pools | every 12 h | `/onchain/networks/solana/tokens/{mint}/pools` |
+| Per-chain volume and liquidity | every 12 h | `/onchain/networks/{net}/tokens/multi` |
+| Pool OHLCV | daily | `/onchain/.../pools/{pool}/ohlcv/day` and `/hour` (top 150 Solana pools) |
+| Issuer token markets | every 6 h | `/coins/markets` |
+
+The collector logs how many requests each run made (`collector_runs.detail.calls`); the total is about 8,000 a day.
 
 ## Attribution
 

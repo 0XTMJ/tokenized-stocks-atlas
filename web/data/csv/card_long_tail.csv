@@ -972,8 +972,8 @@ centerpoint-energy,CNP,CenterPoint Energy,stock,12.76,12.73
 charter-communications,CHTR,Charter Communications,stock,45.79,10.94
 brookfield-infrastructure-partners-l-p,BIP,Brookfield Infrastructure Partners L.P.,stock,10.43,10.78
 franklin-resources,BEN,Franklin Resources,stock,10.84,10.54
-live-nation-entertainment,LYV,Live Nation Entertainment,stock,10.07,10.38
 molina-healthcare,MOH,Molina Healthcare,stock,51.17,10.38
+live-nation-entertainment,LYV,Live Nation Entertainment,stock,10.07,10.38
 cms-energy,CMS,CMS Energy,stock,79.36,10.34
 woodside-energy-group-ltd,WDS,Woodside Energy Group Ltd,stock,10.35,10.28
 american-tower,AMT,American Tower,stock,29.64,9.97
@@ -1055,44 +1055,44 @@ fidelity-national-financial,FNF,Fidelity National Financial,stock,67.68,3.42829e
 toll-brothers,TOL,Toll Brothers,stock,87.25,2.86805e-07
 h-world-group-limited-huazhu,HTHT,H World Group Limited (Huazhu),stock,10.94,2.14229e-07
 textron,TXT,Textron,stock,16.76,1.64149e-07
+td-synnex,SNX,TD Synnex,stock,116973.0,0.0
+ishares-high-yield-systematic-bond-etf,HYDB,iShares High Yield Systematic Bond ETF,etf,1.88,0.0
+indie-semiconductor,INDI,indie Semiconductor,stock,0.0,0.0
+immunitybio,IBRX,Immunitybio ,stock,0.0,0.0
+groupon-inc-common-stock,GRPN,Groupon Inc Common Stock,stock,0.0,0.0
+tradr-2x-short-spacex-daily-etf,SPCG,Tradr 2X Short SpaceX Daily ETF,etf,0.0,0.0
+t-rowe-price,TROW,T. Rowe Price,stock,144866.0,0.0
+kb-financial-group-inc,KB,KB Financial Group Inc.,stock,1983.42,0.0
+itt,ITT,ITT,stock,24.73,0.0
 serve-robotics,SERV,Serve Robotics,stock,0.0,0.0
-petco-health-and-wellness-company,WOOF,Petco Health and Wellness Company,stock,0.0,0.0
-propetro-holding,PUMP,Propetro Holding,stock,0.0,0.0
+roundhill-meme-stock-etf,MEME,Roundhill Meme Stock ETF,etf,0.0,0.0
+state-street-spdr-s-p-oil-gas-exploration-production-etf,XOP,State Street SPDR S&P Oil & Gas Exploration & Production ETF,etf,15.27,0.0
 proshares-ultrashort-s-p500,SDS,ProShares UltraShort S&P500,etf,0.0,0.0
 public-service-enterprise,PEG,Public Service Enterprise,stock,33.4,0.0
 rackspace-technology,RXT,Rackspace Technology,stock,0.0,0.0
 ramaco-resources-class-a,METC,Ramaco Resources Class A,stock,0.0,0.0
 recursion-pharmaceuticals,RXRX,Recursion Pharmaceuticals,stock,0.0,0.0
-roundhill-meme-stock-etf,MEME,Roundhill Meme Stock ETF,etf,0.0,0.0
+petco-health-and-wellness-company,WOOF,Petco Health and Wellness Company,stock,0.0,0.0
+propetro-holding,PUMP,Propetro Holding,stock,0.0,0.0
+oruka-therapeutics,ORKA,Oruka Therapeutics,stock,0.0,0.0
+korea-electric-power-corporation-kepco,KEP,Korea Electric Power Corporation (KEPCO),stock,26.88,0.0
+lucid-group,LCID,Lucid Group,stock,0.0,0.0
+madrigal-pharmaceuticals,MDGL,Madrigal Pharmaceuticals,stock,3730.38,0.0
+mixue,2097.HK,Mixue,stock,194.98,0.0
 newegg-commerce,NEGG,Newegg Commerce,stock,0.0,0.0
-state-street-spdr-s-p-oil-gas-exploration-production-etf,XOP,State Street SPDR S&P Oil & Gas Exploration & Production ETF,etf,15.27,0.0
-t-rowe-price,TROW,T. Rowe Price,stock,144866.0,0.0
-tradr-2x-short-spacex-daily-etf,SPCG,Tradr 2X Short SpaceX Daily ETF,etf,0.0,0.0
+diamondback-energy,FANG,Diamondback Energy,stock,99.94,0.0
+defiance-daily-target-2x-long-mrna-etf,MRNX,Defiance Daily Target 2X Long MRNA ETF,etf,0.0,0.0
+crown-holdings,CCK,Crown Holdings,stock,898.64,0.0
+c3-ai,AI,C3.ai,stock,0.0,0.0
+ecopetrol-sa,EC,Ecopetrol SA,stock,22.79,0.0
+franklin-us-equity-bitcoin-drip-index-etf,FBEQ,Franklin US Equity Bitcoin Drip Index ETF,etf,19.85,0.0
+genedx-holdings,WGS,GeneDx Holdings,stock,0.0,0.0
+graniteshares-2x-short-coin-daily-etf,CONI,GraniteShares 2x Short COIN Daily ETF,etf,0.0,0.0
+better-home-finance-holding-co,BETR,Better Home & Finance Holding Co,stock,0.0,0.0
 transunion,TRU,TransUnion,stock,62.28,0.0
 viper-energy,VNOM,Viper Energy,stock,22.43,0.0
 waton-financial-ltd,WTF,Waton Financial Ltd,stock,0.0,0.0
 willis-towers-watson-plc,WTW,Willis Towers Watson plc,stock,70.69,0.0
 world-acceptance,WRLD,World Acceptance,stock,0.0,0.0
 xerox-holdings,XRX,Xerox Holdings,stock,0.0,0.0
-oruka-therapeutics,ORKA,Oruka Therapeutics,stock,0.0,0.0
-td-synnex,SNX,TD Synnex,stock,116973.0,0.0
-mixue,2097.HK,Mixue,stock,194.98,0.0
-madrigal-pharmaceuticals,MDGL,Madrigal Pharmaceuticals,stock,3730.38,0.0
-better-home-finance-holding-co,BETR,Better Home & Finance Holding Co,stock,0.0,0.0
-c3-ai,AI,C3.ai,stock,0.0,0.0
-crown-holdings,CCK,Crown Holdings,stock,898.64,0.0
-defiance-daily-target-2x-long-mrna-etf,MRNX,Defiance Daily Target 2X Long MRNA ETF,etf,0.0,0.0
-diamondback-energy,FANG,Diamondback Energy,stock,99.94,0.0
-ecopetrol-sa,EC,Ecopetrol SA,stock,22.79,0.0
-franklin-us-equity-bitcoin-drip-index-etf,FBEQ,Franklin US Equity Bitcoin Drip Index ETF,etf,19.85,0.0
-genedx-holdings,WGS,GeneDx Holdings,stock,0.0,0.0
-graniteshares-2x-short-coin-daily-etf,CONI,GraniteShares 2x Short COIN Daily ETF,etf,0.0,0.0
-groupon-inc-common-stock,GRPN,Groupon Inc Common Stock,stock,0.0,0.0
-immunitybio,IBRX,Immunitybio ,stock,0.0,0.0
-indie-semiconductor,INDI,indie Semiconductor,stock,0.0,0.0
-ishares-high-yield-systematic-bond-etf,HYDB,iShares High Yield Systematic Bond ETF,etf,1.88,0.0
-itt,ITT,ITT,stock,24.73,0.0
-kb-financial-group-inc,KB,KB Financial Group Inc.,stock,1983.42,0.0
-korea-electric-power-corporation-kepco,KEP,Korea Electric Power Corporation (KEPCO),stock,26.88,0.0
-lucid-group,LCID,Lucid Group,stock,0.0,0.0
 xponential-fitness,XPOF,Xponential Fitness,stock,0.0,0.0

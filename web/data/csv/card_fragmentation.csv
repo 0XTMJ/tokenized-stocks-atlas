@@ -1,28 +1,857 @@
 rwa_id,symbol,name,n_tokens,n_issuers,n_chains,issuer_hhi,top_issuer,top_issuer_share
-nvidia,NVDA,Nvidia,14.0,13.0,17.0,,Anchored Capital Ltd (BVI),
-spacex,SPCX,SpaceX,14.0,13.0,13.0,,EQX SPC Ltd.,
-alphabet-class-a,GOOGL,Alphabet Class A,13.0,12.0,15.0,,Anchored Capital Ltd (BVI),
-tesla,TSLA,Tesla,13.0,12.0,15.0,,Ondo Finance,
-meta-platforms,META,Meta Platforms,13.0,12.0,14.0,,Stove Finance,
-apple,AAPL,Apple,13.0,12.0,14.0,,xStocks,
-amazon,AMZN,Amazon,13.0,12.0,15.0,,Ondo Finance,
-circle-internet-group,CRCL,Circle Internet Group,12.0,11.0,13.0,,Reality,
-microstrategy,MSTR,Strategy,12.0,11.0,12.0,,Anchored Capital Ltd (BVI),
-microsoft,MSFT,Microsoft,12.0,11.0,15.0,,xStocks,
-micron-technology,MU,Micron Technology,11.0,10.0,11.0,,Anchored Capital Ltd (BVI),
-intel,INTC,Intel,11.0,10.0,12.0,,xStocks,
-coinbase,COIN,Coinbase,11.0,10.0,11.0,,Stove Finance,
-broadcom,AVGO,Broadcom,11.0,10.0,12.0,,Anchored Capital Ltd (BVI),
-sandisk,SNDK,SanDisk,10.0,9.0,11.0,,Anchored Capital Ltd (BVI),
-sk-hynix,SKHY,SK Hynix - ADR,10.0,9.0,11.0,,BTech Holdings Limited,
-amd,AMD,Advanced Micro Devices,10.0,10.0,11.0,,Robinhood Assets (Jersey) Limited,
-marvell-technology,MRVL,Marvell Technology,9.0,9.0,9.0,,BTech Holdings Limited,
-hims-hers-health,HIMS,Hims & Hers Health,9.0,9.0,14.0,,xStocks,
-anthropic,ANT,Anthropic,8.0,8.0,15.0,,xStocks,
-taiwan-semiconductor-manufacturing,TSM,Taiwan Semiconductor Manufacturing - ADR,8.0,7.0,10.0,,BTech Holdings Limited,
-bitmine-immersion-technologies,BMNR,BitMine Immersion Technologies,8.0,7.0,9.0,,Robinhood Assets (Jersey) Limited,
-nebius-group,NBIS,Nebius Group,7.0,7.0,14.0,,xStocks,
-strategy-pp-variable,STRC,Strategy PP Variable,5.0,5.0,6.0,,xStocks,
-openai-pre-ipo,OPENAI,OpenAI (Pre-IPO),5.0,5.0,2.0,,Gate,
-securitize,SECZ,Securitize,2.0,2.0,3.0,,BTech Holdings Limited,
-cea-industries,BNC,CEA Industries,2.0,2.0,2.0,,Reality,
+nvidia,NVDA,Nvidia,14,13,17,3238.055106961016,BTech Holdings Limited,0.46748823723514366
+spacex,SPCX,SpaceX,14,13,13,2951.1520881126226,BTech Holdings Limited,0.43865943964747794
+alphabet-class-a,GOOGL,Alphabet Class A,13,12,15,2816.766244087771,BTech Holdings Limited,0.39787001305431935
+tesla,TSLA,Tesla,13,12,15,3251.61359262639,xStocks,0.5049394266459881
+meta-platforms,META,Meta Platforms,13,12,14,1805.107232114376,xStocks,0.24010074176361718
+apple,AAPL,Apple,13,12,14,2054.928659101434,xStocks,0.331823523938133
+amazon,AMZN,Amazon,13,12,15,1968.2112166825414,xStocks,0.27419141436007394
+circle-internet-group,CRCL,Circle Internet Group,12,11,13,3184.9906350321144,BTech Holdings Limited,0.39114781567268814
+microstrategy,MSTR,Strategy,12,11,12,4102.80389335213,xStocks,0.6037909346739876
+microsoft,MSFT,Microsoft,12,11,15,1962.5539082227297,xStocks,0.2870418722223142
+micron-technology,MU,Micron Technology,11,10,11,3441.184879051665,BTech Holdings Limited,0.5063358060476262
+intel,INTC,Intel,11,10,12,3582.096805251106,BTech Holdings Limited,0.4712069627883521
+coinbase,COIN,Coinbase,11,10,11,2903.405083729419,BTech Holdings Limited,0.3635593898997363
+broadcom,AVGO,Broadcom,11,10,12,2831.4164064962615,BTech Holdings Limited,0.4065534106478004
+palantir-technologies,PLTR,Palantir Technologies,11,11,11,2183.7548009062552,Ondo Finance,0.3057186522295139
+sandisk,SNDK,SanDisk,10,9,11,3872.4431977260188,xStocks,0.5775075891315052
+sk-hynix,SKHY,SK Hynix - ADR,10,9,11,3312.8662763255525,BTech Holdings Limited,0.46096712065594714
+amd,AMD,Advanced Micro Devices,10,10,11,2190.2556685034565,xStocks,0.3458866969589046
+robinhood-markets,HOOD,Robinhood Markets,10,9,12,3632.543993886162,xStocks,0.5294731348058407
+eli-lilly,LLY,Eli Lilly,10,9,11,1885.4049576575924,xStocks,0.27739636623058783
+rocket-lab,RKLB,Rocket Lab,10,10,9,3779.0138038126174,BTech Holdings Limited,0.4400632607133432
+salesforce,CRM,Salesforce,10,9,9,3377.9894338515924,Ondo Finance,0.43887890506348476
+marvell-technology,MRVL,Marvell Technology,9,9,9,2574.9606154181915,Ondo Finance,0.31578580775422477
+hims-hers-health,HIMS,Hims & Hers Health,9,9,14,7887.690489439428,Ondo Finance,0.8845322984463843
+oracle,ORCL,Oracle,9,8,11,2941.302109394931,BTech Holdings Limited,0.4356552922404234
+gamestop,GME,GameStop,9,8,9,3775.4612645643724,BTech Holdings Limited,0.550365254505129
+netflix,NFLX,Netflix,9,8,9,2172.022205858499,xStocks,0.33187521471810283
+moderna,MRNA,Moderna,9,9,14,3807.4930326863437,BTech Holdings Limited,0.5845850495026558
+cisco-systems,CSCO,Cisco Systems,9,8,9,6843.964925706697,Ondo Finance,0.8063113211173452
+reddit,RDDT,Reddit,9,9,15,3081.9886339885884,Robinhood Assets (Jersey) Limited,0.45807217276274426
+dell,DELL,Dell,9,9,13,3277.8714365290384,BTech Holdings Limited,0.4105963361732535
+pfizer,PFE,Pfizer,9,8,11,3228.911039209851,xStocks,0.495708674517766
+anthropic,ANT,Anthropic,8,8,15,2406.785673421578,xStocks,0.33684849656892785
+taiwan-semiconductor-manufacturing,TSM,Taiwan Semiconductor Manufacturing - ADR,8,7,10,2514.2780075783357,Ondo Finance,0.3137034970142093
+bitmine-immersion-technologies,BMNR,BitMine Immersion Technologies,8,7,9,3637.137019239024,BTech Holdings Limited,0.49851207450345436
+ibm,IBM,IBM,8,8,8,3264.0838549213277,Ondo Finance,0.4836935305202447
+mcdonald-s,MCD,McDonald's,8,7,9,4163.785697608997,Ondo Finance,0.5283017105954895
+super-micro-computer,SMCI,Super Micro Computer,8,8,14,4295.674126312771,Ondo Finance,0.5022275737951806
+western-digital,WDC,Western Digital,8,8,14,5512.355925998224,BTech Holdings Limited,0.7289696450114678
+costco,COST,Costco,8,8,8,4753.914097057193,Ondo Finance,0.6242158503124091
+paypal,PYPL,PayPal,8,8,14,4041.0534105712327,Ondo Finance,0.5495365321570845
+coca-cola,KO,Coca-Cola,8,7,11,5748.791279077203,xStocks,0.7439507288765429
+johnson-johnson,JNJ,Johnson & Johnson,8,7,10,4828.84412070623,xStocks,0.654733091347965
+ionq,IONQ,IonQ,8,8,15,5265.363611135141,Ondo Finance,0.6660932505999946
+terawulf,WULF,Terawulf,8,8,15,4069.4988711980905,Ondo Finance,0.5665435470898335
+walmart,WMT,Walmart,8,7,10,4415.709174469942,xStocks,0.6171307881069208
+nebius-group,NBIS,Nebius Group,7,7,14,8214.773673650616,BTech Holdings Limited,0.904160998265707
+alibaba,BABA,Alibaba - ADR,7,7,9,5692.862298653831,BTech Holdings Limited,0.7289129743459629
+coherent,COHR,Coherent,7,7,13,6841.091942572793,BTech Holdings Limited,0.8107519914954188
+applied-optoelectronics,AAOI,Applied Optoelectronics,7,7,13,8036.269101189424,BTech Holdings Limited,0.894122315420866
+take-two-interactive-software,TTWO,Take-Two Interactive Software,7,7,13,4218.350195504745,Backpack Securities,0.6040104686161392
+asml-holding-nv,ASML,ASML Holding NV,7,7,9,3168.594964197098,Ondo Finance,0.4551341867674929
+qualcomm,QCOM,Qualcomm,7,7,13,4133.959357416406,BTech Holdings Limited,0.46525650487819575
+applovin,APP,AppLovin,7,6,7,4637.967681347764,BTech Holdings Limited,0.626581799286324
+ast-spacemobile,ASTS,AST SpaceMobile,7,7,7,3449.592141570667,Ondo Finance,0.43099741673130426
+coreweave,CRWV,CoreWeave,7,7,14,3914.564358024836,BTech Holdings Limited,0.5451455454012057
+bloom-energy,BE,Bloom Energy,7,7,13,3125.195488302602,BTech Holdings Limited,0.46810260065519366
+berkshire-hathaway,BRK.B,Berkshire Hathaway,7,5,10,4995.114290884162,xStocks,0.6183092897019354
+arm-holdings-plc,ARM,Arm Holdings plc,7,7,15,4486.16789571741,Ondo Finance,0.5258920707368315
+amc-entertainment,AMC,AMC Entertainment,7,7,8,4093.9777200927006,Robinhood Assets (Jersey) Limited,0.5648857494079825
+chevron,CVX,Chevron,7,6,9,7528.463193369365,Ondo Finance,0.8573572229067948
+corning,GLW,Corning,7,7,13,3897.1226471093432,BTech Holdings Limited,0.47088088256860255
+trump-media-technology-group,DJT,Trump Media & Technology Group,7,7,13,3207.4479712409293,Backpack Securities,0.33973880383326327
+applied-materials,AMAT,Applied Materials,7,7,13,4878.500081521502,BTech Holdings Limited,0.6196542634083317
+nike,NKE,Nike,7,7,14,3706.8111319739883,Ondo Finance,0.47779350099250334
+crowdstrike,CRWD,CrowdStrike,7,6,6,4698.443055374429,BTech Holdings Limited,0.5496643304154708
+lumentum,LITE,Lumentum,7,7,12,3212.318705846241,Ondo Finance,0.4287642930286905
+adobe,ADBE,Adobe,7,7,8,4105.977418092453,BTech Holdings Limited,0.47714841693756044
+mastercard,MA,Mastercard,7,6,10,8101.748153719399,Ondo Finance,0.8948351203166366
+vistra,VST,Vistra,7,7,8,4935.725245716376,Ondo Finance,0.5239128733210503
+disney,DIS,Disney,7,7,15,8796.682512161373,Ondo Finance,0.9361393035111443
+uber,UBER,Uber,7,7,9,4592.072328854398,Ondo Finance,0.6446911975184246
+boeing,BA,Boeing,7,7,14,6527.583386814353,Ondo Finance,0.7997255917644878
+jpmorgan-chase,JPM,JPMorgan Chase,7,6,10,3608.83713598747,xStocks,0.4529851305130335
+arista-networks,ANET,Arista Networks,7,7,13,8323.338886442012,Ondo Finance,0.908098389070811
+servicenow,NOW,ServiceNow,7,7,14,6115.691193981818,Ondo Finance,0.7645765212913842
+wendy-s,WEN,Wendy's,7,7,7,7648.2181958773745,BTech Holdings Limited,0.8661594683950334
+pepsico,PEP,PepsiCo,7,6,9,4812.608885628573,Ondo Finance,0.5638856634504232
+exxon-mobil,XOM,Exxon Mobil,7,6,10,5549.873215835689,xStocks,0.7231052495333167
+oklo,OKLO,Oklo,7,7,14,3385.0717698315048,Ondo Finance,0.4025224860982603
+hewlett-packard-enterprise,HPE,Hewlett Packard Enterprise,7,7,13,8845.339122724386,BTech Holdings Limited,0.9392707907163275
+bank-of-america,BAC,Bank of America,7,6,8,4646.136973555009,xStocks,0.5886013149763158
+d-wave-quantum,QBTS,D-Wave Quantum,7,7,9,7833.0526537895075,Ondo Finance,0.8794604561397641
+quantum-computing,QUBT,Quantum Computing,7,7,14,2716.853377078533,Backpack Securities,0.3453121057638211
+rivian-automotive,RIVN,Rivian Automotive,7,7,14,6209.015223111764,Robinhood Assets (Jersey) Limited,0.774673974003532
+applied-digital,APLD,Applied Digital,7,7,13,4952.511852534102,Ondo Finance,0.6464130854919993
+sofi-technologies,SOFI,SoFi Technologies,6,6,14,9808.60032019067,Ondo Finance,0.9903573158283917
+iren,IREN,IREN,6,6,14,5228.174054640676,BTech Holdings Limited,0.6668468801755103
+cerebras-systems,CBRS,Cerebras Systems,6,6,12,5028.4443069010795,BTech Holdings Limited,0.6497192539216115
+visa,V,Visa,6,6,10,6784.8149606895195,Ondo Finance,0.8099512445576558
+novo-nordisk,NVO,Novo Nordisk,6,5,7,5951.2838438301815,Ondo Finance,0.7452196108372545
+ge-vernova,GEV,GE Vernova,6,6,13,4757.859079962103,BTech Holdings Limited,0.491718481250287
+axt,AXTI,AXT,6,6,13,7834.99968259774,BTech Holdings Limited,0.8804211030098591
+starbucks,SBUX,Starbucks,6,6,14,9858.046770693603,Ondo Finance,0.9928562789848884
+unitedhealth,UNH,UnitedHealth,6,5,9,5183.115167888331,Ondo Finance,0.6446046729253893
+robostrategy,BOT,RoboStrategy,6,6,13,3731.2640147740244,Backpack Securities,0.4901050611370929
+abbott,ABT,Abbott,6,5,7,8149.399344710167,Ondo Finance,0.8970352597784912
+constellation-energy,CEG,Constellation Energy,6,6,9,6667.53529675592,Ondo Finance,0.80326742825759
+vertiv,VRT,Vertiv,6,6,13,7072.088043614253,Ondo Finance,0.8232418247804467
+chipotle,CMG,Chipotle,6,6,13,9999.359757799546,Ondo Finance,0.9999679868651365
+goldman-sachs,GS,Goldman Sachs,6,5,7,4083.5634429901115,BTech Holdings Limited,0.536348078288322
+procter-gamble,PG,Procter & Gamble,6,5,9,5336.576470724538,Ondo Finance,0.6548772924183559
+astera-labs,ALAB,Astera Labs,6,6,13,5512.784509120997,BTech Holdings Limited,0.6807864205827523
+fluence-energy,FLNC,Fluence Energy,6,6,13,9461.356327483276,BTech Holdings Limited,0.9723818181119236
+roblox,RBLX,Roblox,6,6,7,4403.026373759176,Robinhood Assets (Jersey) Limited,0.6199278480520368
+ciena,CIEN,Ciena,6,6,14,9827.709843696042,Ondo Finance,0.9913276735812852
+snowflake,SNOW,Snowflake,6,6,14,4237.307232511765,Ondo Finance,0.6000665335951598
+lam-research,LRCX,Lam Research,6,6,12,8376.699103753534,Ondo Finance,0.9113411599200265
+kla,KLAC,KLA,6,6,11,5527.059978215067,Ondo Finance,0.6663625712542037
+galaxy-digital,GLXY,Galaxy Digital,6,6,8,4279.113805808249,Robinhood Assets (Jersey) Limited,0.5482455565808155
+figma-ord-shs,FIG,Figma,6,6,8,3643.3788016439757,Ondo Finance,0.4784136679992795
+riot-platforms,RIOT,Riot Platforms,6,6,7,6007.070754513278,Ondo Finance,0.7366182193298235
+mongodb,MDB,MongoDB,6,6,13,9436.926765916662,BTech Holdings Limited,0.9712251615096803
+lockheed,LMT,Lockheed,6,6,14,2828.1495631789594,Backpack Securities,0.34768240483880225
+snap,SNAP,Snap,6,6,8,4659.582344035505,Robinhood Assets (Jersey) Limited,0.5958865657592177
+merck,MRK,Merck,6,5,9,8465.980753294994,xStocks,0.9172693903595971
+rigetti-computing,RGTI,Rigetti Computing,6,6,9,4897.211622966301,Ondo Finance,0.6153090932718067
+ford-motor,F,Ford Motor,6,6,14,8042.783747533362,Robinhood Assets (Jersey) Limited,0.892260247344764
+block,XYZ,Block,6,6,14,4541.900147097684,Ondo Finance,0.4898983438346285
+strategy-pp-variable,STRC,Strategy PP Variable,5,5,6,5647.037228685823,xStocks,0.6972508305191519
+openai-pre-ipo,OPENAI,OpenAI (Pre-IPO),5,5,2,4650.90586981396,Republic,0.5528280015930643
+pdd-holdings,PDD,PDD Holdings,5,5,7,4825.280934060976,Ondo Finance,0.6065011092453928
+palo-alto-networks,PANW,Palo Alto Networks,5,5,8,9384.213668448469,Ondo Finance,0.968302885646381
+general-electric,GE,General Electric,5,5,13,9231.667340868476,Ondo Finance,0.9603706760494042
+airbnb,ABNB,Airbnb,5,5,12,9781.409642933053,Ondo Finance,0.9889483430247541
+mara-holdings,MARA,MARA Holdings,5,5,7,6096.190436862798,xStocks,0.7652608687246286
+usa-rare-earth,USAR,USA Rare Earth,5,5,11,5845.322349535102,BTech Holdings Limited,0.7424364047535961
+doordash,DASH,DoorDash,5,5,13,9719.97453320616,Ondo Finance,0.9857970014937392
+shopify,SHOP,Shopify,5,5,8,6642.764813026299,Ondo Finance,0.8036037464332916
+intuit,INTU,Intuit,5,5,13,9317.630641565118,Ondo Finance,0.9648245374493885
+seagate,STX,Seagate,5,5,8,6384.986984924649,BTech Holdings Limited,0.7823407289595309
+mp-materials,MP,MP Materials,5,5,13,5524.438060184348,Ondo Finance,0.68265224302566
+zoom,ZM,Zoom,5,5,12,8630.60154630275,BTech Holdings Limited,0.9262461939347517
+cipher-mining,CIFR,Cipher Mining,5,5,8,8050.209096451436,Ondo Finance,0.8907159968787425
+abbvie,ABBV,AbbVie,5,4,9,8038.393132675713,xStocks,0.8929837940045381
+lululemon,LULU,Lululemon Athletica,5,5,6,5755.593384565002,Robinhood Assets (Jersey) Limited,0.7174858517148348
+comcast,CMCSA,Comcast,5,4,7,8778.776324149154,xStocks,0.9346709286431032
+grindr,GRND,Grindr,5,5,7,7533.962652474819,Backpack Securities,0.8569276289984007
+aurora-innovation,AUR,Aurora Innovation,5,5,13,9055.349019795674,Ondo Finance,0.950759110238014
+on-semiconductor,ON,ON Semiconductor,5,5,13,5861.973049467994,Ondo Finance,0.7076021494912799
+opendoor-technologies,OPEN,Opendoor Technologies,5,5,7,7351.003853226435,xStocks,0.8523281709936084
+home-depot,HD,Home Depot,5,4,9,4315.80261220228,xStocks,0.5882765407279882
+amkor-technology,AMKR,Amkor Technology,5,5,12,5577.128951408286,Ondo Finance,0.7006668372322142
+caterpillar,CAT,Caterpillar,5,5,13,5368.1924006098325,Dinari,0.6356820549317103
+whitefiber,WYFI,WhiteFiber,5,5,13,7819.611646581972,Robinhood Assets (Jersey) Limited,0.8754738104436828
+nuscale-power,SMR,NuScale Power,5,5,12,4297.759283297933,Reality,0.5031686222505166
+teradyne,TER,Teradyne,5,5,12,6305.472526559246,Reality,0.7783699549727424
+coupang,CPNG,Coupang,5,5,12,5114.798017544946,Reality,0.5757621335315161
+carvana,CVNA,Carvana,5,5,13,5714.817048783467,Reality,0.7139125951801005
+soundhound-ai,SOUN,SoundHound AI,5,5,8,4729.106436281686,Robinhood Assets (Jersey) Limited,0.6447994548749982
+strive-preferred,SATA,Strive Preferred,4,4,12,4897.772126481981,Dinari,0.583789848260561
+nokia,NOK,Nokia,4,4,6,5044.889035471934,BTech Holdings Limited,0.6632377207604756
+blackberry,BB,BlackBerry,4,4,5,7193.698212025721,BTech Holdings Limited,0.8419287553397987
+linde-plc,LIN,Linde plc,4,3,5,8791.488453389524,Ondo Finance,0.935999167154235
+equinix,EQIX,Equinix,4,4,13,9960.204182224903,Ondo Finance,0.9980064708295834
+accenture,ACN,Accenture,4,3,5,7928.6294133235915,Ondo Finance,0.8831008778427946
+wells-fargo,WFC,Wells Fargo,4,4,11,9963.792581627229,Ondo Finance,0.998186339717742
+mercadolibre,MELI,MercadoLibre,4,4,7,4539.3007531161375,Ondo Finance,0.549279279574616
+credo-technology-group-holding,CRDO,Credo Technology Group Holding,4,4,6,4887.4549917597415,BTech Holdings Limited,0.6490207055312466
+american-express,AXP,American Express,4,4,7,9432.619691410338,Ondo Finance,0.9708003165562842
+strive,ASST,Strive,4,4,6,5682.945944088798,Reality,0.6847898731111633
+nio,NIO,NIO,4,4,7,6465.647690201667,Reality,0.7874100339784901
+apollo-global-management,APO,Apollo Global Management,4,4,11,9999.337814687316,Ondo Finance,0.9999668896380698
+bitgo-holdings,BTGO,BitGo Holdings,4,4,8,7659.352177319882,Ondo Finance,0.8702440569716119
+intuitive-surgical,ISRG,Intuitive Surgical,4,4,12,8351.288962860086,Ondo Finance,0.9093463669595766
+texas-instruments,TXN,Texas Instruments,4,4,11,9893.69395170688,Ondo Finance,0.9946561407536998
+cloudflare,NET,Cloudflare,4,4,12,5588.579359495381,Ondo Finance,0.6921372675919287
+newmont,NEM,Newmont,4,4,12,5109.338441344316,Ondo Finance,0.5739386371744559
+aehr-test-systems,AEHR,Aehr Test Systems,4,4,7,5061.578639713344,Ondo Finance,0.5707993490947862
+rockwell-automation,ROK,Rockwell Automation,4,4,12,9483.857642456634,Ondo Finance,0.973490107734926
+symbotic,SYM,Symbotic,4,4,7,9827.417180849998,Ondo Finance,0.9912950834707182
+sharplink-gaming-inc,SBET,SharpLink Gaming,4,4,7,7372.036414959261,Ondo Finance,0.8448731451381845
+quanta-services,PWR,Quanta Services,4,4,11,9492.915698066,Ondo Finance,0.97414127188772
+hut-8,HUT,Hut 8,4,4,7,8809.07769757377,Ondo Finance,0.9364102254515682
+ups,UPS,UPS,4,4,12,5452.586268234972,Robinhood Assets (Jersey) Limited,0.6508027802633268
+redwire,RDW,Redwire,4,4,7,6983.119000211395,Ondo Finance,0.8234402806190795
+ondas-holdings,ONDS,Ondas Holdings,4,4,14,5604.097345988209,Ondo Finance,0.6737954754860161
+danaher,DHR,Danaher,4,3,6,9627.769145753435,xStocks,0.981028541032309
+intuitive-machines,LUNR,Intuitive Machines,4,4,7,5312.149752302073,Ondo Finance,0.654886414203227
+macom-technology-solutions-holdings,MTSI,MACOM Technology Solutions Holdings,4,4,11,9434.925588329064,Ondo Finance,0.9711007686196776
+philip-morris,PM,Philip Morris,4,3,6,9829.823331765734,xStocks,0.9914204785611662
+astrazeneca,AZN,AstraZeneca,4,3,7,9512.825692437724,xStocks,0.975104140891765
+thermo-fisher-scientific,TMO,Thermo Fisher Scientific,4,3,5,8873.303004628133,xStocks,0.9410562094048478
+american-airlines-group,AAL,American Airlines Group,4,4,7,8299.535444042645,Reality,0.9061733277827734
+honeywell,HON,Honeywell,4,3,5,10000.0,xStocks,1.0
+datadog,DDOG,Datadog,4,4,13,9780.538534099996,Robinhood Assets (Jersey) Limited,0.9889038010744035
+rtx,RTX,RTX,4,4,12,6042.43328802466,Ondo Finance,0.7283016960104173
+sony-group,SONY,Sony Group,4,4,6,6581.455982310377,Coinbase,0.7919532437959845
+figure-technology-solutions,FIGR,Figure Technology Solutions,4,4,7,5319.471283814545,Ondo Finance,0.6263865664963143
+hertz-global-holdings,HTZ,Hertz Global Holdings,4,4,7,8813.085162314483,Backpack Securities,0.937699677003577
+fiserv,FISV,Fiserv,4,4,11,8589.88283375981,Reality,0.9236674895339392
+conocophillips,COP,ConocoPhillips,4,4,12,5099.745559870767,Reality,0.5706206626529255
+southwest-airlines,LUV,Southwest Airlines,4,4,11,9789.162214469325,Backpack Securities,0.9893445725901803
+hp,HPQ,HP,4,4,11,10000.0,Reality,1.0
+bullish,BLSH,Bullish,4,4,7,5378.025759419382,Reality,0.6390487024168576
+firefly-aerospace,FLY,Firefly Aerospace,4,4,4,3482.0233285442923,Backpack Securities,0.4276712971015041
+freeport-mcmoran,FCX,Freeport-McMoRan,4,4,11,5027.846722054926,Ondo Finance,0.5373140201900889
+carnival-corporation,CCL,Carnival Corporation,4,4,6,5950.347380286805,Robinhood Assets (Jersey) Limited,0.7185324178605439
+amgen,AMGN,Amgen,4,4,12,5458.511924918876,Reality,0.651412008262039
+vertex-pharmaceuticals,VRTX,Vertex Pharmaceuticals,4,4,12,5705.154324565323,Ondo Finance,0.6877703816587326
+blackrock-inc,BLK,Blackrock,4,4,7,4875.640785592803,Ondo Finance,0.6418475558507156
+analog-devices,ADI,Analog Devices,4,4,12,6475.805319936731,Reality,0.7716436378729246
+regeneron-pharmaceuticals,REGN,Regeneron Pharmaceuticals,4,4,12,5187.35511140406,Ondo Finance,0.5967871663507257
+tempus-ai,TEM,Tempus AI,4,4,6,5106.5529897357865,Reality,0.5729907493233856
+booking,BKNG,Booking,4,4,7,5147.375382670567,Dinari,0.585841535013817
+celsius,CELH,Celsius,4,4,5,7775.3406081770145,Robinhood Assets (Jersey) Limited,0.8725144700663999
+huntington-ingalls-industries,HII,Huntington Ingalls Industries,4,4,12,7391.464015312295,Ondo Finance,0.8457935811515517
+permian-resources,PR,Permian Resources,4,4,13,9585.382826454741,Robinhood Assets (Jersey) Limited,0.9788205732033003
+the-trade-desk,TTD,The Trade Desk,4,4,5,5003.920195610001,Reality,0.5140003492992183
+zscaler,ZS,Zscaler,4,4,13,9837.990890030453,Robinhood Assets (Jersey) Limited,0.9918328420322525
+planet-labs,PL,Planet Labs,4,4,7,5004.749970089241,Ondo Finance,0.5154109864856884
+kratos-defense-and-security-solutions,KTOS,Kratos Defense and Security Solutions,4,4,14,5087.895574431176,Robinhood Assets (Jersey) Limited,0.5662931272573473
+digitalOcean-holdings,DOCN,DigitalOcean Holdings,4,4,13,9999.707595439924,Robinhood Assets (Jersey) Limited,0.9999853795582389
+verizon,VZ,Verizon,4,4,12,6938.213400320396,Reality,0.8113047863686323
+emerson-electric,EMR,Emerson Electric,4,4,12,10000.0,Ondo Finance,1.0
+amphenol,APH,Amphenol,4,4,13,6880.87556856082,Reality,0.8183723395535937
+cognizant-technology-solutions,CTSH,Cognizant Technology Solutions,4,4,11,9999.910651362754,Robinhood Assets (Jersey) Limited,0.9999955325481795
+nextera-energy,NEE,NextEra Energy,4,4,11,9237.761520544005,Ondo Finance,0.9603130196151314
+axon-enterprise,AXON,Axon Enterprise,4,4,13,10000.0,Robinhood Assets (Jersey) Limited,1.0
+gemini-space-station,GEMI,Gemini Space Station,4,4,7,6054.728277308133,Reality,0.756585153704219
+halliburton,HAL,Halliburton,4,4,10,9872.810039869648,Ondo Finance,0.9935995360547683
+medtronic,MDT,Medtronic,4,3,5,9592.51949509601,xStocks,0.9791930453948602
+atlassian,TEAM,Atlassian,4,4,13,5473.6372669571665,Robinhood Assets (Jersey) Limited,0.6538891268019229
+fidelity-national-information-services,FIS,Fidelity National Information Services,4,4,13,5087.76316110713,Reality,0.5662431736510002
+pg-e,PCG,PG&E,4,4,12,6024.255694321614,Ondo Finance,0.7263024187146058
+jabil,JBL,Jabil,4,4,11,5578.220933145055,Robinhood Assets (Jersey) Limited,0.6942221275845865
+onto-innovation,ONTO,Onto Innovation,4,4,12,7660.072939765914,Robinhood Assets (Jersey) Limited,0.8691499438211165
+yum-brands,YUM,Yum! Brands,4,4,12,8938.863844661942,Dinari,0.9437828210207072
+steel-dynamics,STLD,Steel Dynamics,4,4,10,5424.854077448645,Ondo Finance,0.6457487697115558
+pinterest,PINS,Pinterest,4,4,12,9487.20262737809,Ondo Finance,0.9736666880506846
+c3-ai,AI,C3.ai,4,4,13,,Ondo Finance,
+cypherpunk-technologies,CYPH,Cypherpunk Technologies,3,3,6,9670.618567426953,BTech Holdings Limited,0.9832658901007745
+freedom-holding-corp,FRHC,Freedom Holding Corp.,3,3,11,10000.0,BTech Holdings Limited,1.0
+eaton,ETN,Eaton,3,3,8,9127.409606487166,Ondo Finance,0.9543048275893893
+jd-com,JD,JD.com,3,3,7,9588.069813386546,Ondo Finance,0.978961570492857
+baidu,BIDU,Baidu,3,3,6,6491.556933205338,Ondo Finance,0.7818980095463536
+futu-holdings,FUTU,Futu Holdings,3,3,6,5439.265331237501,Ondo Finance,0.6663997570518385
+spotify,SPOT,Spotify,3,3,7,9953.42202002666,Ondo Finance,0.9976668585485968
+fabrinet,FN,Fabrinet,3,3,11,9626.579830763761,Ondo Finance,0.9809667260197821
+forward-industries,FWDI,Forward Industries,3,3,3,5971.71861560499,BTech Holdings Limited,0.7418269058617109
+nu,NU,Nu,3,3,4,6748.9004656443185,BTech Holdings Limited,0.7957110469397718
+penguin-solutions,PENG,Penguin Solutions,3,3,4,7605.175409709176,BTech Holdings Limited,0.8619167237019504
+bending-spoons,BSP,Bending Spoons,3,3,6,9994.052526841919,BTech Holdings Limited,0.9997025378583703
+tencent-holdings,TCEHY,Tencent - ADR,3,3,7,9943.712543523787,xStocks,0.9971776615820438
+gopro,GPRO,GoPro,3,3,3,6951.530168143416,BTech Holdings Limited,0.8123723873955103
+draftkings,DKNG,DraftKings,3,3,11,9161.190867742354,Backpack Securities,0.9561354441250074
+lattice-semiconductor,LSCC,Lattice Semiconductor,3,3,10,10000.0,Ondo Finance,1.0
+enphase-energy,ENPH,Enphase Energy,3,3,6,9149.505711899925,Ondo Finance,0.9554945505656421
+bilibili,BILI,Bilibili,3,3,6,6288.959746973443,Ondo Finance,0.7771473526116289
+hyperliquid-strategies,PURR,Hyperliquid Strategies,3,3,4,6289.348576793605,Ondo Finance,0.7539043694773295
+li-auto,LI,Li Auto,3,3,6,4099.385959701775,Ondo Finance,0.5500422027265519
+entegris,ENTG,Entegris,3,3,10,9997.997022553272,Ondo Finance,0.9998998410958576
+tower-semiconductor,TSEM,Tower Semiconductor,3,3,6,7494.398090486547,Ondo Finance,0.8552972797798775
+xiaomi,1810.HK,Xiaomi,3,2,10,10000.0,xStocks,1.0
+webull,BULL,Webull,3,3,7,5898.27101658452,Robinhood Assets (Jersey) Limited,0.7119281737505092
+nano-nuclear-energy,NNE,Nano Nuclear Energy,3,3,5,9871.871953555878,Robinhood Assets (Jersey) Limited,0.9935520212478051
+core-scientific,CORZ,Core Scientific,3,3,6,9992.349869639396,Ondo Finance,0.9996173470586963
+occidental-petroleum,OXY,Occidental Petroleum,3,3,11,10000.0,Ondo Finance,1.0
+krispy-kreme,DNUT,Krispy Kreme,3,3,2,7790.582715935905,Backpack Securities,0.8735359899618714
+target,TGT,Target,3,3,5,10000.0,Reality,1.0
+hubbell,HUBB,Hubbell,3,3,10,10000.0,Ondo Finance,1.0
+marathon-petroleum,MPC,Marathon Petroleum,3,3,12,10000.0,Reality,1.0
+mgm-resorts-international,MGM,MGM Resorts International,3,3,11,10000.0,Backpack Securities,1.0
+talen-energy,TLN,Talen Energy,3,3,11,9634.333912853172,Ondo Finance,0.9813696039870596
+mks-inc,MKSI,MKS,3,3,10,9991.327939577317,Ondo Finance,0.9995662088040642
+archer-aviation,ACHR,Archer Aviation,3,3,6,5017.7351105518665,Reality,0.5297784406508006
+interactive-brokers-group,IBKR,Interactive Brokers Group,3,3,13,9994.0918483304,Reality,0.9997045050992837
+ouster,OUST,Ouster,3,3,5,8540.820386158692,Ondo Finance,0.9207624262073962
+twilio,TWLO,Twilio,3,3,10,10000.0,Reality,1.0
+globalfoundries,GFS,GlobalFoundries,3,3,11,7069.293459076204,Reality,0.821659249756338
+northrop-grumman,NOC,Northrop Grumman,3,3,11,5088.729928126878,Ondo Finance,0.5666070297066607
+okta,OKTA,Okta,3,3,12,10000.0,Reality,1.0
+workday,WDAY,Workday,3,3,12,9642.583393901661,Robinhood Assets (Jersey) Limited,0.9817978514845028
+boston-scientific,BSX,Boston Scientific,3,3,12,10000.0,Reality,1.0
+ttm-technologies,TTMI,TTM Technologies,3,3,10,6848.416164970857,Reality,0.8040079082006631
+united-microelectronics,UMC,United Microelectronics - ADR,3,3,6,6719.835916236231,Reality,0.808324616436932
+cameco,CCJ,Cameco,3,3,8,5365.676243732087,Ondo Finance,0.6423632589660054
+agnc-investment-corp,AGNC,AGNC Investment Corp.,3,3,11,10000.0,Reality,1.0
+navitas-semiconductor,NVTS,Navitas Semiconductor,3,3,5,8656.863638335722,Ondo Finance,0.927601662668407
+plug-power,PLUG,Plug Power,3,3,6,7186.420220309098,Ondo Finance,0.8306372801355814
+aerovironment,AVAV,AeroVironment,3,3,5,7885.527980972206,Reality,0.8801189471380787
+monolithic-power-systems,MPWR,Monolithic Power Systems,3,3,12,7000.439832442482,Reality,0.816262535913004
+vicor,VICR,Vicor,3,3,6,6279.369096834614,Ondo Finance,0.7529198585357241
+celestica,CLS,Celestica,3,3,6,4441.494273037501,Reality,0.6042133052915323
+fortinet,FTNT,Fortinet ,3,3,12,6146.7436821897745,Reality,0.7394518408980995
+first-solar,FSLR,First Solar,3,3,11,10000.0,Reality,1.0
+generac-holdings,GNRC,Generac Holdings,3,3,11,9349.111771335654,Reality,0.9663213361693659
+everpure,P,Everpure,3,3,11,10000.0,Robinhood Assets (Jersey) Limited,1.0
+comfort-systems-usa,FIX,Comfort Systems USA,3,3,12,8312.079263145202,Robinhood Assets (Jersey) Limited,0.9069446684222071
+gilead-sciences,GILD,Gilead Sciences,3,3,12,10000.0,Reality,1.0
+sellas-life-sciences-group,SLS,Sellas Life Sciences Group,3,3,5,5013.823566928218,Dinari,0.5262902709459396
+unity-software,U,Unity Software,3,3,12,10000.0,Reality,1.0
+zebra-technologies,ZBRA,Zebra Technologies,3,3,12,10000.0,Reality,1.0
+forgent-power-solutions,FPS,Forgent Power Solutions,3,3,6,10000.0,Ondo Finance,1.0
+dow,DOW,Dow,3,3,10,10000.0,Reality,1.0
+devon-energy,DVN,Devon Energy,3,3,11,10000.0,Reality,1.0
+l3harris-technologies,LHX,L3Harris Technologies,3,3,12,9998.337908660755,Robinhood Assets (Jersey) Limited,0.9999168885255205
+homwet-aerospace,HWM,Howmet Aerospace,3,3,12,8803.513194845063,Robinhood Assets (Jersey) Limited,0.9360913433470712
+charles-schwab,SCHW,Charles Schwab,3,3,11,5253.712200102587,Ondo Finance,0.612630413322199
+at-t,T,AT&T,3,3,5,10000.0,Ondo Finance,1.0
+capital-one,COF,Capital One,3,3,11,9037.307646518155,Ondo Finance,0.9492943159287771
+parker-hannifin,PH,Parker-Hannifin,3,3,13,9941.124206264505,Dinari,0.997047493015733
+advanced-energy-industries,AEIS,Advanced Energy Industries,3,3,12,10000.0,Robinhood Assets (Jersey) Limited,1.0
+warner-bros-discovery,WBD,Warner Bros. Discovery,3,3,6,8761.569846149883,Reality,0.9336801728318856
+sap,SAP,SAP,3,3,6,8177.894504905095,Coinbase,0.8992395076941219
+southern-copper,SCCO,Southern Copper,3,3,11,5925.3181451750115,Reality,0.7150951121219414
+albemarle,ALB,Albemarle,3,3,11,5006.777188420223,Reality,0.5184081346423562
+fair-isaac,FICO,Fair Isaac,3,3,11,5816.118090604186,Robinhood Assets (Jersey) Limited,0.702004714128679
+eqt,EQT,EQT,3,3,10,5235.123640220637,Ondo Finance,0.6084259286842028
+citigroup,C,Citigroup,3,3,11,6064.9253964312975,Ondo Finance,0.7307515326526888
+cleanspark,CLSK,CleanSpark,3,3,5,6431.5861446028775,Robinhood Assets (Jersey) Limited,0.7675430941552107
+cme-group,CME,CME Group,3,3,13,7444.2555534798375,Dinari,0.8495894415939816
+formfactor,FORM,FormFactor,3,3,8,6050.257990555066,Reality,0.7444676841368874
+copart,CPRT,Copart,3,3,10,10000.0,Reality,1.0
+waste-management,WM,Waste Management,3,3,11,9012.485714490767,Ondo Finance,0.9479110243391408
+union-pacific-corporation,UNP,Union Pacific Corporation,3,3,11,10000.0,Ondo Finance,1.0
+kinder-morgan,KMI,Kinder Morgan,3,3,11,10000.0,Reality,1.0
+vishay-precision-group,VPG,Vishay Precision Group,3,3,6,5033.439250076617,Ondo Finance,0.5408896380985556
+vici-properties,VICI,VICI Properties,3,3,11,10000.0,Reality,1.0
+prologis-inc,PLD,Prologis,3,3,13,10000.0,Dinari,1.0
+monster,MNST,Monster,3,3,4,10000.0,Reality,1.0
+fifth-third-bancorp,FITB,Fifth Third Bancorp,3,3,13,10000.0,Dinari,1.0
+annaly-capital-management,NLY,Annaly Capital Management.,3,3,13,9996.671983409442,Dinari,0.9998335714720171
+southern,SO,Southern,3,3,11,8900.300346223312,Ondo Finance,0.9416050467455797
+natera,NTRA,Natera,3,3,10,10000.0,Reality,1.0
+deere,DE,Deere,3,3,11,5147.355186297814,Ondo Finance,0.5858356529356576
+rocket,RKT,Rocket,3,3,4,10000.0,Reality,1.0
+microchip-technology,MCHP,Microchip Technology,3,3,11,10000.0,Reality,1.0
+keysight-technologies,KEYS,Keysight Technologies,3,3,11,9999.128549963498,Ondo Finance,0.9999564255994465
+exodus-movement,EXOD,Exodus Movement,3,3,7,4795.985230940583,Ondo Finance,0.5450898144536542
+ebay,EBAY,eBay,3,3,8,10000.0,Reality,1.0
+verisign,VRSN,VeriSign,3,3,10,8727.365366658658,Reality,0.9317039128070683
+general-dynamics,GD,General Dynamics,3,3,11,9164.974138234762,Ondo Finance,0.9563427515713798
+wesco-international,WCC,WESCO International,3,3,11,10000.0,Ondo Finance,1.0
+huntington-bancshares,HBAN,Huntington Bancshares,3,3,10,10000.0,Reality,1.0
+ubiquiti-inc,UI,Ubiquiti Inc,3,3,12,10000.0,Reality,1.0
+cbre,CBRE,CBRE,3,3,10,10000.0,Reality,1.0
+the-kraft-heinz,KHC,The Kraft Heinz,3,3,10,10000.0,Reality,1.0
+best-buy,BBY,Best Buy,3,3,12,10000.0,Reality,1.0
+williams,WMB,Williams,3,3,11,9568.714204189775,Reality,0.9779494849976185
+nucor,NUE,Nucor,3,3,11,9999.972435847312,Ondo Finance,0.9999986217904662
+digital-realty-trust,DLR,Digital Realty Trust,3,3,13,5526.311634468917,Dinari,0.6622207808002595
+mastec,MTZ,MasTec,3,3,11,8513.347023726707,Ondo Finance,0.9191268915094036
+leonardo-drs,DRS,Leonardo DRS,3,3,11,10000.0,Ondo Finance,1.0
+ppl,PPL,PPL,3,3,10,10000.0,Reality,1.0
+duolingo,DUOL,Duolingo,3,3,5,8306.464441833412,Coinbase,0.9065995844706074
+qxo,QXO,QXO,3,3,5,10000.0,Reality,1.0
+xylem,XYL,Xylem,3,3,11,10000.0,Reality,1.0
+lincoln-electric,LECO,Lincoln Electric,3,3,11,10000.0,Ondo Finance,1.0
+regal-rexnord,RRX,Regal Rexnord,3,3,11,10000.0,Reality,1.0
+general-mills,GIS,General Mills,3,3,11,10000.0,Reality,1.0
+ulta-beauty,ULTA,Ulta Beauty,3,3,11,10000.0,Reality,1.0
+hilton-worldwide,HLT,Hilton Worldwide,3,3,12,10000.0,Reality,1.0
+ametek,AME,AMETEK,3,3,11,5233.239390721638,Ondo Finance,0.6079905992949471
+hca-healthcare,HCA,HCA Healthcare,3,3,11,10000.0,Reality,1.0
+bristol-myers-squibb,BMY,Bristol-Myers Squibb,3,3,11,10000.0,Reality,1.0
+biomarin-pharmaceutical-inc,BMRN,BioMarin Pharmaceutical Inc.,3,3,11,10000.0,Ondo Finance,1.0
+cboe-global-markets,CBOE,Cboe Global Markets,3,3,12,10000.0,Dinari,1.0
+coeur-mining,CDE,Coeur Mining,3,3,12,10000.0,Reality,1.0
+delta-air-lines,DAL,Delta Air Lines,3,3,13,9543.155905458163,Dinari,0.9766107376810851
+tjx-companies,TJX,TJX Companies,3,3,13,9182.35230338526,Dinari,0.9572937952446577
+lowe-s,LOW,Lowe's,3,3,11,9367.683192703062,Ondo Finance,0.967315909888753
+guidewire-software,GWRE,Guidewire Software,3,3,11,10000.0,Reality,1.0
+keurig-dr-pepper,KDP,Keurig Dr Pepper,3,3,11,10000.0,Reality,1.0
+simon-property,SPG,Simon Property,3,3,12,10000.0,Reality,1.0
+live-nation-entertainment,LYV,Live Nation Entertainment,3,3,11,10000.0,Reality,1.0
+kkr,KKR,KKR,3,3,11,10000.0,Reality,1.0
+allstate,ALL,Allstate,3,3,11,10000.0,Reality,1.0
+elevance-health,ELV,Elevance Health,3,3,11,10000.0,Reality,1.0
+toast,TOST,Toast,3,3,10,10000.0,Reality,1.0
+slb,SLB,SLB,3,3,5,9846.779735033126,Ondo Finance,0.9922793787593142
+insmed,INSM,Insmed,3,3,10,10000.0,Reality,1.0
+united-airlines,UAL,United Airlines,3,3,10,10000.0,Reality,1.0
+affirm-holdings,AFRM,Affirm Holdings,3,3,12,10000.0,Reality,1.0
+constellation-brands,STZ,Constellation Brands,3,3,11,10000.0,Reality,1.0
+exelon,EXC,Exelon,3,3,12,10000.0,Reality,1.0
+medline,MDLN,Medline,3,3,11,10000.0,Reality,1.0
+las-vegas-sands,LVS,Las Vegas Sands,3,3,11,10000.0,Reality,1.0
+hf-sinclair-corporation,DINO,HF Sinclair Corporation,3,3,11,10000.0,Reality,1.0
+immunitybio,IBRX,Immunitybio ,3,3,6,10000.0,Robinhood Assets (Jersey) Limited,1.0
+recursion-pharmaceuticals,RXRX,Recursion Pharmaceuticals,3,3,7,10000.0,Ondo Finance,1.0
+lucid-group,LCID,Lucid Group,3,3,7,10000.0,Reality,1.0
+diamondback-energy,FANG,Diamondback Energy,3,3,12,,Reality,
+securitize,SECZ,Securitize,2,2,3,8831.355264500786,Securitize,0.9376845476196748
+cea-industries,BNC,CEA Industries,2,2,2,9940.381806163812,BTech Holdings Limited,0.9970101511118165
+alphabet-class-c,GOOG,Alphabet Class C,2,2,6,9854.394695211182,Ondo Finance,0.9926659464186246
+toyota,TM,Toyota - ADR,2,2,5,10000.0,Ondo Finance,1.0
+petrobras,PBR,Petrobras,2,2,5,9587.893054411581,Ondo Finance,0.9789516183505167
+kalshi-pre-ipo,KALSHI,Kalshi (Pre-IPO),2,2,1,5084.615848167992,Tessera Tokenized Pre-IPO Assets,0.5650445417264169
+spacex-pre-ipo,SPACEX,SpaceX (Pre-IPO),2,2,1,5101.057104913023,PreStocks,0.5710834386172414
+quantinuum,QNT,Quantinuum,2,2,2,10000.0,BTech Holdings Limited,1.0
+sharonai,SHAZ,SharonAI,2,2,10,10000.0,BTech Holdings Limited,1.0
+s-p-global,SPGI,S&P Global,2,2,3,10000.0,Ondo Finance,1.0
+tencent,700.HK,Tencent,2,2,10,10000.0,BTech Holdings Limited,1.0
+defi-development-corp,DFDV,DeFi Development Corp.,2,2,6,9970.725085119999,xStocks,0.9985341054090481
+stablecoinx,USDE,Stablecoinx,2,2,2,10000.0,BTech Holdings Limited,1.0
+pop-mart-international,9992.HK,Pop Mart International,2,1,10,10000.0,xStocks,1.0
+trip-com-group,TCOM,Trip.com Group,2,2,5,8983.338570945909,Ondo Finance,0.946281221369772
+bit-digital,BTBT,Bit Digital,2,2,13,9774.40521596941,xStocks,0.9885900743961858
+grab-holdings,GRAB,Grab Holdings,2,2,5,6093.220219543868,Ondo Finance,0.7337969439004569
+wolfspeed,WOLF,Wolfspeed,2,2,4,10000.0,Ondo Finance,1.0
+joby-aviation,JOBY,Joby Aviation,2,2,3,8952.528908558828,Reality,0.9445519603240339
+netapp,NTAP,NetApp,2,2,11,10000.0,Reality,1.0
+poet-technologies,POET,POET Technologies,2,2,2,8406.589157430266,Reality,0.9127098955337918
+1-800-flowers-com,FLWS,1-800-Flowers.Com,2,2,7,10000.0,Backpack Securities,1.0
+rumble,RUM,Rumble,2,2,2,10000.0,Backpack Securities,1.0
+hesai-group,HSAI,Hesai Group,2,2,4,5061.306976223633,Ondo Finance,0.5553655923040803
+nvent-electric,NVT,nVent Electric,2,2,4,9868.009602611226,Ondo Finance,0.9933563419381181
+altria,MO,Altria,2,2,11,10000.0,Reality,1.0
+the-travelers-companies,TRV,The Travelers Companies,2,2,11,10000.0,Reality,1.0
+cheniere-energy,LNG,Cheniere Energy,2,2,11,10000.0,Reality,1.0
+mckesson,MCK,McKesson,2,2,11,10000.0,Reality,1.0
+unilever,UL,Unilever,2,2,3,9725.707721755778,Coinbase,0.9860919522968766
+american-electric-power,AEP,American Electric Power,2,2,11,10000.0,Reality,1.0
+red-cat-holdings,RCAT,Red Cat Holdings,2,2,11,10000.0,Robinhood Assets (Jersey) Limited,1.0
+valero-energy,VLO,Valero Energy,2,2,11,10000.0,Reality,1.0
+infosys-limited,INFY,Infosys Limited,2,2,3,5134.7864244150405,Coinbase,0.5820933689207115
+motorola-solutions,MSI,Motorola Solutions,2,2,11,10000.0,Reality,1.0
+duke-energy,DUK,Duke Energy,2,2,11,10000.0,Reality,1.0
+uranium-energy,UEC,Uranium Energy,2,2,5,6051.630517687092,Ondo Finance,0.7293066198005514
+lightwave-logic,LWLG,Lightwave Logic,2,2,4,9326.456906644946,Reality,0.9651051981350535
+sunrun,RUN,Sunrun,2,2,2,10000.0,Robinhood Assets (Jersey) Limited,1.0
+morgan-stanley,MS,Morgan Stanley,2,2,11,10000.0,Reality,1.0
+infleqtion,INFQ,Infleqtion,2,2,2,9269.146892383413,Reality,0.9620144420028129
+vale-sa,VALE,Vale SA,2,2,3,5338.660611217191,Coinbase,0.6301269786049748
+alnylam-pharmaceuticals,ALNY,Alnylam Pharmaceuticals,2,2,10,10000.0,Reality,1.0
+echostar,ECHO,EchoStar,2,2,2,9072.746780781588,Reality,0.9512619406055417
+himax-technologies,HIMX,Himax Technologies,2,2,5,9655.388548053868,Ondo Finance,0.9824618403591039
+lennar,LEN,Lennar,2,2,10,10000.0,Reality,1.0
+akamai-technologies,AKAM,Akamai Technologies,2,2,10,10000.0,Reality,1.0
+vinfast-auto,VFS,VinFast Auto,2,2,5,5072.072913674709,Ondo Finance,0.560030373010131
+uipath,PATH,UiPath,2,2,2,10000.0,Robinhood Assets (Jersey) Limited,1.0
+powell-industries,POWL,Powell Industries,2,2,4,6752.905049341246,Ondo Finance,0.7960494088274156
+sea,SE,Sea,2,2,3,5880.653534564425,Coinbase,0.7098396452728161
+netease,NTES,NetEase,2,2,5,7657.893554722766,Reality,0.8645472229165082
+virgin-galactic,SPCE,Virgin Galactic,2,2,4,10000.0,Reality,1.0
+stmicroelectronics,STM,STMicroelectronics,2,2,5,7039.200218161574,Reality,0.8193117769642685
+rubrik,RBRK,Rubrik,2,2,11,10000.0,Reality,1.0
+shell,SHEL,Shell,2,2,5,9453.877263925475,Dinari,0.9719045064377683
+marriott-international,MAR,Marriott International,2,2,11,10000.0,Reality,1.0
+becton-dickinson,BDX,Becton Dickinson,2,2,11,10000.0,Reality,1.0
+fundrise-innovation-fund,VCX,Fundrise Innovation Fund,2,2,3,9331.87581101754,xStocks,0.9653963800362837
+synopsys,SNPS,Synopsys,2,2,11,10000.0,Reality,1.0
+bigbear-ai-holdings,BBAI,BigBear.ai Holdings,2,2,5,5132.327882278733,Reality,0.5813412202633859
+energy-fuels,UUUU,Energy Fuels,2,2,8,10000.0,Ondo Finance,1.0
+sterling-infrastructure,STRL,Sterling Infrastructure,2,2,10,10000.0,Reality,1.0
+veeva-systems,VEEV,Veeva Systems,2,2,11,10000.0,Reality,1.0
+clover-health-investments,CLOV,Clover Health Investments,2,2,2,10000.0,Robinhood Assets (Jersey) Limited,1.0
+tron,TRON,Tron,2,2,5,10000.0,Dinari,1.0
+solaredge-technologies,SEDG,SolarEdge Technologies,2,2,5,8215.450119555682,Ondo Finance,0.9009644697199294
+kohls,KSS,Kohls,2,2,2,10000.0,Robinhood Assets (Jersey) Limited,1.0
+gitlab,GTLB,Gitlab,2,2,2,10000.0,Reality,1.0
+maxlinear,MXL,MaxLinear,2,2,4,6212.10027290366,Robinhood Assets (Jersey) Limited,0.7461808555618876
+e-l-f-beauty,ELF,e.l.f. Beauty,2,2,2,10000.0,Robinhood Assets (Jersey) Limited,1.0
+aaon,AAON,AAON,2,2,5,10000.0,Ondo Finance,1.0
+humana,HUM,Humana,2,2,11,10000.0,Reality,1.0
+denison-mines,DNN,Denison Mines,2,2,5,5560.420430433524,Ondo Finance,0.6673948073318771
+cohu,COHU,Cohu,2,2,4,10000.0,Ondo Finance,1.0
+the-cigna,CI,The Cigna,2,2,11,10000.0,Reality,1.0
+viasat,VSAT,Viasat ,2,2,3,10000.0,Robinhood Assets (Jersey) Limited,1.0
+nasdaq-inc,NDAQ,Nasdaq Inc.,2,2,11,10000.0,Reality,1.0
+zoetis,ZTS,Zoetis,2,2,10,10000.0,Reality,1.0
+lennox-international,LII,Lennox International,2,2,11,10000.0,Reality,1.0
+silicon-motion-technology,SIMO,Silicon Motion Technology,2,2,3,10000.0,Robinhood Assets (Jersey) Limited,1.0
+twenty-one-capital,XXI,Twenty One Capital,2,2,4,10000.0,Dinari,1.0
+bwx-technologies,BWXT,BWX Technologies,2,2,11,10000.0,Reality,1.0
+t-mobile-us,TMUS,T-Mobile US,2,2,5,7542.470244758843,Reality,0.8565438433600308
+t1-energy,TE,T1 Energy,2,2,11,10000.0,Robinhood Assets (Jersey) Limited,1.0
+innodata,INOD,Innodata,2,2,4,7439.939086391057,Ondo Finance,0.8492806240253713
+rambus,RMBS,Rambus,2,2,5,6194.36975376465,Ondo Finance,0.7443736640643432
+cognex,CGNX,Cognex,2,2,3,10000.0,Reality,1.0
+b2gold,BTG,B2Gold,2,2,5,6147.476010192192,Ondo Finance,0.7395282874935852
+jersey-mike-s-subs,JMKE,Jersey Mike's Subs,2,2,5,9920.506262491434,xStocks,0.996009388141567
+realty-income,O,Realty Income,2,2,11,10000.0,Reality,1.0
+capricor-therapeutics,CAPR,Capricor Therapeutics,2,2,5,6112.268134952721,Reality,0.7358249493748192
+oscar-health,OSCR,Oscar Health,2,2,5,9860.685321631492,Ondo Finance,0.9929850566513905
+quantumscape,QS,Quantumscape,2,2,4,10000.0,Dinari,1.0
+revolution-medicines,RVMD,Revolution Medicines,2,2,10,10000.0,Reality,1.0
+clorox,CLX,Clorox,2,2,11,10000.0,Reality,1.0
+dexcom,DXCM,DexCom,2,2,10,10000.0,Reality,1.0
+enlivex-therapeutics,ENLV,Enlivex Therapeutics,2,2,4,10000.0,Ondo Finance,1.0
+main-street-capital,MAIN,Main Street Capital,2,2,5,10000.0,Dinari,1.0
+xpeng,XPEV,Xpeng,2,2,5,7138.773241325846,Reality,0.8270147734679465
+lightpath-technologies,LPTH,LightPath Technologies,2,2,4,9649.386311186992,Ondo Finance,0.9821507187170311
+lpl-financial,LPLA,LPL Financial,2,2,10,10000.0,Reality,1.0
+xanadu-quantum,XNDU,Xanadu Quantum,2,2,2,10000.0,Robinhood Assets (Jersey) Limited,1.0
+centene,CNC,Centene,2,2,10,10000.0,Reality,1.0
+kimberly-clark,KMB,Kimberly-Clark,2,2,10,10000.0,Reality,1.0
+deckers-outdoor,DECK,Deckers Outdoor,2,2,11,10000.0,Reality,1.0
+cvs-health,CVS,CVS Health,2,2,11,10000.0,Reality,1.0
+te-connectivity,TEL,TE Connectivity,2,2,5,5969.116266904692,Reality,0.7201268119635466
+nakamoto,NAKA,Nakamoto,2,2,5,10000.0,Dinari,1.0
+stryker,SYK,Stryker,2,2,11,10000.0,Reality,1.0
+illumina,ILMN,Illumina,2,2,11,10000.0,Reality,1.0
+moody-s,MCO,Moody's,2,2,11,10000.0,Reality,1.0
+f5,FFIV,F5,2,2,11,10000.0,Reality,1.0
+cummins,CMI,Cummins,2,2,11,10000.0,Reality,1.0
+gen-digital,GEN,Gen Digital,2,2,11,10000.0,Reality,1.0
+westlake,WLK,Westlake,2,2,5,10000.0,Ondo Finance,1.0
+kanzhun,BZ,Kanzhun,2,2,5,9478.11829640798,Ondo Finance,0.9731869765963546
+progressive,PGR,Progressive,2,2,11,10000.0,Reality,1.0
+firstenergy,FE,FirstEnergy,2,2,11,10000.0,Reality,1.0
+cadence-design-systems,CDNS,Cadence Design Systems,2,2,11,10000.0,Reality,1.0
+truist-financial,TFC,Truist Financial,2,2,11,10000.0,Reality,1.0
+trane-technologies,TT,Trane Technologies,2,2,5,10000.0,Ondo Finance,1.0
+mondelez-international,MDLZ,Mondelez International,2,2,11,10000.0,Reality,1.0
+burlington-stores,BURL,Burlington Stores,2,2,10,10000.0,Reality,1.0
+waters,WAT,Waters,2,2,10,10000.0,Reality,1.0
+teledyne-technologies,TDY,Teledyne Technologies,2,2,10,10000.0,Reality,1.0
+opera,OPRA,Opera,2,2,5,10000.0,Ondo Finance,1.0
+woodward,WWD,Woodward,2,2,10,10000.0,Reality,1.0
+metlife,MET,MetLife,2,2,11,10000.0,Reality,1.0
+msci,MSCI,MSCI,2,2,11,10000.0,Reality,1.0
+quest-diagnostics,DGX,Quest Diagnostics,2,2,11,10000.0,Reality,1.0
+nova,NVMI,Nova,2,2,5,9998.863341446564,Ondo Finance,0.9999431638419793
+skyworks-solutions,SWKS,Skyworks Solutions,2,2,5,5981.443684179601,Ondo Finance,0.7215224237159301
+biontech-se,BNTX,BioNTech SE,2,2,5,5061.936022673048,Reality,0.555648909545942
+darden-restaurants,DRI,Darden Restaurants,2,2,11,10000.0,Reality,1.0
+hormel-foods-corporation,HRL,Hormel Foods Corporation,2,2,11,10000.0,Reality,1.0
+cleveland-cliffs,CLF,Cleveland-Cliffs,2,2,4,10000.0,Ondo Finance,1.0
+kinross-gold,KGC,Kinross Gold,2,2,2,10000.0,Reality,1.0
+emcor,EME,EMCOR,2,2,10,10000.0,Reality,1.0
+intercontinental-exchange,ICE,Intercontinental Exchange,2,2,11,10000.0,Reality,1.0
+flex,FLEX,Flex,2,2,5,9666.81945921843,Ondo Finance,0.9830537992407486
+the-hartford-insurance,HIG,The Hartford Insurance,2,2,10,10000.0,Reality,1.0
+assurant,AIZ,Assurant,2,2,11,10000.0,Reality,1.0
+automatic-data-processing,ADP,Automatic Data Processing,2,2,11,10000.0,Reality,1.0
+performance-food,PFGC,Performance Food,2,2,11,10000.0,Reality,1.0
+modine-manufacturing,MOD,Modine Manufacturing,2,2,3,8897.877586565199,Robinhood Assets (Jersey) Limited,0.94146786896473
+udr,UDR,UDR,2,2,11,10000.0,Reality,1.0
+liberty-media,FWONK,Liberty Media,2,2,11,10000.0,Reality,1.0
+archer-daniels-midland,ADM,Archer-Daniels-Midland,2,2,10,10000.0,Reality,1.0
+edison-international,EIX,Edison International,2,2,11,10000.0,Reality,1.0
+casey-s-general-stores,CASY,Casey's General Stores,2,2,10,10000.0,Reality,1.0
+sempra,SRE,Sempra,2,2,11,10000.0,Reality,1.0
+enbridge,ENB,Enbridge,2,2,5,10000.0,Ondo Finance,1.0
+twist-bioscience,TWST,Twist Bioscience,2,2,10,10000.0,Ondo Finance,1.0
+dollar-general,DG,Dollar General,2,2,10,10000.0,Reality,1.0
+nvr,NVR,NVR,2,2,11,10000.0,Reality,1.0
+american-water-works,AWK,American Water Works,2,2,11,10000.0,Reality,1.0
+ares-capital,ARCC,Ares Capital,2,2,5,5005.468146987121,Reality,0.5165350339992398
+leidos,LDOS,Leidos,2,2,11,10000.0,Reality,1.0
+ecolab,ECL,Ecolab,2,2,11,10000.0,Reality,1.0
+phillips-66,PSX,Phillips 66,2,2,11,10000.0,Reality,1.0
+autozone,AZO,AutoZone,2,2,11,10000.0,Reality,1.0
+equity-lifestyle-properties,ELS,Equity Lifestyle Properties,2,2,11,10000.0,Reality,1.0
+general-motors,GM,General Motors,2,2,11,10000.0,Reality,1.0
+zimmer-biomet,ZBH,Zimmer Biomet,2,2,11,10000.0,Reality,1.0
+sun-communities,SUI,Sun Communities,2,2,11,10000.0,Reality,1.0
+rpm-international,RPM,RPM International,2,2,11,10000.0,Reality,1.0
+ati,ATI,ATI,2,2,11,10000.0,Reality,1.0
+the-cooper-companies,COO,The Cooper Companies,2,2,11,10000.0,Reality,1.0
+invitation-homes,INVH,Invitation Homes,2,2,11,10000.0,Reality,1.0
+autodesk,ADSK,Autodesk,2,2,11,10000.0,Reality,1.0
+dick-s-sporting-goods,DKS,Dick's Sporting Goods,2,2,10,10000.0,Reality,1.0
+brown-brown,BRO,Brown & Brown,2,2,11,10000.0,Reality,1.0
+neurocrine-biosciences,NBIX,Neurocrine Biosciences,2,2,11,10000.0,Reality,1.0
+graco,GGG,Graco,2,2,11,10000.0,Reality,1.0
+exelixis,EXEL,Exelixis,2,2,11,10000.0,Reality,1.0
+first-citizens-bancshares,FCNCA,First Citizens BancShares,2,2,11,10000.0,Reality,1.0
+edwards-lifesciences,EW,Edwards Lifesciences,2,2,11,10000.0,Reality,1.0
+jones-lang-lasalle,JLL,Jones Lang LaSalle,2,2,11,10000.0,Reality,1.0
+texas-pacific-land,TPL,Texas Pacific Land,2,2,11,10000.0,Reality,1.0
+brookfield-asset-management,BAM,Brookfield Asset Management,2,2,11,10000.0,Reality,1.0
+regency-centers,REG,Regency Centers,2,2,11,10000.0,Reality,1.0
+davita-inc,DVA,DaVita Inc.,2,2,11,10000.0,Reality,1.0
+fedex,FDX,FedEx,2,2,11,10000.0,Reality,1.0
+paychex,PAYX,Paychex,2,2,10,10000.0,Reality,1.0
+godaddy-inc,GDDY,GoDaddy Inc.,2,2,11,10000.0,Reality,1.0
+welltower,WELL,Welltower,2,2,11,10000.0,Reality,1.0
+dte-energy,DTE,DTE Energy,2,2,10,10000.0,Reality,1.0
+apa,APA,APA,2,2,11,10000.0,Reality,1.0
+air-products-and-chemicals,APD,Air Products and Chemicals,2,2,11,10000.0,Reality,1.0
+ul-solutions-inc,ULS,UL Solutions Inc.,2,2,11,10000.0,Reality,1.0
+restaurant-brands-international,QSR,Restaurant Brands International,2,2,10,10000.0,Reality,1.0
+revvity,RVTY,Revvity,2,2,11,10000.0,Reality,1.0
+the-hershey,HSY,The Hershey,2,2,10,10000.0,Reality,1.0
+vulcan-materials,VMC,Vulcan Materials,2,2,10,10000.0,Reality,1.0
+c-h-robinson-worldwide,CHRW,C.H. Robinson Worldwide,2,2,10,10000.0,Reality,1.0
+w-r-berkley,WRB,W.R. Berkley,2,2,11,10000.0,Reality,1.0
+colgate-palmolive,CL,Colgate-Palmolive,2,2,11,10000.0,Reality,1.0
+centerpoint-energy,CNP,CenterPoint Energy,2,2,11,10000.0,Reality,1.0
+3m,MMM,3M,2,2,11,10000.0,Reality,1.0
+charter-communications,CHTR,Charter Communications,2,2,11,10000.0,Reality,1.0
+franklin-resources,BEN,Franklin Resources,2,2,11,10000.0,Reality,1.0
+cms-energy,CMS,CMS Energy,2,2,10,10000.0,Reality,1.0
+american-tower,AMT,American Tower,2,2,11,10000.0,Reality,1.0
+evercore,EVR,Evercore,2,2,11,10000.0,Reality,1.0
+markel,MKL,Markel,2,2,11,10000.0,Reality,1.0
+ross-stores,ROST,Ross Stores,2,2,11,10000.0,Reality,1.0
+reliance,RS,Reliance,2,2,11,10000.0,Reality,1.0
+corebridge-financial,CRBG,Corebridge Financial,2,2,11,10000.0,Reality,1.0
+eog-resources,EOG,EOG Resources,2,2,11,10000.0,Reality,1.0
+ralph-lauren,RL,Ralph Lauren,2,2,10,10000.0,Reality,1.0
+martin-marietta-materials,MLM,Martin Marietta Materials,2,2,10,10000.0,Reality,1.0
+texas-roadhouse,TXRH,Texas Roadhouse,2,2,11,10000.0,Reality,1.0
+agilent-technologies,A,Agilent Technologies,2,2,10,10000.0,Reality,1.0
+docusign,DOCU,DocuSign,2,2,11,10000.0,Reality,1.0
+tyson-foods,TSN,Tyson Foods,2,2,10,10000.0,Reality,1.0
+fastenal,FAST,Fastenal,2,2,11,10000.0,Reality,1.0
+purecycle-technologies,PCT,Purecycle Technologies,2,2,13,10000.0,Anchored Capital Ltd (BVI),1.0
+westinghouse-air-brake-technologies,WAB,Westinghouse Air Brake Technologies,2,2,11,10000.0,Reality,1.0
+nutanix,NTNX,Nutanix,2,2,11,10000.0,Reality,1.0
+ferguson-enterprises,FERG,Ferguson Enterprises,2,2,11,10000.0,Reality,1.0
+cf-industries,CF,CF Industries,2,2,11,10000.0,Reality,1.0
+roper-technologies,ROP,Roper Technologies,2,2,10,10000.0,Reality,1.0
+crown-castle,CCI,Crown Castle,2,2,10,10000.0,Reality,1.0
+aflac,AFL,Aflac,2,2,11,10000.0,Reality,1.0
+idexx-laboratories,IDXX,IDEXX Laboratories,2,2,11,10000.0,Reality,1.0
+rollins,ROL,Rollins,2,2,10,10000.0,Reality,1.0
+tapestry,TPR,Tapestry,2,2,10,10000.0,Reality,1.0
+sysco,SYY,Sysco,2,2,10,10000.0,Reality,1.0
+carpenter-technology,CRS,Carpenter Technology,2,2,10,10000.0,Reality,1.0
+west-pharmaceutical-services,WST,West Pharmaceutical Services,2,2,11,10000.0,Reality,1.0
+cincinnati-financial,CINF,Cincinnati Financial,2,2,11,10000.0,Reality,1.0
+international-paper,IP,International Paper,2,2,11,10000.0,Reality,1.0
+bridgebio-pharma,BBIO,BridgeBio Pharma,2,2,11,10000.0,Reality,1.0
+gfl-environmental-inc,GFL,GFL Environmental Inc.,2,2,11,10000.0,Reality,1.0
+ally-financial,ALLY,Ally Financial,2,2,11,10000.0,Reality,1.0
+weyerhaeuser,WY,Weyerhaeuser,2,2,11,10000.0,Reality,1.0
+mccormick,MKC,McCormick,2,2,11,10000.0,Reality,1.0
+lamar-advertising,LAMR,Lamar Advertising,2,2,11,10000.0,Reality,1.0
+international-flavors-fragrances,IFF,International Flavors & Fragrances,2,2,11,10000.0,Reality,1.0
+global-payments,GPN,Global Payments,2,2,11,10000.0,Reality,1.0
+align-technology,ALGN,Align Technology,2,2,11,10000.0,Reality,1.0
+old-dominion-freight-line,ODFL,Old Dominion Freight Line,2,2,11,10000.0,Reality,1.0
+fidelity-national-financial,FNF,Fidelity National Financial,2,2,11,10000.0,Reality,1.0
+toll-brothers,TOL,Toll Brothers,2,2,11,10000.0,Reality,1.0
+textron,TXT,Textron,2,2,11,10000.0,Reality,1.0
+td-synnex,SNX,TD Synnex,2,2,11,,Reality,
+indie-semiconductor,INDI,indie Semiconductor,2,2,13,,Anchored Capital Ltd (BVI),
+t-rowe-price,TROW,T. Rowe Price,2,2,11,10000.0,Reality,1.0
+itt,ITT,ITT,2,2,11,,Reality,
+serve-robotics,SERV,Serve Robotics,2,2,6,,Anchored Capital Ltd (BVI),
+public-service-enterprise,PEG,Public Service Enterprise,2,2,10,,Reality,
+rackspace-technology,RXT,Rackspace Technology,2,2,6,10000.0,Reality,1.0
+ramaco-resources-class-a,METC,Ramaco Resources Class A,2,2,13,,Anchored Capital Ltd (BVI),
+petco-health-and-wellness-company,WOOF,Petco Health and Wellness Company,2,2,6,,Anchored Capital Ltd (BVI),
+propetro-holding,PUMP,Propetro Holding,2,2,6,,Anchored Capital Ltd (BVI),
+madrigal-pharmaceuticals,MDGL,Madrigal Pharmaceuticals,2,2,11,,Reality,
+crown-holdings,CCK,Crown Holdings,2,2,11,,Reality,
+better-home-finance-holding-co,BETR,Better Home & Finance Holding Co,2,2,13,,xStocks,
+transunion,TRU,TransUnion,2,2,11,,xStocks,
+viper-energy,VNOM,Viper Energy,2,2,11,,Reality,
+world-acceptance,WRLD,World Acceptance,2,2,13,,Anchored Capital Ltd (BVI),
+xerox-holdings,XRX,Xerox Holdings,2,2,13,,Anchored Capital Ltd (BVI),
+axe-compute,AGPU,Axe Compute,1,1,1,10000.0,BTech Holdings Limited,1.0
+anthropic-pre-ipo,ANTHROPIC,Anthropic (Pre-IPO),1,1,1,10000.0,PreStocks,1.0
+currenc-group-inc,CURR,CURRENC Group,1,1,3,10000.0,Securitize,1.0
+minimax-group,100.HK,MiniMax Group,1,1,1,10000.0,BTech Holdings Limited,1.0
+anduril-pre-ipo,ANDURIL,Anduril (Pre-IPO),1,1,1,10000.0,PreStocks,1.0
+neuralink-pre-ipo,NEURALINK,Neuralink (Pre-IPO),1,1,1,10000.0,PreStocks,1.0
+arteris,AIP,Arteris,1,1,3,10000.0,Ondo Finance,1.0
+knowledge-atlas-technology,2513.HK,Knowledge Atlas Technology (Zhipu),1,1,1,10000.0,BTech Holdings Limited,1.0
+polymarket-pre-ipo,POLYMARKET,Polymarket (Pre-IPO),1,1,1,10000.0,PreStocks,1.0
+ton,TONX,TON,1,1,2,10000.0,xStocks,1.0
+vida-global,VIDA,Vida Global,1,1,10,10000.0,xStocks,1.0
+amber,AMBR,Amber,1,1,4,10000.0,xStocks,1.0
+fgi-industries,FGI,FGI Industries,1,1,1,10000.0,ST0x,1.0
+palatin-technologies,PTN,Palatin Technologies,1,1,1,10000.0,Backpack Securities,1.0
+ase-technology,ASX,ASE Technology - ADR,1,1,2,10000.0,Reality,1.0
+mobileye-global,MBLY,Mobileye Global,1,1,3,10000.0,Ondo Finance,1.0
+ero-copper,ERO,Ero Copper,1,1,4,10000.0,Dinari,1.0
+samsung-electronics,005930.KS,Samsung Electronics,1,1,2,10000.0,Stove Finance,1.0
+bitdeer-technologies,BTDR,Bitdeer Technologies,1,1,3,10000.0,Ondo Finance,1.0
+oura-pre-ipo,OURA,Oura (Pre-IPO),1,1,1,10000.0,PreStocks,1.0
+sk-hynix-inc,000660.KS,SK Hynix,1,1,3,10000.0,Stove Finance,1.0
+sphere-entertainment,SPHR,Sphere Entertainment,1,1,1,10000.0,Backpack Securities,1.0
+keel-infrastructure,KEEL,Keel Infrastructure,1,1,3,10000.0,Ondo Finance,1.0
+anheuser-busch-inbev-sa,BUD,Anheuser-Busch Inbev SA,1,1,1,10000.0,Coinbase,1.0
+banco-santander-sa,SAN,Banco Santander SA,1,1,1,10000.0,Coinbase,1.0
+weride,WRD,WeRide,1,1,1,10000.0,Coinbase,1.0
+united-states-antimony,UAMY,United States Antimony,1,1,3,10000.0,Ondo Finance,1.0
+strategy-stride-preferred,STRD,Strategy Stride Preferred,1,1,4,10000.0,Dinari,1.0
+rio-tinto,RIO,Rio Tinto,1,1,2,10000.0,Reality,1.0
+cheesecake-factory,CAKE,Cheesecake Factory,1,1,1,10000.0,Coinbase,1.0
+novartis-ag,NVS,Novartis AG,1,1,2,10000.0,Reality,1.0
+tootsie-roll-industries,TR,Tootsie Roll Industries,1,1,1,10000.0,ST0x,1.0
+brightspring-health-services,BTSG,BrightSpring Health Services,1,1,2,10000.0,Reality,1.0
+waterdrop,WDH,Waterdrop,1,1,6,10000.0,Anchored Capital Ltd (BVI),1.0
+tencent-music-entertainment-group,TME,Tencent Music Entertainment Group,1,1,2,10000.0,Reality,1.0
+camtek,CAMT,Camtek,1,1,3,10000.0,Ondo Finance,1.0
+victoria-s-secret,VSXY,Victoria's Secret,1,1,2,10000.0,Reality,1.0
+crispr-therapeutics,CRSP,CRISPR Therapeutics,1,1,2,10000.0,Reality,1.0
+playboy,PLBY,Playboy,1,1,1,10000.0,ST0x,1.0
+on-holding-ag,ONON,On Holding AG,1,1,2,10000.0,Reality,1.0
+strategy-strife-preferred,STRF,Strategy Strife Preferred,1,1,4,10000.0,Dinari,1.0
+bp-plc,BP,BP PLC,1,1,2,10000.0,Reality,1.0
+stellantis-n-v,STLA,Stellantis N.V.,1,1,2,10000.0,Reality,1.0
+sitime,SITM,SiTime,1,1,2,10000.0,Reality,1.0
+abcellera-biologics,ABCL,Abcellera Biologics,1,1,1,10000.0,Robinhood Assets (Jersey) Limited,1.0
+venture-global-lng-inc,VG,Venture Global LNG Inc,1,1,2,10000.0,Reality,1.0
+destiny-tech100,DXYZ,Destiny Tech100,1,1,1,10000.0,Reality,1.0
+vishay-intertechnology,VSH,Vishay Intertechnology,1,1,3,10000.0,Ondo Finance,1.0
+fold-holdings,FLD,Fold Holdings,1,1,4,10000.0,Dinari,1.0
+american-bitcoin,ABTC,American Bitcoin,1,1,4,10000.0,Dinari,1.0
+first-majestic-silver,AG,First Majestic Silver,1,1,3,10000.0,Ondo Finance,1.0
+hive-digital-technologies,HIVE,HIVE Digital Technologies,1,1,3,10000.0,Ondo Finance,1.0
+netcapital,NCPL,Netcapital,1,1,4,10000.0,Dinari,1.0
+strategy-pp-fixed,STRK,Strategy PP Fixed,1,1,4,10000.0,Dinari,1.0
+navan,NAVN,Navan,1,1,1,10000.0,Robinhood Assets (Jersey) Limited,1.0
+nxp-semiconductors,NXPI,NXP Semiconductors,1,1,2,10000.0,Reality,1.0
+aptiv-plc,APTV,Aptiv PLC,1,1,2,10000.0,Reality,1.0
+veon,VEON,VEON,1,1,4,10000.0,Dinari,1.0
+ceva,CEVA,CEVA,1,1,3,10000.0,Ondo Finance,1.0
+arqit-quantum,ARQQ,Arqit Quantum,1,1,3,10000.0,Ondo Finance,1.0
+pentair-plc,PNR,Pentair plc,1,1,2,10000.0,Reality,1.0
+ypf-sociedad-anonima,YPF,YPF Sociedad Anónima,1,1,2,10000.0,Reality,1.0
+ambarella,AMBA,Ambarella,1,1,1,10000.0,Robinhood Assets (Jersey) Limited,1.0
+adecoagro,AGRO,Adecoagro,1,1,5,10000.0,Dinari,1.0
+one-stop-systems,OSS,One Stop Systems,1,1,2,10000.0,Reality,1.0
+beigene-ltd,ONC,BeOne Medicines AG (Beigene) - ADR,1,1,2,10000.0,Reality,1.0
+fuelcell-energy,FCEL,FuelCell Energy,1,1,3,10000.0,Ondo Finance,1.0
+peloton-interactive,PTON,Peloton Interactive,1,1,1,10000.0,Coinbase,1.0
+elbit-systems-ltd,ESLT,Elbit Systems Ltd,1,1,2,10000.0,Reality,1.0
+pershing-square-holdings-ltd,PS,"Pershing Square Holdings, Ltd.",1,1,2,10000.0,Reality,1.0
+garmin-ltd,GRMN,Garmin Ltd.,1,1,2,10000.0,Reality,1.0
+hdfc-bank,HDB,HDFC Bank,1,1,2,10000.0,Reality,1.0
+the-toronto-dominion-bank,TD,The Toronto-Dominion Bank,1,1,2,10000.0,Reality,1.0
+diageo-plc,DEO,Diageo plc,1,1,2,10000.0,Reality,1.0
+prospect-capital,PSEC,Prospect Capital,1,1,4,10000.0,Dinari,1.0
+taskus,TASK,TaskUs,1,1,3,10000.0,Ondo Finance,1.0
+amprius-technologies,AMPX,Amprius Technologies,1,1,1,10000.0,Reality,1.0
+pan-american-silver-corp,PAAS,Pan American Silver Corp.,1,1,2,10000.0,Reality,1.0
+monday-com,MNDY,monday.com,1,1,2,10000.0,Reality,1.0
+kyivstar-group,KYIV,Kyivstar Group,1,1,4,10000.0,Dinari,1.0
+digi-power-x,DGXX,Digi Power X,1,1,3,10000.0,Ondo Finance,1.0
+tsakos-energy-navigation,TEN,Tsakos Energy Navigation,1,1,3,10000.0,Ondo Finance,1.0
+anglogold-ashanti,AU,AngloGold Ashanti,1,1,2,10000.0,Reality,1.0
+extreme-networks,EXTR,Extreme Networks,1,1,3,10000.0,Ondo Finance,1.0
+atkore,ATKR,Atkore,1,1,3,10000.0,Ondo Finance,1.0
+ferrari,RACE,Ferrari,1,1,2,10000.0,Reality,1.0
+agnico-eagle,AEM,Agnico Eagle,1,1,2,10000.0,Reality,1.0
+fox-corporation-class-a,FOXA,Fox Corporation (Class A),1,1,2,10000.0,Reality,1.0
+kaspi-kz-jsc,KSPI,Kaspi.kz JSC,1,1,2,10000.0,Reality,1.0
+harmonic,HLIT,Harmonic,1,1,3,10000.0,Ondo Finance,1.0
+ichor-holdings,ICHR,Ichor Holdings,1,1,3,10000.0,Ondo Finance,1.0
+bakkt,BKKT,Bakkt,1,1,4,10000.0,Dinari,1.0
+ascendis-pharma-a-s,ASND,Ascendis Pharma A/S,1,1,2,10000.0,Reality,1.0
+fomento-economico-mexicano-femsa,FMX,Fomento Económico Mexicano (FEMSA),1,1,2,10000.0,Reality,1.0
+nutrien,NTR,Nutrien,1,1,1,10000.0,Reality,1.0
+midcap-financial-investment,MFIC,MidCap Financial Investment,1,1,4,10000.0,Dinari,1.0
+gold-fields-limited,GFI,Gold Fields Limited,1,1,2,10000.0,Reality,1.0
+axcelis-technologies,ACLS,Axcelis Technologies,1,1,3,10000.0,Ondo Finance,1.0
+guardant-health,GH,Guardant Health,1,1,2,10000.0,Reality,1.0
+novavax,NVAX,Novavax,1,1,1,10000.0,Coinbase,1.0
+alpha-and-omega-semiconductor,AOSL,Alpha and Omega Semiconductor,1,1,3,10000.0,Ondo Finance,1.0
+royalty-pharma,RPRX,Royalty Pharma,1,1,1,10000.0,Reality,1.0
+okeanis-eco-tankers,ECO,Okeanis Eco Tankers,1,1,3,10000.0,Ondo Finance,1.0
+realloys,ALOY,REalloys,1,1,3,10000.0,Ondo Finance,1.0
+blacksky-technology,BKSY,BlackSky Technology,1,1,2,10000.0,Reality,1.0
+ambev-s-a,ABEV,Ambev S.A.,1,1,2,10000.0,Reality,1.0
+aercap-holdings-n-v,AER,AerCap Holdings N.V.,1,1,2,10000.0,Reality,1.0
+morgan-stanley-direct-lending-fund,MSDL,Morgan Stanley Direct Lending Fund,1,1,4,10000.0,Dinari,1.0
+nordic-american-tankers,NAT,Nordic American Tankers,1,1,3,10000.0,Ondo Finance,1.0
+iridium-communications,IRDM,Iridium Communications,1,1,3,10000.0,Ondo Finance,1.0
+scorpio-tankers,STNG,Scorpio Tankers,1,1,3,10000.0,Ondo Finance,1.0
+kopin,KOPN,Kopin,1,1,3,10000.0,Ondo Finance,1.0
+canadian-solar,CSIQ,Canadian Solar,1,1,1,10000.0,Reality,1.0
+pt-telkom-indonesia-persero-tbk,TLK,PT Telkom Indonesia (Persero) Tbk,1,1,2,10000.0,Reality,1.0
+teekay-tankers,TNK,Teekay Tankers,1,1,3,10000.0,Ondo Finance,1.0
+international-seaways,INSW,International Seaways,1,1,3,10000.0,Ondo Finance,1.0
+blackstone-secured-lending-fund,BXSL,Blackstone Secured Lending Fund,1,1,4,10000.0,Dinari,1.0
+klarna-group-plc,KLAR,Klarna Group PLC,1,1,2,10000.0,Reality,1.0
+bancolombia-s-a,CIB,BanColombia S.A.,1,1,2,10000.0,Reality,1.0
+nlight,LASR,nLIGHT,1,1,3,10000.0,Ondo Finance,1.0
+worthington-steel,WS,Worthington Steel,1,1,3,10000.0,Ondo Finance,1.0
+primoris-services,PRIM,Primoris Services,1,1,3,10000.0,Ondo Finance,1.0
+oceaneering-international,OII,Oceaneering International,1,1,3,10000.0,Ondo Finance,1.0
+latam-airlines-group-s-a,LTM,LATAM Airlines Group S.A.,1,1,2,10000.0,Reality,1.0
+labcorp-holdings,LH,Labcorp Holdings,1,1,2,10000.0,Reality,1.0
+coca-cola-consolidated,COKE,Coca-Cola Consolidated,1,1,2,10000.0,Reality,1.0
+rentokil-initial-plc,RTO,Rentokil Initial plc,1,1,2,10000.0,Reality,1.0
+myr-group,MYRG,MYR Group,1,1,3,10000.0,Ondo Finance,1.0
+british-american-tobacco,BTI,British American Tobacco,1,1,2,10000.0,Reality,1.0
+acm-research,ACMR,ACM Research,1,1,3,10000.0,Ondo Finance,1.0
+power-integrations,POWI,Power Integrations,1,1,3,10000.0,Ondo Finance,1.0
+cenovus-energy-inc,CVE,Cenovus Energy Inc.,1,1,2,10000.0,Reality,1.0
+royal-caribbean,RCL,Royal Caribbean,1,1,2,10000.0,Reality,1.0
+goldman-sachs-bdc,GSBD,Goldman Sachs BDC,1,1,4,10000.0,Dinari,1.0
+methode-electronics,MEI,Methode Electronics,1,1,3,10000.0,Ondo Finance,1.0
+logitech-international-s-a,LOGI,Logitech International S.A.,1,1,2,10000.0,Reality,1.0
+yum-china-holdings,YUMC,Yum China Holdings,1,1,2,10000.0,Reality,1.0
+ultra-clean-holdings,UCTT,Ultra Clean Holdings,1,1,3,10000.0,Ondo Finance,1.0
+aegon-ltd,AEG,Aegon Ltd.,1,1,2,10000.0,Reality,1.0
+nextpower,NXT,Nextpower,1,1,1,10000.0,Reality,1.0
+james-hardie-industries-plc,JHX,James Hardie Industries plc,1,1,2,10000.0,Reality,1.0
+solventum-corporation,SOLV,Solventum Corporation,1,1,2,10000.0,Reality,1.0
+telus-corporation,TU,TELUS Corporation,1,1,2,10000.0,Reality,1.0
+woori-financial-group-inc,WF,Woori Financial Group Inc.,1,1,2,10000.0,Reality,1.0
+wisdomtree,WT,WisdomTree,1,1,4,10000.0,Dinari,1.0
+marqeta,MQ,Marqeta,1,1,4,10000.0,Dinari,1.0
+teva-pharmaceutical-industries-ltd,TEVA,Teva Pharmaceutical Industries Ltd.,1,1,2,10000.0,Reality,1.0
+bunge,BG,Bunge,1,1,1,10000.0,Reality,1.0
+brookfield-renewable-corporation,BEPC,Brookfield Renewable Corporation,1,1,2,10000.0,Reality,1.0
+etoro-group,ETOR,eToro Group,1,1,4,10000.0,Dinari,1.0
+glaxosmithkline,GSK,GlaxoSmithKline,1,1,2,10000.0,Reality,1.0
+companhia-de-saneamento-basico-do-estado-de-sao-paulo-sabesp,SBS,Companhia de Saneamento Básico do Estado de São Paulo (Sabesp),1,1,2,10000.0,Reality,1.0
+erock,EROC,ERock,1,1,1,10000.0,Reality,1.0
+jbs-s-a,JBS,JBS S.A.,1,1,2,10000.0,Reality,1.0
+banco-santander-brasil-s-a,BSBR,Banco Santander (Brasil) S.A.,1,1,2,10000.0,Reality,1.0
+relx-plc,RELX,RELX PLC,1,1,2,10000.0,Reality,1.0
+chubb-ltd,CB,Chubb Ltd,1,1,2,10000.0,Reality,1.0
+wipro-limited,WIT,Wipro Limited,1,1,2,10000.0,Reality,1.0
+barings-bdc,BBDC,Barings BDC,1,1,4,10000.0,Dinari,1.0
+new-mountain-finance,NMFC,New Mountain Finance,1,1,4,10000.0,Dinari,1.0
+amer-sports,AS,Amer Sports,1,1,2,10000.0,Reality,1.0
+carlyle-secured-lending,CGBD,Carlyle Secured Lending,1,1,4,10000.0,Dinari,1.0
+bain-capital-specialty-finance,BCSF,Bain Capital Specialty Finance,1,1,4,10000.0,Dinari,1.0
+telefonica-brasil-s-a,VIV,Telefonica Brasil S.A.,1,1,2,10000.0,Reality,1.0
+nomura-holdings,NMR,Nomura Holdings,1,1,2,10000.0,Reality,1.0
+aci-worldwide,ACIW,ACI Worldwide,1,1,4,10000.0,Dinari,1.0
+capital-southwest,CSWC,Capital Southwest,1,1,4,10000.0,Dinari,1.0
+cemex-s-a-b-de-c-v,CX,"Cemex, S.A.B. de C.V.",1,1,2,10000.0,Reality,1.0
+takeda-pharmaceutical-company-limited,TAK,Takeda Pharmaceutical Company Limited,1,1,2,10000.0,Reality,1.0
+tenaris-s-a,TS,Tenaris S.A.,1,1,2,10000.0,Reality,1.0
+steris-plc,STE,STERIS plc,1,1,2,10000.0,Reality,1.0
+amentum-holdings,AMTM,Amentum Holdings,1,1,4,10000.0,Dinari,1.0
+wise-plc,WSE,Wise plc,1,1,2,10000.0,Reality,1.0
+liquidia,LQDA,Liquidia,1,1,1,10000.0,Reality,1.0
+teck-resources-limited,TECK,Teck Resources Limited,1,1,2,10000.0,Reality,1.0
+brookfield-infrastructure-partners-l-p,BIP,Brookfield Infrastructure Partners L.P.,1,1,2,10000.0,Reality,1.0
+molina-healthcare,MOH,Molina Healthcare,1,1,2,10000.0,Reality,1.0
+woodside-energy-group-ltd,WDS,Woodside Energy Group Ltd,1,1,2,10000.0,Reality,1.0
+cantor-equity-partners-i,CEPO,Cantor Equity Partners I,1,1,4,10000.0,Dinari,1.0
+suncor-energy,SU,Suncor Energy,1,1,2,10000.0,Reality,1.0
+boyd-gaming,BYD,Boyd Gaming,1,1,4,10000.0,Dinari,1.0
+banco-de-chile,BCH,Banco de Chile,1,1,2,10000.0,Reality,1.0
+fastly,FSLY,Fastly,1,1,2,10000.0,Reality,1.0
+gpgi,GPGI,GPGI,1,1,4,10000.0,Dinari,1.0
+crh-plc,CRH,CRH PLC,1,1,2,10000.0,Reality,1.0
+chaince-digital-holdings-inc-adr,CD,Chaince Digital Holdings Inc - ADR,1,1,6,10000.0,Anchored Capital Ltd (BVI),1.0
+banco-bradesco-s-a-pref,BBD,Banco Bradesco S.A. (Pref),1,1,2,10000.0,Reality,1.0
+credicorp,BAP,Credicorp,1,1,1,10000.0,Reality,1.0
+amplitech-group,AMPG,AmpliTech Group,1,1,1,10000.0,Reality,1.0
+honeywell-aerospace,HONA,Honeywell Aerospace,1,1,2,10000.0,Reality,1.0
+clearwater-paper,CLW,Clearwater Paper,1,1,2,10000.0,Reality,1.0
+wheaton-precious-metals,WPM,Wheaton Precious Metals,1,1,2,10000.0,Reality,1.0
+fresenius-medical-care-ag,FMS,Fresenius Medical Care AG,1,1,2,10000.0,Reality,1.0
+trinity-capital,TRIN,Trinity Capital,1,1,4,10000.0,Dinari,1.0
+flutter-entertainment-plc,FLUT,Flutter Entertainment plc,1,1,2,10000.0,Reality,1.0
+ke-holdings-inc,BEKE,KE Holdings Inc.,1,1,2,10000.0,Reality,1.0
+check-point-software-technologies-ltd,CHKP,Check Point Software Technologies Ltd.,1,1,2,10000.0,Reality,1.0
+genmab-a-s,GMAB,Genmab A/S,1,1,2,10000.0,Reality,1.0
+h-world-group-limited-huazhu,HTHT,H World Group Limited (Huazhu),1,1,2,10000.0,Reality,1.0
+groupon-inc-common-stock,GRPN,Groupon Inc Common Stock,1,1,6,,Anchored Capital Ltd (BVI),
+kb-financial-group-inc,KB,KB Financial Group Inc.,1,1,2,,Reality,
+oruka-therapeutics,ORKA,Oruka Therapeutics,1,1,6,,Anchored Capital Ltd (BVI),
+korea-electric-power-corporation-kepco,KEP,Korea Electric Power Corporation (KEPCO),1,1,2,,Reality,
+mixue,2097.HK,Mixue,1,1,10,,xStocks,
+newegg-commerce,NEGG,Newegg Commerce,1,1,6,,Anchored Capital Ltd (BVI),
+ecopetrol-sa,EC,Ecopetrol SA,1,1,2,,Reality,
+genedx-holdings,WGS,GeneDx Holdings,1,1,6,,Anchored Capital Ltd (BVI),
+waton-financial-ltd,WTF,Waton Financial Ltd,1,1,6,,Anchored Capital Ltd (BVI),
+willis-towers-watson-plc,WTW,Willis Towers Watson plc,1,1,2,,Reality,
+xponential-fitness,XPOF,Xponential Fitness,1,1,6,,Anchored Capital Ltd (BVI),

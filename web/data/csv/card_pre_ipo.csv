@@ -1,9 +1,9 @@
 rwa_id,name,market_cap,volume,perp_volume,n_tokens
-openai-pre-ipo,OpenAI (Pre-IPO),40226651.0,2322703.0,286334354.33002716,5.0
-anthropic-pre-ipo,Anthropic (Pre-IPO),3982976.0,173162.0,,
-kalshi-pre-ipo,Kalshi (Pre-IPO),1849661.0,64288.0,,
-spacex-pre-ipo,SpaceX (Pre-IPO),1487737.0,214359.0,,
-anduril-pre-ipo,Anduril (Pre-IPO),1455876.0,1340.76,,
-neuralink-pre-ipo,Neuralink (Pre-IPO),917232.0,11799.13,,
-polymarket-pre-ipo,Polymarket (Pre-IPO),408341.0,5002.18,,
-oura-pre-ipo,Oura (Pre-IPO),42117.0,6.14,,
+openai-pre-ipo,OpenAI (Pre-IPO),40226651.0,2322703.0,286334354.33002716,5
+anthropic-pre-ipo,Anthropic (Pre-IPO),3982976.0,173162.0,8267959.8540818365,1
+kalshi-pre-ipo,Kalshi (Pre-IPO),1849661.0,64288.0,,2
+spacex-pre-ipo,SpaceX (Pre-IPO),1487737.0,214359.0,96665.16296096361,2
+anduril-pre-ipo,Anduril (Pre-IPO),1455876.0,1340.76,1933.3320292672015,1
+neuralink-pre-ipo,Neuralink (Pre-IPO),917232.0,11799.13,,1
+polymarket-pre-ipo,Polymarket (Pre-IPO),408341.0,5002.18,4542224.6434367895,1
+oura-pre-ipo,Oura (Pre-IPO),42117.0,6.14,16311627.351282153,1

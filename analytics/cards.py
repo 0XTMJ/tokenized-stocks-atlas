@@ -40,6 +40,7 @@ def build_cards(c: dict, w) -> list[dict]:
         s = common.merge(caps, left_on="symbol", right_on="ticker", how="inner")
         s = s[s.company_market_cap > 0].copy()
         s["share_bps"] = s.market_cap / s.company_market_cap * 1e4
+        s["share_of_company"] = s.market_cap / s.company_market_cap
         s = s.sort_values("share_bps", ascending=False)
         if len(s):
             t = s.iloc[0]
@@ -51,14 +52,15 @@ def build_cards(c: dict, w) -> list[dict]:
             big = s[s.company_market_cap >= 5e11]
             iss = (f" ({pct(t['top_issuer_share'])} of it from {t['top_issuer']})"
                    if ok(t.get("top_issuer_share")) and t.get("top_issuer") else "")
-            sentence = (f"{t['name']}'s tokens are worth {p(t['share_bps'])} of the company's market value{iss}, the highest of "
+            poss = f"{t['name']}'" if str(t['name']).endswith("s") else f"{t['name']}'s"
+            sentence = (f"{poss} tokens are worth {p(t['share_bps'])} of the company's market value{iss}, the highest of "
                         f"{len(s)} listed companies; the median is {p(med)}")
             if len(big):
                 sentence += f", and for the {len(big)} companies worth over $500B it is {p(big.share_bps.median())}"
             cards.append(_card(
                 "crypto-overbuys", "Which stocks does crypto over-buy?", sentence + ".",
-                {"type": "bar", "x": "symbol", "y": "share_bps", "ylabel": "Tokenized mcap, basis points of company mcap",
-                 "data": s.head(15)[["symbol", "share_bps"]]},
+                {"type": "bar", "x": "symbol", "y": "share_of_company", "ylabel": "Tokenized mcap as a share of company mcap",
+                 "log": True, "data": s.head(15)[["symbol", "share_of_company"]]},
                 w.csv("card_crypto_overbuys", s[["symbol", "name", "market_cap", "company_market_cap", "share_bps", "top_issuer",
                                                  "top_issuer_share", "as_of"]]),
                 "CoinGecko /rwas/markets + /coins/markets; company market caps from Nasdaq.com",

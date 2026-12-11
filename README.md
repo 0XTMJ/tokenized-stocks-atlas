@@ -15,7 +15,25 @@ Built for the CoinGecko API × Superteam **Long Tail** hackathon (Analytics, Dat
 - **Demo video (3 min):** _to be added_ · script in [`docs/demo-script.md`](docs/demo-script.md)
 - **Method and coverage gaps:** [`docs/method.md`](docs/method.md) (also at `/method` on the site)
 
-<!-- screenshots: docs/screenshots/*.png -->
+| Home: KPIs and story cards | Stock drilldown (NVDA): issuer × chain |
+| --- | --- |
+| ![Home](docs/screenshots/home.png) | ![Nvidia drilldown](docs/screenshots/stock.png) |
+| **Solana liquidity: venues, daily volume** | **Forecasts: bands and backtest** |
+| ![Liquidity](docs/screenshots/liquidity.png) | ![Forecasts](docs/screenshots/forecasts.png) |
+
+## What the data says (snapshot of 11 Dec 2026)
+
+Every figure below is on the site with its CSV; the site updates hourly, so live numbers will differ.
+
+- **Perps eat spot.** Perpetual futures on the underlyings of 500 tokenized stocks traded **$55.1B** in 24 h, **73×** the $758M traded in the tokens themselves; perps were bigger for 97% of them.
+- **Solana is where the holders are, not where the volume is.** Solana has **41%** of 5.3M tokenized-stock holder positions (BNB Chain 33%, Robinhood chain 22%), but only **19%** of onchain DEX volume; Base has 41% of DEX volume through one venue.
+- **One issuer per chain.** xStocks holds 47% of holder positions on Solana; Coinbase has 98% on Base; Robinhood's own tokens are 100% of Robinhood chain.
+- **Listed on Solana is not liquid on Solana.** Only **4 of Ondo's 462** Solana tokens have an AMM pool with $10k+ of liquidity, against 67 of 78 for Backpack. Ondo's tokens trade on order books (Manifest) that CoinGecko's pool data doesn't cover, and we say so.
+- **Tokenized stocks trade with Wall Street, not against it.** 58% of Solana DEX volume came while the NYSE was closed, but closed hours are 81% of the week: volume is concentrated in market hours.
+- **1,300 Solana pools use a tokenized stock as the quote currency**, mostly memecoins launched on pump.fun, stonk.fun and Raydium LaunchLab.
+- **Holder concentration is mostly plumbing.** For Solana tokens worth $100k+, the median top-10 holds 99% of supply; after excluding pools, labelled accounts and multi-token custodians, the top 10 *owners* hold 20%.
+- **The tail is long.** The 10 most-traded of 1,097 tokenized stocks and ETFs take 61% of volume; the bottom 658 have a median of $36 a day.
+- **Forecasts, honestly.** Bass diffusion fits tokenized market cap with an 8% backtest error, but its raw 80% band caught only 38% of held-out weeks, so we widen it and say so. For Solana holder positions the backtest error is 5% and the band caught 88%.
 
 ## What you can see
 
@@ -105,7 +123,7 @@ OUT_DIR=web/data .venv/bin/python -m analytics.build  # rebuild the site data
 
 ## What's new since 1 Dec
 
-Everything in this repository was written during the hackathon (from 11 Dec 2026). Ideas adapted from BasisPoint's own earlier internal work, re-implemented here rather than copied:
+Everything in this repository was written during the hackathon (from 11 Dec 2026): the collector, the analytics layer, the forecasts, the weekly-note generator and the site. Ideas adapted from BasisPoint's own earlier internal work, re-implemented here rather than copied:
 
 - the detector set (change over window against typical moves, record extremes, streaks) and "honest sentence" rules from our research-agents library;
 - the `{{metric:…}}` placeholder pattern with claim verification from our research assistant;

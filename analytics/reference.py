@@ -9,10 +9,9 @@ NYSE_HOLIDAYS = {
 }
 NYSE_EARLY_CLOSE = {"2025-07-03", "2025-11-28", "2025-12-24", "2026-11-27", "2026-12-24"}
 
-# Private companies whose tokens track pre-IPO exposure (matched against CoinGecko rwa id + name, lower case).
-PRE_IPO = ("spacex", "space exploration", "space-exploration", "anthropic", "openai", "xai", "stripe", "databricks",
-           "anduril", "kraken", "perplexity", "neuralink", "revolut", "epic games", "ramp", "figure ai", "bytedance",
-           "shein", "canva", "discord", "scale ai", "mistral")
+# Pre-IPO exposure is taken from CoinGecko's own labelling ("(Pre-IPO)" in the RWA name or id). Company names are
+# not used: SpaceX (SPCX) and Anthropic (ANT) are listed on Nasdaq, and their listed-stock RWAs are not pre-IPO.
+PRE_IPO = ("pre-ipo", "pre ipo", "preipo")
 
 # Solana quote assets that are not memecoins (for the "stocks as quote currency" card).
 STABLE_OR_MAJOR_SOLANA = {

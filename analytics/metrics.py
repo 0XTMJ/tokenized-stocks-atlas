@@ -37,6 +37,7 @@ def akey(addr: str) -> str:
 
 
 def is_pre_ipo(rwa_id: str, name: str) -> bool:
+    """CoinGecko labels private-company exposure "(Pre-IPO)"; we follow its label only."""
     s = f"{rwa_id} {name}".lower()
     return any(k in s for k in PRE_IPO)
 

@@ -220,6 +220,16 @@ async def task_history(pool, cg: CoinGecko) -> tuple[int, dict]:
     return n, {"parsed_rows": await S.parse_rwa_history(pool)}
 
 
+# ------------------------------------------------------------------------------------------------- publish
+async def task_publish() -> tuple[int, dict]:
+    """Rebuild the site's JSON/CSV (analytics.build) into OUT_DIR; runs in a thread (pandas is CPU-bound)."""
+    from analytics.build import build  # local import: keeps the collector importable without pandas
+    out = pathlib.Path(os.getenv("OUT_DIR", "/data"))
+    cov = await asyncio.to_thread(build, out)
+    return cov.get("rwas_with_detail") or 0, {k: cov.get(k) for k in ("rwas_with_detail", "deployments_with_holders",
+                                                                         "solana_pools", "growth_source", "key_tier")}
+
+
 # ------------------------------------------------------------------------------------------------- entry
 async def dry_run() -> None:
     http = make_http()
@@ -258,6 +268,7 @@ async def main() -> None:
         every(pool, "holder_snaps", 6 * 3600, lambda: S.task_holder_snaps(pool, cg), initial_delay_s=3000),
         every(pool, "pool_ohlcv", 12 * 3600, lambda: S.task_pool_ohlcv(pool, cg), initial_delay_s=3300),
         every(pool, "token_history", 6 * 3600, lambda: S.task_token_history(pool, cg), initial_delay_s=3600),
+        every(pool, "publish", 3600, task_publish, initial_delay_s=120),
     )
 
 
@@ -274,6 +285,7 @@ async def run_once(name: str) -> None:
         "networks": lambda: S.task_networks(pool, cg), "token_markets": lambda: S.task_token_markets(pool, cg),
         "chain_tokens": lambda: S.task_chain_tokens(pool, cg), "holder_snaps": lambda: S.task_holder_snaps(pool, cg),
         "pool_ohlcv": lambda: S.task_pool_ohlcv(pool, cg), "token_history": lambda: S.task_token_history(pool, cg),
+        "publish": task_publish,
     }
     print(name, await tasks[name]())
     await pool.close()

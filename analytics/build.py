@@ -203,6 +203,26 @@ def build(out_dir: pathlib.Path) -> dict:
         },
     })
 
+    # ---------------------------------------------------------------- wallet lookup ("where do I sit")
+    top40 = {}
+    for key, payload in (d.raw_top_holders.itertuples(index=False) if len(d.raw_top_holders) else []):
+        _, _, addr = key.partition(":")
+        hl = (((payload or {}).get("data") or {}).get("attributes") or {}).get("holders") or []
+        top40[addr] = sorted([float(h.get("amount") or 0) for h in hl], reverse=True)
+    sd = all_dep[all_dep.network == "solana"] if len(all_dep) else pd.DataFrame()
+    meta = d.meta.set_index("mint") if len(d.meta) else pd.DataFrame()
+    wallet = []
+    for r in sd.itertuples():
+        rw = rwas[rwas.rwa_id == r.rwa_id]
+        wallet.append({"mint": r.address, "token_id": r.token_id, "rwa_id": r.rwa_id,
+                       "symbol": rw.symbol.iloc[0] if len(rw) else None, "name": rw.name.iloc[0] if len(rw) else None,
+                       "issuer": r.issuer_name, "holders": r.holders, "top10_pct": r.top10_pct, "p11_20_pct": r.p11_20_pct,
+                       "p21_40_pct": r.p21_40_pct, "rest_pct": r.rest_pct,
+                       "price": meta.usd_price.get(r.address) if len(meta) else None,
+                       "multiplier": meta.multiplier.get(r.address) if len(meta) else None,
+                       "top40_amounts": top40.get(r.address)})
+    w.json("wallet_mints", {"mints": wallet, "note": "Holder counts are wallets holding > 0 (CoinGecko onchain token info)."})
+
     # ---------------------------------------------------------------- perps / tail
     pr = perps.get("rows", pd.DataFrame())
     w.json("perps", {**{k: v for k, v in perps.items() if k != "rows"}, "rows": pr,

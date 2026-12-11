@@ -1,0 +1,64 @@
+# Method
+
+Everything on this site is computed from public data by the code in this repository. CoinGecko's API is the main source; every chart names the endpoint it comes from and links to its CSV.
+
+## Universe
+
+- **Assets:** every real-world asset CoinGecko tracks with `asset_type` = `stock` or `etf` (`/rwas/markets`, all pages, daily). Commodities (gold) are excluded from the headline figures.
+- **Issuer tokens:** `/rwas/{id}?tokens=true&tokenized_market_data=true&perps_market_data=true` lists each issuer's token for an asset and the chains it is deployed on (`platforms`). One asset can have many tokens (Tesla has more than ten).
+- **Pre-IPO:** we follow CoinGecko's own label ("(Pre-IPO)" in the name). We do not guess from company names: SpaceX (SPCX) and Anthropic (ANT) are listed on Nasdaq, so their listed-stock tokens are not pre-IPO.
+
+## Definitions
+
+| Measure | Definition | Source |
+| --- | --- | --- |
+| Tokenized market cap, volume | CoinGecko's aggregate for the asset's tokens. This is the **onchain token market, not the underlying stock market**. | `/rwas/markets` |
+| Issuer share | Sum of issuer tokens' market cap ÷ all tokens of that asset | `/coins/markets?ids=…` |
+| HHI | Herfindahl–Hirschman index, Σ share² × 10,000. 10,000 = one issuer (or chain) has everything; under 1,500 is usually called unconcentrated | computed |
+| Holder positions | Wallets holding more than zero of one token on one chain. **A wallet that holds five tokens counts five times**, so positions are not unique people | `/onchain/networks/{net}/tokens/{addr}/info` (holders) |
+| Top-10 share | Share of a token's supply held by its ten largest addresses, as reported by CoinGecko. These addresses include pools, issuer treasuries and exchanges, so it overstates how concentrated real owners are | same |
+| DEX volume / liquidity by chain | 24 h volume and pool reserves of each token deployment on each chain | `/onchain/networks/{net}/tokens/multi/{addrs}` |
+| Solana share | Solana's part of holder positions, DEX volume or DEX liquidity. We show all three because they disagree | computed |
+| Perps vs spot | Perpetual-futures volume and open interest on the **underlying** stock (CoinGecko aggregates across perp venues), against the tokenized spot volume | `/rwas/{id}` `perps_market_data` |
+| Turnover | 24 h volume ÷ market cap (assets) or ÷ pool reserves (venues) | computed |
+| Off-hours share | Share of hourly DEX volume in hours when the NYSE regular session (9:30–16:00 ET; 13:00 on early-close days; closed on holidays) is not open. An hour counts as open if its midpoint is inside the session. Compared with the share of all hours that are closed hours, so "more than expected" has a baseline | `/onchain/networks/solana/pools/{pool}/ohlcv/hour`, NYSE calendar |
+| Venue share (Solana) | Pool volume summed by DEX, for the top Solana pools of tokenized-stock mints | `/onchain/networks/solana/tokens/{mint}/pools`, pool OHLCV `day` |
+| Over-owned onchain | Tokenized market cap ÷ the company's market cap, in basis points (1 bp = 0.01%) | CoinGecko + Nasdaq.com quote summary (external, dated) |
+
+## Why we don't split market cap by chain
+
+A token's supply on each chain looks like an easy way to split value by chain, but it is wrong in practice. Issuers mint inventory before they sell it: one token had about 15 million units minted on Solana against about 0.2 million circulating. Some bridged deployments also report the maximum integer as supply. So we measure chains by holder positions, DEX volume and DEX liquidity, which are clean per chain.
+
+## Coverage gaps (stated, not hidden)
+
+- **Holder history is a CoinGecko beta endpoint** (`holders_chart`, Analyst plan). Until it is available we build holder history from our own daily snapshots, starting on 11 Dec 2026.
+- **Liquidity history** exists only from our own pool snapshots (every 6 hours since 11 Dec 2026). CoinGecko has no reserve history.
+- **Asset history** (`/rwas/{id}/market_chart`) starts on 1 Jul 2025. Without it we sum issuer tokens' `/coins/{id}/market_chart` (365 days), which misses tokens CoinGecko has no price history for; the coverage count is shown with the chart.
+- **Order-book venues are not in CoinGecko pool data.** Many Ondo tokens on Solana trade on Manifest order books rather than AMM pools, so they show little or no liquidity here. The "AMM gap" card measures AMM coverage, not total liquidity.
+- **Pools per token** are the first page CoinGecko returns (its top pools); very small pools can be missed.
+- **Holder counts** depend on CoinGecko's indexer and may lag by hours.
+
+## Forecasts
+
+- Weekly series (last value of each week). Two models: **Bass diffusion** (an S-curve with an innovation rate *p*, an imitation rate *q* and a saturation level *m*, shifted so the series can start mid-adoption) and a **log-linear trend** (constant growth rate) as the baseline.
+- **Bands** are the 10th–90th percentiles of a residual bootstrap: refit on resampled residuals 200 times and add one draw of observation noise, so they are prediction intervals, not just parameter uncertainty. Low / base / high scenarios are those percentiles.
+- **Backtest:** each model is refitted on data up to eight weeks before the end and asked to forecast those eight weeks. We publish the mean absolute percentage error and how many actuals fell inside the 80% band. If the error is large, that is the result.
+- We lead with whichever model had the lower backtest error. We never publish a single-number target.
+- Market-cap forecasts are also shown at **today's prices** (each asset's supply × its latest price), so share-price moves are not mistaken for adoption.
+
+## The weekly note
+
+The note is written by code, not by hand:
+
+1. **Detectors** (adapted from BasisPoint's research-agent library) scan the series: change over a window against its typical size, a record high or low in the history we hold, and streaks of weekly moves.
+2. Each finding becomes **one sentence from a template with `{{metric:…}}` placeholders**. Templates contain no digits of their own: every number comes from the metrics table.
+3. Each sentence carries a **check** that is re-run against the data (for example, that "grew" matches the sign of the change). A sentence that fails is **dropped, not rewritten**, and the dropped list is published with the note.
+4. An optional language-model pass may join and reorder sentences. Its output is rejected if any placeholder changes or any digit appears.
+
+## Wallet ("Where do I sit?")
+
+Read-only. The site reads a Solana address's token accounts (SPL Token and Token-2022) from a public RPC, keeps tokenized-stock mints, values them with Jupiter's price and the Token-2022 multiplier, and places each holding against the token's holder count and supply distribution. Nothing is signed and nothing is stored.
+
+## Attribution
+
+Market data provided by [CoinGecko](https://www.coingecko.com/en/api). Company market caps from Nasdaq.com (dated in the CSV). Solana prices and Token-2022 multipliers from Jupiter's Price API.

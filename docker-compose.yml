@@ -1,4 +1,6 @@
-# Collector stack: Postgres + collector. No ports are published; inspect with
+# Tokenized Stocks Atlas: Postgres + collector (collects, then rebuilds the site data hourly) + web (Next.js).
+# Postgres publishes no ports. The web app binds to loopback only (WEB_BIND, default 127.0.0.1:3061);
+# put it behind your reverse proxy to make it public.
 #   docker compose -p tokenized-stocks-atlas exec postgres psql -U atlas atlas
 services:
   postgres:
@@ -21,10 +23,23 @@ services:
     env_file: .env
     environment:
       DATABASE_URL: postgresql://atlas:${POSTGRES_PASSWORD}@postgres:5432/atlas
+      OUT_DIR: /data
+    volumes: ["sitedata:/data"]
     depends_on:
       postgres: { condition: service_healthy }
     restart: unless-stopped
-    deploy: { resources: { limits: { cpus: "1", memory: 1g } } }
+    deploy: { resources: { limits: { cpus: "1", memory: 2g } } }
     logging: { driver: json-file, options: { max-size: 20m, max-file: "5" } }
+  web:
+    build: ./web
+    environment:
+      DATA_DIR: /data
+      SOLANA_RPC_URL: ${SOLANA_RPC_URL:-https://api.mainnet-beta.solana.com}
+    volumes: ["sitedata:/data:ro"]
+    ports: ["${WEB_BIND:-127.0.0.1:3061}:3000"]
+    restart: unless-stopped
+    deploy: { resources: { limits: { cpus: "1", memory: 1g } } }
+    logging: { driver: json-file, options: { max-size: 20m, max-file: "3" } }
 volumes:
   pgdata: {}
+  sitedata: {}

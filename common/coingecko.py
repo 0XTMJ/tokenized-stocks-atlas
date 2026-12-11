@@ -102,6 +102,29 @@ class CoinGecko:
         return await self.http.get_json(f"{GT_BASE}/networks/{network}/pools/{pool}/ohlcv/{timeframe}",
                                         params=params, limiter="geckoterminal")
 
+    async def _onchain(self, path: str, **params: Any) -> Any:
+        """Onchain path (without the /onchain prefix): CoinGecko with a key, GeckoTerminal public API without."""
+        if self.has_onchain:
+            return await self.get("/onchain" + path, **params)
+        return await self.http.get_json(GT_BASE + path, params=params, limiter="geckoterminal")
+
+    async def networks(self, page: int = 1) -> dict:
+        return await self._onchain("/networks", page=page)
+
+    async def tokens_multi(self, network: str, addresses: list[str]) -> dict:
+        """Up to 30 tokens on one network: supply, price, market cap, reserves, 24 h volume."""
+        return await self._onchain(f"/networks/{network}/tokens/multi/{','.join(addresses)}")
+
+    async def token_info(self, network: str, address: str) -> dict:
+        """Token info incl. holders {count, distribution_percentage, last_updated}."""
+        return await self._onchain(f"/networks/{network}/tokens/{address}/info")
+
+    async def coins_markets(self, ids: list[str]) -> list[dict]:
+        return await self.get("/coins/markets", vs_currency="usd", ids=",".join(ids), per_page=250)
+
+    async def coin_market_chart(self, coin_id: str, days: str = "365") -> dict:
+        return await self.get(f"/coins/{coin_id}/market_chart", vs_currency="usd", days=days, interval="daily")
+
     async def holders_chart(self, network: str, address: str, days: str = "max") -> dict:  # Analyst
         return await self.get(f"/onchain/networks/{network}/tokens/{address}/holders_chart", days=days)
 

@@ -7,6 +7,7 @@ Tasks (snapshots into Postgres):
   holders     daily    holder-count history + top holders per Solana mint        (CoinGecko Analyst key only)
   tickers     daily    venues per RWA (CEX + DEX, depth, spread)                  (CoinGecko paid key only)
   history     daily    tokenized market cap / volume history backfill per RWA     (CoinGecko paid key only)
+  + collector/sources.py: networks, token_markets, chain_tokens, holder_snaps, pool_ohlcv, token_history
 
 Run: python -m collector.main            (needs DATABASE_URL)
      python -m collector.main --dry-run   (no DB: a few calls, prints what it sees)
@@ -25,6 +26,8 @@ from common.db import insert_many, j, migrate, open_pool
 from common.http import Http
 from common.jupiter_meta import token_meta
 from common.runner import every
+
+from . import sources as S
 
 log = logging.getLogger("collector")
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -153,20 +156,26 @@ async def _save(pool, kind: str, key: str, payload) -> None:
     await insert_many(pool, "raw_payloads", ["kind", "key", "payload"], [(kind, key, j(payload))])
 
 
-async def task_holders(pool, cg: CoinGecko) -> tuple[int, dict]:
+async def task_holders(pool, cg: CoinGecko, max_deployments: int = 400) -> tuple[int, dict]:
+    """Holder history (+ top holders on Solana) for the biggest chain deployments, Solana first."""
     if not cg.is_paid:
         return 0, {"skipped": "needs CoinGecko Analyst key"}
+    deps = await S.deployments(pool)
+    deps.sort(key=lambda d: (d[0] != "solana", -d[4]))
     n = 0
-    for mint, _ in await solana_mints(pool):
-        for kind, call in (("holders_chart_max", lambda: cg.holders_chart("solana", mint, "max")),
-                           ("holders_chart_30d", lambda: cg.holders_chart("solana", mint, "30")),
-                           ("top_holders", lambda: cg.top_holders("solana", mint, 40))):
+    for net, addr, _, _, _ in deps[:max_deployments]:
+        calls = [("holders_chart_max", lambda: cg.holders_chart(net, addr, "max")),
+                 ("holders_chart_30d", lambda: cg.holders_chart(net, addr, "30"))]
+        if net == "solana":
+            calls.append(("top_holders", lambda: cg.top_holders(net, addr, 40)))
+        for kind, call in calls:
             try:
-                await _save(pool, kind, f"solana:{mint}", await call())
+                await _save(pool, kind, f"{net}:{addr}", await call())
                 n += 1
             except Exception as e:  # noqa: BLE001
-                log.warning("%s %s failed: %s", kind, mint, e)
-    return n, {}
+                log.warning("%s %s:%s failed: %s", kind, net, addr, e)
+    parsed = await S.parse_holder_history(pool)
+    return n, {"deployments": min(len(deps), max_deployments), "history_rows": parsed}
 
 
 async def _rwa_ids_with_tokens(pool) -> list[str]:
@@ -208,7 +217,7 @@ async def task_history(pool, cg: CoinGecko) -> tuple[int, dict]:
             n += 1
         except Exception as e:  # noqa: BLE001
             log.warning("history %s failed: %s", rid, e)
-    return n, {}
+    return n, {"parsed_rows": await S.parse_rwa_history(pool)}
 
 
 # ------------------------------------------------------------------------------------------------- entry
@@ -243,13 +252,39 @@ async def main() -> None:
         every(pool, "holders", 24 * 3600, lambda: task_holders(pool, cg), initial_delay_s=1200),
         every(pool, "tickers", 24 * 3600, lambda: task_tickers(pool, cg), initial_delay_s=1500),
         every(pool, "history", 24 * 3600, lambda: task_history(pool, cg), initial_delay_s=1800),
+        every(pool, "networks", 24 * 3600, lambda: S.task_networks(pool, cg), initial_delay_s=30),
+        every(pool, "token_markets", 6 * 3600, lambda: S.task_token_markets(pool, cg), initial_delay_s=2400),
+        every(pool, "chain_tokens", 6 * 3600, lambda: S.task_chain_tokens(pool, cg), initial_delay_s=2700),
+        every(pool, "holder_snaps", 6 * 3600, lambda: S.task_holder_snaps(pool, cg), initial_delay_s=3000),
+        every(pool, "pool_ohlcv", 12 * 3600, lambda: S.task_pool_ohlcv(pool, cg), initial_delay_s=3300),
+        every(pool, "token_history", 6 * 3600, lambda: S.task_token_history(pool, cg), initial_delay_s=3600),
     )
+
+
+async def run_once(name: str) -> None:
+    """Run one task now (python -m collector.main --once holder_snaps)."""
+    http = make_http()
+    cg = CoinGecko(http)
+    pool = await open_pool()
+    await migrate(pool, ROOT / "migrations")
+    tasks = {
+        "rwa_daily": lambda: task_rwa_daily(pool, cg), "pools": lambda: task_pools(pool, cg),
+        "meta": lambda: task_meta(pool, http), "holders": lambda: task_holders(pool, cg),
+        "tickers": lambda: task_tickers(pool, cg), "history": lambda: task_history(pool, cg),
+        "networks": lambda: S.task_networks(pool, cg), "token_markets": lambda: S.task_token_markets(pool, cg),
+        "chain_tokens": lambda: S.task_chain_tokens(pool, cg), "holder_snaps": lambda: S.task_holder_snaps(pool, cg),
+        "pool_ohlcv": lambda: S.task_pool_ohlcv(pool, cg), "token_history": lambda: S.task_token_history(pool, cg),
+    }
+    print(name, await tasks[name]())
+    await pool.close()
+    await http.aclose()
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--once", help="run one task now and exit")
     args = ap.parse_args()
     logging.basicConfig(level=os.getenv("LOG_LEVEL", "INFO"), format="%(asctime)s %(levelname)s %(name)s %(message)s")
     logging.getLogger("httpx").setLevel(logging.WARNING)
-    asyncio.run(dry_run() if args.dry_run else main())
+    asyncio.run(dry_run() if args.dry_run else run_once(args.once) if args.once else main())

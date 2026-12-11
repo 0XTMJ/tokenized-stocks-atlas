@@ -125,6 +125,9 @@ def build(out_dir: pathlib.Path) -> dict:
         "key_tier": "pro" if len(d.rwa_history) or len(d.holder_history) else "keyless",
         "collector_last_ok": {k: clean(v) for k, v in (runs.last_ok.to_dict().items() if len(runs) else [])},
         "attribution": ATTRIBUTION,
+        "api_usage": ({k: d.usage.detail.iloc[0].get(k) for k in ("plan", "monthly_call_credit", "current_total_monthly_calls",
+                                                                 "current_remaining_monthly_calls")} | {"ts": d.usage.ts.iloc[0]})
+                     if len(d.usage) else None,
     }
 
     # ---------------------------------------------------------------- overview KPIs

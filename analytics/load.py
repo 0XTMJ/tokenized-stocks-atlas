@@ -53,6 +53,7 @@ Q = {
     "network_map": """select platform_id, network_id, name from network_map""",
     "runs": """select task, max(ts) filter (where ok) as last_ok, count(*) filter (where not ok and ts > now() - interval '1 day') as fails_24h
                from collector_runs group by task""",
+    "usage": """select ts, detail from collector_runs where task = 'usage' and ok order by ts desc limit 1""",
     "raw_tickers": """select distinct on (key) key, ts, payload from raw_payloads where kind = 'rwa_tickers'
                       and ts > (select max(ts) from raw_payloads where kind = 'rwa_tickers') - interval '2 days'
                       order by key, ts desc""",

@@ -72,6 +72,9 @@ class CoinGecko:
     async def rwa_issuers(self) -> list[dict]:
         return await self.get("/rwas/issuers/list")
 
+    async def key_usage(self) -> dict:  # paid plans: plan, rate limit, monthly credits used / remaining
+        return await self.get("/key")
+
     # ---- Derivatives -------------------------------------------------------
     async def derivatives(self) -> list[dict]:
         return await self.get("/derivatives")

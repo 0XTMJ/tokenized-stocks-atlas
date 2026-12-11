@@ -227,6 +227,21 @@ async def task_history(pool, cg: CoinGecko) -> tuple[int, dict]:
     return n, {"parsed_rows": await S.parse_rwa_history(pool)}
 
 
+# ------------------------------------------------------------------------------------------------- usage
+USAGE_ALERT_REMAINING = 200_000
+
+
+async def task_usage(cg: CoinGecko) -> tuple[int, dict]:
+    """CoinGecko /key: monthly credits used and remaining for the (shared) key, logged to collector_runs."""
+    if not cg.is_paid:
+        return 0, {"skipped": "no key"}
+    u = await cg.key_usage()
+    rem = u.get("current_remaining_monthly_calls")
+    if rem is not None and rem < USAGE_ALERT_REMAINING:
+        log.warning("CoinGecko credits low: %s remaining this month", rem)
+    return int(u.get("current_total_monthly_calls") or 0), {**u, "low": bool(rem is not None and rem < USAGE_ALERT_REMAINING)}
+
+
 # ------------------------------------------------------------------------------------------------- publish
 async def task_publish() -> tuple[int, dict]:
     """Rebuild the site's JSON/CSV (analytics.build) into OUT_DIR; runs in a thread (pandas is CPU-bound)."""
@@ -276,6 +291,7 @@ async def main() -> None:
         every(pool, "pool_ohlcv", 12 * 3600, lambda: S.task_pool_ohlcv(pool, cg), initial_delay_s=3300),
         every(pool, "token_history", 6 * 3600, lambda: S.task_token_history(pool, cg), initial_delay_s=3600),
         every(pool, "publish", 3600, task_publish, initial_delay_s=120),
+        every(pool, "usage", 6 * 3600, lambda: task_usage(cg), initial_delay_s=60),
     )
 
 
@@ -292,7 +308,7 @@ async def run_once(name: str) -> None:
         "networks": lambda: S.task_networks(pool, cg), "token_markets": lambda: S.task_token_markets(pool, cg),
         "chain_tokens": lambda: S.task_chain_tokens(pool, cg), "holder_snaps": lambda: S.task_holder_snaps(pool, cg),
         "pool_ohlcv": lambda: S.task_pool_ohlcv(pool, cg), "token_history": lambda: S.task_token_history(pool, cg),
-        "publish": task_publish,
+        "publish": task_publish, "usage": lambda: task_usage(cg),
     }
     print(name, await tasks[name]())
     await pool.close()

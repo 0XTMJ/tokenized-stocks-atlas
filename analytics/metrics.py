@@ -339,3 +339,94 @@ def holder_series(d, dep: pd.DataFrame, rwas: pd.DataFrame) -> pd.DataFrame:
     out = h.groupby(["d", "network"]).agg(holders=("holders", "sum"), tokens=("k", "nunique")).reset_index()
     out["source"] = src
     return out
+
+
+# ------------------------------------------------------------------------------------------------- venues (tickers)
+def _addr_like(x: str) -> bool:
+    x = str(x or "")
+    return x.startswith(("0x", "0X")) or (len(x) >= 32 and x.isalnum())
+
+
+def tickers(d) -> pd.DataFrame:
+    """One row per ticker from /rwas/{id}/tickers?depth=true (latest sweep). DEX = base is a contract address."""
+    rows = []
+    for key, _, payload in (d.raw_tickers.itertuples(index=False) if len(d.raw_tickers) else []):
+        rwa_id = key.rsplit(":", 1)[0]
+        for t in (payload or {}).get("tickers") or []:
+            mk = t.get("market") or {}
+            cv = (t.get("converted_volume") or {}).get("usd")
+            rows.append({"rwa_id": rwa_id, "venue": mk.get("name"), "venue_id": mk.get("identifier"),
+                         "kind": "DEX" if _addr_like(t.get("base")) else "CEX", "coin_id": t.get("coin_id"),
+                         "target": t.get("target_coin_id") or t.get("target"), "volume_usd": cv,
+                         "depth_up_usd": t.get("cost_to_move_up_usd"), "depth_down_usd": t.get("cost_to_move_down_usd"),
+                         "spread_pct": t.get("bid_ask_spread_percentage"), "anomaly": bool(t.get("is_anomaly")),
+                         "stale": bool(t.get("is_stale")), "last_traded_at": t.get("last_traded_at")})
+    return pd.DataFrame(rows)
+
+
+def venue_summary(tk: pd.DataFrame, rwas: pd.DataFrame) -> dict:
+    """CEX vs DEX share and top venues, excluding tickers CoinGecko flags as anomalous or stale."""
+    if tk.empty:
+        return {}
+    t = tk[tk.rwa_id.isin(rwas.rwa_id)]
+    ok_ = t[~t.anomaly & ~t.stale]
+    vol = ok_.volume_usd.fillna(0)
+    by_kind = ok_.assign(v=vol).groupby("kind").v.sum()
+    venues = (ok_.assign(v=vol).groupby(["venue", "kind"]).agg(volume=("v", "sum"), tickers=("rwa_id", "count"),
+                                                               assets=("rwa_id", "nunique")).reset_index()
+              .sort_values("volume", ascending=False))
+    venues["share"] = venues.volume / venues.volume.sum() if venues.volume.sum() else np.nan
+    per = ok_.assign(v=vol).groupby("rwa_id").agg(n_venues=("venue", "nunique"), n_tickers=("venue", "count"),
+                                                    dex_volume=("v", lambda s: s[ok_.loc[s.index, "kind"] == "DEX"].sum()),
+                                                    total=("v", "sum")).reset_index()
+    per["dex_share"] = per.dex_volume / per.total.replace(0, np.nan)
+    per["venue_hhi"] = per.rwa_id.map(per_group(ok_.assign(v=vol), "rwa_id", lambda x: hhi(x.groupby("venue").v.sum())))
+    return {"n_tickers": int(len(t)), "n_excluded": int(len(t) - len(ok_)),
+            "excluded_volume": float(t[t.anomaly | t.stale].volume_usd.fillna(0).sum()),
+            "cex_volume": float(by_kind.get("CEX", 0)), "dex_volume": float(by_kind.get("DEX", 0)),
+            "dex_share": float(by_kind.get("DEX", 0) / by_kind.sum()) if by_kind.sum() else None,
+            "n_venues": int(venues.venue.nunique()), "venues": venues, "per_asset": per}
+
+
+# ------------------------------------------------------------------------------------------------- holder exclusions
+MULTI_TOKEN_MIN = 5
+
+
+def holder_exclusions(d, tokens: pd.DataFrame) -> dict:
+    """Top-40 holders per Solana mint (CoinGecko top_holders) with non-owner accounts excluded:
+    (1) addresses CoinGecko labels (e.g. "LP"), (2) pool addresses we know from pool snapshots,
+    (3) addresses in the top 40 of >= MULTI_TOKEN_MIN different tokens (custodians, exchanges, protocols).
+    Returns per-mint concentration before/after and the published exclusion list."""
+    if d.raw_top_holders.empty:
+        return {}
+    pools = set(d.pools.pool_address) if len(d.pools) else set()
+    sym = dict(zip(tokens.solana_mint, tokens.token_symbol))
+    iss = dict(zip(tokens.solana_mint, tokens.issuer_name))
+    rows = []
+    for key, payload in d.raw_top_holders.itertuples(index=False):
+        mint = key.partition(":")[2]
+        for h in (((payload or {}).get("data") or {}).get("attributes") or {}).get("holders") or []:
+            rows.append({"mint": mint, "rank": h.get("rank"), "address": h.get("address"), "label": h.get("label"),
+                         "pct": float(h.get("percentage") or 0), "value_usd": float(h.get("value") or 0)})
+    th = pd.DataFrame(rows)
+    if th.empty:
+        return {}
+    spread = th.groupby("address").mint.nunique()
+    th["n_tokens"] = th.address.map(spread)
+    th["reason"] = np.select([th.label.notna(), th.address.isin(pools), th.n_tokens >= MULTI_TOKEN_MIN],
+                             ["CoinGecko label: " + th.label.fillna(""), "pool address", "in top 40 of 5+ tokens"], default="")
+    th["excluded"] = th.reason != ""
+    per = []
+    for mint, g in th.groupby("mint"):
+        g = g.sort_values("rank")
+        keep = g[~g.excluded]
+        per.append({"mint": mint, "symbol": sym.get(mint), "issuer": iss.get(mint),
+                    "top10_pct": float(g.head(10).pct.sum()), "excluded_pct": float(g[g.excluded].pct.sum()),
+                    "top10_owner_pct": float(keep.head(10).pct.sum()),
+                    "top10_owner_share_of_owned": float(keep.head(10).pct.sum() / max(1e-9, 100 - g[g.excluded].pct.sum()))})
+    per = pd.DataFrame(per)
+    excl = (th[th.excluded].groupby(["address", "reason"]).agg(tokens=("mint", "nunique"), value_usd=("value_usd", "sum"))
+            .reset_index().sort_values("value_usd", ascending=False))
+    return {"per_mint": per, "exclusions": excl, "n_mints": int(per.mint.nunique()),
+            "median_top10": float(per.top10_pct.median()), "median_top10_owner": float(per.top10_owner_pct.median()),
+            "median_excluded": float(per.excluded_pct.median())}

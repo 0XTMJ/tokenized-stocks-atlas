@@ -100,6 +100,12 @@ def build(out_dir: pathlib.Path) -> dict:
     top_pools = sol["pools"].sort_values("volume_h24", ascending=False).head(150) if len(sol.get("pools", [])) else pd.DataFrame()
     venues = M.venue_daily(d, sol.get("pools"))
     offh = M.off_hours(d, sol.get("pools"))
+    tk = M.tickers(d)
+    vs = M.venue_summary(tk, rwas)
+    if vs:
+        per = vs["per_asset"].set_index("rwa_id")
+        for c in ("n_venues", "dex_share", "venue_hhi"):
+            rwas[c] = rwas.rwa_id.map(per[c])
     growth = M.growth_series(d, rwas)
     hold_ser = M.holder_series(d, dep, rwas)
 
@@ -152,7 +158,7 @@ def build(out_dir: pathlib.Path) -> dict:
             "perp_oi", "perp_x_spot", "turnover", "n_tokens", "n_issuers", "n_chains", "n_solana_tokens", "issuer_hhi",
             "top_issuer", "top_issuer_share", "holders_all", "holders_solana", "solana_holders_share", "dex_volume_all",
             "dex_volume_solana", "solana_dex_volume_share", "dex_liquidity_all", "dex_liquidity_solana",
-            "solana_dex_liquidity_share", "chain_hhi_holders", "pre_ipo", "has_detail"]
+            "solana_dex_liquidity_share", "chain_hhi_holders", "n_venues", "dex_share", "venue_hhi", "pre_ipo", "has_detail"]
     cols = [c for c in cols if c in rwas.columns]
     w.json("stocks", {"rows": rwas[cols], "csv": w.csv("stocks", rwas[cols]), "as_of": coverage["markets_snapshot"]})
 
@@ -180,6 +186,11 @@ def build(out_dir: pathlib.Path) -> dict:
                      .sort_values("volume_h24", ascending=False).head(40) if len(pp) else [],
             "history": _series(hist.sort_values("d"), "d", ["market_cap", "volume"]) if len(hist) else [],
             "history_source": hsrc if len(hist) else None,
+            "venues": (tk[(tk.rwa_id == r.rwa_id) & ~tk.anomaly & ~tk.stale]
+                       .groupby(["venue", "kind"]).agg(volume_usd=("volume_usd", "sum"), tickers=("venue", "count"),
+                                                       depth_up_usd=("depth_up_usd", "sum"), depth_down_usd=("depth_down_usd", "sum"),
+                                                       spread_pct=("spread_pct", "median"))
+                       .reset_index().sort_values("volume_usd", ascending=False).head(40)) if len(tk) else [],
         })
 
     # ---------------------------------------------------------------- issuers / chains / holders
@@ -188,6 +199,7 @@ def build(out_dir: pathlib.Path) -> dict:
     hold_top = all_dep.sort_values("holders", ascending=False).head(60) if len(all_dep) else pd.DataFrame()
     w.json("chains", {"rows": chains, "mix": chain_mix, "csv": w.csv("chains", chains), "csv_mix": w.csv("chain_issuer_mix", chain_mix)})
     hs = hold_ser.pivot_table(index="d", columns="network", values="holders").reset_index() if len(hold_ser) else pd.DataFrame()
+    hx = M.holder_exclusions(d, d.tokens[d.tokens.rwa_id.isin(rwas.rwa_id)])
     dist = all_dep[all_dep.holders.fillna(0) >= 100] if len(all_dep) else pd.DataFrame()
     w.json("holders", {
         "top": hold_top[["token_id", "rwa_id", "issuer_name", "network", "network_name", "holders", "top10_pct", "p11_20_pct",
@@ -196,6 +208,11 @@ def build(out_dir: pathlib.Path) -> dict:
         "series": [{"d": r["d"].date().isoformat(), **{k: v for k, v in r.items() if k != "d"}} for r in hs.to_dict("records")],
         "series_source": coverage["holder_history_source"],
         "csv_series": w.csv("holders_series", hs) if len(hs) else None,
+        "exclusions": {k: v for k, v in hx.items() if k not in ("per_mint", "exclusions")} if hx else None,
+        "per_mint_ex": hx["per_mint"].sort_values("top10_pct", ascending=False) if hx else [],
+        "exclusion_list": hx["exclusions"].head(200) if hx else [],
+        "csv_exclusions": w.csv("holder_exclusions", hx["exclusions"]) if hx else None,
+        "csv_per_mint_ex": w.csv("holder_concentration_solana", hx["per_mint"]) if hx else None,
         "concentration": {
             "median_top10_pct": float(dist.top10_pct.median()) if len(dist) else None,
             "by_network": dist.groupby("network").top10_pct.median() if len(dist) else {},
@@ -222,6 +239,14 @@ def build(out_dir: pathlib.Path) -> dict:
                        "multiplier": meta.multiplier.get(r.address) if len(meta) else None,
                        "top40_amounts": top40.get(r.address)})
     w.json("wallet_mints", {"mints": wallet, "note": "Holder counts are wallets holding > 0 (CoinGecko onchain token info)."})
+
+    # ---------------------------------------------------------------- venues
+    if vs:
+        w.json("venues", {**{k: v for k, v in vs.items() if k not in ("venues", "per_asset")},
+                          "venues": vs["venues"].head(60), "csv": w.csv("venues", vs["venues"]),
+                          "csv_per_asset": w.csv("venues_per_asset", vs["per_asset"])})
+        kpis["dex_share_of_volume"] = vs["dex_share"]
+        kpis["n_venues"] = vs["n_venues"]
 
     # ---------------------------------------------------------------- perps / tail
     pr = perps.get("rows", pd.DataFrame())

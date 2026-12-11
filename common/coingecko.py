@@ -24,15 +24,15 @@ class CoinGecko:
         demo = os.getenv("COINGECKO_DEMO_API_KEY", "").strip()
         if pro:
             self.tier, self.base, self.headers = "pro", "https://pro-api.coingecko.com/api/v3", {"x-cg-pro-api-key": pro}
-            rps = float(os.getenv("COINGECKO_RPS", "6"))
+            rps = float(os.getenv("COINGECKO_RPS") or "3")  # Analyst: 500/min per key, shared with our other entry
         elif demo:
             self.tier, self.base, self.headers = "demo", "https://api.coingecko.com/api/v3", {"x-cg-demo-api-key": demo}
-            rps = float(os.getenv("COINGECKO_RPS", "0.45"))
+            rps = float(os.getenv("COINGECKO_RPS") or "0.45")
         else:
             self.tier, self.base, self.headers = "keyless", "https://api.coingecko.com/api/v3", {}
-            rps = float(os.getenv("COINGECKO_RPS", "0.2"))
+            rps = float(os.getenv("COINGECKO_RPS") or "0.1")
         http.limit("coingecko", rps)
-        http.limit("geckoterminal", float(os.getenv("GECKOTERMINAL_RPS", "0.4")))
+        http.limit("geckoterminal", float(os.getenv("GECKOTERMINAL_RPS") or "0.4"))
 
     @property
     def is_paid(self) -> bool:

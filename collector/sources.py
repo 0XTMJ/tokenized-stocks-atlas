@@ -196,12 +196,20 @@ async def task_pool_ohlcv(pool, cg: CoinGecko, top: int = 150) -> tuple[int, dic
 
 # ------------------------------------------------------------------------------------------------- token history
 def _chart_rows(key: str, payload: dict) -> list[tuple]:
-    """market_chart {prices, market_caps, total_volumes: [[ms, v], ...]} -> one row per UTC day (last value wins)."""
+    """market_chart -> one row per UTC day (last value wins). Accepts both /coins ({prices, market_caps,
+    total_volumes}) and /rwas ({tokenized_prices, tokenized_market_caps, tokenized_total_volumes}) key names."""
+    def field(kind: str):
+        for k, v in (payload or {}).items():
+            if isinstance(v, list) and kind in k:
+                return v
+        return []
     days: dict[dt.date, list] = {}
-    for field, idx in (("prices", 0), ("market_caps", 1), ("total_volumes", 2)):
-        for ms, v in payload.get(field) or []:
-            d = dt.datetime.fromtimestamp(ms / 1000, dt.timezone.utc).date()
-            days.setdefault(d, [None, None, None])[idx] = _f(v)
+    for kind, idx in (("price", 0), ("market_cap", 1), ("volume", 2)):
+        for pt in field(kind):
+            if not isinstance(pt, (list, tuple)) or len(pt) < 2:
+                continue
+            d = dt.datetime.fromtimestamp(pt[0] / 1000, dt.timezone.utc).date()
+            days.setdefault(d, [None, None, None])[idx] = _f(pt[1])
     return [(key, d, *vals) for d, vals in sorted(days.items())]
 
 
@@ -254,12 +262,11 @@ async def parse_holder_history(pool) -> int:
         lst = (((payload or {}).get("data") or {}).get("attributes") or {}).get("token_holders_list") or []
         out = {}
         for item in lst:
-            # [timestamp_iso_or_ms, count]
             t, c = item[0], item[1]
-            d = (_ts(t) or dt.datetime.fromtimestamp(int(t) / (1000 if int(t) > 1e11 else 1), dt.timezone.utc)
-                 if not isinstance(t, (int, float)) else
-                 dt.datetime.fromtimestamp(t / (1000 if t > 1e11 else 1), dt.timezone.utc))
-            out[d.date()] = int(float(c))
+            ts = (dt.datetime.fromtimestamp(t / (1000 if t > 1e11 else 1), dt.timezone.utc)
+                  if isinstance(t, (int, float)) else _ts(t))
+            if ts is not None and c is not None:
+                out[ts.date()] = int(float(c))
         n += await _exec_many(pool, """insert into holder_history (network, address, d, holders) values (%s,%s,%s,%s)
                                        on conflict (network, address, d) do update set holders = excluded.holders""",
                                [(net, addr, d, c) for d, c in out.items()])

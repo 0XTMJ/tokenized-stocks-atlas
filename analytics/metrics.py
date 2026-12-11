@@ -1,0 +1,340 @@
+"""Metrics layer: fragmentation, chains, holders, perps vs spot, long tail, Solana liquidity and venues.
+
+Every function takes the loaded frames and returns plain frames/dicts. Definitions are spelled out in
+docstrings and mirrored on the /method page; nothing here calls an API.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import math
+
+import numpy as np
+import pandas as pd
+
+from .reference import NYSE_HOLIDAYS, NYSE_EARLY_CLOSE, PRE_IPO, STABLE_OR_MAJOR_SOLANA
+
+TYPES = ("stock", "etf")
+
+
+def hhi(values) -> float | None:
+    """Herfindahl-Hirschman index on 0-10,000 (10,000 = one holder of the whole market)."""
+    v = np.asarray([x for x in values if x is not None and not (isinstance(x, float) and math.isnan(x)) and x > 0], float)
+    if v.sum() <= 0:
+        return None
+    s = v / v.sum()
+    return float((s ** 2).sum() * 10_000)
+
+
+def per_group(df: pd.DataFrame, key: str, fn) -> dict:
+    """{group key: fn(sub-frame)}; avoids groupby.apply's shape guessing."""
+    return {k: fn(sub) for k, sub in df.groupby(key)}
+
+
+def akey(addr: str) -> str:
+    """Join key for an address: EVM hex is case-insensitive, base58 (Solana) is not."""
+    a = str(addr or "")
+    return a.lower() if a.startswith("0x") else a
+
+
+def is_pre_ipo(rwa_id: str, name: str) -> bool:
+    s = f"{rwa_id} {name}".lower()
+    return any(k in s for k in PRE_IPO)
+
+
+# ------------------------------------------------------------------------------------------------- deployments
+def deployments(d) -> pd.DataFrame:
+    """One row per (issuer token, chain deployment) with the chain's holders, DEX volume and DEX liquidity."""
+    nm = dict(zip(d.network_map.platform_id, d.network_map.network_id)) if len(d.network_map) else {}
+    nname = dict(zip(d.network_map.network_id, d.network_map.name)) if len(d.network_map) else {}
+    rows = []
+    for t in d.tokens.itertuples():
+        for plat, addr in (t.platforms or {}).items():
+            if not addr:
+                continue
+            rows.append({"token_id": t.token_id, "rwa_id": t.rwa_id, "issuer_id": t.issuer_id,
+                         "issuer_name": t.issuer_name, "platform": plat, "network": nm.get(plat, plat),
+                         "address": addr, "k": akey(addr)})
+    dep = pd.DataFrame(rows)
+    if dep.empty:
+        return dep
+    dep["network_name"] = dep.network.map(lambda n: nname.get(n, n))
+    if len(d.chain):
+        ch = d.chain.assign(k=d.chain.address.map(akey))[["network", "k", "volume_h24", "reserve_usd", "supply", "price"]]
+        dep = dep.merge(ch, on=["network", "k"], how="left")
+    else:
+        dep[["volume_h24", "reserve_usd", "supply", "price"]] = np.nan
+    if len(d.holders):
+        ho = d.holders.assign(k=d.holders.address.map(akey))[["network", "k", "holders", "top10_pct", "p11_20_pct",
+                                                              "p21_40_pct", "rest_pct", "source_ts"]]
+        dep = dep.merge(ho, on=["network", "k"], how="left")
+    else:
+        for c in ("holders", "top10_pct", "p11_20_pct", "p21_40_pct", "rest_pct", "source_ts"):
+            dep[c] = np.nan
+    return dep
+
+
+# ------------------------------------------------------------------------------------------------- per-RWA table
+def rwa_table(d, dep: pd.DataFrame) -> pd.DataFrame:
+    m = d.markets[d.markets.asset_type.isin(TYPES)].copy()
+    m["symbol"] = m.symbol.str.upper()
+    det = d.detail.set_index("rwa_id") if len(d.detail) else pd.DataFrame()
+    for c in ("perp_volume", "perp_oi", "image"):
+        m[c] = m.rwa_id.map(det[c]) if len(det) else np.nan
+    m["has_detail"] = m.rwa_id.isin(det.index) if len(det) else False
+    tok = d.tokens.merge(d.token_mkt[["token_id", "market_cap", "volume"]].rename(
+        columns={"market_cap": "tok_mcap", "volume": "tok_vol"}), on="token_id", how="left")
+    g = tok.groupby("rwa_id")
+    m["n_tokens"] = m.rwa_id.map(g.token_id.nunique())
+    m["n_issuers"] = m.rwa_id.map(g.issuer_id.nunique())
+    m["n_solana_tokens"] = m.rwa_id.map(g.solana_mint.count())
+    m["issuer_hhi"] = m.rwa_id.map(per_group(tok, "rwa_id", lambda x: hhi(x.groupby("issuer_id").tok_mcap.sum())))
+    top = tok.groupby(["rwa_id", "issuer_name"]).tok_mcap.sum().reset_index().sort_values("tok_mcap", ascending=False)
+    top = top.drop_duplicates("rwa_id").set_index("rwa_id")
+    tot = tok.groupby("rwa_id").tok_mcap.sum()
+    m["top_issuer"] = m.rwa_id.map(top.issuer_name)
+    m["top_issuer_share"] = m.rwa_id.map(top.tok_mcap / tot.replace(0, np.nan))
+    if len(dep):
+        gd = dep.groupby("rwa_id")
+        m["n_chains"] = m.rwa_id.map(gd.network.nunique())
+        sol = dep[dep.network == "solana"].groupby("rwa_id")
+        for col, src in (("holders", "holders"), ("dex_volume", "volume_h24"), ("dex_liquidity", "reserve_usd")):
+            m[f"{col}_all"] = m.rwa_id.map(gd[src].sum(min_count=1))
+            m[f"{col}_solana"] = m.rwa_id.map(sol[src].sum(min_count=1))
+            m[f"solana_{col}_share"] = m[f"{col}_solana"].fillna(0) / m[f"{col}_all"].replace(0, np.nan)
+        m["chain_hhi_holders"] = m.rwa_id.map(per_group(dep, "rwa_id", lambda x: hhi(x.groupby("network").holders.sum())))
+    m["perp_x_spot"] = m.perp_volume / m.volume.replace(0, np.nan)
+    m["turnover"] = m.volume / m.market_cap.replace(0, np.nan)
+    m["pre_ipo"] = [is_pre_ipo(r, n) for r, n in zip(m.rwa_id, m.name)]
+    return m.sort_values("market_cap", ascending=False, na_position="last").reset_index(drop=True)
+
+
+# ------------------------------------------------------------------------------------------------- issuers / chains
+def issuer_table(d, dep: pd.DataFrame, rwas: pd.DataFrame) -> pd.DataFrame:
+    tok = d.tokens[d.tokens.rwa_id.isin(rwas.rwa_id)].merge(
+        d.token_mkt[["token_id", "market_cap", "volume"]], on="token_id", how="left")
+    g = tok.groupby(["issuer_id", "issuer_name"])
+    out = g.agg(n_tokens=("token_id", "nunique"), n_rwas=("rwa_id", "nunique"), market_cap=("market_cap", "sum"),
+                volume=("volume", "sum"), n_solana=("solana_mint", "count")).reset_index()
+    if len(dep):
+        dd = dep[dep.rwa_id.isin(rwas.rwa_id)]
+        gd = dd.groupby("issuer_id")
+        out["n_chains"] = out.issuer_id.map(gd.network.nunique())
+        out["chains"] = out.issuer_id.map(gd.network.apply(lambda s: sorted(set(s))))
+        out["holders"] = out.issuer_id.map(gd.holders.sum(min_count=1))
+        sol = dd[dd.network == "solana"].groupby("issuer_id")
+        out["holders_solana"] = out.issuer_id.map(sol.holders.sum(min_count=1))
+        out["dex_volume_solana"] = out.issuer_id.map(sol.volume_h24.sum(min_count=1))
+        out["dex_liquidity_solana"] = out.issuer_id.map(sol.reserve_usd.sum(min_count=1))
+    tot = out.market_cap.sum()
+    out["mcap_share"] = out.market_cap / tot if tot else np.nan
+    return out.sort_values("market_cap", ascending=False).reset_index(drop=True)
+
+
+def chain_table(dep: pd.DataFrame, rwas: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Per chain: deployments, issuers, holder positions, DEX volume and liquidity (clean per-chain measures).
+
+    Deployed supply is deliberately not used: issuers mint inventory ahead of sales (e.g. 15M Anthropic xStock
+    minted on Solana against ~0.2M circulating), and some bridges report max-uint supply.
+    """
+    dd = dep[dep.rwa_id.isin(rwas.rwa_id)]
+    if dd.empty:
+        return pd.DataFrame(), pd.DataFrame()
+    g = dd.groupby(["network", "network_name"])
+    ch = g.agg(deployments=("token_id", "nunique"), rwas=("rwa_id", "nunique"), issuers=("issuer_id", "nunique"),
+               holders=("holders", "sum"), dex_volume=("volume_h24", "sum"), dex_liquidity=("reserve_usd", "sum")).reset_index()
+    for c in ("holders", "dex_volume", "dex_liquidity", "deployments"):
+        s = ch[c].sum()
+        ch[f"{c}_share"] = ch[c] / s if s else np.nan
+    ch = ch.sort_values("holders", ascending=False).reset_index(drop=True)
+    mix = dd.groupby(["network", "issuer_name"]).agg(holders=("holders", "sum"), dex_volume=("volume_h24", "sum"),
+                                                     dex_liquidity=("reserve_usd", "sum"),
+                                                     deployments=("token_id", "nunique")).reset_index()
+    return ch, mix
+
+
+# ------------------------------------------------------------------------------------------------- long tail / perps
+def tail_stats(rwas: pd.DataFrame) -> dict:
+    v = rwas[rwas.has_detail | rwas.volume.notna()].volume.fillna(0).sort_values(ascending=False).to_numpy()
+    n = len(v)
+    if n == 0:
+        return {}
+    cum = np.cumsum(v) / v.sum() if v.sum() else np.zeros(n)
+    bottom = v[-max(1, int(n * 0.6)):]
+    lorenz = [{"rank_pct": round((i + 1) / n, 4), "cum_volume_share": round(float(cum[i]), 5)}
+              for i in sorted(set(np.linspace(0, n - 1, 120).astype(int)))]
+    return {
+        "n": n, "total_volume": float(v.sum()),
+        "top10_share": float(v[:10].sum() / v.sum()) if v.sum() else None,
+        "top50_share": float(v[:50].sum() / v.sum()) if v.sum() else None,
+        "bottom60_n": len(bottom), "bottom60_median": float(np.median(bottom)),
+        "bottom60_share": float(bottom.sum() / v.sum()) if v.sum() else None,
+        "under_1k": int((v < 1_000).sum()), "under_10k": int((v < 10_000).sum()), "zero": int((v <= 0).sum()),
+        "median": float(np.median(v)), "lorenz": lorenz,
+    }
+
+
+def perps_vs_spot(rwas: pd.DataFrame) -> dict:
+    p = rwas[(rwas.perp_volume.fillna(0) > 0)].copy()
+    if p.empty:
+        return {"rows": []}
+    agg = {"n": len(p), "perp_volume": float(p.perp_volume.sum()), "perp_oi": float(p.perp_oi.sum()),
+           "spot_volume": float(p.volume.fillna(0).sum()), "tokenized_mcap": float(p.market_cap.fillna(0).sum())}
+    agg["ratio"] = agg["perp_volume"] / agg["spot_volume"] if agg["spot_volume"] else None
+    agg["oi_over_mcap"] = agg["perp_oi"] / agg["tokenized_mcap"] if agg["tokenized_mcap"] else None
+    agg["median_ratio"] = float(p.perp_x_spot.replace([np.inf], np.nan).median())
+    agg["share_perps_bigger"] = float((p.perp_volume > p.volume.fillna(0)).mean())
+    rows = p.sort_values("perp_volume", ascending=False)[["rwa_id", "symbol", "name", "perp_volume", "perp_oi", "volume",
+                                                         "market_cap", "perp_x_spot"]]
+    return {**agg, "rows": rows}
+
+
+# ------------------------------------------------------------------------------------------------- Solana liquidity
+def solana_pools(d, rwas: pd.DataFrame) -> dict:
+    """Latest Solana pools per tokenized-stock mint: venue (DEX) share, issuers' AMM coverage, stock-quoted pools."""
+    tok = d.tokens[d.tokens.solana_mint.notna() & d.tokens.rwa_id.isin(rwas.rwa_id)]
+    mints = set(tok.solana_mint)
+    p = d.pools[d.pools.mint.isin(mints)].copy() if len(d.pools) else pd.DataFrame()
+    issuer_of = dict(zip(tok.solana_mint, tok.issuer_name))
+    out: dict = {"n_mints": len(mints)}
+    if p.empty:
+        out.update(by_dex=pd.DataFrame(), coverage=pd.DataFrame(), quote_pools=pd.DataFrame(), pools=pd.DataFrame())
+        return out
+    pools = p.drop_duplicates("pool_address").copy()
+    pools["dex"] = pools.dex.fillna("unknown")
+    by_dex = pools.groupby("dex").agg(pools=("pool_address", "nunique"), liquidity=("reserve_usd", "sum"),
+                                      volume_h24=("volume_h24", "sum")).reset_index()
+    by_dex["volume_share"] = by_dex.volume_h24 / by_dex.volume_h24.sum() if by_dex.volume_h24.sum() else np.nan
+    by_dex["liquidity_share"] = by_dex.liquidity / by_dex.liquidity.sum() if by_dex.liquidity.sum() else np.nan
+    by_dex["turnover"] = by_dex.volume_h24 / by_dex.liquidity.replace(0, np.nan)
+    # coverage: per issuer, how many Solana mints have an AMM pool with >= $10k liquidity
+    best = p.groupby("mint").reserve_usd.max()
+    cov = pd.DataFrame({"mint": sorted(mints)})
+    cov["issuer"] = cov.mint.map(issuer_of)
+    cov["best_pool_liq"] = cov.mint.map(best).fillna(0)
+    cov["any_pool"] = cov.mint.isin(set(p.mint))
+    coverage = cov.groupby("issuer").agg(mints=("mint", "count"), with_any_pool=("any_pool", "sum"),
+                                         with_10k_pool=("best_pool_liq", lambda s: int((s >= 10_000).sum())),
+                                         liquidity=("best_pool_liq", "sum")).reset_index().sort_values("mints", ascending=False)
+    # stock-quoted pools: base token is neither a tokenized stock nor a stable/major
+    sid = lambda tid: str(tid or "").split("_", 1)[-1]  # noqa: E731
+    pools["base_mint"] = pools.base_token.map(sid)
+    pools["quote_mint"] = pools.quote_token.map(sid)
+    q = pools[pools.quote_mint.isin(mints) & ~pools.base_mint.isin(mints) & ~pools.base_mint.isin(STABLE_OR_MAJOR_SOLANA)]
+    out.update(by_dex=by_dex.sort_values("volume_h24", ascending=False), coverage=coverage,
+               quote_pools=q[["pool_address", "name", "dex", "reserve_usd", "volume_h24", "quote_mint"]]
+               .assign(quote=lambda x: x.quote_mint.map(dict(zip(tok.solana_mint, tok.token_symbol))))
+               .sort_values("volume_h24", ascending=False),
+               pools=pools.assign(issuer=pools.mint.map(issuer_of)))
+    return out
+
+
+def liquidity_history(d, mints: set[str]) -> pd.DataFrame:
+    """Total Solana pool reserves and 24 h volume per snapshot, by DEX (our snapshots only: no CoinGecko history)."""
+    ps = d.pool_series
+    if ps.empty:
+        return ps
+    pool_mint = d.pools.set_index("pool_address").mint if len(d.pools) else pd.Series(dtype=str)
+    ps = ps[ps.pool_address.map(pool_mint).isin(mints)]
+    ps = ps.assign(t=pd.to_datetime(ps.t, utc=True).dt.floor("6h"))
+    return ps.groupby(["t", "dex"]).agg(liquidity=("reserve_usd", "sum"), volume_h24=("volume_h24", "sum")).reset_index()
+
+
+# ------------------------------------------------------------------------------------------------- venues over time / weekend
+def venue_daily(d, pools: pd.DataFrame) -> pd.DataFrame:
+    """Daily Solana DEX volume by venue from pool OHLCV (top pools by volume)."""
+    o = d.ohlcv
+    if o.empty or pools is None or len(pools) == 0:
+        return pd.DataFrame()
+    o = o[(o.tf == "day") & o.pool_address.isin(pools.pool_address)]
+    o = o.merge(pools[["pool_address", "dex"]], on="pool_address", how="left")
+    o["d"] = pd.to_datetime(o.t, utc=True).dt.tz_convert(None).dt.normalize()
+    return o.groupby(["d", "dex"]).v_usd.sum().reset_index()
+
+
+def nyse_open(ts_utc: pd.Series) -> pd.Series:
+    """True when the NYSE regular session (9:30-16:00 ET, 13:00 on early-close days) covers this hour bucket."""
+    et = ts_utc.dt.tz_convert("America/New_York")
+    day = et.dt.strftime("%Y-%m-%d")
+    mins = et.dt.hour * 60 + et.dt.minute
+    close = np.where(day.isin(NYSE_EARLY_CLOSE), 13 * 60, 16 * 60)
+    # an hour bucket [h, h+1) counts as open if its midpoint is inside the session
+    mid = mins + 30
+    return (et.dt.weekday < 5) & ~day.isin(NYSE_HOLIDAYS) & (mid >= 9 * 60 + 30) & (mid < close)
+
+
+def off_hours(d, pools: pd.DataFrame, weeks: int = 4) -> dict:
+    """Share of Solana tokenized-stock DEX volume traded while the NYSE is closed (hourly pool OHLCV)."""
+    o = d.ohlcv
+    if o.empty or pools is None or len(pools) == 0:
+        return {}
+    o = o[(o.tf == "hour") & o.pool_address.isin(pools.pool_address)].copy()
+    if o.empty:
+        return {}
+    o["t"] = pd.to_datetime(o.t, utc=True)
+    end = o.t.max().floor("D")
+    o = o[(o.t >= end - pd.Timedelta(weeks=weeks)) & (o.t < end)]
+    o["open"] = nyse_open(o.t)
+    et = o.t.dt.tz_convert("America/New_York")
+    o["bucket"] = np.where(o.open, "NYSE open", np.where(et.dt.weekday >= 5, "Weekend",
+                           np.where(et.dt.strftime("%Y-%m-%d").isin(NYSE_HOLIDAYS), "Holiday", "Weekday overnight")))
+    tot = o.v_usd.sum()
+    hours = pd.date_range(end - pd.Timedelta(weeks=weeks), end, freq="h", inclusive="left", tz="UTC").to_series()
+    open_h = nyse_open(hours)
+    by = o.groupby("bucket").v_usd.sum()
+    # hour-of-week profile (ET) for the heatmap
+    prof = o.assign(dow=et.dt.weekday, hour=et.dt.hour).groupby(["dow", "hour"]).v_usd.sum().reset_index()
+    prof["share"] = prof.v_usd / tot if tot else np.nan
+    by_dex = o.merge(pools[["pool_address", "dex"]], on="pool_address").groupby(["dex", "open"]).v_usd.sum().unstack(fill_value=0)
+    return {
+        "window_start": str((end - pd.Timedelta(weeks=weeks)).date()), "window_end": str(end.date()),
+        "pools": int(o.pool_address.nunique()), "total_volume": float(tot),
+        "closed_share": float(o.loc[~o.open, "v_usd"].sum() / tot) if tot else None,
+        "closed_hours_share": float(1 - open_h.mean()),
+        "weekend_share": float(by.get("Weekend", 0) / tot) if tot else None,
+        "weekend_hours_share": float((hours.dt.weekday >= 5).mean()),
+        "by_bucket": {k: float(v) for k, v in by.items()},
+        "profile": prof,
+        "by_dex": by_dex.reset_index().rename(columns={True: "open", False: "closed"}) if len(by_dex) else pd.DataFrame(),
+    }
+
+
+# ------------------------------------------------------------------------------------------------- growth series
+def growth_series(d, rwas: pd.DataFrame) -> pd.DataFrame:
+    """Daily aggregate tokenized market cap and volume for stocks + ETFs.
+
+    Preferred source: /rwas/{id}/market_chart (CoinGecko's aggregated onchain market, from 1 Jul 2025, key needed).
+    Fallback: the sum of /coins/{id}/market_chart over issuer tokens (365 d keyless), reported with its coverage.
+    """
+    ids = set(rwas.rwa_id)
+    if len(d.rwa_history):
+        h = d.rwa_history[d.rwa_history.rwa_id.isin(ids)]
+        src = "rwa_market_chart"
+        key = "rwa_id"
+    elif len(d.token_history):
+        tk = d.tokens[d.tokens.rwa_id.isin(ids)].token_id
+        h = d.token_history[d.token_history.token_id.isin(set(tk))]
+        src = "coin_market_chart_sum"
+        key = "token_id"
+    else:
+        return pd.DataFrame()
+    h = h[h.d < pd.Timestamp(dt.date.today())]  # drop the partial current day
+    g = h.groupby("d").agg(market_cap=("market_cap", "sum"), volume=("volume", "sum"), n=(key, "nunique")).reset_index()
+    g["source"] = src
+    return g
+
+
+def holder_series(d, dep: pd.DataFrame, rwas: pd.DataFrame) -> pd.DataFrame:
+    """Daily holder positions by network: CoinGecko holders_chart history (key) where present, else our daily snapshots."""
+    dd = dep[dep.rwa_id.isin(rwas.rwa_id)][["network", "k", "issuer_name"]].drop_duplicates(["network", "k"])
+    if len(d.holder_history):
+        h = d.holder_history.assign(k=d.holder_history.address.map(akey))
+        src = "holders_chart"
+    elif len(d.holders_snaps):
+        h = d.holders_snaps.assign(k=d.holders_snaps.address.map(akey))
+        src = "snapshots"
+    else:
+        return pd.DataFrame()
+    h = h.merge(dd, on=["network", "k"], how="inner")
+    out = h.groupby(["d", "network"]).agg(holders=("holders", "sum"), tokens=("k", "nunique")).reset_index()
+    out["source"] = src
+    return out

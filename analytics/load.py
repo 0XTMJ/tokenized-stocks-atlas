@@ -1,0 +1,87 @@
+"""Load the latest snapshots and histories from Postgres into pandas frames."""
+from __future__ import annotations
+
+import os
+from dataclasses import dataclass, field
+
+import pandas as pd
+import psycopg
+
+Q = {
+    # latest markets snapshot (all RWAs)
+    "markets": """select m.rwa_id, m.symbol, m.name, m.asset_type, m.price, m.market_cap, m.volume, m.snap_date,
+                         m.raw->'tokenized_market_data'->>'market_cap_change_percentage_24h' as mcap_chg_24h
+                  from rwa_markets_snap m where snap_date = (select max(snap_date) from rwa_markets_snap)""",
+    "markets_hist": """select snap_date, rwa_id, asset_type, market_cap, volume from rwa_markets_snap""",
+    # latest detail per RWA: perps
+    "detail": """select distinct on (rwa_id) rwa_id, snap_date,
+                        (raw->'perps_market_data'->>'volume_24h')::float as perp_volume,
+                        (raw->'perps_market_data'->>'open_interest_24h')::float as perp_oi,
+                        raw->'image'->>'small' as image
+                 from rwa_detail_snap order by rwa_id, snap_date desc""",
+    "perps_hist": """select snap_date, rwa_id, (raw->'perps_market_data'->>'volume_24h')::float as perp_volume,
+                            (raw->'perps_market_data'->>'open_interest_24h')::float as perp_oi,
+                            (raw->'tokenized_market_data'->>'total_volume')::float as spot_volume
+                     from rwa_detail_snap""",
+    "tokens": """select distinct on (token_id) token_id, rwa_id, token_symbol, issuer_id, issuer_name, platforms,
+                        solana_mint, (perps->>'volume_24h')::float as perp_volume,
+                        (perps->>'open_interest_24h')::float as perp_oi
+                 from rwa_tokens order by token_id, snap_date desc""",
+    "token_mkt": """select distinct on (token_id) token_id, price, market_cap, fdv, volume, circ_supply, total_supply, ts,
+                           raw->>'name' as name
+                    from token_market_snap order by token_id, ts desc""",
+    "chain": """select distinct on (network, address) network, address, token_id, supply, price, reserve_usd, volume_h24, ts
+                from chain_token_snap order by network, address, ts desc""",
+    "holders": """select distinct on (network, address) network, address, token_id, holders, top10_pct, p11_20_pct,
+                         p21_40_pct, rest_pct, source_ts, ts
+                  from holder_snap order by network, address, ts desc""",
+    "holders_snaps": """select date_trunc('day', ts)::date as d, network, address, token_id, max(holders) as holders
+                        from holder_snap group by 1,2,3,4""",
+    "holder_history": """select network, address, d, holders from holder_history""",
+    "pools": """select distinct on (pool_address) pool_address, mint, dex, name, base_token, quote_token, reserve_usd,
+                       volume_h24, fee_pct, pool_created_at, ts,
+                       (transactions->'h24'->>'buys')::int + (transactions->'h24'->>'sells')::int as tx_h24
+                from pool_snap where ts > (select max(ts) from pool_snap) - interval '1 day'
+                order by pool_address, ts desc""",
+    "pool_series": """select date_trunc('hour', ts) as t, pool_address, dex, max(reserve_usd) reserve_usd,
+                             max(volume_h24) volume_h24 from pool_snap group by 1,2,3""",
+    "ohlcv": """select pool_address, tf, t, c, v_usd from pool_ohlcv""",
+    "token_history": """select token_id, d, price, market_cap, volume from token_history""",
+    "rwa_history": """select rwa_id, d, price, market_cap, volume from rwa_history""",
+    "meta": """select distinct on (mint) mint, usd_price, liquidity, stock_price, multiplier from token_meta
+               order by mint, ts desc""",
+    "network_map": """select platform_id, network_id, name from network_map""",
+    "runs": """select task, max(ts) filter (where ok) as last_ok, count(*) filter (where not ok and ts > now() - interval '1 day') as fails_24h
+               from collector_runs group by task""",
+    "raw_top_holders": """select distinct on (key) key, payload from raw_payloads where kind = 'top_holders' order by key, ts desc""",
+}
+
+
+@dataclass
+class Data:
+    frames: dict[str, pd.DataFrame] = field(default_factory=dict)
+
+    def __getattr__(self, k: str) -> pd.DataFrame:
+        try:
+            return self.frames[k]
+        except KeyError as e:
+            raise AttributeError(k) from e
+
+
+def load(dsn: str | None = None) -> Data:
+    dsn = dsn or os.environ["DATABASE_URL"]
+    out = Data()
+    with psycopg.connect(dsn) as conn:
+        for name, sql in Q.items():
+            try:
+                cur = conn.execute(sql)
+                cols = [c.name for c in cur.description]
+                out.frames[name] = pd.DataFrame(cur.fetchall(), columns=cols)
+            except psycopg.errors.UndefinedTable:
+                conn.rollback()
+                out.frames[name] = pd.DataFrame()
+    for name in ("token_history", "rwa_history", "holder_history", "holders_snaps"):
+        f = out.frames[name]
+        if len(f):
+            f["d"] = pd.to_datetime(f["d"])
+    return out

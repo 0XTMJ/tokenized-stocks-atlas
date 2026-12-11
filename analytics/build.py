@@ -1,0 +1,294 @@
+"""Build the site's data: metrics, forecasts, story cards and the weekly note -> JSON + CSV in OUT_DIR.
+
+Run: python -m analytics.build            (DATABASE_URL, OUT_DIR default web/data)
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import logging
+import math
+import os
+import pathlib
+import shutil
+import tempfile
+
+import numpy as np
+import pandas as pd
+
+from . import forecast as F
+from . import metrics as M
+from .cards import build_cards
+from .load import load
+from .note import build_note
+
+log = logging.getLogger("analytics.build")
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+
+ATTRIBUTION = {"text": "Data: CoinGecko API", "url": "https://www.coingecko.com/en/api"}
+
+
+def clean(v):
+    """JSON-safe: NaN/inf -> None, numpy -> python, frames -> records."""
+    if isinstance(v, pd.DataFrame):
+        return [clean(r) for r in v.to_dict("records")]
+    if isinstance(v, pd.Series):
+        return clean(v.to_list())
+    if isinstance(v, dict):
+        return {str(k): clean(x) for k, x in v.items()}
+    if isinstance(v, (list, tuple, set)):
+        return [clean(x) for x in v]
+    if isinstance(v, (np.integer,)):
+        return int(v)
+    if isinstance(v, (np.floating, float)):
+        f = float(v)
+        return None if math.isnan(f) or math.isinf(f) else round(f, 6)
+    if isinstance(v, (np.bool_,)):
+        return bool(v)
+    if isinstance(v, (pd.Timestamp, dt.datetime)):
+        return None if pd.isna(v) else v.isoformat()
+    if isinstance(v, dt.date):
+        return v.isoformat()
+    if v is pd.NaT:
+        return None
+    return v
+
+
+class Writer:
+    def __init__(self, out: pathlib.Path):
+        self.out = out
+        (out / "csv").mkdir(parents=True, exist_ok=True)
+        (out / "stock").mkdir(parents=True, exist_ok=True)
+        (out / "notes").mkdir(parents=True, exist_ok=True)
+
+    def json(self, name: str, obj) -> None:
+        p = self.out / f"{name}.json"
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps(clean(obj), separators=(",", ":")))
+
+    def csv(self, name: str, df: pd.DataFrame | list) -> str:
+        df = pd.DataFrame(df) if not isinstance(df, pd.DataFrame) else df
+        df = df.copy()
+        for c in df.columns:
+            if df[c].map(lambda x: isinstance(x, (list, dict))).any():
+                df[c] = df[c].map(lambda x: json.dumps(x) if isinstance(x, (list, dict)) else x)
+        (self.out / "csv" / f"{name}.csv").write_text(df.to_csv(index=False))
+        return f"csv/{name}.csv"
+
+
+def _series(df: pd.DataFrame, x: str, cols: list[str]) -> list[dict]:
+    return [{x: (r[x].date().isoformat() if hasattr(r[x], "date") else r[x]), **{c: r[c] for c in cols}}
+            for r in df.to_dict("records")]
+
+
+def build(out_dir: pathlib.Path) -> dict:
+    d = load()
+    now = dt.datetime.now(dt.timezone.utc)
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="atlas-build-"))
+    w = Writer(tmp)
+
+    dep = M.deployments(d)
+    rwas = M.rwa_table(d, dep)
+    stocks = rwas[rwas.asset_type == "stock"]
+    issuers = M.issuer_table(d, dep, rwas)
+    chains, chain_mix = M.chain_table(dep, rwas)
+    tail = M.tail_stats(rwas)
+    perps = M.perps_vs_spot(stocks)
+    sol = M.solana_pools(d, rwas)
+    mints = set(d.tokens[d.tokens.rwa_id.isin(rwas.rwa_id)].solana_mint.dropna())
+    liq_hist = M.liquidity_history(d, mints)
+    top_pools = sol["pools"].sort_values("volume_h24", ascending=False).head(150) if len(sol.get("pools", [])) else pd.DataFrame()
+    venues = M.venue_daily(d, sol.get("pools"))
+    offh = M.off_hours(d, sol.get("pools"))
+    growth = M.growth_series(d, rwas)
+    hold_ser = M.holder_series(d, dep, rwas)
+
+    # ---------------------------------------------------------------- coverage / meta
+    runs = d.runs.set_index("task") if len(d.runs) else pd.DataFrame()
+    coverage = {
+        "generated_at": now.isoformat(),
+        "markets_snapshot": str(d.markets.snap_date.max()) if len(d.markets) else None,
+        "rwas_total": int(len(d.markets)), "rwas_stock_etf": int(len(rwas)),
+        "rwas_with_detail": int(rwas.has_detail.sum()),
+        "issuer_tokens": int(d.tokens.token_id.nunique()) if len(d.tokens) else 0,
+        "deployments": int(len(dep)), "deployments_with_holders": int(dep.holders.notna().sum()) if len(dep) else 0,
+        "solana_mints": len(mints), "solana_pools": int(len(sol.get("pools", []))),
+        "pools_with_ohlcv": int(d.ohlcv.pool_address.nunique()) if len(d.ohlcv) else 0,
+        "growth_source": growth.source.iloc[0] if len(growth) else None,
+        "holder_history_source": hold_ser.source.iloc[0] if len(hold_ser) else None,
+        "key_tier": "pro" if len(d.rwa_history) or len(d.holder_history) else "keyless",
+        "collector_last_ok": {k: clean(v) for k, v in (runs.last_ok.to_dict().items() if len(runs) else [])},
+        "attribution": ATTRIBUTION,
+    }
+
+    # ---------------------------------------------------------------- overview KPIs
+    def tsum(df, c):
+        return float(df[c].fillna(0).sum())
+
+    sol_dep = dep[(dep.network == "solana") & dep.rwa_id.isin(rwas.rwa_id)] if len(dep) else pd.DataFrame()
+    all_dep = dep[dep.rwa_id.isin(rwas.rwa_id)] if len(dep) else pd.DataFrame()
+    kpis = {
+        "stock_mcap": tsum(stocks, "market_cap"), "etf_mcap": tsum(rwas[rwas.asset_type == "etf"], "market_cap"),
+        "stock_volume": tsum(stocks, "volume"), "etf_volume": tsum(rwas[rwas.asset_type == "etf"], "volume"),
+        "n_stocks": int(len(stocks)), "n_etfs": int((rwas.asset_type == "etf").sum()),
+        "n_issuer_tokens": int(d.tokens[d.tokens.rwa_id.isin(rwas.rwa_id)].token_id.nunique()),
+        "n_issuers": int(issuers.issuer_id.nunique()), "n_chains": int(all_dep.network.nunique()) if len(all_dep) else 0,
+        "perp_volume": perps.get("perp_volume"), "perp_spot_ratio": perps.get("ratio"),
+        "holder_positions": float(all_dep.holders.sum()) if len(all_dep) else None,
+        "solana_holder_share": float(sol_dep.holders.sum() / all_dep.holders.sum()) if len(all_dep) and all_dep.holders.sum() else None,
+        "solana_dex_volume_share": float(sol_dep.volume_h24.sum() / all_dep.volume_h24.sum()) if len(all_dep) and all_dep.volume_h24.sum() else None,
+        "solana_dex_liquidity_share": float(sol_dep.reserve_usd.sum() / all_dep.reserve_usd.sum()) if len(all_dep) and all_dep.reserve_usd.sum() else None,
+        "stocks_on_solana": int((stocks.n_solana_tokens.fillna(0) > 0).sum()),
+        "max_issuers_one_stock": int(stocks.n_tokens.max()) if stocks.n_tokens.notna().any() else None,
+        "offhours_share": offh.get("closed_share"), "offhours_hours_share": offh.get("closed_hours_share"),
+        "tail_bottom60_median": tail.get("bottom60_median"), "tail_top10_share": tail.get("top10_share"),
+    }
+    if len(growth) > 30:
+        g = growth.set_index("d").market_cap
+        kpis["mcap_30d_change"] = float(g.iloc[-1] / g.iloc[-31] - 1) if g.iloc[-31] else None
+
+    # ---------------------------------------------------------------- stocks table + drilldowns
+    cols = ["rwa_id", "symbol", "name", "asset_type", "image", "market_cap", "volume", "mcap_chg_24h", "perp_volume",
+            "perp_oi", "perp_x_spot", "turnover", "n_tokens", "n_issuers", "n_chains", "n_solana_tokens", "issuer_hhi",
+            "top_issuer", "top_issuer_share", "holders_all", "holders_solana", "solana_holders_share", "dex_volume_all",
+            "dex_volume_solana", "solana_dex_volume_share", "dex_liquidity_all", "dex_liquidity_solana",
+            "solana_dex_liquidity_share", "chain_hhi_holders", "pre_ipo", "has_detail"]
+    cols = [c for c in cols if c in rwas.columns]
+    w.json("stocks", {"rows": rwas[cols], "csv": w.csv("stocks", rwas[cols]), "as_of": coverage["markets_snapshot"]})
+
+    tok = d.tokens.merge(d.token_mkt[["token_id", "name", "price", "market_cap", "volume"]], on="token_id", how="left")
+    pools = sol.get("pools", pd.DataFrame())
+    hist_tok = d.token_history
+    for r in rwas[rwas.has_detail].itertuples():
+        t = tok[tok.rwa_id == r.rwa_id].sort_values("market_cap", ascending=False)
+        dd = dep[dep.rwa_id == r.rwa_id] if len(dep) else pd.DataFrame()
+        pp = pools[pools.mint.isin(set(t.solana_mint.dropna()))] if len(pools) else pd.DataFrame()
+        hist = d.rwa_history[d.rwa_history.rwa_id == r.rwa_id] if len(d.rwa_history) else pd.DataFrame()
+        hsrc = "rwa_market_chart"
+        if hist.empty and len(hist_tok):
+            hist = (hist_tok[hist_tok.token_id.isin(set(t.token_id))].groupby("d")
+                    .agg(market_cap=("market_cap", "sum"), volume=("volume", "sum")).reset_index())
+            hsrc = "coin_market_chart_sum"
+        rec = rwas[rwas.rwa_id == r.rwa_id][cols].iloc[0].to_dict()
+        w.json(f"stock/{r.rwa_id}", {
+            "stock": rec,
+            "tokens": t[["token_id", "name", "token_symbol", "issuer_id", "issuer_name", "price", "market_cap", "volume",
+                         "solana_mint", "perp_volume", "perp_oi"]],
+            "deployments": dd[["token_id", "issuer_name", "network", "network_name", "address", "holders", "top10_pct",
+                               "volume_h24", "reserve_usd"]] if len(dd) else [],
+            "pools": pp[["pool_address", "name", "dex", "issuer", "reserve_usd", "volume_h24", "tx_h24"]]
+                     .sort_values("volume_h24", ascending=False).head(40) if len(pp) else [],
+            "history": _series(hist.sort_values("d"), "d", ["market_cap", "volume"]) if len(hist) else [],
+            "history_source": hsrc if len(hist) else None,
+        })
+
+    # ---------------------------------------------------------------- issuers / chains / holders
+    w.json("issuers", {"rows": issuers, "csv": w.csv("issuers", issuers),
+                       "hhi_mcap": M.hhi(issuers.market_cap)})
+    hold_top = all_dep.sort_values("holders", ascending=False).head(60) if len(all_dep) else pd.DataFrame()
+    w.json("chains", {"rows": chains, "mix": chain_mix, "csv": w.csv("chains", chains), "csv_mix": w.csv("chain_issuer_mix", chain_mix)})
+    hs = hold_ser.pivot_table(index="d", columns="network", values="holders").reset_index() if len(hold_ser) else pd.DataFrame()
+    dist = all_dep[all_dep.holders.fillna(0) >= 100] if len(all_dep) else pd.DataFrame()
+    w.json("holders", {
+        "top": hold_top[["token_id", "rwa_id", "issuer_name", "network", "network_name", "holders", "top10_pct", "p11_20_pct",
+                         "p21_40_pct", "rest_pct"]] if len(hold_top) else [],
+        "csv_top": w.csv("holders_top", hold_top) if len(hold_top) else None,
+        "series": [{"d": r["d"].date().isoformat(), **{k: v for k, v in r.items() if k != "d"}} for r in hs.to_dict("records")],
+        "series_source": coverage["holder_history_source"],
+        "csv_series": w.csv("holders_series", hs) if len(hs) else None,
+        "concentration": {
+            "median_top10_pct": float(dist.top10_pct.median()) if len(dist) else None,
+            "by_network": dist.groupby("network").top10_pct.median() if len(dist) else {},
+            "n": int(len(dist)),
+        },
+    })
+
+    # ---------------------------------------------------------------- perps / tail
+    pr = perps.get("rows", pd.DataFrame())
+    w.json("perps", {**{k: v for k, v in perps.items() if k != "rows"}, "rows": pr,
+                     "csv": w.csv("perps_vs_spot", pr) if len(pr) else None})
+    w.json("tail", {**{k: v for k, v in tail.items() if k != "lorenz"}, "lorenz": tail.get("lorenz", []),
+                    "csv": w.csv("tail_lorenz", tail.get("lorenz", []))})
+
+    # ---------------------------------------------------------------- Solana liquidity
+    vd = venues.pivot_table(index="d", columns="dex", values="v_usd", fill_value=0).reset_index() if len(venues) else pd.DataFrame()
+    lh = liq_hist.pivot_table(index="t", columns="dex", values="liquidity", fill_value=0).reset_index() if len(liq_hist) else pd.DataFrame()
+    w.json("liquidity", {
+        "by_dex": sol.get("by_dex"), "csv_by_dex": w.csv("solana_by_dex", sol["by_dex"]) if len(sol.get("by_dex", [])) else None,
+        "coverage": sol.get("coverage"), "csv_coverage": w.csv("solana_amm_coverage", sol["coverage"]) if len(sol.get("coverage", [])) else None,
+        "quote_pools": sol.get("quote_pools", pd.DataFrame()).head(30),
+        "top_pools": top_pools[["pool_address", "name", "dex", "issuer", "reserve_usd", "volume_h24", "tx_h24"]].head(50) if len(top_pools) else [],
+        "venue_daily": [{"d": r["d"].date().isoformat(), **{k: v for k, v in r.items() if k != "d"}} for r in vd.to_dict("records")],
+        "csv_venue_daily": w.csv("solana_venue_daily", vd) if len(vd) else None,
+        "liquidity_history": [{"t": r["t"].isoformat(), **{k: v for k, v in r.items() if k != "t"}} for r in lh.to_dict("records")],
+        "csv_liquidity_history": w.csv("solana_liquidity_history", lh) if len(lh) else None,
+        "offhours": {k: v for k, v in offh.items() if k not in ("profile", "by_dex")},
+        "offhours_profile": offh.get("profile", pd.DataFrame()),
+        "csv_offhours": w.csv("offhours_profile", offh["profile"]) if len(offh.get("profile", [])) else None,
+        "n_mints": sol.get("n_mints"),
+    })
+
+    # ---------------------------------------------------------------- forecasts
+    fc = {"series": []}
+    if len(growth):
+        g = growth.set_index("d")
+        fc["series"].append(F.forecast(g.market_cap, "Tokenized stock + ETF market cap", "usd"))
+        # constant-price adoption: supply_t * last price, per RWA (needs per-asset price history)
+        src = d.rwa_history if len(d.rwa_history) else None
+        if src is not None:
+            h = src[src.rwa_id.isin(rwas.rwa_id)].dropna(subset=["price", "market_cap"])
+            h = h[h.price > 0]
+            last_px = h.sort_values("d").groupby("rwa_id").price.last()
+            cp = (h.market_cap / h.price * h.rwa_id.map(last_px)).groupby(h.d).sum()
+            fc["series"].append(F.forecast(cp[cp.index < pd.Timestamp(dt.date.today())],
+                                           "Tokenized supply at today's prices (adoption, price-neutral)", "usd"))
+    if len(hold_ser) and coverage["holder_history_source"] == "holders_chart":
+        hsum = hold_ser.groupby("d").holders.sum()
+        solh = hold_ser[hold_ser.network == "solana"].groupby("d").holders.sum()
+        fc["series"].append(F.forecast(hsum, "Holder positions, all chains", "count"))
+        fc["series"].append(F.forecast(solh, "Holder positions, Solana", "count"))
+    fc["growth_source"] = coverage["growth_source"]
+    w.json("forecasts", fc)
+    for i, s in enumerate(fc["series"]):
+        w.csv(f"forecast_{i}", s.get("history", []))
+
+    # ---------------------------------------------------------------- cards, note, overview
+    ctx = dict(d=d, rwas=rwas, stocks=stocks, issuers=issuers, chains=chains, chain_mix=chain_mix, tail=tail, perps=perps,
+               sol=sol, offh=offh, growth=growth, hold_ser=hold_ser, kpis=kpis, fc=fc, dep=dep)
+    cards = build_cards(ctx, w)
+    w.json("cards", {"cards": cards})
+    note = build_note(ctx, now)
+    w.json(f"notes/{note['week']}", note)
+    notes_index = sorted({p.stem for p in (out_dir / "notes").glob("*.json")} | {note["week"]}, reverse=True) \
+        if (out_dir / "notes").exists() else [note["week"]]
+    # keep previously published notes
+    if (out_dir / "notes").exists():
+        for p in (out_dir / "notes").glob("*.json"):
+            if p.stem != note["week"] and p.stem != "index":
+                shutil.copy(p, tmp / "notes" / p.name)
+    w.json("notes/index", {"weeks": [x for x in notes_index if x != "index"]})
+    gs = growth[["d", "market_cap", "volume", "n"]] if len(growth) else pd.DataFrame()
+    w.json("overview", {"kpis": kpis, "coverage": coverage,
+                        "growth": _series(gs, "d", ["market_cap", "volume", "n"]) if len(gs) else [],
+                        "csv_growth": w.csv("growth", gs) if len(gs) else None,
+                        "top_stocks": rwas[cols].head(25)})
+    w.json("meta", coverage)
+
+    # atomic-ish swap
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for p in tmp.iterdir():
+        dst = out_dir / p.name
+        if dst.is_dir():
+            shutil.rmtree(dst)
+        elif dst.exists():
+            dst.unlink()
+        shutil.move(str(p), dst)
+    shutil.rmtree(tmp, ignore_errors=True)
+    return coverage
+
+
+if __name__ == "__main__":
+    logging.basicConfig(level=os.getenv("LOG_LEVEL", "INFO"), format="%(asctime)s %(levelname)s %(name)s %(message)s")
+    out = pathlib.Path(os.getenv("OUT_DIR", ROOT / "web" / "data"))
+    cov = build(out)
+    print(json.dumps(clean(cov), indent=1))

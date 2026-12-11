@@ -16,6 +16,9 @@ log = logging.getLogger("http")
 
 RETRY_STATUS = {429, 500, 502, 503, 504}
 
+#: Requests sent per limiter key (process-wide); the task runner logs per-task deltas.
+CALLS: dict[str, int] = {}
+
 
 class RateLimiter:
     """Spaces calls at least 1/rps seconds apart (shared across tasks)."""
@@ -54,6 +57,7 @@ class Http:
             if limiter and limiter in self.limiters:
                 await self.limiters[limiter].wait()
             status = None
+            CALLS[limiter or "other"] = CALLS.get(limiter or "other", 0) + 1
             try:
                 resp = await self.client.request(method, url, **kw)
                 status = resp.status_code

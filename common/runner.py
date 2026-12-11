@@ -10,6 +10,7 @@ import time
 from typing import Awaitable, Callable
 
 from .db import log_run
+from .http import CALLS
 
 log = logging.getLogger("runner")
 
@@ -20,9 +21,12 @@ async def every(pool, name: str, interval_s: float, fn: Callable[[], Awaitable[i
         await asyncio.sleep(initial_delay_s)
     while True:
         started = time.monotonic()
+        before = dict(CALLS)
         try:
             res = await fn()
             n, detail = (res if isinstance(res, tuple) else (res or 0, None))
+            detail = dict(detail or {})
+            detail["calls"] = {k: v - before.get(k, 0) for k, v in CALLS.items() if v - before.get(k, 0)}
             ms = int((time.monotonic() - started) * 1000)
             log.info("task=%s ok n=%s ms=%s", name, n, ms)
             await log_run(pool, name, True, n, ms, None, detail)

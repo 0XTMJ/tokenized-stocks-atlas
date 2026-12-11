@@ -135,8 +135,12 @@ async def task_chain_tokens(pool, cg: CoinGecko) -> tuple[int, dict]:
 
 
 # ------------------------------------------------------------------------------------------------- holders
-async def task_holder_snaps(pool, cg: CoinGecko, limit: int | None = None) -> tuple[int, dict]:
+async def task_holder_snaps(pool, cg: CoinGecko, limit: int | None = None, other_top: int = 600) -> tuple[int, dict]:
+    """Daily holder count + distribution: every Solana deployment, plus the `other_top` biggest elsewhere."""
     deps = await deployments(pool)
+    sol = [x for x in deps if x[0] == "solana"]
+    other = sorted([x for x in deps if x[0] != "solana"], key=lambda x: -x[4])[:other_top]
+    deps = sol + other
     # Solana first (the lens), then everything else biggest first.
     deps.sort(key=lambda d: (d[0] != "solana", -d[4]))
     recent = {(a, b) for a, b in await _rows(pool, "select network, address from holder_snap where ts > now() - interval '20 hours'")}
@@ -220,7 +224,10 @@ UPSERT_RWA_HIST = """insert into rwa_history (rwa_id, d, price, market_cap, volu
 
 
 async def task_token_history(pool, cg: CoinGecko, min_mcap: float = 50_000, max_calls: int = 600) -> tuple[int, dict]:
-    """Backfill once per token (365 d keyless / max with key), then top up the last 3 days."""
+    """Backfill once per token (365 d keyless), then top up the last 3 days. Fallback only: with the key,
+    /rwas/{id}/market_chart (task 'history') is the history source and this task is skipped."""
+    if cg.is_paid:
+        return 0, {"skipped": "key present: rwa_market_chart is the history source"}
     have = dict(await _rows(pool, "select token_id, max(d) from token_history group by 1"))
     toks = [(t, m) for t, _, _, m in await _rows(pool, LATEST_TOKENS) if (m or 0) >= min_mcap]
     n = calls = 0

@@ -156,26 +156,33 @@ async def _save(pool, kind: str, key: str, payload) -> None:
     await insert_many(pool, "raw_payloads", ["kind", "key", "payload"], [(kind, key, j(payload))])
 
 
-async def task_holders(pool, cg: CoinGecko, max_deployments: int = 400) -> tuple[int, dict]:
-    """Holder history (+ top holders on Solana) for the biggest chain deployments, Solana first."""
+async def task_holders(pool, cg: CoinGecko, sol_min_mcap: float = 10_000, other_min_mcap: float = 1_000_000,
+                       top_holders_min_mcap: float = 100_000) -> tuple[int, dict]:
+    """Holder history (holders_chart: 'max' once, then the last 30 days daily) for Solana deployments of tokens worth
+    >= $10k and other chains' deployments of tokens worth >= $1M; top 40 holders for Solana tokens worth >= $100k."""
     if not cg.is_paid:
         return 0, {"skipped": "needs CoinGecko Analyst key"}
-    deps = await S.deployments(pool)
+    deps = [d for d in await S.deployments(pool)
+            if d[4] >= (sol_min_mcap if d[0] == "solana" else other_min_mcap)]
     deps.sort(key=lambda d: (d[0] != "solana", -d[4]))
+    async with pool.connection() as conn:
+        cur = await conn.execute("select distinct key from raw_payloads where kind = 'holders_chart_max'")
+        have_max = {r[0] for r in await cur.fetchall()}
     n = 0
-    for net, addr, _, _, _ in deps[:max_deployments]:
-        calls = [("holders_chart_max", lambda: cg.holders_chart(net, addr, "max")),
-                 ("holders_chart_30d", lambda: cg.holders_chart(net, addr, "30"))]
-        if net == "solana":
+    for net, addr, _, _, mcap in deps:
+        key = f"{net}:{addr}"
+        calls = [("holders_chart_30d", lambda: cg.holders_chart(net, addr, "30")) if key in have_max
+                 else ("holders_chart_max", lambda: cg.holders_chart(net, addr, "max"))]
+        if net == "solana" and mcap >= top_holders_min_mcap:
             calls.append(("top_holders", lambda: cg.top_holders(net, addr, 40)))
         for kind, call in calls:
             try:
-                await _save(pool, kind, f"{net}:{addr}", await call())
+                await _save(pool, kind, key, await call())
                 n += 1
             except Exception as e:  # noqa: BLE001
-                log.warning("%s %s:%s failed: %s", kind, net, addr, e)
+                log.warning("%s %s failed: %s", kind, key, e)
     parsed = await S.parse_holder_history(pool)
-    return n, {"deployments": min(len(deps), max_deployments), "history_rows": parsed}
+    return n, {"deployments": len(deps), "history_rows": parsed}
 
 
 async def _rwa_ids_with_tokens(pool) -> list[str]:
@@ -257,15 +264,15 @@ async def main() -> None:
     log.info("atlas collector starting: coingecko tier=%s", cg.tier)
     await asyncio.gather(
         every(pool, "rwa_daily", 24 * 3600, lambda: task_rwa_daily(pool, cg)),
-        every(pool, "pools", 6 * 3600, lambda: task_pools(pool, cg), initial_delay_s=600),
+        every(pool, "pools", 12 * 3600, lambda: task_pools(pool, cg), initial_delay_s=600),
         every(pool, "meta", 6 * 3600, lambda: task_meta(pool, http), initial_delay_s=900),
         every(pool, "holders", 24 * 3600, lambda: task_holders(pool, cg), initial_delay_s=1200),
         every(pool, "tickers", 24 * 3600, lambda: task_tickers(pool, cg), initial_delay_s=1500),
         every(pool, "history", 24 * 3600, lambda: task_history(pool, cg), initial_delay_s=1800),
         every(pool, "networks", 24 * 3600, lambda: S.task_networks(pool, cg), initial_delay_s=30),
         every(pool, "token_markets", 6 * 3600, lambda: S.task_token_markets(pool, cg), initial_delay_s=2400),
-        every(pool, "chain_tokens", 6 * 3600, lambda: S.task_chain_tokens(pool, cg), initial_delay_s=2700),
-        every(pool, "holder_snaps", 6 * 3600, lambda: S.task_holder_snaps(pool, cg), initial_delay_s=3000),
+        every(pool, "chain_tokens", 12 * 3600, lambda: S.task_chain_tokens(pool, cg), initial_delay_s=2700),
+        every(pool, "holder_snaps", 12 * 3600, lambda: S.task_holder_snaps(pool, cg), initial_delay_s=3000),
         every(pool, "pool_ohlcv", 12 * 3600, lambda: S.task_pool_ohlcv(pool, cg), initial_delay_s=3300),
         every(pool, "token_history", 6 * 3600, lambda: S.task_token_history(pool, cg), initial_delay_s=3600),
         every(pool, "publish", 3600, task_publish, initial_delay_s=120),

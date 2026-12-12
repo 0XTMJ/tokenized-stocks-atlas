@@ -1,53 +1,58 @@
-# Tokenized Stocks Atlas
+# BasisPoint Atlas: tokenized stocks on Solana
 
-**How tokenized stocks are really growing.** A live research site, with an auto-written weekly note, on the ~1,100 tokenized stocks and ETFs CoinGecko tracks:
+**An atlas of tokenized stocks on Solana**: who holds them, where and when they trade, which issuers lead, and where it is heading. A live research site with an auto-written weekly note, built on the CoinGecko API. Other chains appear only as context, so every Solana figure has a baseline.
 
-- **Fragmentation:** how many issuers, chains and venues each stock is split across, and how concentrated (HHI) that is.
-- **Holders:** how many wallets hold each token on each chain, how concentrated they are, and where holders actually live (Solana vs Ethereum, BSC, Base, Robinhood chain…).
-- **Volume and liquidity:** perps vs tokenized spot, the long tail, Solana venue share by DEX, and how much trades while Wall Street is closed.
-- **Growth and forecasts:** Bass-diffusion and log-linear adoption curves with prediction bands and an open 8-week backtest.
+- **Holders:** holder positions on Solana and their growth, the most-held tokens, and concentration once pools and custodians are taken out.
+- **Where they trade:** Solana venues by DEX (Raydium, Meteora, Orca, ZeroFi, Manifest…), pool depth for every Solana stock token, and which issuers' tokens have a usable pool.
+- **When they trade:** volume by hour of the week against the NYSE session.
+- **Issuers on Solana:** xStocks, Backpack, Ondo, PreStocks and the rest, by tokens, holders, volume and liquidity.
+- **Solana-native behaviour:** launchpad memecoins priced in tokenized stocks.
+- **Forecasts:** Solana holder positions and DEX volume, with prediction ranges and an open 8-week backtest.
+- **Context:** Solana against the other 20 chains, and perps against tokenized spot.
 
-Solana's share is the running thread. Every chart has a CSV, a source line and CoinGecko attribution; every sentence in the weekly note is generated from data and machine-checked.
+Every chart has a CSV, a source line and CoinGecko attribution; every sentence in the weekly note is generated from data and machine-checked.
 
 Built for the CoinGecko API × Superteam **Long Tail** hackathon (Analytics, Data & Media track), 1–15 Dec 2026.
 
-- **Live site:** _to be added_
+- **Live site:** [atlas.basispoint.xyz](https://atlas.basispoint.xyz)
 - **Demo video (3 min):** _to be added_ · script in [`docs/demo-script.md`](docs/demo-script.md)
-- **Method and coverage gaps:** [`docs/method.md`](docs/method.md) (also at `/method` on the site)
+- **Method and coverage gaps:** [`docs/method.md`](docs/method.md) (also at [`/method`](https://atlas.basispoint.xyz/method))
 
-| Home: KPIs and story cards | Stock drilldown (NVDA): issuer × chain |
+| Home: Solana first | A stock on Solana (Nvidia): mints, pools, venues |
 | --- | --- |
-| ![Home](docs/screenshots/home.png) | ![Nvidia drilldown](docs/screenshots/stock.png) |
-| **Solana liquidity: venues, daily volume** | **Forecasts: bands and backtest** |
-| ![Liquidity](docs/screenshots/liquidity.png) | ![Forecasts](docs/screenshots/forecasts.png) |
+| ![Home](docs/screenshots/home.png) | ![Nvidia on Solana](docs/screenshots/stock.png) |
+| **Trading on Solana: venues, depth, hours** | **Forecasts: ranges and backtest** |
+| ![Trading on Solana](docs/screenshots/liquidity.png) | ![Forecasts](docs/screenshots/forecasts.png) |
 
 ## What the data says (snapshot of 11 Dec 2026)
 
 Every figure below is on the site with its CSV; the site updates hourly, so live numbers will differ.
 
-- **Perps eat spot.** Perpetual futures on the underlyings of 500 tokenized stocks traded **$55.1B** in 24 h, **73×** the $758M traded in the tokens themselves; perps were bigger for 97% of them.
-- **Solana is where the holders are, not where the volume is.** Solana has **41%** of 5.3M tokenized-stock holder positions (BNB Chain 33%, Robinhood chain 22%), but only **19%** of onchain DEX volume; Base has 41% of DEX volume.
-- **One issuer per chain.** xStocks holds 47% of holder positions on Solana; Coinbase has 98% on Base; Robinhood's own tokens are 100% of Robinhood chain.
-- **Listed on Solana is not liquid on Solana.** Only **4 of Ondo's 462** Solana tokens have an AMM pool with $10k+ of liquidity, against 67 of 78 for Backpack. Ondo's tokens trade on order books (Manifest) that CoinGecko's pool data doesn't cover, and we say so.
-- **Tokenized stocks trade with Wall Street, not against it.** 58% of Solana DEX volume came while the NYSE was closed, but closed hours are 81% of the week: volume is concentrated in market hours.
-- **1,300 Solana pools use a tokenized stock as the quote currency**, mostly memecoins launched on pump.fun, stonk.fun and Raydium LaunchLab.
-- **Holder concentration is mostly plumbing.** For Solana tokens worth $100k+, the median top-10 holds 99% of supply; after excluding pools, labelled accounts and multi-token custodians, the top 10 *owners* hold 20%.
-- **The tail is long.** The 10 most-traded of 1,097 tokenized stocks and ETFs take 61% of volume; the bottom 658 have a median of $36 a day.
-- **Forecasts, honestly.** Bass diffusion fits tokenized market cap with an 8% backtest error, but its raw 80% band caught only 38% of held-out weeks, so we widen it and say so. For Solana holder positions the backtest error is 5% and the band caught 88%.
+- **Most of the holders, a fifth of the volume.** Solana has **41%** of tokenized-stock holder positions across 21 chains, more than any other chain, but only **19%** of onchain DEX volume and 27% of DEX liquidity.
+- **Holders are growing fast.** 2.19M holder positions across 1,058 Solana stock tokens, **+22% in 30 days**. 109 tokens have more than 1,000 holders; the ten most-held take 57% of all positions.
+- **Most Solana stock tokens have no usable pool.** Only **120 of 1,097** have a pool with $10k or more; 849 have no stock-pair pool at all. **4 of Ondo's 462** Solana tokens have a $10k pool, against 67 of 78 for Backpack.
+- **Three venues carry the volume.** Raydium CLMM (38%), Meteora (30%) and Orca (18%) take 87% of 24 h volume in Solana stock-token pools; 403 of 1,589 such pools hold $10k or more.
+- **xStocks has the holders; Backpack has the trading.** xStocks holds 47% of Solana holder positions across 532 tokens; Backpack Securities has 78 tokens but takes 52% of Solana DEX volume.
+- **Trading leans towards the session, but most dollars trade outside it.** 58% of Solana stock-token volume trades while the NYSE is closed, against 81% of hours being closed hours; weekends take 16% of volume in 29% of the time.
+- **Solana-native: stocks as money.** 1,300 Solana pools, mostly memecoins launched on Pump.fun, Stonkfun and Raydium LaunchLab, use a tokenized stock as their quote currency.
+- **Holder concentration is mostly plumbing.** The median Solana stock token's top 10 addresses hold 99% of supply; excluding pools, labelled accounts and multi-token custodians, the top 10 *owners* hold 20%.
+- **Forecasts, honestly.** A Bass curve fits Solana holder positions with a 5.7% error over the 8 held-out weeks. Weekly Solana DEX volume misses by 74% on the same test, so its range is wide and shown only as a trend.
+- **Context.** Across every chain, perps on the same 500 stocks traded $55.1B in 24 h, **73×** their tokenized spot volume.
 
 ## What you can see
 
 | Page | What it answers |
 | --- | --- |
-| `/` | Headline KPIs and story cards: perps eat spot, which stocks crypto over-owns, where holders live, one issuer per chain?, the weekend market, pre-IPO tokens, stocks as quote currency, the long tail, one stock many tokens, the AMM gap on Solana |
-| `/stocks`, `/stocks/[id]` | Every tokenized stock/ETF; drilldown from underlying → issuer token → chain → Solana pool |
-| `/issuers`, `/chains` | Issuer and chain league tables; Solana's share by holders, DEX volume and DEX liquidity |
-| `/holders` | Holder positions by chain and token, supply concentration, holder history |
-| `/liquidity` | Solana venues (Raydium, Meteora, Orca, PumpSwap…), venue share over time, off-hours heatmap, AMM coverage per issuer |
-| `/forecasts` | Adoption curves with 10–90% bands, parameters and the backtest |
-| `/notes/[week]` | The weekly note, with every number traced to its metric and an X-thread draft |
+| `/` | Solana headline numbers and seven numbered chapters: holders, where, when, issuers, Solana-native behaviour, forecasts, and Solana in context |
+| `/holders` | Holder positions on Solana and Solana's share over time, the most-held tokens (with Solscan links), concentration before and after excluding pools and custodians; other chains as context |
+| `/liquidity` | Trading on Solana: venues, depth per token and issuer, AMM coverage, the hour-of-week heatmap, daily volume by venue, stock-quoted pools, the largest pools |
+| `/issuers` | Issuers on Solana by tokens, holders, volume and liquidity; all issuers on all chains as context |
+| `/stocks`, `/stocks/[id]` | Every stock with a Solana token, sorted by Solana holders; each stock page leads with its Solana mints, pools and venues, with other chains as one comparison table |
+| `/forecasts` | Solana holder and DEX-volume forecasts with 10–90% ranges, parameters and the backtest; all-chain series as context |
+| `/chains` | Solana vs other chains: holders, volume, liquidity, deployments, issuer mix, and the all-chain context findings |
+| `/notes/[week]` | The weekly note (Solana first), with every number traced to its metric and an X-thread draft |
 | `/wallet` | "Where do I sit?": paste or connect a Solana wallet (read-only) to see your tokenized stocks and where you sit in each holder distribution |
-| `/embed/[card]` | Live iframe of any card for newsletters and blogs, with attribution |
+| `/card/[id]`, `/embed/[id]` | Shareable story cards and live iframes for newsletters and blogs, with attribution |
 | `/method` | Definitions, sources, coverage gaps and live collector status |
 
 ## How CoinGecko API is used
@@ -76,7 +81,7 @@ Without a key the collector still runs: RWA endpoints use the public API and onc
 
 - **Onchain data is the core of the Solana view:** SPL and Token-2022 mints for every tokenized stock on Solana, their pools on every Solana DEX, hourly and daily pool volume, holder counts and holder concentration, and Token-2022 scaled-UI multipliers (from Jupiter's Price API) so per-token amounts match shares.
 - **Solana's share is measured three ways** (holder positions, DEX volume, DEX liquidity) against every other chain the same tokens live on.
-- **Solana-only analysis:** venue share across Raydium, Meteora, Orca, PumpSwap and others; which issuers' Solana tokens have real AMM liquidity (and which trade on order books CoinGecko doesn't cover); memecoin pools that use tokenized stocks as their quote currency; off-hours trading.
+- **Solana-only analysis:** venue share across Raydium, Meteora, Orca, ZeroFi, Manifest and others; pool depth for every Solana stock token; which issuers' Solana tokens have real pool liquidity (and which trade only on order books, which CoinGecko lists without a reserve figure); memecoin pools that use tokenized stocks as their quote currency; off-hours trading; holder growth and forecasts.
 - **Wallet:** "Where do I sit?" reads any Solana address's token accounts (SPL Token + Token-2022) read-only and places each tokenized-stock holding in that token's holder distribution. Phantom connect is used only to read the public key; nothing is signed.
 
 ## Run it
@@ -117,7 +122,7 @@ OUT_DIR=web/data .venv/bin/python -m analytics.build  # rebuild the site data
 
 - `collector/`: scheduled collection into Postgres (`main.py`: RWA sweep, pools, Jupiter metadata, key-only tasks; `sources.py`: token markets, per-chain deployments, holders, pool OHLCV, history).
 - `analytics/`: `metrics.py` (fragmentation, HHI, Solana shares, perps vs spot, long tail, venues, off-hours), `forecast.py` (Bass + log-linear, bootstrap bands, backtest), `cards.py` (story cards), `note.py` (weekly note with placeholders and claim checks), `build.py` (writes JSON + CSV).
-- `web/`: Next.js site (App Router, Tailwind, Recharts) that reads the JSON at request time.
+- `web/`: Next.js site (App Router, Tailwind, Recharts) that reads the JSON at request time. Type: Newsreader, IBM Plex Sans and IBM Plex Mono (OFL, self-hosted).
 - `common/`: CoinGecko client, rate-limited HTTP, Jupiter metadata, Postgres helpers (shared with our Trading-track entry; each repo runs on its own).
 - `migrations/`, `reference/` (company market caps, dated), `docs/` (method, demo script), `scripts/` (deploy, DB pull, company caps).
 
@@ -131,4 +136,4 @@ Everything in this repository was written during the hackathon (from 11 Dec 2026
 
 ## Data attribution
 
-Market data provided by [CoinGecko](https://www.coingecko.com/en/api). Company market caps from Nasdaq.com (dated in `reference/company_caps.csv`). Solana token prices and Token-2022 multipliers from Jupiter's Price API.
+Market data provided by [CoinGecko](https://www.coingecko.com/en/api). Company market caps from Nasdaq.com (dated in `reference/company_caps.csv`). Token-2022 multipliers from Jupiter's Price API.

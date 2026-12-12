@@ -262,7 +262,7 @@ def build_note(c: dict, now: dt.datetime) -> dict:
     sol_items = [i for i in items if not i["section"].startswith("All chains")]
     plain = " ".join(K.render(i["template"]) for i in (sol_items or items)[:3])
     polished = polish(sections, K)
-    thread = [f"Tokenized stocks on Solana, {week}:"] + [K.render(i["template"]) for i in items[:5]] + \
+    thread = [f"Tokenized stocks on Solana, {week}:"] + [K.render(i["template"]) for i in ((sol_items or items)[:4] + [i for i in items if i not in sol_items][:1])] + \
              ["Data: CoinGecko API. Method, CSVs and every number's source on the site."]
     return {"week": week, "generated_at": now.isoformat(), "title": f"Tokenized stocks on Solana, week {iso.week} of {iso.year}",
             "summary": plain, "sections": sections, "metrics": K.metrics, "dropped": K.dropped, "thread": thread,

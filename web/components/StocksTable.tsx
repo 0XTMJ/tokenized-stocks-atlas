@@ -21,19 +21,25 @@ export type SlimStock = {
   topIssuerShare: number | null;
   topIssuer: string | null;
   solTokens: number | null;
+  solHoldersN: number | null;
+  solVol: number | null;
+  solLiq: number | null;
 };
 
-type Key = "name" | "mcap" | "vol" | "perpX" | "issuers" | "chains" | "solHolders" | "topIssuerShare";
+type Key = "name" | "solTokens" | "solHoldersN" | "solHolders" | "solVol" | "solLiq" | "mcap" | "issuers" | "chains" | "perpX";
 
-const COLS: { key: Key; label: string; num: boolean; fmt?: (v: number | null) => string }[] = [
-  { key: "name", label: "Name", num: false },
-  { key: "mcap", label: "Mcap", num: true, fmt: fmtUsd },
-  { key: "vol", label: "24h vol", num: true, fmt: fmtUsd },
-  { key: "perpX", label: "Perps÷spot", num: true, fmt: fmtX },
-  { key: "issuers", label: "Issuers", num: true, fmt: fmtCount },
-  { key: "chains", label: "Chains", num: true, fmt: fmtCount },
-  { key: "solHolders", label: "Solana holders", num: true, fmt: (v) => fmtPct(v) },
-  { key: "topIssuerShare", label: "Top issuer", num: true, fmt: (v) => fmtPct(v) },
+// Solana columns first; all-chain columns after the rule are context.
+const COLS: { key: Key; label: string; num: boolean; ctx?: boolean }[] = [
+  { key: "name", label: "Stock", num: false },
+  { key: "solTokens", label: "Solana tokens", num: true },
+  { key: "solHoldersN", label: "Solana holders", num: true },
+  { key: "solHolders", label: "Share of all holders", num: true },
+  { key: "solVol", label: "Solana DEX vol 24 h", num: true },
+  { key: "solLiq", label: "Solana DEX liquidity", num: true },
+  { key: "mcap", label: "Market cap, all chains", num: true, ctx: true },
+  { key: "issuers", label: "Issuers", num: true, ctx: true },
+  { key: "chains", label: "Chains", num: true, ctx: true },
+  { key: "perpX", label: "Perps ÷ spot", num: true, ctx: true },
 ];
 
 const PAGE = 100;
@@ -41,8 +47,8 @@ const PAGE = 100;
 export default function StocksTable({ rows }: { rows: SlimStock[] }) {
   const [q, setQ] = useState("");
   const [type, setType] = useState<"all" | "stock" | "etf" | "preipo">("all");
-  const [solOnly, setSolOnly] = useState(false);
-  const [sort, setSort] = useState<{ key: Key; dir: 1 | -1 }>({ key: "mcap", dir: -1 });
+  const [solOnly, setSolOnly] = useState(true);
+  const [sort, setSort] = useState<{ key: Key; dir: 1 | -1 }>({ key: "solHoldersN", dir: -1 });
   const [limit, setLimit] = useState(PAGE);
 
   const filtered = useMemo(() => {
@@ -84,7 +90,7 @@ export default function StocksTable({ rows }: { rows: SlimStock[] }) {
 
   return (
     <div>
-      <div className="mb-3 flex flex-wrap items-center gap-2">
+      <div className="mb-5 flex flex-wrap items-end gap-x-8 gap-y-4 border-b border-rule pb-4">
         <input
           type="search"
           value={q}
@@ -94,12 +100,23 @@ export default function StocksTable({ rows }: { rows: SlimStock[] }) {
           }}
           placeholder="Search name or symbol"
           aria-label="Search stocks"
-          className="h-9 w-full rounded-md border bg-card px-3 text-[13px] outline-none focus:border-primary sm:w-64"
+          className="h-9 w-full border-0 border-b border-ink-3 bg-transparent px-0 text-[0.9375rem] outline-none placeholder:text-ink-3 focus:border-solana sm:w-64"
         />
-        <div className="flex flex-wrap gap-1" role="group" aria-label="Type filter">
+        <div className="flex flex-wrap gap-x-5 gap-y-2 text-[0.875rem]" role="group" aria-label="Filters">
+          <button
+            type="button"
+            onClick={() => {
+              setSolOnly((v) => !v);
+              setLimit(PAGE);
+            }}
+            aria-pressed={solOnly}
+            className={`border-b-2 pb-1 ${solOnly ? "border-solana text-ink" : "border-transparent text-ink-2 hover:text-ink"}`}
+          >
+            {solOnly ? "With a Solana token" : "All chains"}
+          </button>
           {(
             [
-              ["all", "All"],
+              ["all", "All types"],
               ["stock", "Stocks"],
               ["etf", "ETFs"],
               ["preipo", "Pre-IPO"],
@@ -113,30 +130,25 @@ export default function StocksTable({ rows }: { rows: SlimStock[] }) {
                 setLimit(PAGE);
               }}
               aria-pressed={type === v}
-              className={`h-9 rounded-md border px-3 text-[12px] ${type === v ? "border-primary text-foreground" : "text-muted-foreground hover:text-foreground"}`}
+              className={`border-b-2 pb-1 ${type === v ? "border-ink text-ink" : "border-transparent text-ink-2 hover:text-ink"}`}
             >
-              {l} <span className="text-muted-foreground">{counts[v]}</span>
+              {l} <span className="figure text-[0.75rem] text-ink-3">{counts[v]}</span>
             </button>
           ))}
-          <button
-            type="button"
-            onClick={() => setSolOnly((s) => !s)}
-            aria-pressed={solOnly}
-            className={`h-9 rounded-md border px-3 text-[12px] ${solOnly ? "border-solana text-foreground" : "text-muted-foreground hover:text-foreground"}`}
-          >
-            <span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-solana" />
-            On Solana
-          </button>
         </div>
-        <span className="ml-auto text-[12px] text-muted-foreground">{filtered.length} rows</span>
+        <span className="figure ml-auto text-[0.8125rem] text-ink-3">{filtered.length} rows</span>
       </div>
-      <div className="surface overflow-x-auto">
+      <div className="pin-first overflow-x-auto">
         <table className="data-table">
           <thead>
             <tr>
               {COLS.map((c) => (
-                <th key={c.key} className={c.num ? "num" : ""} aria-sort={sort.key === c.key ? (sort.dir === 1 ? "ascending" : "descending") : "none"}>
-                  <button type="button" onClick={() => clickSort(c.key)} className="uppercase tracking-[0.06em] hover:text-foreground">
+                <th
+                  key={c.key}
+                  className={`${c.num ? "num" : ""} ${c.key === "mcap" ? "border-l border-rule pl-3" : ""} ${c.ctx ? "!text-ink-3" : "!text-ink-2"}`}
+                  aria-sort={sort.key === c.key ? (sort.dir === 1 ? "ascending" : "descending") : "none"}
+                >
+                  <button type="button" onClick={() => clickSort(c.key)} className="whitespace-nowrap hover:text-ink">
                     {c.label}
                     {sort.key === c.key ? (sort.dir === 1 ? " ↑" : " ↓") : ""}
                   </button>
@@ -147,11 +159,11 @@ export default function StocksTable({ rows }: { rows: SlimStock[] }) {
           <tbody>
             {filtered.slice(0, limit).map((r) => (
               <tr key={r.id}>
-                <td className="max-w-[280px]">
-                  <div className="flex items-center gap-2">
-                    <span className="w-14 shrink-0 text-muted-foreground">{r.symbol}</span>
+                <td className="max-w-[300px]">
+                  <div className="flex items-baseline gap-3">
+                    <span className="figure w-16 shrink-0 text-[0.8125rem] text-ink-3">{r.symbol}</span>
                     {r.detail ? (
-                      <Link href={`/stocks/${r.id}`} className="truncate text-foreground hover:underline" title={r.name}>
+                      <Link href={`/stocks/${r.id}`} prefetch={false} className="truncate text-ink hover:text-solana hover:underline" title={r.name}>
                         {r.name}
                       </Link>
                     ) : (
@@ -159,31 +171,29 @@ export default function StocksTable({ rows }: { rows: SlimStock[] }) {
                         {r.name}
                       </span>
                     )}
-                    {r.preIpo && <span className="rounded-sm border px-1 text-[10px] text-muted-foreground">pre-IPO</span>}
-                    {r.type === "etf" && <span className="rounded-sm border px-1 text-[10px] text-muted-foreground">ETF</span>}
+                    {r.preIpo && <span className="text-[0.75rem] text-ink-3">pre-IPO</span>}
+                    {r.type === "etf" && <span className="text-[0.75rem] text-ink-3">ETF</span>}
                   </div>
                 </td>
-                <td className="num">
+                <td className="num">{r.solTokens ? fmtCount(r.solTokens) : <span className="text-ink-3">0</span>}</td>
+                <td className="num">{fmtCount(r.solHoldersN)}</td>
+                <td className="num text-ink-2">{fmtPct(r.solHolders)}</td>
+                <td className="num">{fmtUsd(r.solVol)}</td>
+                <td className="num">{fmtUsd(r.solLiq)}</td>
+                <td className="num border-l border-rule pl-3 text-ink-2">
                   {fmtUsd(r.mcap)}
                   {r.chg != null && (
-                    <span className={`ml-1.5 text-[11px] ${r.chg > 0 ? "text-positive" : r.chg < 0 ? "text-negative" : "text-muted-foreground"}`}>
-                      {fmtChange(r.chg)}
-                    </span>
+                    <span className={`ml-1.5 text-[0.6875rem] ${r.chg > 0 ? "text-positive" : r.chg < 0 ? "text-negative" : "text-ink-3"}`}>{fmtChange(r.chg)}</span>
                   )}
                 </td>
-                <td className="num">{fmtUsd(r.vol)}</td>
-                <td className="num">{fmtX(r.perpX)}</td>
-                <td className="num">{fmtCount(r.issuers)}</td>
-                <td className="num">{fmtCount(r.chains)}</td>
-                <td className="num">{fmtPct(r.solHolders)}</td>
-                <td className="num" title={r.topIssuer ?? undefined}>
-                  {r.topIssuerShare != null ? fmtPct(r.topIssuerShare) : r.topIssuer ? <span className="text-muted-foreground">{r.topIssuer}</span> : "n/a"}
-                </td>
+                <td className="num text-ink-2">{fmtCount(r.issuers)}</td>
+                <td className="num text-ink-2">{fmtCount(r.chains)}</td>
+                <td className="num text-ink-2">{fmtX(r.perpX)}</td>
               </tr>
             ))}
             {filtered.length === 0 && (
               <tr>
-                <td colSpan={COLS.length} className="py-8 text-center text-muted-foreground">
+                <td colSpan={COLS.length} className="py-8 text-center text-ink-3">
                   No matches.
                 </td>
               </tr>
@@ -192,7 +202,7 @@ export default function StocksTable({ rows }: { rows: SlimStock[] }) {
         </table>
       </div>
       {filtered.length > limit && (
-        <button type="button" onClick={() => setLimit((l) => l + 200)} className="mt-3 h-9 rounded-md border px-4 text-[12px] text-muted-foreground hover:text-foreground">
+        <button type="button" onClick={() => setLimit((l) => l + 200)} className="mt-4 text-[0.875rem] text-ink underline decoration-rule-strong underline-offset-4 hover:text-solana">
           Show more ({filtered.length - limit} left)
         </button>
       )}

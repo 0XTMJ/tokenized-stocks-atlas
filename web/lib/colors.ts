@@ -1,12 +1,34 @@
-// Chart colour assignment. Solana always gets its own violet; nothing else may use it.
-// Other categories take a validated 4-hue order (blue, aqua, yellow, magenta) in fixed
-// order, never cycled; anything past the fourth folds into "Other" (neutral grey).
+// The shared chart theme: colours, fonts, gridlines and number formats live here and in globals.css
+// (the .recharts-* rules). Solana is purple; the second series is Solana green; everything that is
+// not Solana is grey. Hex values (not CSS variables) so the same constants work in SVG and OG images.
 
-export const SOLANA = "var(--solana)";
-export const OTHER = "var(--cat-other)";
-export const CAT = ["var(--cat-1)", "var(--cat-2)", "var(--cat-3)", "var(--cat-4)"];
-export const MAX_CATS = CAT.length;
+export const SOLANA = "#7A2EFF";
+export const GREEN = "#0E9F6E";
+export const GREY = "#B8B4AC";
+export const GREY_2 = "#8A8F98";
+export const GREY_3 = "#D9D5CD";
+export const INK = "#16181D";
+export const INK_2 = "#4A4F57";
+export const INK_3 = "#8A8F98";
+export const RULE = "#E4E0D8";
+export const PAPER = "#FAF8F4";
+export const OTHER = GREY_3;
 export const OTHER_KEY = "Other";
+
+export const FONT_SANS = "var(--font-plex-sans), 'IBM Plex Sans', system-ui, sans-serif";
+export const FONT_MONO = "var(--font-plex-mono), 'IBM Plex Mono', ui-monospace, monospace";
+export const FONT_DISPLAY = "var(--font-newsreader), Newsreader, Georgia, serif";
+
+/** Categories inside Solana (issuers, DEXes): purple, green, then two greys; the rest fold into Other. */
+export const WITHIN = [SOLANA, GREEN, GREY_2, GREY];
+/** Categories across chains: Solana purple; every other chain a grey. */
+export const ACROSS = [GREY_2, GREY, "#A39F97", "#CFCBC3"];
+export const MAX_CATS = 4;
+
+/** "solana" charts lead with purple; "context" charts (not about Solana) stay grey. */
+export type Tone = "solana" | "context";
+export const TONE_1: Record<Tone, string> = { solana: SOLANA, context: GREY_2 };
+export const TONE_2: Record<Tone, string> = { solana: GREEN, context: GREY };
 
 export function isSolana(key: unknown): boolean {
   if (typeof key !== "string") return false;
@@ -16,20 +38,25 @@ export function isSolana(key: unknown): boolean {
 
 /**
  * Given category keys ordered by importance, return a stable key->colour map.
- * Solana keys get violet; the first four non-Solana keys get the palette; the rest
- * are meant to be folded into "Other".
+ * If any key is Solana, it is a cross-chain chart: Solana purple, others grey.
+ * Otherwise the categories all live on Solana: purple, green, grey, grey.
  */
-export function colorMap(keys: string[]): { colors: Record<string, string>; kept: string[]; folded: string[] } {
+/** Neutral ramp for categories that are neither Solana nor inside Solana (e.g. issuers across chains). */
+export const NEUTRAL = ["#4A4F57", GREY_2, GREY, "#DCD8D0"];
+
+export function colorMap(keys: string[], neutral = false): { colors: Record<string, string>; kept: string[]; folded: string[] } {
+  const across = keys.some(isSolana);
+  const pal = neutral ? NEUTRAL : across ? ACROSS : WITHIN;
   const colors: Record<string, string> = {};
   const kept: string[] = [];
   const folded: string[] = [];
   let i = 0;
   for (const k of keys) {
-    if (isSolana(k)) {
+    if (across && isSolana(k)) {
       colors[k] = SOLANA;
       kept.push(k);
     } else if (i < MAX_CATS) {
-      colors[k] = CAT[i++];
+      colors[k] = pal[i++];
       kept.push(k);
     } else {
       folded.push(k);
@@ -39,7 +66,6 @@ export function colorMap(keys: string[]): { colors: Record<string, string>; kept
   return { colors, kept, folded };
 }
 
-/** Single-series bar colour; violet if the row is Solana. */
-export function barColor(label: unknown): string {
-  return isSolana(label) ? SOLANA : "var(--cat-1)";
+export function barColor(label: unknown, tone: Tone = "solana"): string {
+  return isSolana(label) ? SOLANA : tone === "solana" ? SOLANA : GREY_2;
 }

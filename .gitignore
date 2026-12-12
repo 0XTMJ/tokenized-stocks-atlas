@@ -10,3 +10,4 @@ node_modules/
 
 # Server-local compose override (reverse-proxy network); never committed
 docker-compose.override.yml
+screens/

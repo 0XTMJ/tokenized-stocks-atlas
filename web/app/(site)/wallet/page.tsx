@@ -9,14 +9,19 @@ export const metadata: Metadata = { title: "Where do I sit?", description: "Read
 export default function WalletPage() {
   const { mints, note } = getWalletMints();
   return (
-    <div className="max-w-4xl">
+    <div>
       <PageHeader
-        eyebrow="Wallet · read-only"
+        kicker="Your wallet · read-only"
         title="Where do I sit?"
-        lead={`Paste a Solana address or connect Phantom (public key only). We match its token accounts against ${mints.length} tokenized-stock mints and show what it holds, what that is worth, and where it ranks in each token's holder base.`}
+        lead={`Paste a Solana address or connect Phantom (public key only). We match its token accounts against ${mints.length} tokenized-stock mints on Solana and show what it holds, what that is worth, and where it ranks in each token's holder base.`}
       />
       <WalletLookup />
-      <SourceFooter source={`Solana JSON-RPC getTokenAccountsByOwner (SPL Token + Token-2022); mints, prices and holder distribution from CoinGecko.${note ? " " + note : ""}`} asOf={asOf()} />
+      <div className="mt-14 rule-top pt-1">
+        <SourceFooter
+          source={`Solana JSON-RPC getTokenAccountsByOwner (SPL Token + Token-2022); mints, prices and holder distribution from CoinGecko.${note ? " " + note.replace(/\.+$/, "") : ""}`}
+          asOf={asOf()}
+        />
+      </div>
     </div>
   );
 }

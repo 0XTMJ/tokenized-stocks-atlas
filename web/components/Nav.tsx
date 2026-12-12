@@ -2,76 +2,88 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
-import ThemeToggle from "./ThemeToggle";
 
 export const NAV = [
-  ["/", "Home"],
-  ["/stocks", "Stocks"],
-  ["/issuers", "Issuers"],
-  ["/chains", "Chains"],
+  ["/", "Overview"],
   ["/holders", "Holders"],
-  ["/liquidity", "Liquidity"],
+  ["/liquidity", "Trading"],
+  ["/issuers", "Issuers"],
+  ["/stocks", "Stocks"],
   ["/forecasts", "Forecasts"],
+  ["/chains", "vs other chains"],
   ["/notes", "Notes"],
   ["/wallet", "Wallet"],
   ["/method", "Method"],
 ] as const;
 
+/** The BasisPoint crosshair mark, drawn for a paper background. */
+export function Mark({ size = 22 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 60 60" fill="none" aria-hidden>
+      <g stroke="#16181d" strokeOpacity="0.55" strokeWidth="3" strokeLinecap="round">
+        <line x1="30" y1="4" x2="30" y2="17" />
+        <line x1="30" y1="43" x2="30" y2="56" />
+        <line x1="4" y1="30" x2="17" y2="30" />
+        <line x1="43" y1="30" x2="56" y2="30" />
+      </g>
+      <circle cx="30" cy="30" r="11" fill="#22d3ee" />
+    </svg>
+  );
+}
+
+export function Lockup() {
+  return (
+    <span className="flex items-center gap-2.5">
+      <Mark />
+      <span className="text-[15px] font-semibold tracking-tight text-ink">BasisPoint</span>
+      <span className="h-4 w-px bg-rule-strong" aria-hidden />
+      <span className="display text-[19px] text-ink" style={{ letterSpacing: "-0.01em" }}>
+        Atlas
+      </span>
+      <span className="hidden text-[13px] text-ink-3 md:inline">Tokenized stocks on Solana</span>
+    </span>
+  );
+}
+
 export default function Nav() {
   const path = usePathname() || "/";
-  const [open, setOpen] = useState(false);
   const active = (href: string) => (href === "/" ? path === "/" : path === href || path.startsWith(href + "/"));
   return (
-    <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur">
-      <div className="mx-auto flex h-14 max-w-7xl items-center gap-4 px-4">
-        <Link href="/" className="flex shrink-0 items-center gap-3" aria-label="Tokenized Stocks Atlas home">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/basispoint-logo-dark.svg" alt="BasisPoint" className="h-6 w-auto light:hidden" />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/basispoint-logo-light.svg" alt="BasisPoint" className="hidden h-6 w-auto light:block" />
-          <span className="hidden border-l pl-3 text-xs text-muted-foreground sm:inline">Tokenized Stocks Atlas</span>
+    <header className="border-b border-rule bg-paper">
+      <div className="mx-auto flex max-w-[1200px] items-center justify-between px-5 pt-5 pb-3 sm:px-8">
+        <Link href="/" aria-label="BasisPoint Atlas home" prefetch={false}>
+          <Lockup />
         </Link>
-        <nav className="ml-auto hidden items-center gap-0.5 xl:flex" aria-label="Main">
-          {NAV.map(([href, label]) => (
-            <Link
-              key={href}
-              href={href}
-              className={`rounded-md px-2 py-1 text-[13px] ${
-                active(href) ? "bg-muted text-foreground" : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              {label}
-            </Link>
-          ))}
-        </nav>
-        <div className="ml-auto flex items-center gap-2 xl:ml-2">
-          <ThemeToggle />
-          <button
-            type="button"
-            className="h-8 rounded-md border px-2 text-xs text-muted-foreground xl:hidden"
-            onClick={() => setOpen((o) => !o)}
-            aria-expanded={open}
-            aria-label="Toggle menu"
-          >
-            {open ? "close" : "menu"}
-          </button>
-        </div>
+        <a
+          href="https://www.coingecko.com/en/api"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="hidden text-[12px] text-ink-3 hover:text-ink sm:block"
+        >
+          Data: CoinGecko API
+        </a>
       </div>
-      {open && (
-        <nav className="grid grid-cols-2 gap-1 border-t px-4 py-3 xl:hidden" aria-label="Main mobile">
-          {NAV.map(([href, label]) => (
-            <Link
-              key={href}
-              href={href}
-              onClick={() => setOpen(false)}
-              className={`rounded-md px-2 py-2 text-sm ${active(href) ? "bg-muted text-foreground" : "text-muted-foreground"}`}
-            >
-              {label}
-            </Link>
-          ))}
-        </nav>
-      )}
+      <nav aria-label="Main" className="mx-auto max-w-[1200px] overflow-x-auto px-5 sm:px-8 [scrollbar-width:none]">
+        <ul className="flex min-w-max gap-6 text-[14px]">
+          {NAV.map(([href, label]) => {
+            const on = active(href);
+            return (
+              <li key={href}>
+                <Link
+                  href={href}
+                  prefetch={false}
+                  aria-current={on ? "page" : undefined}
+                  className={`block border-b-2 pb-2.5 pt-1 ${
+                    on ? "border-solana text-ink" : "border-transparent text-ink-2 hover:border-rule-strong hover:text-ink"
+                  }`}
+                >
+                  {label}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
     </header>
   );
 }

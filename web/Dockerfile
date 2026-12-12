@@ -28,6 +28,7 @@ COPY --from=build --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=build --chown=nextjs:nodejs /app/.next/static ./.next/static
 COPY --from=build --chown=nextjs:nodejs /app/public ./public
 COPY --from=build --chown=nextjs:nodejs /app/content ./content
+COPY --from=build --chown=nextjs:nodejs /app/assets ./assets
 COPY --from=build --chown=nextjs:nodejs /app/data /data
 USER nextjs
 EXPOSE 3000

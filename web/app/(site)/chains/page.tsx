@@ -1,91 +1,119 @@
 import type { Metadata } from "next";
+import CardView from "@/components/CardView";
 import { HBarChart, StackedShare } from "@/components/charts";
-import { ChainLabel, Kpi, KpiGrid, PageHeader, Panel, Pending, Section, TableWrap } from "@/components/ui";
-import { asOf, getChains, getOverview } from "@/lib/data";
+import { ChainLabel, Figure, PageHeader, Pending, Section, TableWrap } from "@/components/ui";
+import { asOf, getCards, getChains } from "@/lib/data";
 import { fmtInt, fmtPct, fmtUsd, num } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Chains", description: "Where tokenized stocks live: deployments, holders, DEX volume and liquidity by chain." };
+export const metadata: Metadata = {
+  title: "Solana vs other chains",
+  description: "How Solana compares with the other chains that carry tokenized stocks: holders, DEX volume, liquidity and deployments, plus the perps market for scale.",
+};
+
+type Key = "holders" | "dex_volume" | "dex_liquidity" | "deployments";
 
 export default function ChainsPage() {
   const { rows, mix, csv, csv_mix } = getChains();
-  const k = getOverview().kpis ?? {};
   const as = asOf();
+  const cards = getCards();
   const sol = rows.find((r) => r.network === "solana");
-  const sorted = [...rows].sort((a, b) => (num(b.deployments) ?? 0) - (num(a.deployments) ?? 0));
   const names = Object.fromEntries(rows.map((r) => [r.network, r.network_name || r.network]));
-  const has = (key: "holders" | "dex_volume" | "dex_liquidity") => rows.some((r) => (num(r[key]) ?? 0) > 0);
-  const metrics: { key: "holders" | "dex_volume" | "dex_liquidity"; title: string; fmt: "int" | "usd"; need: string }[] = [
-    { key: "holders", title: "Holder positions", fmt: "int", need: "holder counts per deployment" },
-    { key: "dex_volume", title: "DEX volume 24h", fmt: "usd", need: "onchain pool volumes per deployment" },
-    { key: "dex_liquidity", title: "DEX liquidity", fmt: "usd", need: "onchain pool reserves per deployment" },
+  const rank = (key: Key) => {
+    const r = [...rows].sort((a, b) => (num(b[key]) ?? 0) - (num(a[key]) ?? 0)).findIndex((x) => x.network === "solana");
+    return r >= 0 ? r + 1 : null;
+  };
+  const ord = (n: number | null) => (n == null ? "n/a" : n === 1 ? "1st" : n === 2 ? "2nd" : n === 3 ? "3rd" : `${n}th`);
+  const measures: { key: Key; share: unknown; title: string; of: string; fmt: "int" | "usd"; source: string }[] = [
+    { key: "holders", share: sol?.holders_share, title: "Holder positions", of: "of holder positions", fmt: "int", source: "CoinGecko onchain token info (holders)" },
+    { key: "dex_volume", share: sol?.dex_volume_share, title: "DEX volume, 24 h", of: "of onchain DEX volume", fmt: "usd", source: "CoinGecko onchain tokens/multi (volume)" },
+    { key: "dex_liquidity", share: sol?.dex_liquidity_share, title: "DEX liquidity", of: "of DEX liquidity", fmt: "usd", source: "CoinGecko onchain tokens/multi (reserves)" },
+    { key: "deployments", share: sol?.deployments_share, title: "Token deployments", of: "of token deployments", fmt: "int", source: "CoinGecko /rwas/{id}?tokens=true (platforms)" },
   ];
-  const mixMetric = has("holders") ? "holders" : has("dex_volume") ? "dex_volume" : "deployments";
+  const mixMetric = rows.some((r) => (num(r.holders) ?? 0) > 0) ? "holders" : "deployments";
+  const topNets = new Set([...rows].sort((a, b) => (num(b.holders) ?? 0) - (num(a.holders) ?? 0)).slice(0, 8).map((r) => r.network));
+  const sorted = [...rows].sort((a, b) => (a.network === "solana" ? -1 : b.network === "solana" ? 1 : (num(b.holders) ?? 0) - (num(a.holders) ?? 0)));
+  const ctxIds = ["perps-eat-spot", "fragmentation", "long-tail", "crypto-overbuys", "pre-ipo"];
+  const ctx = ctxIds.map((id) => cards.find((c) => c.id === id)).filter((c) => c && c.sentence);
+  const hv = cards.find((c) => c.id === "holders-vs-volume");
+
   return (
     <div>
       <PageHeader
-        eyebrow="Where they live"
-        title="Chains"
-        lead="Tokenized stocks are deployed across many chains. Shares below are measured three ways: by holder positions, by DEX volume and by DEX liquidity. Solana is highlighted in violet throughout."
+        kicker="07 · Solana in context"
+        title="Solana vs other chains"
+        lead={`Tokenized stocks live on ${fmtInt(rows.length)} chains. Measured by who holds them, Solana leads; measured by where they trade onchain, it does not.`}
       />
-      <KpiGrid>
-        <Kpi label="Chains" value={fmtInt(rows.length)} />
-        <Kpi label="Solana deployments" solana value={fmtInt(sol?.deployments)} sub={`${fmtPct(sol?.deployments_share)} of all`} />
-        <Kpi label="Solana stocks" solana value={fmtInt(sol?.rwas)} sub={`${fmtInt(sol?.issuers)} issuers`} />
-        <Kpi label="Solana holders" solana value={fmtPct(k.solana_holder_share ?? sol?.holders_share)} sub="share of holder positions" />
-        <Kpi label="Solana DEX vol" solana value={fmtPct(k.solana_dex_volume_share ?? sol?.dex_volume_share)} sub="share of DEX volume" />
-        <Kpi label="Solana DEX liq" solana value={fmtPct(k.solana_dex_liquidity_share ?? sol?.dex_liquidity_share)} sub="share of DEX liquidity" />
-      </KpiGrid>
 
-      <Section title="Share by chain" lead="Deployments are what issuers ship; holders, volume and liquidity are what users actually use.">
-        <div className="grid gap-4 lg:grid-cols-2">
-          <Panel title="Deployments" source="CoinGecko /rwas/{id}?tokens=true (token platforms)" asOf={as} csv={csv}>
-            <HBarChart data={sorted as unknown as Record<string, unknown>[]} x="network_name" y="deployments" fmt="int" highlightKey="network" />
-          </Panel>
-          {metrics.map((m) => (
-            <Panel key={m.key} title={m.title} source="CoinGecko onchain token info and pools" asOf={as} csv={csv}>
-              {has(m.key) ? (
+      <div className="mb-14 grid grid-cols-2 gap-x-6 gap-y-10 border-t border-ink pt-8 md:grid-cols-4">
+        {measures.map((m) => (
+          <div key={m.key}>
+            <div className="display text-[3rem] leading-none text-solana sm:text-[3.5rem]">{fmtPct(m.share)}</div>
+            <div className="mt-2 text-[0.875rem] text-ink-2">{m.of}</div>
+            <div className="caption mt-1">{ord(rank(m.key))} of {fmtInt(rows.length)} chains</div>
+          </div>
+        ))}
+      </div>
+
+      {hv && (
+        <Section title="Most of the holders, a fifth of the volume">
+          <CardView card={hv} asOf={as} showKicker={false} />
+        </Section>
+      )}
+
+      <Section title="Four ways to measure a chain" lead="Deployments are what issuers ship; holders, volume and liquidity are what people use. Solana in purple, every other chain in grey.">
+        <div className="grid gap-x-12 gap-y-14 lg:grid-cols-2">
+          {measures.map((m) => (
+            <Figure key={m.key} title={m.title} source={m.source} asOf={as} csv={csv}>
+              {rows.some((r) => (num(r[m.key]) ?? 0) > 0) ? (
                 <HBarChart
-                  data={[...rows].filter((r) => (num(r[m.key]) ?? 0) > 0).sort((a, b) => (num(b[m.key]) ?? 0) - (num(a[m.key]) ?? 0)) as unknown as Record<string, unknown>[]}
+                  data={[...rows].filter((r) => (num(r[m.key]) ?? 0) > 0).sort((a, b) => (num(b[m.key]) ?? 0) - (num(a[m.key]) ?? 0)).slice(0, 10) as unknown as Record<string, unknown>[]}
                   x="network_name"
                   y={m.key}
                   fmt={m.fmt}
                   highlightKey="network"
                 />
               ) : (
-                <Pending>Pending: needs {m.need}.</Pending>
+                <Pending>Not collected for this measure.</Pending>
               )}
-            </Panel>
+            </Figure>
           ))}
         </div>
       </Section>
 
-      <Section
-        title="Issuer mix per chain"
-        lead={`Which issuers each chain's tokenized stocks come from, by ${mixMetric === "deployments" ? "deployments (holder data pending)" : mixMetric.replace("_", " ")}. Top four issuers shown; the rest fold into Other.`}
-      >
-        <Panel source="CoinGecko /rwas/{id}?tokens=true + onchain" asOf={as} csv={csv_mix}>
-          {mix.length ? <StackedShare rows={mix as Record<string, unknown>[]} groupKey="network" stackKey="issuer_name" valueKey={mixMetric} groupLabel={names as Record<string, string>} /> : <Pending>No issuer mix yet.</Pending>}
-        </Panel>
+      <Section title="One issuer per chain" lead={`Which issuers each chain's holder positions come from (top eight chains by ${mixMetric}). Most chains are dominated by one issuer; Solana is shared between xStocks and Backpack.`}>
+        <Figure source="CoinGecko /rwas/{id}?tokens=true and onchain token info" asOf={as} csv={csv_mix}>
+          {mix.length ? (
+            <StackedShare
+              rows={mix.filter((m) => topNets.has(m.network ?? "")) as Record<string, unknown>[]}
+              groupKey="network"
+              stackKey="issuer_name"
+              valueKey={mixMetric}
+              groupLabel={names as Record<string, string>}
+              neutral
+            />
+          ) : (
+            <Pending>No issuer mix yet.</Pending>
+          )}
+        </Figure>
       </Section>
 
-      <Section title="All chains">
-        <Panel source="CoinGecko" asOf={as} csv={csv}>
+      <Section title="Every chain">
+        <Figure source="CoinGecko /rwas tokens, onchain token info and tokens/multi" asOf={as} csv={csv}>
           <TableWrap>
             <table className="data-table">
               <thead>
                 <tr>
                   <th>Chain</th>
-                  <th className="num">Deployments</th>
+                  <th className="num">Holder positions</th>
                   <th className="num">Share</th>
+                  <th className="num">DEX volume 24 h</th>
+                  <th className="num">Share</th>
+                  <th className="num">DEX liquidity</th>
+                  <th className="num">Share</th>
+                  <th className="num">Deployments</th>
                   <th className="num">Stocks</th>
                   <th className="num">Issuers</th>
-                  <th className="num">Holders</th>
-                  <th className="num">Holder share</th>
-                  <th className="num">DEX vol 24h</th>
-                  <th className="num">Vol share</th>
-                  <th className="num">DEX liquidity</th>
-                  <th className="num">Liq share</th>
                 </tr>
               </thead>
               <tbody>
@@ -94,23 +122,32 @@ export default function ChainsPage() {
                     <td>
                       <ChainLabel network={r.network} name={r.network_name} />
                     </td>
+                    <td className="num">{fmtInt(r.holders)}</td>
+                    <td className="num text-ink-2">{fmtPct(r.holders_share)}</td>
+                    <td className="num">{fmtUsd(r.dex_volume)}</td>
+                    <td className="num text-ink-2">{fmtPct(r.dex_volume_share)}</td>
+                    <td className="num">{fmtUsd(r.dex_liquidity)}</td>
+                    <td className="num text-ink-2">{fmtPct(r.dex_liquidity_share)}</td>
                     <td className="num">{fmtInt(r.deployments)}</td>
-                    <td className="num">{fmtPct(r.deployments_share)}</td>
                     <td className="num">{fmtInt(r.rwas)}</td>
                     <td className="num">{fmtInt(r.issuers)}</td>
-                    <td className="num">{fmtInt(r.holders)}</td>
-                    <td className="num">{fmtPct(r.holders_share)}</td>
-                    <td className="num">{fmtUsd(r.dex_volume)}</td>
-                    <td className="num">{fmtPct(r.dex_volume_share)}</td>
-                    <td className="num">{fmtUsd(r.dex_liquidity)}</td>
-                    <td className="num">{fmtPct(r.dex_liquidity_share)}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </TableWrap>
-        </Panel>
+        </Figure>
       </Section>
+
+      {ctx.length > 0 && (
+        <Section kicker="Context" title="Beyond Solana" lead="Findings about tokenized stocks on every chain, kept here for scale. None of them is specific to Solana.">
+          <div className="grid gap-x-12 gap-y-16 lg:grid-cols-2">
+            {ctx.map((c) => (
+              <CardView key={c!.id} card={c!} asOf={as} />
+            ))}
+          </div>
+        </Section>
+      )}
     </div>
   );
 }

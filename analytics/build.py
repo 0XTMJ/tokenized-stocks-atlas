@@ -18,6 +18,7 @@ import pandas as pd
 
 from . import forecast as F
 from . import metrics as M
+from .reference import DEX_NAMES
 from .cards import build_cards
 from .load import load
 from .note import build_note
@@ -79,6 +80,119 @@ class Writer:
 def _series(df: pd.DataFrame, x: str, cols: list[str]) -> list[dict]:
     return [{x: (r[x].date().isoformat() if hasattr(r[x], "date") else r[x]), **{c: r[c] for c in cols}}
             for r in df.to_dict("records")]
+
+
+LIQ_BUCKETS = [(-1, 0, "No pool"), (0, 1e3, "Under $1k"), (1e3, 1e4, "$1k to $10k"), (1e4, 1e5, "$10k to $100k"),
+               (1e5, 1e6, "$100k to $1M"), (1e6, float("inf"), "$1M and over")]
+
+
+def solana_block(w, d, rwas, stocks, issuers, sol, sol_dep, all_dep, hold_ser, venues, offh, kpis) -> dict:
+    """Everything the Solana-first pages need, from data already collected (no extra API calls)."""
+    pools = sol.get("pools", pd.DataFrame())
+    tok = d.tokens[d.tokens.solana_mint.notna() & d.tokens.rwa_id.isin(rwas.rwa_id)]
+    mints = set(tok.solana_mint)
+    out: dict = {}
+    # pools that trade a stock token against something else (stock is the base) vs pools quoted in a stock
+    if len(pools):
+        pools = pools.copy()
+        pools["kind"] = np.where(pools.base_mint.isin(mints), "stock pair",
+                                 np.where(pools.quote_mint.isin(mints), "stock-quoted", "other"))
+        pools["dex_name"] = pools.dex.map(DEX_NAMES).fillna(pools.dex)
+        sp = pools[pools.kind == "stock pair"]
+        by = (sp.groupby(["dex", "dex_name"]).agg(pools=("pool_address", "nunique"), liquidity=("reserve_usd", "sum"),
+                                                  volume_h24=("volume_h24", "sum"), mints=("mint", "nunique")).reset_index())
+        by["volume_share"] = by.volume_h24 / by.volume_h24.sum() if by.volume_h24.sum() else np.nan
+        by["liquidity_share"] = by.liquidity / by.liquidity.sum() if by.liquidity.sum() else np.nan
+        by = by.sort_values("volume_h24", ascending=False)
+        out["by_dex_stock_pairs"] = by
+        out["csv_by_dex_stock_pairs"] = w.csv("solana_by_dex_stock_pairs", by)
+        kinds = pools.groupby("kind").agg(pools=("pool_address", "nunique"), liquidity=("reserve_usd", "sum"),
+                                          volume_h24=("volume_h24", "sum")).reset_index()
+        out["pool_kinds"] = kinds
+        out["n_pools"] = int(pools.pool_address.nunique())
+        out["n_pools_10k"] = int((sp.reserve_usd >= 1e4).sum())
+        out["n_stock_pair_pools"] = int(len(sp))
+    # per-mint depth: best stock-pair pool liquidity, bucketed
+    best = pools[pools.kind == "stock pair"].groupby("mint").reserve_usd.max() if len(pools) else pd.Series(dtype=float)
+    m = pd.DataFrame({"mint": sorted(mints)})
+    m["issuer"] = m.mint.map(dict(zip(tok.solana_mint, tok.issuer_name)))
+    m["best"] = m.mint.map(best)
+    m["bucket"] = "No pool"
+    for lo, hi, lab in LIQ_BUCKETS[1:]:
+        m.loc[(m.best >= lo) & (m.best < hi) if lo > 0 else (m.best.notna()) & (m.best < hi), "bucket"] = lab
+    order = [b[2] for b in LIQ_BUCKETS]
+    depth = m.groupby("bucket").size().reindex(order, fill_value=0).reset_index(name="mints")
+    depth["share"] = depth.mints / depth.mints.sum() if depth.mints.sum() else np.nan
+    out["depth"] = depth
+    out["csv_depth"] = w.csv("solana_mint_depth", depth)
+    dbi = m.groupby(["issuer", "bucket"]).size().unstack(fill_value=0).reindex(columns=order, fill_value=0)
+    out["depth_by_issuer"] = [{"issuer": k, **{c: int(v) for c, v in r.items()}} for k, r in dbi.iterrows()]
+    out["n_mints_10k"] = int((m.best >= 1e4).sum())
+    out["n_mints_any_pool"] = int(m.best.notna().sum())
+    out["n_mints"] = int(len(m))
+    # issuers on Solana
+    cov = sol.get("coverage", pd.DataFrame())
+    iss = issuers[issuers.n_solana.fillna(0) > 0][["issuer_id", "issuer_name", "n_solana", "holders_solana",
+                                                    "dex_volume_solana", "dex_liquidity_solana"]].copy()
+    if len(cov):
+        iss = iss.merge(cov.rename(columns={"issuer": "issuer_name"}), on="issuer_name", how="left")
+    for c in ("holders_solana", "dex_volume_solana", "dex_liquidity_solana"):
+        tot = iss[c].sum()
+        iss[c.replace("_solana", "_share")] = iss[c] / tot if tot else np.nan
+    iss = iss.sort_values("holders_solana", ascending=False)
+    out["issuers"] = iss
+    out["csv_issuers"] = w.csv("solana_issuers", iss)
+    # holders on Solana
+    sd = sol_dep.copy()
+    if len(sd):
+        sym = dict(zip(rwas.rwa_id, rwas.symbol))
+        sd["symbol"] = sd.rwa_id.map(sym)
+        sd["token_symbol"] = sd.token_id.map(dict(zip(tok.token_id, tok.token_symbol)))
+        top = sd.sort_values("holders", ascending=False).head(40)
+        out["top_tokens"] = top[["token_id", "rwa_id", "symbol", "token_symbol", "issuer_name", "address", "holders",
+                                 "top10_pct", "volume_h24", "reserve_usd"]]
+        out["csv_top_tokens"] = w.csv("solana_top_tokens_by_holders", top)
+        hs = sd.holders.dropna().sort_values(ascending=False)
+        out["holders_top10_tokens_share"] = float(hs.head(10).sum() / hs.sum()) if hs.sum() else None
+        out["tokens_with_holders"] = int((hs > 0).sum())
+        out["tokens_over_1k_holders"] = int((hs >= 1000).sum())
+    if len(hold_ser):
+        hser = hold_ser[hold_ser.network == "solana"].groupby("d").holders.sum().sort_index()
+        hser = hser[hser.index >= pd.Timestamp("2025-07-01")]
+        out["holder_series"] = [{"d": i.date().isoformat(), "holders": float(v)} for i, v in hser.items()]
+        if len(hser) > 31 and hser.iloc[-31]:
+            out["holders_30d_change"] = float(hser.iloc[-1] / hser.iloc[-31] - 1)
+        if len(hser) > 91 and hser.iloc[-91]:
+            out["holders_90d_change"] = float(hser.iloc[-1] / hser.iloc[-91] - 1)
+        # Solana's share of holder positions over time
+        tot = hold_ser.groupby("d").holders.sum().reindex(hser.index)
+        out["holder_share_series"] = [{"d": i.date().isoformat(), "share": float(v / t) if t else None}
+                                      for (i, v), t in zip(hser.items(), tot)]
+    if len(venues):
+        dv = venues.groupby("d").v_usd.sum().sort_index()
+        dv = dv[dv.index >= pd.Timestamp("2025-07-01")]
+        wk = dv.resample("W-SUN").sum()
+        wk = wk[wk.index < pd.Timestamp(dt.date.today())]
+        out["weekly_volume"] = [{"d": i.date().isoformat(), "volume": float(v)} for i, v in wk.items()]
+    out["kpis"] = {
+        "holder_positions": float(sol_dep.holders.sum()) if len(sol_dep) else None,
+        "holder_share": kpis.get("solana_holder_share"),
+        "dex_volume_share": kpis.get("solana_dex_volume_share"),
+        "dex_liquidity_share": kpis.get("solana_dex_liquidity_share"),
+        "dex_volume_24h": float(sol_dep.volume_h24.sum()) if len(sol_dep) else None,
+        "dex_liquidity": float(sol_dep.reserve_usd.sum()) if len(sol_dep) else None,
+        "stocks_with_token": kpis.get("stocks_on_solana"),
+        "n_stocks": kpis.get("n_stocks"),
+        "n_mints": out.get("n_mints"),
+        "n_issuers": int(tok.issuer_id.nunique()),
+        "pools_10k": out.get("n_pools_10k"),
+        "mints_10k": out.get("n_mints_10k"),
+        "offhours_share": offh.get("closed_share"), "offhours_hours_share": offh.get("closed_hours_share"),
+        "weekend_share": offh.get("weekend_share"), "weekend_hours_share": offh.get("weekend_hours_share"),
+        "holders_30d_change": out.get("holders_30d_change"),
+        "n_quote_pools": int(len(sol.get("quote_pools", []))),
+    }
+    return out
 
 
 def build(out_dir: pathlib.Path) -> dict:
@@ -219,7 +333,7 @@ def build(out_dir: pathlib.Path) -> dict:
         "csv_per_mint_ex": w.csv("holder_concentration_solana", hx["per_mint"]) if hx else None,
         "concentration": {
             "median_top10_pct": float(dist.top10_pct.median()) if len(dist) else None,
-            "by_network": dist.groupby("network").top10_pct.median() if len(dist) else {},
+            "by_network": {k: float(v) for k, v in dist.groupby("network").top10_pct.median().items()} if len(dist) else {},
             "n": int(len(dist)),
         },
     })
@@ -232,6 +346,23 @@ def build(out_dir: pathlib.Path) -> dict:
         top40[addr] = sorted([float(h.get("amount") or 0) for h in hl], reverse=True)
     sd = all_dep[all_dep.network == "solana"] if len(all_dep) else pd.DataFrame()
     meta = d.meta.set_index("mint") if len(d.meta) else pd.DataFrame()
+    # price: the issuer token's CoinGecko price (aggregated across venues); the onchain pool price is used only
+    # when CoinGecko has none and it is within 2x of the underlying's price, because thin pools quote nonsense
+    cg_px = d.token_mkt.set_index("token_id").price.to_dict() if len(d.token_mkt) else {}
+    rwa_px = {}
+    if len(d.token_mkt):
+        tm = d.token_mkt.merge(d.tokens[["token_id", "rwa_id"]], on="token_id", how="left")
+        rwa_px = tm.groupby("rwa_id").price.median().to_dict()
+
+    def wallet_price(token_id, rwa_id, mint):
+        p = cg_px.get(token_id)
+        if p is not None and p == p and p > 0:
+            return float(p)
+        m = meta.usd_price.get(mint) if len(meta) else None
+        ref = rwa_px.get(rwa_id)
+        if m is not None and m == m and m > 0 and ref and 0.5 <= m / ref <= 2:
+            return float(m)
+        return None
     wallet = []
     for r in sd.itertuples():
         rw = rwas[rwas.rwa_id == r.rwa_id]
@@ -239,7 +370,7 @@ def build(out_dir: pathlib.Path) -> dict:
                        "symbol": rw.symbol.iloc[0] if len(rw) else None, "name": rw.name.iloc[0] if len(rw) else None,
                        "issuer": r.issuer_name, "holders": r.holders, "top10_pct": r.top10_pct, "p11_20_pct": r.p11_20_pct,
                        "p21_40_pct": r.p21_40_pct, "rest_pct": r.rest_pct,
-                       "price": meta.usd_price.get(r.address) if len(meta) else None,
+                       "price": wallet_price(r.token_id, r.rwa_id, r.address),
                        "multiplier": meta.multiplier.get(r.address) if len(meta) else None,
                        "top40_amounts": top40.get(r.address)})
     w.json("wallet_mints", {"mints": wallet, "note": "Holder counts are wallets holding > 0 (CoinGecko onchain token info)."})
@@ -282,6 +413,10 @@ def build(out_dir: pathlib.Path) -> dict:
                                         if len(outl) and len(sol.get("pools", [])) else outl)},
     })
 
+    # ---------------------------------------------------------------- Solana block (the site leads with this)
+    sblock = solana_block(w, d, rwas, stocks, issuers, sol, sol_dep, all_dep, hold_ser, venues, offh, kpis)
+    w.json("solana", sblock)
+
     # ---------------------------------------------------------------- forecasts
     fc = {"series": []}
     if len(growth):
@@ -296,11 +431,30 @@ def build(out_dir: pathlib.Path) -> dict:
             cp = (h.market_cap / h.price * h.rwa_id.map(last_px)).groupby(h.d).sum()
             fc["series"].append(F.forecast(cp[cp.index < pd.Timestamp(dt.date.today())],
                                            "Tokenized supply at today's prices (adoption, price-neutral)", "usd"))
+    sol_fc = []
+    if len(hold_ser) and coverage["holder_history_source"] == "holders_chart":
+        solh = hold_ser[hold_ser.network == "solana"].groupby("d").holders.sum()
+        sol_fc.append(F.forecast(solh, "Holder positions, Solana", "count"))
+    if len(venues):
+        dv = venues.groupby("d").v_usd.sum().sort_index()
+        dv = dv.reindex(pd.date_range(dv.index.min(), dv.index.max(), freq="D"), fill_value=0.0)
+        wk = dv.rolling(7).sum().dropna()
+        wk = wk[wk.index < pd.Timestamp(dt.date.today())]
+        # start three weeks after the first day above $1M (skips the launch spike and the near-empty months before)
+        big = wk[wk > 1e6]
+        if len(big):
+            wk = wk[wk.index >= big.index[0] + pd.Timedelta(weeks=3)]
+        sol_fc.append(F.forecast(wk, "Weekly Solana DEX volume (top 150 pools)", "usd", models=("loglinear",),
+                                 note="Trailing 7-day volume of the 150 pools with the most 24 h volume today, outlier "
+                                      "pool-days excluded, starting three weeks after the first $1M week "
+                                      "(skips the launch spike). Picking today's busiest pools flatters past growth "
+                                      "(pools that died are missing), so treat the trend as an upper bound."))
+    for x in sol_fc:
+        x["scope"] = "solana"
+    fc["series"] = sol_fc + [dict(x, scope="context") for x in fc["series"]]
     if len(hold_ser) and coverage["holder_history_source"] == "holders_chart":
         hsum = hold_ser.groupby("d").holders.sum()
-        solh = hold_ser[hold_ser.network == "solana"].groupby("d").holders.sum()
-        fc["series"].append(F.forecast(hsum, "Holder positions, all chains", "count"))
-        fc["series"].append(F.forecast(solh, "Holder positions, Solana", "count"))
+        fc["series"].append(dict(F.forecast(hsum, "Holder positions, all chains", "count"), scope="context"))
     fc["growth_source"] = coverage["growth_source"]
     w.json("forecasts", fc)
     for i, s in enumerate(fc["series"]):
@@ -308,7 +462,7 @@ def build(out_dir: pathlib.Path) -> dict:
 
     # ---------------------------------------------------------------- cards, note, overview
     ctx = dict(d=d, rwas=rwas, stocks=stocks, issuers=issuers, chains=chains, chain_mix=chain_mix, tail=tail, perps=perps,
-               sol=sol, offh=offh, growth=growth, hold_ser=hold_ser, kpis=kpis, fc=fc, dep=dep)
+               sol=sol, offh=offh, growth=growth, hold_ser=hold_ser, kpis=kpis, fc=fc, dep=dep, solana_block=sblock)
     cards = build_cards(ctx, w)
     w.json("cards", {"cards": cards})
     note = build_note(ctx, now)

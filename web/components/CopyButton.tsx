@@ -22,7 +22,7 @@ export default function CopyButton({
     let value = text ?? "";
     if (path) value = origin + path;
     if (iframe)
-      value = `<iframe src="${origin}${iframe.path}" width="100%" height="${iframe.height ?? 460}" style="border:0;max-width:720px" loading="lazy" title="${(iframe.title ?? "Tokenized Stocks Atlas").replace(/"/g, "&quot;")}"></iframe>`;
+      value = `<iframe src="${origin}${iframe.path}" width="100%" height="${iframe.height ?? 460}" style="border:0;max-width:720px" loading="lazy" title="${(iframe.title ?? "BasisPoint Atlas: tokenized stocks on Solana").replace(/"/g, "&quot;")}"></iframe>`;
     try {
       await navigator.clipboard.writeText(value);
     } catch {
@@ -39,7 +39,7 @@ export default function CopyButton({
     setTimeout(() => setDone(false), 1500);
   }
   return (
-    <button type="button" onClick={copy} className={`link cursor-pointer ${className}`} aria-live="polite">
+    <button type="button" onClick={copy} className={`cursor-pointer underline decoration-rule-strong underline-offset-2 hover:text-ink ${className}`} aria-live="polite">
       {done ? "copied" : label}
     </button>
   );

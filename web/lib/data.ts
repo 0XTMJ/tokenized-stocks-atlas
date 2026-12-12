@@ -168,6 +168,7 @@ export interface Card {
   status?: "ok" | "pending" | string | null;
   detail?: Str;
   caveat?: Str;
+  scope?: "solana" | "context" | string | null;
 }
 
 export interface Token {
@@ -373,6 +374,8 @@ export interface ForecastSeries {
   history?: { d: string; y?: Num }[] | null;
   preferred?: Str;
   models?: Record<string, ForecastModel> | null;
+  scope?: "solana" | "context" | string | null;
+  note?: Str;
 }
 
 export interface Forecasts {
@@ -417,6 +420,99 @@ export interface WalletMint {
 }
 
 // ---------------------------------------------------------------- loaders
+
+export interface SolanaKpis {
+  holder_positions?: Num;
+  holder_share?: Num;
+  dex_volume_share?: Num;
+  dex_liquidity_share?: Num;
+  dex_volume_24h?: Num;
+  dex_liquidity?: Num;
+  stocks_with_token?: Num;
+  n_stocks?: Num;
+  n_mints?: Num;
+  n_issuers?: Num;
+  pools_10k?: Num;
+  mints_10k?: Num;
+  offhours_share?: Num;
+  offhours_hours_share?: Num;
+  weekend_share?: Num;
+  weekend_hours_share?: Num;
+  holders_30d_change?: Num;
+  n_quote_pools?: Num;
+}
+
+export interface SolanaDex {
+  dex?: Str;
+  dex_name?: Str;
+  pools?: Num;
+  liquidity?: Num;
+  volume_h24?: Num;
+  mints?: Num;
+  volume_share?: Num;
+  liquidity_share?: Num;
+}
+
+export interface SolanaIssuer {
+  issuer_id?: Str;
+  issuer_name?: Str;
+  n_solana?: Num;
+  holders_solana?: Num;
+  dex_volume_solana?: Num;
+  dex_liquidity_solana?: Num;
+  mints?: Num;
+  with_any_pool?: Num;
+  with_10k_pool?: Num;
+  liquidity?: Num;
+  holders_share?: Num;
+  dex_volume_share?: Num;
+  dex_liquidity_share?: Num;
+}
+
+export interface SolanaTopToken {
+  token_id?: Str;
+  rwa_id?: Str;
+  symbol?: Str;
+  token_symbol?: Str;
+  issuer_name?: Str;
+  address?: Str;
+  holders?: Num;
+  top10_pct?: Num;
+  volume_h24?: Num;
+  reserve_usd?: Num;
+}
+
+export interface Solana {
+  kpis?: SolanaKpis | null;
+  by_dex_stock_pairs?: SolanaDex[] | null;
+  csv_by_dex_stock_pairs?: Str;
+  pool_kinds?: { kind?: Str; pools?: Num; liquidity?: Num; volume_h24?: Num }[] | null;
+  n_pools?: Num;
+  n_pools_10k?: Num;
+  n_stock_pair_pools?: Num;
+  depth?: { bucket: string; mints?: Num; share?: Num }[] | null;
+  csv_depth?: Str;
+  depth_by_issuer?: Row[] | null;
+  n_mints_10k?: Num;
+  n_mints_any_pool?: Num;
+  n_mints?: Num;
+  issuers?: SolanaIssuer[] | null;
+  csv_issuers?: Str;
+  top_tokens?: SolanaTopToken[] | null;
+  csv_top_tokens?: Str;
+  holders_top10_tokens_share?: Num;
+  tokens_with_holders?: Num;
+  tokens_over_1k_holders?: Num;
+  holder_series?: { d: string; holders?: Num }[] | null;
+  holders_30d_change?: Num;
+  holders_90d_change?: Num;
+  holder_share_series?: { d: string; share?: Num }[] | null;
+  weekly_volume?: { d: string; volume?: Num }[] | null;
+}
+
+export function getSolana(): Solana {
+  return readJson<Solana>("solana.json") ?? {};
+}
 
 export function getOverview(): Overview {
   return readJson<Overview>("overview.json") ?? {};

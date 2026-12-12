@@ -1,6 +1,6 @@
 # Method
 
-Everything on this site is computed from public data by the code in this repository. CoinGecko's API is the main source; every chart names the endpoint it comes from and links to its CSV.
+This is an atlas of tokenized stocks **on Solana**: who holds them, where and when they trade, which issuers lead, and where it is heading. Other chains appear only as context, so Solana's figures have a baseline. Everything is computed from public data by the code in this repository. CoinGecko's API is the main source; every chart names the endpoint it comes from and links to its CSV.
 
 ## Universe
 
@@ -22,7 +22,11 @@ Everything on this site is computed from public data by the code in this reposit
 | Perps vs spot | Perpetual-futures volume and open interest on the **underlying** stock (CoinGecko aggregates across perp venues), against the tokenized spot volume | `/rwas/{id}` `perps_market_data` |
 | Turnover | 24 h volume ÷ market cap (assets) or ÷ pool reserves (venues) | computed |
 | Off-hours share | Share of hourly DEX volume in hours when the NYSE regular session (9:30–16:00 ET; 13:00 on early-close days; closed on holidays) is not open. An hour counts as open if its midpoint is inside the session. Compared with the share of all hours that are closed hours, so "more than expected" has a baseline | `/onchain/networks/solana/pools/{pool}/ohlcv/hour`, NYSE calendar |
-| Venue share (Solana) | Pool volume summed by DEX, for the top Solana pools of tokenized-stock mints | `/onchain/networks/solana/tokens/{mint}/pools`, pool OHLCV `day` |
+| Venue share (Solana) | 24 h volume and reserves of **stock-pair pools** (a stock token is the base asset, traded against USDC, SOL and the like) summed by DEX id. Pools quoted *in* a stock are counted separately. Daily history by venue uses the 150 pools with the most volume today | `/onchain/networks/solana/tokens/{mint}/pools`, pool OHLCV `day` |
+| Depth (Solana) | Each Solana stock token placed by the reserves of its deepest stock-pair pool: no pool, under $1k, $1k–10k, $10k–100k, $100k–1M, $1M and over. "Usable" means a pool with at least $10k | same pools |
+| AMM coverage per issuer | Share of an issuer's Solana tokens with any pool, and with a pool of $10k or more, counting any pool that touches the token | same pools |
+| Stock-quoted pools | Solana pools whose quote token is a tokenized stock and whose base is neither a stock token nor a stablecoin or major (SOL, USDC and the like). Mostly launchpad memecoins | same pools |
+| Holder positions on Solana, and Solana's share over time | Daily holder history per Solana mint, carried forward between observations and summed; share = Solana ÷ all chains on the same basis | `holders_chart` |
 | Over-owned onchain | Tokenized market cap ÷ the company's market cap, in basis points (1 bp = 0.01%) | CoinGecko + Nasdaq.com quote summary (external, dated) |
 
 ## Holder concentration after exclusions
@@ -44,8 +48,9 @@ A token's supply on each chain looks like an easy way to split value by chain, b
 - **Holder history is a CoinGecko beta endpoint** (`holders_chart`, Analyst plan). We fetch it for Solana tokens worth $10k or more and other chains' tokens worth $1M or more; smaller deployments have current counts only. Histories are forward-filled per deployment before summing, so a token joining the data does not look like a jump in holders.
 - **Liquidity history** exists only from our own pool snapshots (every 6 hours since 11 Dec 2026). CoinGecko has no reserve history.
 - **Asset history** (`/rwas/{id}/market_chart`) starts on 1 Jul 2025. Without it we sum issuer tokens' `/coins/{id}/market_chart` (365 days), which misses tokens CoinGecko has no price history for; the coverage count is shown with the chart.
-- **Order-book venues are not in CoinGecko pool data.** Many Ondo tokens on Solana trade on Manifest order books rather than AMM pools, so they show little or no liquidity here. The "AMM gap" card measures AMM coverage, not total liquidity.
-- **Outlier pool-days:** a single pool's day above 100× that pool's median daily volume (and over $1M) is excluded from venue and off-hours figures and listed in `csv/ohlcv_outliers.csv`. The largest is SPCX/USDC on ZeroFi on 2 Nov 2026, reported at $893M against a $2.3M median. It may be a real event, but we cannot verify it and it would dominate every total.
+- **Order books have no liquidity figure.** CoinGecko lists Manifest order-book markets among a token's pools, with their volume but no reserve, so tokens traded only there (many Ondo tokens on Solana) show no liquidity here. The "AMM gap" measures pool liquidity, not every way to trade.
+- **Unique wallets are not available.** CoinGecko reports holders per token, so the site counts holder positions; one wallet holding several stock tokens is counted once per token.
+- **Outlier pool-days:** a single pool's day above 100× that pool's median daily volume (and over $1M) is excluded from venue and off-hours figures and listed, with the count and total, in `csv/ohlcv_outliers.csv`. One example is SPCX/USDC on ZeroFi on 2 Nov 2026, reported at $893M against a $2.3M median. It may be a real event, but we cannot verify it and it would dominate every total.
 - **Pools per token** are the first page CoinGecko returns (its top pools); very small pools can be missed.
 - **Holder counts** depend on CoinGecko's indexer and may lag by hours.
 
@@ -57,11 +62,13 @@ A token's supply on each chain looks like an easy way to split value by chain, b
 - **Calibration:** in practice the bootstrap bands are too narrow (model error dominates noise), and the backtest shows it. We publish the raw coverage, then widen the band around its median by the smallest factor that puts 80% of the held-out weeks inside, and use that widened band going forward. Because the factor is fitted on the same eight weeks, it is a correction, not an independent test; both the factor and the raw coverage are shown.
 - Series start on 1 Jul 2025, when CoinGecko's RWA history starts; earlier holder data covers only a handful of tokens.
 - We lead with whichever model had the lower backtest error. We never publish a single-number target.
+- **Solana DEX volume** is a flow, not a stock of adopters, so it gets only the log-linear trend. The series is the trailing seven-day volume of the 150 pools with the most 24 h volume today, starting three weeks after the first week above $1M (skipping the launch spike). Picking today's busiest pools leaves out pools that died, which flatters past growth; treat the trend as an upper bound. Its backtest error is large and is shown.
+- The Solana series (holder positions, DEX volume) lead; all-chain series (market cap, supply at today's prices, all-chain holders) are shown as context.
 - Market-cap forecasts are also shown at **today's prices** (each asset's supply × its latest price), so share-price moves are not mistaken for adoption.
 
 ## The weekly note
 
-The note is written by code, not by hand:
+The note is written by code, not by hand. It leads with Solana (holders, trading, hours, outlook) and closes with all-chain context:
 
 1. **Detectors** (adapted from BasisPoint's research-agent library) scan the series: change over a window against its typical size, a record high or low in the history we hold, and streaks of weekly moves.
 2. Each finding becomes **one sentence from a template with `{{metric:…}}` placeholders**. Templates contain no digits of their own: every number comes from the metrics table.
@@ -70,7 +77,7 @@ The note is written by code, not by hand:
 
 ## Wallet ("Where do I sit?")
 
-Read-only. The site reads a Solana address's token accounts (SPL Token and Token-2022) from a public RPC, keeps tokenized-stock mints, values them with Jupiter's price and the Token-2022 multiplier, and places each holding against the token's holder count and supply distribution. Nothing is signed and nothing is stored.
+Read-only. The site reads a Solana address's token accounts (SPL Token and Token-2022) from a public RPC, keeps tokenized-stock mints, values them at the issuer token's CoinGecko price (an onchain pool price only when CoinGecko has none and it is within 2× of the stock's price) and the Token-2022 multiplier, and places each holding against the token's holder count and supply distribution. Nothing is signed and nothing is stored.
 
 ## Collection schedule and API budget
 

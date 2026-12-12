@@ -5,7 +5,7 @@ import { getStocks } from "@/lib/data";
 import { num } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Stocks", description: "Every tokenized stock and ETF tracked by CoinGecko, with fragmentation and Solana share." };
+export const metadata: Metadata = { title: "Stocks", description: "Every tokenized stock with a Solana token: Solana holders, DEX volume and liquidity, with all-chain figures as context." };
 
 export default function StocksPage() {
   const { rows, csv, as_of } = getStocks();
@@ -26,18 +26,21 @@ export default function StocksPage() {
     topIssuerShare: num(r.top_issuer_share),
     topIssuer: r.top_issuer ?? null,
     solTokens: num(r.n_solana_tokens),
+    solHoldersN: num(r.holders_solana),
+    solVol: num(r.dex_volume_solana),
+    solLiq: num(r.dex_liquidity_solana),
   }));
+  const onSol = slim.filter((s) => (s.solTokens ?? 0) > 0).length;
   const withDetail = slim.filter((s) => s.detail).length;
   return (
     <div>
       <PageHeader
-        eyebrow="Universe"
-        title="Tokenized stocks and ETFs"
+        kicker="Stocks"
+        title="Every stock with a Solana token"
         lead={
           <>
-            {slim.length.toLocaleString()} tokenized equities tracked by CoinGecko. Market cap and volume are summed across every
-            issuer&apos;s token. Names with a link ({withDetail}) have a full fragmentation profile; the rest show market data only (detail
-            pending).
+            {onSol.toLocaleString()} of the {slim.length.toLocaleString()} tokenized stocks and ETFs CoinGecko tracks have at least one Solana token. Sorted by Solana holders;
+            switch to all chains to see the rest. {withDetail.toLocaleString()} names link to a full profile.
           </>
         }
       />

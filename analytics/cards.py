@@ -5,12 +5,19 @@ from __future__ import annotations
 import pandas as pd
 
 from .fmt import num, ok, pct, times, usd
+from .reference import DEX_NAMES
 from .reference_external import company_caps
+
+
+CONTEXT = {"perps-eat-spot", "crypto-overbuys", "pre-ipo", "long-tail", "fragmentation"}
+# Solana cards first, in this order; everything in CONTEXT goes under "Context" on the site
+ORDER = ["holders-vs-volume", "weekend-market", "amm-gap", "solana-venues", "solana-issuers", "solana-holder-growth",
+         "stocks-as-quote", "perps-eat-spot", "fragmentation", "long-tail", "crypto-overbuys", "pre-ipo"]
 
 
 def _card(cid, title, sentence, chart, csv, source, status="ok", detail=None, caveat=None):
     return {"id": cid, "title": title, "sentence": sentence, "chart": chart, "csv": csv, "source": source,
-            "status": status, "detail": detail, "caveat": caveat}
+            "status": status, "detail": detail, "caveat": caveat, "scope": "context" if cid in CONTEXT else "solana"}
 
 
 def build_cards(c: dict, w) -> list[dict]:
@@ -71,41 +78,66 @@ def build_cards(c: dict, w) -> list[dict]:
         cards.append(_card("crypto-overbuys", "Which stocks does crypto over-buy?", None, None, None, None, status="pending",
                            detail="Needs company market caps (external source)."))
 
-    # 3. Where do holders live? ----------------------------------------------------------------------------------
-    if len(chains) and chains.holders.sum() > 0:
-        ch = chains[chains.holders > 0].head(10)
-        s0 = chains[chains.network == "solana"]
-        sol_share = float(s0.holders_share.iloc[0]) if len(s0) else None
-        lead = chains.iloc[0]
-        sentence = (f"Solana carries {pct(sol_share)} of tokenized-stock holder positions across {int(chains.holders.gt(0).sum())} chains"
-                    + (", more than any other chain." if lead.network == "solana" else
-                       f"; {lead.network_name} leads with {pct(lead.holders_share)}."))
+    # 3. Most holders, a fifth of the volume ------------------------------------------------------------------------
+    sb = c.get("solana_block") or {}
+    k = sb.get("kpis") or {}
+    if len(chains) and chains.holders.sum() > 0 and ok(k.get("holder_share")):
+        ch = chains[chains.holders > 0].head(6)
         cards.append(_card(
-            "where-holders-live", "Where do tokenized-stock holders live?", sentence,
-            {"type": "bar", "x": "network_name", "y": "holders", "ylabel": "Holder positions", "data": ch[["network_name", "holders"]]},
-            w.csv("card_where_holders_live", chains), "CoinGecko onchain token info (holders) per chain deployment",
-            caveat="A holder position is one wallet holding one token; a wallet holding five tokens counts five times."))
+            "holders-vs-volume", "Most of the holders, a fifth of the volume",
+            f"Solana carries {pct(k['holder_share'])} of tokenized-stock holder positions across "
+            f"{int(chains.holders.gt(0).sum())} chains, more than any other chain, but only {pct(k['dex_volume_share'])} of "
+            f"onchain DEX volume and {pct(k['dex_liquidity_share'])} of DEX liquidity.",
+            {"type": "bar_pair", "x": "network_name", "series": [["holders_share", "Share of holder positions"],
+                                                                 ["dex_volume_share", "Share of DEX volume (24 h)"]],
+             "data": ch[["network_name", "holders_share", "dex_volume_share"]]},
+            w.csv("card_holders_vs_volume", chains), "CoinGecko onchain token info (holders) and tokens/multi (volume, reserves) per chain deployment",
+            caveat="A holder position is one wallet holding one token; a wallet holding five tokens counts five times. "
+                   "DEX volume is onchain only; centralised exchanges are not included."))
 
-    # 4. One issuer per chain? -----------------------------------------------------------------------------------
-    if len(chain_mix):
-        mix = chain_mix[chain_mix.network.isin(chains.head(5).network)].copy()
-        tot = mix.groupby("network").holders.transform("sum")
-        mix["share"] = mix.holders / tot
-        nname = dict(zip(chains.network, chains.network_name))
-        mix["network_name"] = mix.network.map(nname)
-        lead = mix.sort_values("share", ascending=False).drop_duplicates("network")
-        sol_lead = lead[lead.network == "solana"]
-        others = lead[lead.network != "solana"]
-        if len(sol_lead):
-            sentence = (f"On Solana, {sol_lead.issuer_name.iloc[0]} holds {pct(sol_lead.share.iloc[0])} of holder positions"
-                        + ("; " + "; ".join(f"on {r.network_name} the leader is {r.issuer_name} ({pct(r.share)})" for r in others.head(2).itertuples())
-                           if len(others) else "") + ".")
-            cards.append(_card(
-                "one-issuer-per-chain", "One issuer per chain?", sentence,
-                {"type": "stacked_share", "x": "network_name", "stack": "issuer_name", "y": "share",
-                 "data": mix[["network_name", "issuer_name", "share", "holders"]]},
-                w.csv("card_issuer_by_chain", mix), "CoinGecko /rwas/{id} tokens + onchain holders",
-                caveat="Shares of holder positions per chain."))
+    # 4. Issuers on Solana ---------------------------------------------------------------------------------------------
+    iss = sb.get("issuers")
+    if iss is not None and len(iss):
+        i0 = iss.iloc[0]
+        vlead = iss.sort_values("dex_volume_share", ascending=False).iloc[0]
+        sentence = (f"On Solana, {i0.issuer_name} holds {pct(i0.holders_share)} of holder positions across {int(i0.n_solana):,} tokens; "
+                    f"{vlead.issuer_name} has {int(vlead.n_solana):,} tokens but takes {pct(vlead.dex_volume_share)} of DEX volume.")
+        if vlead.issuer_name == i0.issuer_name:
+            sentence = f"On Solana, {i0.issuer_name} holds {pct(i0.holders_share)} of holder positions and {pct(i0.dex_volume_share)} of DEX volume."
+        top = iss[iss.holders_share.fillna(0) > 0.005]
+        cards.append(_card(
+            "solana-issuers", "Who issues on Solana", sentence,
+            {"type": "bar_pair", "x": "issuer_name", "series": [["holders_share", "Share of Solana holder positions"],
+                                                                ["dex_volume_share", "Share of Solana DEX volume (24 h)"]],
+             "data": top[["issuer_name", "holders_share", "dex_volume_share"]]},
+            sb.get("csv_issuers"), "CoinGecko /rwas/{id} tokens + onchain token info per Solana mint",
+            caveat="Issuers with under 0.5% of Solana holder positions are left off the chart; they are in the CSV."))
+
+    # 4b. Where they trade on Solana ------------------------------------------------------------------------------------
+    by = sb.get("by_dex_stock_pairs")
+    if by is not None and len(by):
+        top3 = by.head(3)
+        cards.append(_card(
+            "solana-venues", "Where they trade on Solana",
+            f"Three venues carry {pct(top3.volume_share.sum())} of 24 h volume in Solana stock-token pools: "
+            + ", ".join(f"{r.dex_name} {pct(r.volume_share)}" for r in top3.itertuples())
+            + f". {sb.get('n_stock_pair_pools', 0):,} pools trade a stock token; {sb.get('n_pools_10k', 0):,} of them hold $10k or more.",
+            {"type": "bar", "x": "dex_name", "y": "volume_share", "ylabel": "Share of 24 h volume",
+             "data": by.head(8)[["dex_name", "volume_share"]]},
+            sb.get("csv_by_dex_stock_pairs"), "CoinGecko onchain pools per Solana mint (stock token as base)",
+            caveat="Pools where the stock token is the base asset (against USDC, SOL and the like). Manifest order books are "
+                   "listed with no reserve figure, so they show volume but no liquidity."))
+
+    # 4c. Holder growth on Solana ---------------------------------------------------------------------------------------
+    hs = sb.get("holder_series") or []
+    if len(hs) > 31 and ok(k.get("holders_30d_change")):
+        cards.append(_card(
+            "solana-holder-growth", "Holder growth on Solana",
+            f"Holder positions in Solana tokenized stocks rose {pct(k['holders_30d_change'])} in thirty days to "
+            f"{num(k['holder_positions'])}; {sb.get('tokens_over_1k_holders', 0):,} tokens have more than a thousand holders.",
+            {"type": "line", "x": "d", "y": "holders", "ylabel": "Holder positions on Solana", "data": hs},
+            w.csv("card_solana_holder_growth", hs), "CoinGecko onchain holders_chart per Solana mint",
+            caveat="Daily history per mint, carried forward between observations; mints enter the sum when CoinGecko's history starts."))
 
     # 5. The weekend market --------------------------------------------------------------------------------------
     if offh.get("closed_share") is not None:
@@ -140,7 +172,7 @@ def build_cards(c: dict, w) -> list[dict]:
     if len(q):
         byq = q.groupby("quote").agg(pools=("pool_address", "count"), volume=("volume_h24", "sum")).reset_index().sort_values("pools", ascending=False)
         bydex = q.dex.value_counts()
-        top3 = ", ".join(f"{k} {v:,}" for k, v in bydex.head(3).items())
+        top3 = ", ".join(f"{DEX_NAMES.get(k, k)} {v:,}" for k, v in bydex.head(3).items())
         cards.append(_card(
             "stocks-as-quote", "Stocks as quote currency",
             f"{len(q):,} Solana pools price another token, mostly new memecoins, in a tokenized stock ({top3}); "
@@ -188,5 +220,6 @@ def build_cards(c: dict, w) -> list[dict]:
                 {"type": "bar_pair", "x": "issuer", "series": [["mints", "Solana tokens"], ["with_10k_pool", "With a $10k+ AMM pool"]],
                  "data": cv[["issuer", "mints", "with_10k_pool"]]},
                 w.csv("card_amm_gap", cov), "CoinGecko onchain pools per Solana mint",
-                caveat="Order-book venues such as Manifest are not covered by CoinGecko pool data, so tokens traded there show no liquidity here."))
-    return cards
+                caveat="Manifest order books are listed by CoinGecko with no reserve figure, so tokens traded only there show no liquidity here."))
+    rank = {cid: i for i, cid in enumerate(ORDER)}
+    return sorted(cards, key=lambda x: rank.get(x["id"], len(ORDER)))

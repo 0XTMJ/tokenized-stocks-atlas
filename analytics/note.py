@@ -116,23 +116,23 @@ def build_note(c: dict, now: dt.datetime) -> dict:
             t7 = K.m("mcap_7d", abs(ch7), "pct1")
             K.m("asof", str(g.index[-1].date()), "date")
             verb = "grew" if ch7 > 0 else "shrank"
-            K.add("Size", f"Tokenized stocks and ETFs {verb} {t7} in the week to {{{{metric:asof}}}}, to {lvl}.",
+            K.add("All chains: size", f"Tokenized stocks and ETFs {verb} {t7} in the week to {{{{metric:asof}}}}, to {lvl}.",
                   lambda: (g.iloc[-1] / g.iloc[-8] - 1 > 0) == (ch7 > 0), 3 + abs(z7 or 0), "growth", "/forecasts")
         if ch30 is not None:
             t30 = K.m("mcap_30d", ch30, "spct")
             K.m("window30", "thirty", "text")
-            K.add("Size", f"Over {{{{metric:window30}}}} days the change is {t30}.", lambda: True, 1.5, "growth", "/forecasts")
+            K.add("All chains: size", f"Over {{{{metric:window30}}}} days the change is {t30}.", lambda: True, 1.5, "growth", "/forecasts")
         if rec == "high":
             K.m("record_days", back, "int")
-            K.add("Size", "That is the highest level in the {{metric:record_days}} days of history we hold.",
+            K.add("All chains: size", "That is the highest level in the {{metric:record_days}} days of history we hold.",
                   lambda: g.iloc[-1] >= g.max(), 4, "growth")
         if abs(st) >= 3:
             K.m("streak", abs(st), "int")
-            K.add("Size", "That makes {{metric:streak}} straight weeks of " + ("gains." if st > 0 else "declines."),
+            K.add("All chains: size", "That makes {{metric:streak}} straight weeks of " + ("gains." if st > 0 else "declines."),
                   lambda: True, 2.5, "growth")
         if len(growth) and growth.source.iloc[0] == "coin_market_chart_sum":
             K.m("hist_tokens", int(growth.n.iloc[-1]), "int")
-            K.add("Size", "History here sums the {{metric:hist_tokens}} issuer tokens with CoinGecko price history.",
+            K.add("All chains: size", "History here sums the {{metric:hist_tokens}} issuer tokens with CoinGecko price history.",
                   lambda: True, 0.5, "method")
 
     # --- biggest movers (week over week, tokenized market cap) from per-asset history
@@ -150,7 +150,7 @@ def build_note(c: dict, now: dt.datetime) -> dict:
                 K.m("up_chg", float(chg[up]), "spct")
                 K.m("dn_name", nm.get(dn, dn), "text")
                 K.m("dn_chg", float(chg[dn]), "spct")
-                K.add("Movers", "Among tokens worth over five million dollars, {{metric:up_name}} grew most ({{metric:up_chg}}) and "
+                K.add("All chains: movers", "Among tokens worth over five million dollars, {{metric:up_name}} grew most ({{metric:up_chg}}) and "
                       "{{metric:dn_name}} shrank most ({{metric:dn_chg}}).", lambda: chg[up] > 0 > chg[dn], 3, "rwa_history")
 
     # --- perps vs spot
@@ -158,7 +158,7 @@ def build_note(c: dict, now: dt.datetime) -> dict:
         K.m("perp_ratio", perps["ratio"], "x")
         K.m("perp_n", perps["n"], "int")
         K.m("perp_vol", perps["perp_volume"], "usd")
-        K.add("Perps vs spot", "Perps on the same {{metric:perp_n}} underlyings traded {{metric:perp_vol}}, {{metric:perp_ratio}} "
+        K.add("All chains: perps vs spot", "Perps on the same {{metric:perp_n}} underlyings traded {{metric:perp_vol}}, {{metric:perp_ratio}} "
               "the tokenized spot volume.", lambda: perps["perp_volume"] > perps["spot_volume"] or perps["ratio"] < 1, 3.5,
               "perps", "/#perps-eat-spot")
 
@@ -170,16 +170,16 @@ def build_note(c: dict, now: dt.datetime) -> dict:
             K.m("holder_positions", float(chains.holders.sum()), "num")
             rank = int((chains.holders > sol.holders.iloc[0]).sum()) + 1
             K.m("sol_rank", {1: "first", 2: "second", 3: "third"}.get(rank, f"#{rank}"), "text")
-            K.add("Holders", "Solana holds {{metric:sol_holder_share}} of {{metric:holder_positions}} tokenized-stock holder "
-                  "positions, {{metric:sol_rank}} among chains.", lambda: rank >= 1, 3, "holders", "/holders")
+            K.add("Holders on Solana", "Solana holds {{metric:sol_holder_share}} of {{metric:holder_positions}} tokenized-stock holder "
+                  "positions, {{metric:sol_rank}} among chains.", lambda: rank >= 1, 5, "holders", "/holders")
         hs = c["hold_ser"]
         if len(hs) and hs.source.iloc[0] == "holders_chart":
             s = hs[hs.network == "solana"].groupby("d").holders.sum()
             ch7, _ = change_over(s, 7)
             if ch7 is not None:
                 K.m("sol_holders_7d", ch7, "spct")
-                K.add("Holders", "Solana holder positions changed {{metric:sol_holders_7d}} over the week.",
-                      lambda: True, 2.5 + abs(ch7) * 10, "holders_chart", "/holders")
+                K.add("Holders on Solana", "Solana holder positions changed {{metric:sol_holders_7d}} over the week.",
+                      lambda: True, 5.5 + abs(ch7) * 10, "holders_chart", "/holders")
 
     # --- off-hours
     if offh.get("closed_share") is not None:
@@ -189,26 +189,54 @@ def build_note(c: dict, now: dt.datetime) -> dict:
         more_or_less = "more" if offh["closed_share"] > offh["closed_hours_share"] else "less"
         K.add("When it trades", "{{metric:closed_share}} of Solana tokenized-stock DEX volume traded while Wall Street was closed, "
               f"{more_or_less} than the {{{{metric:closed_hours}}}} of hours it is closed; weekends took {{{{metric:weekend_share}}}}.",
-              lambda: (offh["closed_share"] > offh["closed_hours_share"]) == (more_or_less == "more"), 3, "pool_ohlcv",
-              "/#weekend-market")
+              lambda: (offh["closed_share"] > offh["closed_hours_share"]) == (more_or_less == "more"), 4.5, "pool_ohlcv",
+              "/liquidity#when")
+
+    # --- trading on Solana (pools; no extra API calls)
+    sb = c.get("solana_block") or {}
+    sk = sb.get("kpis") or {}
+    if sk.get("dex_volume_24h") and sk.get("dex_volume_share") is not None:
+        K.m("sol_dex_vol", sk["dex_volume_24h"], "usd")
+        K.m("sol_dex_share", sk["dex_volume_share"], "pct")
+        K.add("Trading on Solana", "Solana stock tokens traded {{metric:sol_dex_vol}} on DEXes in a day, {{metric:sol_dex_share}} of "
+              "onchain tokenized-stock volume.", lambda: 0 <= sk["dex_volume_share"] <= 1, 4.8, "chain_tokens", "/liquidity")
+    by = sb.get("by_dex_stock_pairs")
+    if by is not None and len(by) >= 3:
+        t3 = by.head(3)
+        K.m("v1", t3.dex_name.iloc[0], "text")
+        K.m("v2", t3.dex_name.iloc[1], "text")
+        K.m("v3", t3.dex_name.iloc[2], "text")
+        K.m("v3_share", float(t3.volume_share.sum()), "pct")
+        K.add("Trading on Solana", "{{metric:v1}}, {{metric:v2}} and {{metric:v3}} carried {{metric:v3_share}} of the volume in "
+              "stock-token pools.", lambda: t3.volume_share.is_monotonic_decreasing, 4, "pools", "/liquidity#venues")
+    if sb.get("n_mints_10k") is not None and sb.get("n_mints"):
+        K.m("mints_10k", sb["n_mints_10k"], "int")
+        K.m("n_mints", sb["n_mints"], "int")
+        K.add("Trading on Solana", "Only {{metric:mints_10k}} of {{metric:n_mints}} Solana stock tokens have a pool holding ten "
+              "thousand dollars or more.", lambda: sb["n_mints_10k"] <= sb["n_mints"], 3.8, "pools", "/liquidity#depth")
+    if sk.get("n_quote_pools"):
+        K.m("quote_pools", sk["n_quote_pools"], "int")
+        K.add("Trading on Solana", "{{metric:quote_pools}} pools, mostly launchpad memecoins, are priced in a tokenized stock.",
+              lambda: sk["n_quote_pools"] > 0, 3.2, "pools", "/liquidity#quote")
 
     # --- long tail
     if tail:
         K.m("tail_n", tail["bottom60_n"], "int")
         K.m("tail_median", tail["bottom60_median"], "usd")
         K.m("top10_share", tail["top10_share"], "pct")
-        K.add("The tail", "The ten most traded names take {{metric:top10_share}} of volume; the bottom {{metric:tail_n}} have a "
+        K.add("All chains: the tail", "The ten most traded names take {{metric:top10_share}} of volume; the bottom {{metric:tail_n}} have a "
               "median of {{metric:tail_median}} a day.", lambda: tail["top10_share"] > 0.5, 2, "markets", "/#long-tail")
 
     # --- forecast
-    for s in fc.get("series", [])[:1]:
+    for s in [x for x in fc.get("series", []) if x.get("scope") == "solana"][:1]:
         if s.get("status") == "ok" and s.get("preferred"):
             mm = s["models"][s["preferred"]]
             bt = mm.get("backtest", {})
             last = mm["forecast"][11] if len(mm.get("forecast", [])) > 11 else None
             if last and bt:
-                K.m("fc_low", last["p10"], "usd")
-                K.m("fc_high", last["p90"], "usd")
+                unit = "num" if s.get("unit") == "count" else "usd"
+                K.m("fc_low", last["p10"], unit)
+                K.m("fc_high", last["p90"], unit)
                 K.m("fc_date", last["d"], "date")
                 K.m("bt_mape", bt["mape"], "pct")
                 K.m("bt_cov", bt["coverage_80"], "pct")
@@ -217,24 +245,26 @@ def build_note(c: dict, now: dt.datetime) -> dict:
                 K.m("cal_k", mm.get("calibration", {}).get("factor", 1.0), "x")
                 tail_txt = (" and the raw band caught only {{metric:bt_cov}} of actuals, so we widened it {{metric:cal_k}}."
                             if bt["coverage_80"] < 0.8 else " and the band caught {{metric:bt_cov}} of actuals.")
-                K.add("Outlook", "The {{metric:fc_model}} model puts the market between {{metric:fc_low}} and {{metric:fc_high}} by "
+                K.add("Outlook", "The {{metric:fc_model}} model puts Solana holder positions between {{metric:fc_low}} and {{metric:fc_high}} by "
                       "{{metric:fc_date}} ({{metric:band}} band); over the last eight weeks its forecasts missed by {{metric:bt_mape}} "
                       "on average," + tail_txt, lambda: last["p10"] <= last["p50"] <= last["p90"], 2.8,
                       "forecast", "/forecasts")
 
     items = sorted(K.items, key=lambda x: -x["score"])
-    order = ["Size", "Movers", "Perps vs spot", "Holders", "When it trades", "The tail", "Outlook"]
+    order = ["Holders on Solana", "Trading on Solana", "When it trades", "Outlook", "All chains: size", "All chains: movers",
+             "All chains: perps vs spot", "All chains: the tail"]
     sections = []
     for sec in order:
         its = [i for i in K.items if i["section"] == sec]
         if its:
             sections.append({"heading": sec, "sentences": [{"template": i["template"], "text": K.render(i["template"]),
                                                              "source": i["source"], "link": i["link"]} for i in its]})
-    plain = " ".join(K.render(i["template"]) for i in items[:3])
+    sol_items = [i for i in items if not i["section"].startswith("All chains")]
+    plain = " ".join(K.render(i["template"]) for i in (sol_items or items)[:3])
     polished = polish(sections, K)
-    thread = [f"State of tokenized stocks, {week}:"] + [K.render(i["template"]) for i in items[:5]] + \
+    thread = [f"Tokenized stocks on Solana, {week}:"] + [K.render(i["template"]) for i in items[:5]] + \
              ["Data: CoinGecko API. Method, CSVs and every number's source on the site."]
-    return {"week": week, "generated_at": now.isoformat(), "title": f"Tokenized stocks, week {iso.week} of {iso.year}",
+    return {"week": week, "generated_at": now.isoformat(), "title": f"Tokenized stocks on Solana, week {iso.week} of {iso.year}",
             "summary": plain, "sections": sections, "metrics": K.metrics, "dropped": K.dropped, "thread": thread,
             "polished": polished, "attribution": "Data: CoinGecko API"}
 

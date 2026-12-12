@@ -26,3 +26,10 @@ STABLE_OR_MAJOR_SOLANA = {
     "mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So",   # mSOL
     "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",   # JUP
 }
+
+# display names for CoinGecko onchain dex ids on Solana
+DEX_NAMES = {"raydium": "Raydium", "raydium-clmm": "Raydium CLMM", "raydium-launchlab": "Raydium LaunchLab",
+             "orca": "Orca", "meteora": "Meteora", "meteora-damm-v2": "Meteora DAMM v2", "meteora-dbc": "Meteora DBC",
+             "meteora-dlmm-pro": "Meteora DLMM Pro", "pumpswap": "PumpSwap", "pump-fun": "Pump.fun", "stonkfun": "Stonkfun",
+             "manifest": "Manifest", "zerofi": "ZeroFi", "hadron": "Hadron", "humidifi": "HumidiFi", "byreal": "Byreal",
+             "fluxbeam": "FluxBeam", "pancakeswap-v3-solana": "PancakeSwap v3"}

@@ -123,10 +123,13 @@ def calibration_factor(bt: dict, target: float = 0.8, cap: float = 10.0) -> floa
     return cap
 
 
-def forecast(s: pd.Series, name: str, unit: str = "usd") -> dict:
-    """Fit both models on a daily series; return history, forecasts with bands, backtest and parameters."""
+def forecast(s: pd.Series, name: str, unit: str = "usd", models: tuple[str, ...] | None = None, note: str | None = None) -> dict:
+    """Fit the models (default: both) on a daily series; return history, forecasts with bands, backtest and parameters.
+    For a flow (e.g. weekly volume) pass a trailing 7-day sum and models=("loglinear",): Bass describes a stock of adopters."""
     w = weekly(s[s.index >= START])
     out: dict = {"name": name, "unit": unit, "n_weeks": int(len(w))}
+    if note:
+        out["note"] = note
     if len(w) < HOLDOUT + 8:
         out["status"] = f"not enough history ({len(w)} weeks; need {HOLDOUT + 8})"
         out["history"] = [{"d": str(i.date()), "y": float(v)} for i, v in w.items()]
@@ -137,7 +140,7 @@ def forecast(s: pd.Series, name: str, unit: str = "usd") -> dict:
     dates_f = pd.date_range(w.index[-1] + pd.Timedelta(weeks=1), periods=HORIZON, freq="W-SUN")
     out["history"] = [{"d": str(i.date()), "y": float(v)} for i, v in w.items()]
     out["models"] = {}
-    for mname in MODELS:
+    for mname in (models or tuple(MODELS)):
         full = _boot(mname, t, y, tf)
         # backtest: fit without the last HOLDOUT weeks, forecast them
         tr, te = t[:-HOLDOUT], t[-HOLDOUT:]

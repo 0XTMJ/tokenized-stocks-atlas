@@ -18,6 +18,7 @@ import pandas as pd
 
 from . import forecast as F
 from . import metrics as M
+from . import sectors as SEC
 from .reference import DEX_NAMES
 from .cards import build_cards
 from .load import load
@@ -231,6 +232,29 @@ def wallet_concentration(w, d, cg_positions=None) -> dict | None:
     return latest
 
 
+def sectors_block(w, secb: dict, wc: dict | None) -> dict:
+    """sectors.json: holdings by sector, fund type and listing, plus wallet-level counts from the daily scan."""
+    tabs = {k: secb[k] for k in ("sectors", "fund_types", "etf_types", "listing", "stock_listing", "countries", "exposure", "kinds")}
+    out = {k: v for k, v in tabs.items()}
+    out.update({f"csv_{k}": w.csv(f"sectors_{k}", v) for k, v in tabs.items()})
+    out["csv_classification"] = w.csv("sector_classification", secb["classified"])
+    out["tech"] = secb["tech"]
+    out["top_by_sector"] = secb["top_by_sector"]
+    out["top_by_fund_type"] = secb["top_by_fund_type"]
+    out["top_by_listing"] = secb["top_by_listing"]
+    out["top_by_country"] = secb["top_by_country"]
+    out["coverage"] = secb["coverage"]
+    cl = secb["classified"]
+    out["most_held"] = cl[cl.holders_all > 0].head(40)[["rwa_id", "symbol", "name", "asset_type", "sector", "fund_type",
+                                                         "listing_group", "country", "holders_all", "holders_solana",
+                                                         "market_cap", "volume"]]
+    g = (wc or {}).get("groups")
+    if g:
+        out["wallets"] = {"as_of": wc.get("as_of"), **g}
+    w.json("sectors", out)
+    return out
+
+
 def build(out_dir: pathlib.Path) -> dict:
     d = load()
     now = dt.datetime.now(dt.timezone.utc)
@@ -239,6 +263,9 @@ def build(out_dir: pathlib.Path) -> dict:
 
     dep = M.deployments(d)
     rwas = M.rwa_table(d, dep)
+    secb = SEC.build(rwas)
+    rwas = rwas.merge(secb["frame"][["rwa_id", "sector", "fund_type", "listing", "listing_group", "exchange", "country", "adr"]],
+                      on="rwa_id", how="left")
     stocks = rwas[rwas.asset_type == "stock"]
     issuers = M.issuer_table(d, dep, rwas)
     chains, chain_mix = M.chain_table(dep, rwas)
@@ -314,7 +341,8 @@ def build(out_dir: pathlib.Path) -> dict:
             "perp_oi", "perp_x_spot", "turnover", "n_tokens", "n_issuers", "n_chains", "n_solana_tokens", "issuer_hhi",
             "top_issuer", "top_issuer_share", "holders_all", "holders_solana", "solana_holders_share", "dex_volume_all",
             "dex_volume_solana", "solana_dex_volume_share", "dex_liquidity_all", "dex_liquidity_solana",
-            "solana_dex_liquidity_share", "chain_hhi_holders", "n_venues", "dex_share", "venue_hhi", "pre_ipo", "has_detail"]
+            "solana_dex_liquidity_share", "chain_hhi_holders", "n_venues", "dex_share", "venue_hhi", "pre_ipo", "has_detail",
+            "sector", "fund_type", "listing_group", "exchange", "country"]
     cols = [c for c in cols if c in rwas.columns]
     w.json("stocks", {"rows": rwas[cols], "csv": w.csv("stocks", rwas[cols]), "as_of": coverage["markets_snapshot"]})
 
@@ -395,6 +423,8 @@ def build(out_dir: pathlib.Path) -> dict:
     # where CoinGecko quotes per raw token; Jupiter's per-share price only when CoinGecko has none (or an implausible
     # one) and it is within 2x of the underlying, because thin pools quote nonsense
     spx = sp.set_index("mint") if len(sp) else pd.DataFrame()
+    # group labels for the wallet scan's per-group bitmasks (sector, fund type, listing; aggregates only)
+    wgroups = {r.rwa_id: SEC.wallet_groups(r) for r in secb["frame"].itertuples()}
     wallet = []
     for r in sd.itertuples():
         rw = rwas[rwas.rwa_id == r.rwa_id]
@@ -405,7 +435,7 @@ def build(out_dir: pathlib.Path) -> dict:
                        "price": spx.price.get(r.address) if len(spx) else None,
                        "price_basis": spx.basis.get(r.address) if len(spx) else None,
                        "multiplier": spx.multiplier.get(r.address) if len(spx) else None,
-                       "top40_amounts": top40.get(r.address)})
+                       "top40_amounts": top40.get(r.address), "groups": wgroups.get(r.rwa_id, [])})
     w.json("wallet_mints", {"mints": wallet, "note": "Holder counts are wallets holding > 0 (CoinGecko onchain token info)."})
 
     # ---------------------------------------------------------------- venues
@@ -457,6 +487,9 @@ def build(out_dir: pathlib.Path) -> dict:
         sk["wallets_1k"] = wc["at_least_value"].get("1000")
         sk["wallets_as_of"] = wc["as_of"]
     w.json("solana", sblock)
+    sectors_block(w, secb, wc)
+    coverage["rwas_classified"] = secb["coverage"]["rwas"] - secb["coverage"]["unclassified"]
+    coverage["rwas_unclassified"] = secb["coverage"]["unclassified"]
 
     # ---------------------------------------------------------------- forecasts
     fc = {"series": []}
@@ -503,7 +536,8 @@ def build(out_dir: pathlib.Path) -> dict:
 
     # ---------------------------------------------------------------- cards, note, overview
     ctx = dict(d=d, rwas=rwas, stocks=stocks, issuers=issuers, chains=chains, chain_mix=chain_mix, tail=tail, perps=perps,
-               sol=sol, offh=offh, growth=growth, hold_ser=hold_ser, kpis=kpis, fc=fc, dep=dep, solana_block=sblock)
+               sol=sol, offh=offh, growth=growth, hold_ser=hold_ser, kpis=kpis, fc=fc, dep=dep, solana_block=sblock,
+               sectors=secb, wallets=wc)
     cards = build_cards(ctx, w)
     w.json("cards", {"cards": cards})
     note = build_note(ctx, now)

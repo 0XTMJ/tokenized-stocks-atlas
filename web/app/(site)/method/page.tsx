@@ -20,6 +20,12 @@ function readMethod(): string {
   return "# Method\n\nThe method write-up is not available in this build.";
 }
 
+/** Heading anchor: "Sectors, fund types and listings" -> "sectors-fund-types-and-listings". */
+function slug(children: React.ReactNode): string {
+  const text = (Array.isArray(children) ? children : [children]).map((c) => (typeof c === "string" ? c : "")).join("");
+  return text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
 /** The markdown's leading "# Title" becomes the page title; the rest is the body. */
 function splitTitle(md: string): { title: string; body: string } {
   const m = md.match(/^\s*#\s+(.+?)\s*\n/);
@@ -52,7 +58,9 @@ export default function MethodPage() {
       <PageHeader kicker={`Method · Snapshot ${as ?? "n/a"}`} title={title} lead="Sources, definitions and caveats for every number on the site, with the live data coverage alongside." />
       <div className="grid gap-14 border-t border-ink pt-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,340px)] lg:gap-16">
         <div className="prose-method min-w-0 [&_code]:[overflow-wrap:anywhere] [&>h2:first-child]:mt-0 [&>h2:first-child]:border-t-0 [&>h2:first-child]:pt-0">
-          <ReactMarkdown remarkPlugins={[remarkGfm]}>{body}</ReactMarkdown>
+          <ReactMarkdown remarkPlugins={[remarkGfm]} components={{ h2: ({ children }) => <h2 id={slug(children)}>{children}</h2> }}>
+            {body}
+          </ReactMarkdown>
         </div>
         <aside className="min-w-0 space-y-10 lg:sticky lg:top-6 lg:self-start">
           <div className="kicker">Live coverage</div>

@@ -5,6 +5,7 @@
 - **Holders:** unique wallets read from the chain (how many hold 2+ or 5+ stocks, how much they hold), holder positions and their growth, the most-held tokens, and concentration once pools and custodians are taken out.
 - **Where they trade:** Solana venues by DEX (Raydium, Meteora, Orca, ZeroFi, Manifest…), pool depth for every Solana stock token, and which issuers' tokens have a usable pool.
 - **When they trade:** volume by hour of the week against the NYSE session.
+- **Sectors:** what holders hold, by GICS-style sector (plus crypto-linked and pre-IPO), fund type (index, sector, fixed income, leveraged…) and listing (US vs foreign), against market cap and volume.
 - **Issuers on Solana:** xStocks, Backpack, Ondo, PreStocks and the rest, by tokens, holders, volume and liquidity.
 - **Solana-native behaviour:** launchpad memecoins priced in tokenized stocks.
 - **Forecasts:** Solana holder positions and DEX volume, with prediction ranges and an open 8-week backtest.
@@ -34,6 +35,7 @@ Every figure below is on the site with its CSV. The site updates hourly and the 
 - **Bigger wallets hold more stocks.** 35% of all wallets hold two or more stocks; among wallets worth $1,000 or more, 55% do.
 - **Most of the holders, about an eighth of the volume.** Solana has **41%** of tokenized-stock holder positions, more than any other chain, but **12%** of onchain DEX volume (fourth among chains) and 27% of DEX liquidity (first).
 - **Holder positions keep growing.** 2.20M positions across 1,059 Solana stock tokens, **+17% in 30 days**. 109 tokens have more than 1,000 holders; the ten most-held take 57% of all positions.
+- **About half of holders hold tech.** Information Technology plus Communication Services has **52%** of single-stock holder positions across chains and **49%** on Solana; the IT sector alone has 35% against 39% of market cap. On Solana, pre-IPO tokens (Anthropic, OpenAI, Polymarket…) take **16%** of positions against 2% of market cap. ETFs are 25% of tokenized value but 15% of positions; fixed-income funds are 3% of value and 0.3% of positions.
 - **Most Solana stock tokens have no usable pool.** Only **121 of 1,098** have a pool with $10k or more. **4 of Ondo's 462** Solana tokens have one, against 67 of 78 for Backpack.
 - **Three venues carry the volume.** Raydium CLMM (44%), Orca (26%) and Meteora (22%) take 92% of 24 h volume in Solana stock-token pools; 410 of 1,589 such pools hold $10k or more.
 - **xStocks leads, Backpack is close.** xStocks has 47% of Solana holder positions and 48% of DEX volume across 533 tokens; Backpack Securities has 37% and 38% with 78 tokens.
@@ -50,6 +52,7 @@ Every figure below is on the site with its CSV. The site updates hourly and the 
 | `/` | Solana headline numbers and seven numbered chapters: holders, where, when, issuers, Solana-native behaviour, forecasts, and Solana in context |
 | `/holders` | Unique wallets on Solana (stocks held, value bands, concentration, daily history), holder positions and Solana's share over time, the most-held tokens (with Solscan links), concentration before and after excluding pools and custodians; other chains as context |
 | `/liquidity` | Trading on Solana: venues, depth per token and issuer, AMM coverage, the hour-of-week heatmap, daily volume by venue, stock-quoted pools, the largest pools |
+| `/sectors` | Do holders mostly hold tech? Holder positions on Solana and all chains by sector, fund type (ETFs vs single stocks, index vs sector funds, fixed income) and listing (US vs foreign), against market cap and volume; wallets by what they hold |
 | `/issuers` | Issuers on Solana by tokens, holders, volume and liquidity; all issuers on all chains as context |
 | `/stocks`, `/stocks/[id]` | Every stock with a Solana token, sorted by Solana holders; each stock page leads with its Solana mints, pools and venues, with other chains as one comparison table |
 | `/forecasts` | Solana holder and DEX-volume forecasts with 10–90% ranges, parameters and the backtest; all-chain series as context |
@@ -121,6 +124,7 @@ export DATABASE_URL=postgresql://user:pass@localhost:5432/atlas
 .venv/bin/python -m collector.main                    # run every task on its schedule
 OUT_DIR=web/data .venv/bin/python -m analytics.build  # rebuild the site data
 .venv/bin/python scripts/fetch_company_caps.py        # refresh company market caps (external, dated)
+.venv/bin/python scripts/fetch_us_listings.py         # refresh US listings + industry labels for sectors (external, dated)
 ```
 
 ## Repository layout
@@ -129,7 +133,7 @@ OUT_DIR=web/data .venv/bin/python -m analytics.build  # rebuild the site data
 - `analytics/`: `metrics.py` (fragmentation, HHI, Solana shares, perps vs spot, long tail, venues, off-hours), `forecast.py` (Bass + log-linear, bootstrap bands, backtest), `cards.py` (story cards), `note.py` (weekly note with placeholders and claim checks), `build.py` (writes JSON + CSV).
 - `web/`: Next.js site (App Router, Tailwind, Recharts) that reads the JSON at request time. Type: Newsreader, IBM Plex Sans and IBM Plex Mono (OFL, self-hosted).
 - `common/`: CoinGecko client, rate-limited HTTP, Jupiter metadata, Postgres helpers (shared with our Trading-track entry; each repo runs on its own).
-- `migrations/`, `reference/` (company market caps, dated), `docs/` (method, demo script), `scripts/` (deploy, DB pull, company caps).
+- `migrations/`, `reference/` (company market caps and US listings, dated; hand-checked sector, fund-type and listing labels), `docs/` (method, demo script), `scripts/` (deploy, DB pull, company caps).
 
 ## What's new since 1 Dec
 
@@ -141,4 +145,4 @@ Everything in this repository was written during the hackathon (from 11 Dec 2026
 
 ## Data attribution
 
-Market data provided by [CoinGecko](https://www.coingecko.com/en/api). Company market caps from Nasdaq.com (dated in `reference/company_caps.csv`). Token-2022 multipliers from Jupiter's Price API.
+Market data provided by [CoinGecko](https://www.coingecko.com/en/api). Company market caps, US listings and industry labels from Nasdaq.com (dated in `reference/company_caps.csv` and `reference/us_listings.csv`). Token-2022 multipliers from Jupiter's Price API.

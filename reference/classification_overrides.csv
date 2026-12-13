@@ -1,0 +1,503 @@
+symbol,sector,fund_type,exchange,country,note
+SPY,Diversified,Broad index,US,United States,
+QQQ,Diversified,Broad index,US,United States,
+IVV,Diversified,Broad index,US,United States,
+VTI,Diversified,Broad index,US,United States,
+VOO,Diversified,Broad index,US,United States,
+IWM,Diversified,Broad index,US,United States,
+DIA,Diversified,Broad index,US,United States,
+ITOT,Diversified,Broad index,US,United States,
+IJH,Diversified,Broad index,US,United States,
+IWF,Diversified,Broad index,US,United States,
+IWN,Diversified,Broad index,US,United States,
+VTV,Diversified,Broad index,US,United States,
+SPYM,Diversified,Broad index,US,United States,
+QQQM,Diversified,Broad index,US,United States,
+QQQI,Diversified,Broad index,US,United States,
+IJS,Diversified,Broad index,US,United States,
+SPMO,Diversified,Broad index,US,United States,
+DYNF,Diversified,Broad index,US,United States,
+BLCR,Diversified,Broad index,US,United States,
+INRO,Diversified,Broad index,US,United States,
+USPX,Diversified,Broad index,US,United States,
+FLQL,Diversified,Broad index,US,United States,
+DGRW,Diversified,Broad index,US,United States,
+SCHD,Diversified,Broad index,US,United States,
+VYM,Diversified,Broad index,US,United States,
+VIG,Diversified,Broad index,US,United States,
+HDV,Diversified,Broad index,US,United States,
+SPUS,Diversified,Broad index,US,United States,
+HLAL,Diversified,Broad index,US,United States,
+FFOG,Diversified,Broad index,US,United States,
+VT,Diversified,Broad index,US,Global,
+FXI,Diversified,Country / region index,US,China,
+KSTR,Diversified,Country / region index,US,China,
+EWY,Diversified,Country / region index,US,South Korea,
+FLKR,Diversified,Country / region index,US,South Korea,
+EEM,Diversified,Country / region index,US,Emerging markets,
+IEMG,Diversified,Country / region index,US,Emerging markets,
+VWO,Diversified,Country / region index,US,Emerging markets,
+IEFA,Diversified,Country / region index,US,Developed ex-US,
+EFA,Diversified,Country / region index,US,Developed ex-US,
+SCHF,Diversified,Country / region index,US,Developed ex-US,
+VXUS,Diversified,Country / region index,US,Developed ex-US,
+SPWO,Diversified,Country / region index,US,Developed ex-US,
+EFV,Diversified,Country / region index,US,Developed ex-US,
+CORO,Diversified,Country / region index,US,Developed ex-US,
+EWJ,Diversified,Country / region index,US,Japan,
+INDA,Diversified,Country / region index,US,India,
+EWZ,Diversified,Country / region index,US,Brazil,
+ECH,Diversified,Country / region index,US,Chile,
+ARGT,Diversified,Country / region index,US,Argentina,
+EWT,Diversified,Country / region index,US,Taiwan,
+SOXX,Information Technology,Sector / thematic,US,United States,
+SMH,Information Technology,Sector / thematic,US,United States,
+SOXQ,Information Technology,Sector / thematic,US,United States,
+IYW,Information Technology,Sector / thematic,US,United States,
+IGV,Information Technology,Sector / thematic,US,United States,
+TTEQ,Information Technology,Sector / thematic,US,United States,
+XLK,Information Technology,Sector / thematic,US,United States,
+VGT,Information Technology,Sector / thematic,US,United States,
+DRAM,Information Technology,Sector / thematic,US,United States,
+BAI,Information Technology,Sector / thematic,US,United States,
+AIQ,Information Technology,Sector / thematic,US,United States,
+BOTZ,Information Technology,Sector / thematic,US,United States,
+CIBR,Information Technology,Sector / thematic,US,United States,
+QTUM,Information Technology,Sector / thematic,US,United States,
+DTCR,Information Technology,Sector / thematic,US,United States,
+LYTE,Information Technology,Sector / thematic,US,United States,
+LAZR,Information Technology,Sector / thematic,US,United States,
+DAPP,Information Technology,Sector / thematic,US,United States,
+ARKQ,Information Technology,Sector / thematic,US,United States,
+AIPO,Information Technology,Sector / thematic,US,United States,
+SPTE,Information Technology,Sector / thematic,US,Global,
+KWEB,Communication Services,Sector / thematic,US,China,
+XLE,Energy,Sector / thematic,US,United States,
+XOP,Energy,Sector / thematic,US,United States,
+VDE,Energy,Sector / thematic,US,United States,
+OIH,Energy,Sector / thematic,US,United States,
+URA,Energy,Sector / thematic,US,Global,
+URNM,Energy,Sector / thematic,US,Global,
+URNJ,Energy,Sector / thematic,US,Global,
+TAN,Energy,Sector / thematic,US,Global,
+ICLN,Energy,Sector / thematic,US,Global,
+COPX,Materials,Sector / thematic,US,Global,
+REMX,Materials,Sector / thematic,US,Global,
+GDX,Materials,Sector / thematic,US,Global,
+SIL,Materials,Sector / thematic,US,Global,
+LIT,Materials,Sector / thematic,US,Global,
+NIKL,Materials,Sector / thematic,US,Global,
+SLX,Materials,Sector / thematic,US,Global,
+WOOD,Materials,Sector / thematic,US,Global,
+ITA,Industrials,Sector / thematic,US,United States,
+PAVE,Industrials,Sector / thematic,US,United States,
+SHLD,Industrials,Sector / thematic,US,United States,
+IDEF,Industrials,Sector / thematic,US,United States,
+ORBX,Industrials,Sector / thematic,US,United States,
+NASA,Industrials,Sector / thematic,US,United States,
+UFO,Industrials,Sector / thematic,US,United States,
+ARKX,Industrials,Sector / thematic,US,United States,
+PHO,Industrials,Sector / thematic,US,United States,
+KDEF,Industrials,Sector / thematic,KRX,South Korea,
+SCHH,Real Estate,Sector / thematic,US,United States,
+VNQ,Real Estate,Sector / thematic,US,United States,
+SPRE,Real Estate,Sector / thematic,US,Global,
+IBB,Health Care,Sector / thematic,US,United States,
+XBI,Health Care,Sector / thematic,US,United States,
+XLV,Health Care,Sector / thematic,US,United States,
+XLU,Utilities,Sector / thematic,US,United States,
+BKCH,Crypto-linked,Sector / thematic,US,Global,
+WGMI,Crypto-linked,Sector / thematic,US,Global,
+MAGS,Diversified,Sector / thematic,US,United States,theme spans sectors
+ARKK,Diversified,Sector / thematic,US,United States,theme spans sectors
+MEME,Diversified,Sector / thematic,US,United States,theme spans sectors
+SGOV,Fixed income,Fixed income,US,United States,
+TLT,Fixed income,Fixed income,US,United States,
+AGG,Fixed income,Fixed income,US,United States,
+HYG,Fixed income,Fixed income,US,United States,
+TIP,Fixed income,Fixed income,US,United States,
+USFR,Fixed income,Fixed income,US,United States,
+TBLL,Fixed income,Fixed income,US,United States,
+JAAA,Fixed income,Fixed income,US,United States,
+IEF,Fixed income,Fixed income,US,United States,
+CLOA,Fixed income,Fixed income,US,United States,
+BRTR,Fixed income,Fixed income,US,United States,
+SHY,Fixed income,Fixed income,US,United States,
+HYS,Fixed income,Fixed income,US,United States,
+BIL,Fixed income,Fixed income,US,United States,
+FLHY,Fixed income,Fixed income,US,United States,
+SYSB,Fixed income,Fixed income,US,United States,
+BINC,Fixed income,Fixed income,US,United States,
+USHY,Fixed income,Fixed income,US,United States,
+NEAR,Fixed income,Fixed income,US,United States,
+IEI,Fixed income,Fixed income,US,United States,
+YEAR,Fixed income,Fixed income,US,United States,
+QLTA,Fixed income,Fixed income,US,United States,
+SECU,Fixed income,Fixed income,US,United States,
+CLOI,Fixed income,Fixed income,US,United States,
+IGEB,Fixed income,Fixed income,US,United States,
+FBND,Fixed income,Fixed income,US,United States,
+HYGW,Fixed income,Fixed income,US,United States,
+BRHY,Fixed income,Fixed income,US,United States,
+FLGV,Fixed income,Fixed income,US,United States,
+BRLN,Fixed income,Fixed income,US,United States,
+FLCB,Fixed income,Fixed income,US,United States,
+HYMB,Fixed income,Fixed income,US,United States,
+BOXX,Fixed income,Fixed income,US,United States,
+HYDB,Fixed income,Fixed income,US,United States,
+IB01.L,Fixed income,Fixed income,LSE,United States,UCITS fund (Ireland) holding US Treasuries
+IBTA.L,Fixed income,Fixed income,LSE,United States,UCITS fund (Ireland) holding US Treasuries
+SPSK,Fixed income,Fixed income,US,Global,
+GGOV,Fixed income,Fixed income,US,Global,
+LEMB,Fixed income,Fixed income,US,Emerging markets,
+EUHY,Fixed income,Fixed income,US,Europe,
+GLD,Commodities,Commodity,US,Global,
+USO,Commodities,Commodity,US,Global,
+SLV,Commodities,Commodity,US,Global,
+IAU,Commodities,Commodity,US,Global,
+PPLT,Commodities,Commodity,US,Global,
+PALL,Commodities,Commodity,US,Global,
+CPER,Commodities,Commodity,US,Global,
+BNO,Commodities,Commodity,US,Global,
+UNG,Commodities,Commodity,US,Global,
+DBC,Commodities,Commodity,US,Global,
+PDBC,Commodities,Commodity,US,Global,
+FGDL,Commodities,Commodity,US,Global,
+FTGC,Commodities,Commodity,US,Global,
+SIVR,Commodities,Commodity,US,Global,
+WEAT,Commodities,Commodity,US,Global,
+GLTR,Commodities,Commodity,US,Global,
+BWET,Commodities,Commodity,US,Global,
+IBIT,Crypto assets,Crypto fund,US,Global,
+ETHA,Crypto assets,Crypto fund,US,Global,
+FSOL,Crypto assets,Crypto fund,US,Global,
+FBTC,Crypto assets,Crypto fund,US,Global,
+GBTC,Crypto assets,Crypto fund,US,Global,
+EZBC,Crypto assets,Crypto fund,US,Global,
+ARKB,Crypto assets,Crypto fund,US,Global,
+HODL,Crypto assets,Crypto fund,US,Global,
+BITO,Crypto assets,Crypto fund,US,Global,
+BITB,Crypto assets,Crypto fund,US,Global,
+BTCO,Crypto assets,Crypto fund,US,Global,
+BRRR,Crypto assets,Crypto fund,US,Global,
+BTCW,Crypto assets,Crypto fund,US,Global,
+ETHE,Crypto assets,Crypto fund,US,Global,
+DEFI,Crypto assets,Crypto fund,US,Global,
+SOXL,Information Technology,Leveraged / inverse,US,United States,2-3x long or short
+SOXS,Information Technology,Leveraged / inverse,US,United States,2-3x long or short
+SNXX,Information Technology,Leveraged / inverse,US,United States,2-3x long or short
+MUU,Information Technology,Leveraged / inverse,US,United States,2-3x long or short
+INTW,Information Technology,Leveraged / inverse,US,United States,2-3x long or short
+MVLL,Information Technology,Leveraged / inverse,US,United States,2-3x long or short
+SKDD,Information Technology,Leveraged / inverse,US,United States,2-3x long or short
+SKUU,Information Technology,Leveraged / inverse,US,United States,2-3x long or short
+RAM,Information Technology,Leveraged / inverse,US,United States,2-3x long or short
+AVL,Information Technology,Leveraged / inverse,US,United States,2-3x long or short
+NVD,Information Technology,Leveraged / inverse,US,United States,2-3x long or short
+TQQQ,Diversified,Leveraged / inverse,US,United States,1-3x long or short
+SQQQ,Diversified,Leveraged / inverse,US,United States,1-3x long or short
+PSQ,Diversified,Leveraged / inverse,US,United States,1-3x long or short
+QLD,Diversified,Leveraged / inverse,US,United States,1-3x long or short
+UPRO,Diversified,Leveraged / inverse,US,United States,1-3x long or short
+SPXU,Diversified,Leveraged / inverse,US,United States,1-3x long or short
+SH,Diversified,Leveraged / inverse,US,United States,1-3x long or short
+SDS,Diversified,Leveraged / inverse,US,United States,1-3x long or short
+TZA,Diversified,Leveraged / inverse,US,United States,1-3x long or short
+TNA,Diversified,Leveraged / inverse,US,United States,1-3x long or short
+KORU,Diversified,Leveraged / inverse,US,South Korea,
+YINN,Diversified,Leveraged / inverse,US,China,
+YANG,Diversified,Leveraged / inverse,US,China,
+MSTU,Crypto-linked,Leveraged / inverse,US,United States,
+MSTZ,Crypto-linked,Leveraged / inverse,US,United States,
+CONL,Crypto-linked,Leveraged / inverse,US,United States,
+CONI,Crypto-linked,Leveraged / inverse,US,United States,
+CRCA,Crypto-linked,Leveraged / inverse,US,United States,
+BITX,Crypto assets,Leveraged / inverse,US,Global,
+BITI,Crypto assets,Leveraged / inverse,US,Global,
+ETHU,Crypto assets,Leveraged / inverse,US,Global,
+TMF,Fixed income,Leveraged / inverse,US,United States,
+TBT,Fixed income,Leveraged / inverse,US,United States,
+UVXY,Volatility,Leveraged / inverse,US,United States,
+TSLL,Consumer Discretionary,Leveraged / inverse,US,United States,
+TSLQ,Consumer Discretionary,Leveraged / inverse,US,United States,
+TSLZ,Consumer Discretionary,Leveraged / inverse,US,United States,
+LABU,Health Care,Leveraged / inverse,US,United States,
+LABD,Health Care,Leveraged / inverse,US,United States,
+MRNX,Health Care,Leveraged / inverse,US,United States,
+SSPC,Industrials,Leveraged / inverse,US,United States,2x short SpaceX
+SPCG,Industrials,Leveraged / inverse,US,United States,2x short SpaceX
+QYLD,Diversified,"Income, options & other",US,United States,covered-call or equity income
+XYLD,Diversified,"Income, options & other",US,United States,covered-call or equity income
+JEPQ,Diversified,"Income, options & other",US,United States,covered-call or equity income
+JEPI,Diversified,"Income, options & other",US,United States,covered-call or equity income
+DIVO,Diversified,"Income, options & other",US,United States,covered-call or equity income
+INCE,Diversified,"Income, options & other",US,United States,covered-call or equity income
+MSTY,Crypto-linked,"Income, options & other",US,United States,option income on single stocks
+YMAX,Crypto-linked,"Income, options & other",US,United States,option income on single stocks
+IALT,Multi-asset,"Income, options & other",US,Global,multi-asset or alternatives
+ALLW,Multi-asset,"Income, options & other",US,Global,multi-asset or alternatives
+KWIN,Multi-asset,"Income, options & other",US,Global,multi-asset or alternatives
+FBEQ,Multi-asset,"Income, options & other",US,Global,multi-asset or alternatives
+USOY,Energy,"Income, options & other",US,United States,option income on oil
+VXX,Volatility,"Income, options & other",US,United States,VIX futures note
+ANTHROPIC,Pre-IPO / private,,Not listed,United States,private company; CoinGecko labels it Pre-IPO
+OPENAI,Pre-IPO / private,,Not listed,United States,private company; CoinGecko labels it Pre-IPO
+POLYMARKET,Pre-IPO / private,,Not listed,United States,private company; CoinGecko labels it Pre-IPO
+NEURALINK,Pre-IPO / private,,Not listed,United States,private company; CoinGecko labels it Pre-IPO
+ANDURIL,Pre-IPO / private,,Not listed,United States,private company; CoinGecko labels it Pre-IPO
+SPACEX,Pre-IPO / private,,Not listed,United States,private company; CoinGecko labels it Pre-IPO
+KALSHI,Pre-IPO / private,,Not listed,United States,private company; CoinGecko labels it Pre-IPO
+OURA,Pre-IPO / private,,Not listed,United States,private company; CoinGecko labels it Pre-IPO
+100.HK,Information Technology,,HKEX,China,"MiniMax, AI models"
+2513.HK,Information Technology,,HKEX,China,"Zhipu, AI models"
+1810.HK,Information Technology,,HKEX,China,Xiaomi
+700.HK,Communication Services,,HKEX,China,Tencent
+9992.HK,Consumer Discretionary,,HKEX,China,Pop Mart
+2097.HK,Consumer Discretionary,,HKEX,China,Mixue
+005930.KS,Information Technology,,KRX,South Korea,Samsung Electronics
+000660.KS,Information Technology,,KRX,South Korea,SK Hynix
+TCEHY,Communication Services,,US OTC,China,"Tencent ADR, over the counter"
+WBD,Communication Services,,Nasdaq,United States,
+CBOE,Financials,,Cboe,United States,
+ATKR,Industrials,,NYSE,United States,
+BRK.B,Financials,,,,
+KSPI,Financials,,,,
+BOT,Financials,,,,listed closed-end fund holding private robotics companies
+DXYZ,Financials,,,United States,listed closed-end fund holding private tech companies
+VCX,Financials,,,United States,listed fund holding private tech companies
+MSDL,Financials,,,,
+MSTR,Crypto-linked,,,,"crypto exchange, stablecoin, token treasury or bitcoin miner"
+STRC,Crypto-linked,,,,"crypto exchange, stablecoin, token treasury or bitcoin miner"
+STRD,Crypto-linked,,,,"crypto exchange, stablecoin, token treasury or bitcoin miner"
+STRF,Crypto-linked,,,,"crypto exchange, stablecoin, token treasury or bitcoin miner"
+STRK,Crypto-linked,,,,"crypto exchange, stablecoin, token treasury or bitcoin miner"
+COIN,Crypto-linked,,,,"crypto exchange, stablecoin, token treasury or bitcoin miner"
+CRCL,Crypto-linked,,,,"crypto exchange, stablecoin, token treasury or bitcoin miner"
+BNC,Crypto-linked,,,,"crypto exchange, stablecoin, token treasury or bitcoin miner"
+DFDV,Crypto-linked,,,,"crypto exchange, stablecoin, token treasury or bitcoin miner"
+BMNR,Crypto-linked,,,,"crypto exchange, stablecoin, token treasury or bitcoin miner"
+FWDI,Crypto-linked,,,,"crypto exchange, stablecoin, token treasury or bitcoin miner"
+SBET,Crypto-linked,,,,"crypto exchange, stablecoin, token treasury or bitcoin miner"
+CYPH,Crypto-linked,,,,"crypto exchange, stablecoin, token treasury or bitcoin miner"
+NAKA,Crypto-linked,,,,"crypto exchange, stablecoin, token treasury or bitcoin miner"
+ASST,Crypto-linked,,,,"crypto exchange, stablecoin, token treasury or bitcoin miner"
+SATA,Crypto-linked,,,,"crypto exchange, stablecoin, token treasury or bitcoin miner"
+PURR,Crypto-linked,,,,"crypto exchange, stablecoin, token treasury or bitcoin miner"
+TONX,Crypto-linked,,,,"crypto exchange, stablecoin, token treasury or bitcoin miner"
+TRON,Crypto-linked,,,,"crypto exchange, stablecoin, token treasury or bitcoin miner"
+USDE,Crypto-linked,,,,"crypto exchange, stablecoin, token treasury or bitcoin miner"
+XXI,Crypto-linked,,,United States,"crypto exchange, stablecoin, token treasury or bitcoin miner"
+ABTC,Crypto-linked,,,,"crypto exchange, stablecoin, token treasury or bitcoin miner"
+FLD,Crypto-linked,,,,"crypto exchange, stablecoin, token treasury or bitcoin miner"
+CEPO,Crypto-linked,,,,"crypto exchange, stablecoin, token treasury or bitcoin miner"
+BTGO,Crypto-linked,,,,"crypto exchange, stablecoin, token treasury or bitcoin miner"
+GLXY,Crypto-linked,,,,"crypto exchange, stablecoin, token treasury or bitcoin miner"
+EXOD,Crypto-linked,,,,"crypto exchange, stablecoin, token treasury or bitcoin miner"
+AMBR,Crypto-linked,,,,"crypto exchange, stablecoin, token treasury or bitcoin miner"
+SECZ,Crypto-linked,,,United States,"crypto exchange, stablecoin, token treasury or bitcoin miner"
+FIGR,Crypto-linked,,,,"crypto exchange, stablecoin, token treasury or bitcoin miner"
+GEMI,Crypto-linked,,,,"crypto exchange, stablecoin, token treasury or bitcoin miner"
+BLSH,Crypto-linked,,,,"crypto exchange, stablecoin, token treasury or bitcoin miner"
+BKKT,Crypto-linked,,,,"crypto exchange, stablecoin, token treasury or bitcoin miner"
+CD,Crypto-linked,,,,"crypto exchange, stablecoin, token treasury or bitcoin miner"
+MARA,Crypto-linked,,,,"crypto exchange, stablecoin, token treasury or bitcoin miner"
+RIOT,Crypto-linked,,,,"crypto exchange, stablecoin, token treasury or bitcoin miner"
+IREN,Crypto-linked,,,,"crypto exchange, stablecoin, token treasury or bitcoin miner"
+WULF,Crypto-linked,,,,"crypto exchange, stablecoin, token treasury or bitcoin miner"
+CIFR,Crypto-linked,,,,"crypto exchange, stablecoin, token treasury or bitcoin miner"
+BTDR,Crypto-linked,,,,"crypto exchange, stablecoin, token treasury or bitcoin miner"
+HIVE,Crypto-linked,,,,"crypto exchange, stablecoin, token treasury or bitcoin miner"
+HUT,Crypto-linked,,,,"crypto exchange, stablecoin, token treasury or bitcoin miner"
+CORZ,Crypto-linked,,,,"crypto exchange, stablecoin, token treasury or bitcoin miner"
+CLSK,Crypto-linked,,,,"crypto exchange, stablecoin, token treasury or bitcoin miner"
+KEEL,Crypto-linked,,,,"crypto exchange, stablecoin, token treasury or bitcoin miner"
+DGXX,Crypto-linked,,,,"crypto exchange, stablecoin, token treasury or bitcoin miner"
+BTBT,Crypto-linked,,,,"crypto exchange, stablecoin, token treasury or bitcoin miner"
+GOOGL,Communication Services,,,,
+GOOG,Communication Services,,,,
+META,Communication Services,,,,
+NFLX,Communication Services,,,,
+TTWO,Communication Services,,,,
+RBLX,Communication Services,,,,
+DJT,Communication Services,,,,
+GRND,Communication Services,,,,
+SNAP,Communication Services,,,,
+RDDT,Communication Services,,,,
+RUM,Communication Services,,,,
+PINS,Communication Services,,,,
+BIDU,Communication Services,,,,
+NTES,Communication Services,,,,
+BILI,Communication Services,,,,
+OPRA,Communication Services,,,,
+AMC,Communication Services,,,,
+DIS,Communication Services,,,,
+LYV,Communication Services,,,,
+SPHR,Communication Services,,,,
+SPOT,Communication Services,,,,
+TME,Communication Services,,,China,
+ASTS,Communication Services,,,,
+IRDM,Communication Services,,,,
+ECHO,Communication Services,,,,
+AMZN,Consumer Discretionary,,,,
+GME,Consumer Discretionary,,,,
+BABA,Consumer Discretionary,,,,
+PDD,Consumer Discretionary,,,,
+JD,Consumer Discretionary,,,,
+MELI,Consumer Discretionary,,,,
+CPNG,Consumer Discretionary,,,,
+SE,Consumer Discretionary,,,Singapore,
+DASH,Consumer Discretionary,,,,
+ABNB,Consumer Discretionary,,,,
+BKNG,Consumer Discretionary,,,,
+TCOM,Consumer Discretionary,,,,
+EBAY,Consumer Discretionary,,,,
+GPRO,Consumer Discretionary,,,,
+SONY,Consumer Discretionary,,,,
+DUOL,Consumer Discretionary,,,,
+FLUT,Consumer Discretionary,,,,
+GRPN,Consumer Discretionary,,,,
+QS,Consumer Discretionary,,,,
+HSAI,Consumer Discretionary,,,,
+GRMN,Consumer Discretionary,,,,
+RL,Consumer Discretionary,,,,
+COST,Consumer Staples,,,,
+WMT,Consumer Staples,,,,
+TGT,Consumer Staples,,,,
+DG,Consumer Staples,,,,
+PM,Consumer Staples,,,,
+MO,Consumer Staples,,,,
+BTI,Consumer Staples,,,,
+CASY,Consumer Staples,,,,
+V,Financials,,,,
+MA,Financials,,,,
+PYPL,Financials,,,,
+FISV,Financials,,,,
+FIS,Financials,,,,
+GPN,Financials,,,,
+AXP,Financials,,,,
+MSCI,Financials,,,,
+SPGI,Financials,,,,
+MCO,Financials,,,,
+XYZ,Financials,,,,
+AFRM,Financials,,,,
+NU,Financials,,,,
+MQ,Financials,,,,
+WSE,Financials,,,,
+NLY,Financials,,,,
+AGNC,Financials,,,,
+BAM,Financials,,,Canada,
+CSWC,Financials,,,,
+ACN,Information Technology,,,,
+AKAM,Information Technology,,,,
+FICO,Information Technology,,,,
+CURR,Information Technology,,,,
+AGPU,Information Technology,,,,
+VIDA,Information Technology,,,United States,
+SHAZ,Information Technology,,,,
+P,Information Technology,,,,
+QNT,Information Technology,,,,
+TER,Information Technology,,,,
+AEHR,Information Technology,,,,
+COHU,Information Technology,,,,
+ONTO,Information Technology,,,,
+MKSI,Information Technology,,,,
+KEYS,Information Technology,,,,
+ZBRA,Information Technology,,,,
+TDY,Information Technology,,,,
+CGNX,Information Technology,,,,
+OUST,Information Technology,,,,
+ENTG,Information Technology,,,,
+LWLG,Information Technology,,,,
+GLW,Information Technology,,,,
+LITE,Information Technology,,,,
+CIEN,Information Technology,,,,
+FN,Information Technology,,,,
+AMPG,Information Technology,,,,
+VSAT,Information Technology,,,,
+ROP,Information Technology,,,,
+ANT,Information Technology,,,,
+BSP,Information Technology,,,,
+NBIS,Information Technology,,,,
+SPCX,Industrials,,,United States,
+UBER,Industrials,,,,
+GRAB,Industrials,,,,
+HTZ,Industrials,,,,
+CPRT,Industrials,,,,
+GNRC,Industrials,,,,
+ROL,Industrials,,,,
+AER,Industrials,,,,
+FAST,Industrials,,,,
+QXO,Industrials,,,,
+WCC,Industrials,,,,
+SPCE,Industrials,,,,
+FDX,Industrials,,,,
+UPS,Industrials,,,,
+LUV,Industrials,,,,
+AAL,Industrials,,,,
+UAL,Industrials,,,,
+DAL,Industrials,,,,
+LTM,Industrials,,,,
+GE,Industrials,,,,
+GEV,Industrials,,,,
+ETN,Industrials,,,,
+VRT,Industrials,,,,
+HUBB,Industrials,,,,
+EMR,Industrials,,,,
+MMM,Industrials,,,,
+BE,Industrials,,,,
+PLUG,Industrials,,,,
+FCEL,Industrials,,,,
+WWD,Industrials,,,,
+FPS,Industrials,,,,
+POWL,Industrials,,,,
+PAYX,Industrials,,,,
+ADP,Industrials,,,,
+TRU,Industrials,,,,
+BZ,Industrials,,,,
+GPGI,Industrials,,,,
+PL,Industrials,,,,
+BKSY,Industrials,,,,
+ULS,Industrials,,,,
+NXT,Industrials,,,,
+RUN,Industrials,,,,
+TE,Industrials,,,,
+AME,Industrials,,,,
+LUNR,Industrials,,,,
+SYM,Industrials,,,,
+WM,Industrials,,,,
+GFL,Industrials,,,,
+FLNC,Industrials,,,,
+AMPX,Industrials,,,,
+FERG,Industrials,,,,
+TMO,Health Care,,,,
+DHR,Health Care,,,,
+A,Health Care,,,,
+WAT,Health Care,,,,
+RVTY,Health Care,,,,
+TEM,Health Care,,,,
+VEEV,Health Care,,,,
+CCJ,Energy,,,,
+DNN,Energy,,,,
+UEC,Energy,,,,
+UUUU,Energy,,,,
+WMB,Energy,,,,
+KMI,Energy,,,,
+LNG,Energy,,,,
+VG,Energy,,,,
+EROC,Utilities,,,United States,
+BIP,Utilities,,,,
+ECL,Materials,,,,
+RPM,Materials,,,,
+RS,Materials,,,,
+UAMY,Materials,,,,
+KMB,Consumer Staples,,,,
+CLX,Consumer Staples,,,,
+NIO,,,,China,
+RTO,,,,United Kingdom,
+AS,,,,Finland,
+ECO,,,,Greece,
+ONON,,,,Switzerland,
+KLAR,,,,Sweden,
+STLA,,,,Netherlands,
+JMKE,,,,United States,
+BXSL,,,,United States,

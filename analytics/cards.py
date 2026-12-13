@@ -9,10 +9,11 @@ from .reference import DEX_NAMES
 from .reference_external import company_caps
 
 
-CONTEXT = {"perps-eat-spot", "crypto-overbuys", "pre-ipo", "long-tail", "fragmentation"}
+CONTEXT = {"perps-eat-spot", "crypto-overbuys", "pre-ipo", "long-tail", "fragmentation", "etfs-vs-stocks"}
 # Solana cards first, in this order; everything in CONTEXT goes under "Context" on the site
 ORDER = ["holders-vs-volume", "weekend-market", "amm-gap", "solana-venues", "solana-issuers", "solana-holder-growth",
-         "stocks-as-quote", "perps-eat-spot", "fragmentation", "long-tail", "crypto-overbuys", "pre-ipo"]
+         "sector-mix", "stocks-as-quote", "perps-eat-spot", "etfs-vs-stocks", "fragmentation", "long-tail", "crypto-overbuys",
+         "pre-ipo"]
 
 
 def _card(cid, title, sentence, chart, csv, source, status="ok", detail=None, caveat=None):
@@ -225,5 +226,81 @@ def build_cards(c: dict, w) -> list[dict]:
                  "data": cv[["issuer", "mints", "with_10k_pool"]]},
                 w.csv("card_amm_gap", cov), "CoinGecko onchain pools per Solana mint",
                 caveat="Manifest order books are listed by CoinGecko with no reserve figure, so tokens traded only there show no liquidity here."))
+    cards += sector_cards(c, w)
     rank = {cid: i for i, cid in enumerate(ORDER)}
     return sorted(cards, key=lambda x: rank.get(x["id"], len(ORDER)))
+
+
+# ------------------------------------------------------------------------------------------------- sectors
+SECTOR_WORD = {"Information Technology": "tech", "Communication Services": "communication services",
+               "Consumer Discretionary": "consumer discretionary", "Financials": "financials",
+               "Crypto-linked": "crypto-linked companies", "Health Care": "health care", "Industrials": "industrials",
+               "Pre-IPO / private": "pre-IPO names"}
+
+
+def sector_cards(c: dict, w) -> list[dict]:
+    """Which sectors holders hold (Solana first, all chains for context), and ETFs against single stocks."""
+    sb = c.get("sectors") or {}
+    sec, ft, kinds = sb.get("sectors"), sb.get("fund_types"), sb.get("kinds")
+    out = []
+    if sec is not None and len(sec) and sec.holders_solana.sum() > 0:
+        s = sec.sort_values("holders_solana", ascending=False)
+        a, b = s.iloc[0], s.iloc[1]
+        wa, wb = SECTOR_WORD.get(a.group, a.group.lower()), SECTOR_WORD.get(b.group, b.group.lower())
+        tied = abs(a.holders_solana_share - b.holders_solana_share) < 0.02
+        title = (f"On Solana, {wa} and {wb} lead holders" if tied else f"On Solana, {wa} leads holders")
+        title = title[:1].upper() + title[1:]
+        it = sec[sec.group == "Information Technology"]
+        cr = sec[sec.group == "Crypto-linked"]
+        pi = sec[sec.group == "Pre-IPO / private"]
+        parts = [f"{a.group} has {pct(a.holders_solana_share)} of Solana holder positions in single stocks and {b.group} "
+                 f"{pct(b.holders_solana_share)}"]
+        if len(pi) and pi.iloc[0].group not in (a.group, b.group):
+            parts.append(f"pre-IPO names take {pct(pi.iloc[0].holders_solana_share)}, against {pct(pi.iloc[0].market_cap_share)} "
+                         f"of market cap")
+        sentence = "; ".join(parts) + "."
+        if len(it):
+            r = it.iloc[0]
+            x = r.held_vs_mcap
+            lean = ("roughly in line with its value" if 0.95 <= x <= 1.05 else
+                    ("slightly " if 0.85 <= x < 1 or 1 < x <= 1.15 else "") +
+                    ("fewer holders than its value suggests" if x < 1 else "more holders than its value suggests"))
+            sentence += (f" Across all chains tech is {pct(r.holders_all_share)} of holder positions against {pct(r.market_cap_share)} "
+                         f"of market cap and {pct(r.volume_share)} of volume, {lean}")
+            if len(cr):
+                sentence += (f"; crypto-linked companies are {pct(cr.iloc[0].market_cap_share)} of market cap but "
+                             f"{pct(cr.iloc[0].holders_all_share)} of holders")
+            sentence += "."
+        top = sec[(sec.holders_all_share > 0.003) | (sec.holders_solana_share > 0.003)]
+        out.append(_card(
+            "sector-mix", title, sentence,
+            {"type": "bar_pair", "x": "label", "series": [["holders_solana_share", "Share of Solana holder positions"],
+                                                          ["market_cap_share", "Share of tokenized market cap"]],
+             "data": top[["label", "holders_solana_share", "market_cap_share"]]},
+            sb.get("csv_sectors"), "CoinGecko /rwas/markets and onchain token info; sectors from Nasdaq.com listings + hand-checked labels",
+            caveat="Single stocks only, by underlying company. GICS-style sectors plus Crypto-linked and Pre-IPO; a holder "
+                   "position is one wallet holding one token. Sectors with under 0.3% of holders are left off the chart."))
+    if kinds is not None and len(kinds) == 2 and ft is not None and len(ft):
+        e = kinds[kinds.group == "ETFs"].iloc[0]
+        g = {r.group: r for r in ft.itertuples()}
+        bits = []
+        if "Broad index" in g:
+            bits.append(f"broad index funds such as SPY and QQQ take {pct(g['Broad index'].holders_all_share, 1)} of holder positions")
+        if "Fixed income" in g:
+            bits.append(f"fixed-income funds are {pct(g['Fixed income'].market_cap_share, 1)} of market cap but "
+                        f"{pct(g['Fixed income'].holders_all_share, 1)} of holders")
+        if "Leveraged / inverse" in g:
+            bits.append(f"leveraged and inverse ETFs trade {pct(g['Leveraged / inverse'].volume_share)} of volume with "
+                        f"{pct(g['Leveraged / inverse'].holders_all_share, 1)} of holders")
+        sentence = (f"ETFs are {pct(e.market_cap_share)} of tokenized market cap but {pct(e.holders_all_share)} of holder positions "
+                    f"({pct(e.holders_solana_share)} on Solana)" + ("; " + ", ".join(bits) if bits else "") + ".")
+        title = f"ETFs: {frac_words(e.market_cap_share)} of the value, {frac_words(e.holders_all_share)} of the holders"
+        out.append(_card(
+            "etfs-vs-stocks", title, sentence,
+            {"type": "bar_pair", "x": "label", "series": [["holders_all_share", "Share of holder positions"],
+                                                          ["market_cap_share", "Share of tokenized market cap"]],
+             "data": ft[["label", "holders_all_share", "market_cap_share"]]},
+            sb.get("csv_fund_types"), "CoinGecko /rwas/markets and onchain token info; fund types hand-checked",
+            caveat="All chains. Fund types are hand-labelled per ETF; leveraged funds are listed under their own type, "
+                   "whatever they track."))
+    return out

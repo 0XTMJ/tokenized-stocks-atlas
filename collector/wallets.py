@@ -16,6 +16,10 @@ Left out of the wallet counts, each reported on its own:
   mint account;
 - custodians: the published holder-exclusion list (CoinGecko-labelled pool addresses, and addresses in the top 40
   holders of five or more stock tokens, csv/holder_exclusions.csv).
+
+Groups (sector, fund type, listing; labels come from wallet_mints.json, built by analytics/sectors.py) are kept as
+one more bitmask per owner, so the scan can say how many wallets hold any tech stock, any ETF or any fixed-income
+fund, and how many hold only one sector. Only counts per group are kept.
 """
 from __future__ import annotations
 
@@ -234,6 +238,32 @@ def _value_summary(values: list[float]) -> dict:
             "median": v[n // 2] if n else None, "mean": tot / n if n else None}
 
 
+def _group_summary(group_idx: dict[str, int], gmasks: dict[tuple[int, bool], int]) -> dict | None:
+    """Per group label ("sector:Information Technology", "type:Fixed income", ...): wallets holding any of it, the
+    same among wallets worth $1k+, and wallets whose holdings in that dimension are only this group; plus, per
+    dimension, how many groups wallets hold. Counts only."""
+    if not group_idx:
+        return None
+    dims: dict[str, int] = {}
+    for g, i in group_idx.items():
+        d = g.split(":", 1)[0]
+        dims[d] = dims.get(d, 0) | (1 << i)
+    out: dict = {"wallets": sum(gmasks.values()), "wallets_1k": sum(v for (m, big), v in gmasks.items() if big),
+                 "groups": {}, "per_dimension": {}}
+    for g, i in group_idx.items():
+        bit, dm = 1 << i, dims[g.split(":", 1)[0]]
+        out["groups"][g] = {"any": sum(v for (m, _), v in gmasks.items() if m & bit),
+                            "any_1k": sum(v for (m, big), v in gmasks.items() if big and m & bit),
+                            "only": sum(v for (m, _), v in gmasks.items() if m & dm == bit)}
+    for d, dm in dims.items():
+        cnt = {"0": 0, "1": 0, "2": 0, "3+": 0}
+        for (m, _), v in gmasks.items():
+            k = (m & dm).bit_count()
+            cnt["3+" if k >= 3 else str(k)] += v
+        out["per_dimension"][d] = cnt
+    return out
+
+
 async def scan(http: Http, data_dir: pathlib.Path, limit: int | None = None, concurrency: int | None = None) -> dict:
     rpc = Rpc(http)
     conc = concurrency or (3 if rpc.keyed else 1)
@@ -248,7 +278,8 @@ async def scan(http: Http, data_dir: pathlib.Path, limit: int | None = None, con
 
     stock_idx: dict[str, int] = {}
     issuer_idx: dict[str, int] = {}
-    # owner -> [stock bitmask, issuer bitmask, token count, value USD, unpriced token count]
+    group_idx: dict[str, int] = {}
+    # owner -> [stock bitmask, issuer bitmask, token count, value USD, unpriced token count, group bitmask]
     owners: dict[bytes, list] = {}
     queue: asyncio.Queue = asyncio.Queue()
     parts_left: dict[str, int] = {}
@@ -261,37 +292,41 @@ async def scan(http: Http, data_dir: pathlib.Path, limit: int | None = None, con
             continue
         sbit = 1 << stock_idx.setdefault(m.get("rwa_id") or m["mint"], len(stock_idx))
         ibit = 1 << issuer_idx.setdefault(m.get("issuer") or "other", len(issuer_idx))
+        gbit = 0
+        for g in m.get("groups") or []:
+            gbit |= 1 << group_idx.setdefault(g, len(group_idx))
         price = m.get("price")
         unit = (mi["multiplier"] * float(price) / 10 ** mi["decimals"]) if price else None
         priced += unit is not None
         parts = rpc.jobs(mi["program"], m["mint"], m.get("holders") or 0)
         parts_left[m["mint"]] = len(parts)
         for f in parts:
-            queue.put_nowait((m["mint"], mi["program"], f, sbit, ibit, unit))
+            queue.put_nowait((m["mint"], mi["program"], f, sbit, ibit, gbit, unit))
 
     t0 = time.monotonic()
     accounts = 0
     done_mints = 0
 
-    def add(rows, sbit, ibit, unit):
+    def add(rows, sbit, ibit, gbit, unit):
         up = 0 if unit is not None else 1
         u = unit or 0.0
         for owner, amt in rows:
             o = owners.get(owner)
             if o is None:
-                owners[owner] = [sbit, ibit, 1, amt * u, up]
+                owners[owner] = [sbit, ibit, 1, amt * u, up, gbit]
             else:
                 o[0] |= sbit
                 o[1] |= ibit
                 o[2] += 1
                 o[3] += amt * u
                 o[4] += up
+                o[5] |= gbit
 
     async def worker():
         nonlocal accounts, done_mints
         while True:
             try:
-                mint, program, f, sbit, ibit, unit = queue.get_nowait()
+                mint, program, f, sbit, ibit, gbit, unit = queue.get_nowait()
             except asyncio.QueueEmpty:
                 return
             if mint in bad:
@@ -303,7 +338,7 @@ async def scan(http: Http, data_dir: pathlib.Path, limit: int | None = None, con
                 log.warning("holder scan failed for one mint: %s", rpc._scrub(str(e))[:160])
                 continue
             accounts += len(rows)
-            add(rows, sbit, ibit, unit)
+            add(rows, sbit, ibit, gbit, unit)
             parts_left[mint] -= 1
             if parts_left[mint] == 0:
                 done_mints += 1
@@ -319,7 +354,8 @@ async def scan(http: Http, data_dir: pathlib.Path, limit: int | None = None, con
     def classify():
         excl = {"program": [0, 0.0, 0], "issuer": [0, 0.0, 0], "custodian": [0, 0.0, 0]}   # owners, value, positions
         wallets, pdas = [], []   # wallets: (stocks, issuers, tokens, value, unpriced tokens)
-        for key, (smask, imask, ntok, val, unp) in owners.items():
+        gmasks: dict[tuple[int, bool], int] = {}   # (group bitmask, worth $1k+) -> wallets
+        for key, (smask, imask, ntok, val, unp, gmask) in owners.items():
             grp = ("issuer" if key in issuer_keys else "custodian" if key in custodians
                    else None if on_curve(key) else "program")
             if grp:
@@ -331,11 +367,13 @@ async def scan(http: Http, data_dir: pathlib.Path, limit: int | None = None, con
                     pdas.append(key)
             else:
                 wallets.append((smask.bit_count(), imask.bit_count(), ntok, val, unp))
+                gk = (gmask, val >= 1_000)
+                gmasks[gk] = gmasks.get(gk, 0) + 1
         sample = random.sample(pdas, min(PDA_SAMPLE, len(pdas)))
         owners.clear()
-        return excl, wallets, sample
+        return excl, wallets, sample, gmasks
 
-    excl, wallets, sample = await asyncio.to_thread(classify)
+    excl, wallets, sample, gmasks = await asyncio.to_thread(classify)
 
     # Which programs own a sample of the program owners (counts by program only; the sample is not kept).
     tally: dict[str, int] = {}
@@ -401,6 +439,7 @@ async def scan(http: Http, data_dir: pathlib.Path, limit: int | None = None, con
                            "2": sum(1 for w in wallets if w[3] >= t and w[0] >= 2),
                            "5": sum(1 for w in wallets if w[3] >= t and w[0] >= 5)} for t in (0, 500, 1_000, 10_000)},
         "value": _value_summary(values),
+        "groups": _group_summary(group_idx, gmasks),
         "mean_stocks": (sum(stocks) / n) if n else None,
         "cdf_value": [{"usd": e, "below": bisect.bisect_left(sv, e) / n if n else None} for e in CDF_EDGES],
         "cdf_stocks": [{"stocks": k, "below": bisect.bisect_left(ss, k) / n if n else None} for k in range(1, 61)],

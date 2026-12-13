@@ -652,3 +652,67 @@ export function asOf(): string | null {
   const m = getMeta();
   return (m.markets_snapshot as string) || (m.generated_at ? String(m.generated_at).slice(0, 16).replace("T", " ") + " UTC" : null);
 }
+
+// ------------------------------------------------------------------ sectors (analytics/sectors.py)
+export interface SectorGroup {
+  group: string;
+  label?: Str;
+  underlyings?: Num;
+  tokens?: Num;
+  solana_tokens?: Num;
+  market_cap?: Num;
+  volume?: Num;
+  holders_all?: Num;
+  holders_solana?: Num;
+  dex_volume_solana?: Num;
+  dex_liquidity_solana?: Num;
+  market_cap_share?: Num;
+  volume_share?: Num;
+  holders_all_share?: Num;
+  holders_solana_share?: Num;
+  dex_volume_solana_share?: Num;
+  dex_liquidity_solana_share?: Num;
+  held_vs_mcap?: Num;
+  held_vs_volume?: Num;
+  holders_per_underlying?: Num;
+}
+
+export interface SectorWallets {
+  as_of?: Str;
+  wallets?: Num;
+  wallets_1k?: Num;
+  groups?: Record<string, { any?: Num; any_1k?: Num; only?: Num }>;
+  per_dimension?: Record<string, Record<string, Num>>;
+}
+
+export interface Sectors {
+  sectors?: SectorGroup[];
+  fund_types?: SectorGroup[];
+  etf_types?: SectorGroup[];
+  listing?: SectorGroup[];
+  stock_listing?: SectorGroup[];
+  countries?: SectorGroup[];
+  exposure?: SectorGroup[];
+  kinds?: SectorGroup[];
+  csv_sectors?: Str;
+  csv_fund_types?: Str;
+  csv_etf_types?: Str;
+  csv_listing?: Str;
+  csv_stock_listing?: Str;
+  csv_countries?: Str;
+  csv_exposure?: Str;
+  csv_kinds?: Str;
+  csv_classification?: Str;
+  tech?: Record<string, Num>;
+  top_by_sector?: Record<string, { symbol: string; name: string; holders: Num }[]>;
+  top_by_fund_type?: Record<string, { symbol: string; name: string; holders: Num }[]>;
+  top_by_country?: Record<string, { symbol: string; name: string; holders: Num }[]>;
+  top_by_listing?: Record<string, { symbol: string; name: string; holders: Num }[]>;
+  coverage?: { rwas?: Num; stocks?: Num; etfs?: Num; unclassified?: Num; unclassified_list?: Row[]; by_source?: Record<string, Num>; listings_as_of?: Str };
+  most_held?: Row[];
+  wallets?: SectorWallets | null;
+}
+
+export function getSectors(): Sectors {
+  return readJson<Sectors>("sectors.json") ?? {};
+}

@@ -7,6 +7,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 export const NAV = [
   ["/", "Overview"],
   ["/holders", "Holders"],
+  ["/sectors", "Sectors"],
   ["/liquidity", "Trading"],
   ["/issuers", "Issuers"],
   ["/stocks", "Stocks"],

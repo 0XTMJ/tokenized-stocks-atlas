@@ -19,11 +19,17 @@ export default function ChainsPage() {
   const cards = getCards();
   const sol = rows.find((r) => r.network === "solana");
   const names = Object.fromEntries(rows.map((r) => [r.network, r.network_name || r.network]));
+  // Rank among the chains that report the measure at all (holders are only known on some chains), ties share a rank.
+  const withData = (key: Key) => rows.filter((r) => (num(r[key]) ?? 0) > 0);
   const rank = (key: Key) => {
-    const r = [...rows].sort((a, b) => (num(b[key]) ?? 0) - (num(a[key]) ?? 0)).findIndex((x) => x.network === "solana");
-    return r >= 0 ? r + 1 : null;
+    const v = num(sol?.[key]) ?? 0;
+    return v > 0 ? 1 + withData(key).filter((r) => (num(r[key]) ?? 0) > v).length : null;
   };
-  const ord = (n: number | null) => (n == null ? "n/a" : n === 1 ? "1st" : n === 2 ? "2nd" : n === 3 ? "3rd" : `${n}th`);
+  const ord = (n: number | null) => {
+    if (n == null) return "n/a";
+    const t = n % 100 >= 11 && n % 100 <= 13 ? "th" : ({ 1: "st", 2: "nd", 3: "rd" } as Record<number, string>)[n % 10] ?? "th";
+    return `${n}${t}`;
+  };
   const measures: { key: Key; share: unknown; title: string; of: string; fmt: "int" | "usd"; source: string }[] = [
     { key: "holders", share: sol?.holders_share, title: "Holder positions", of: "of holder positions", fmt: "int", source: "CoinGecko onchain token info (holders)" },
     { key: "dex_volume", share: sol?.dex_volume_share, title: "DEX volume, 24 h", of: "of onchain DEX volume", fmt: "usd", source: "CoinGecko onchain tokens/multi (volume)" },
@@ -42,7 +48,7 @@ export default function ChainsPage() {
       <PageHeader
         kicker="07 · Solana in context"
         title="Solana vs other chains"
-        lead={`Tokenized stocks live on ${fmtInt(rows.length)} chains. Measured by who holds them, Solana leads; measured by where they trade onchain, it does not.`}
+        lead={`Tokenized stocks live on ${fmtInt(rows.length)} chains. Measured by who holds them, Solana ${rank("holders") === 1 ? "leads" : `ranks ${ord(rank("holders"))}`}; measured by where they trade onchain, ${rank("dex_volume") === 1 ? "it leads too" : rank("holders") === 1 ? "it does not" : `it ranks ${ord(rank("dex_volume"))}`}.`}
       />
 
       <div className="mb-14 grid grid-cols-2 gap-x-6 gap-y-10 border-t border-ink pt-8 md:grid-cols-4">
@@ -50,7 +56,9 @@ export default function ChainsPage() {
           <div key={m.key}>
             <div className="display text-[3rem] leading-none text-solana sm:text-[3.5rem]">{fmtPct(m.share)}</div>
             <div className="mt-2 text-[0.875rem] text-ink-2">{m.of}</div>
-            <div className="caption mt-1">{ord(rank(m.key))} of {fmtInt(rows.length)} chains</div>
+            <div className="caption mt-1">
+              {ord(rank(m.key))} of {fmtInt(withData(m.key).length)} chains{withData(m.key).length < rows.length ? " with data" : ""}
+            </div>
           </div>
         ))}
       </div>

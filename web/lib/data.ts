@@ -192,6 +192,17 @@ export interface Token {
   solana_mint?: Str;
   perp_volume?: Num;
   perp_oi?: Num;
+  /** Issuer powers over this Solana mint (null for tokens with no Solana mint). */
+  controls?: MintControls | null;
+}
+
+export interface MintControls {
+  /** Keys of CONTROL_POWERS held: permanent_delegate, freeze, pause, mint, multiplier, transfer_fee, default_frozen. */
+  powers?: string[];
+  fee_bps?: Num;
+  paused?: boolean | null;
+  hook_reserved?: boolean | null;
+  kinds?: Record<string, "key" | "program">;
 }
 
 export interface Deployment {
@@ -758,4 +769,84 @@ export interface IssuerGap {
 
 export function getIssuerGap(): IssuerGap {
   return readJson<IssuerGap>("issuer_gap.json") ?? {};
+}
+
+// ---------------------------------------------------------------- issuer control powers
+
+export interface PowerShare {
+  mints?: Num;
+  holders_pct?: Num;
+  mcap_pct?: Num;
+}
+
+export interface IssuerControlRow {
+  issuer: string;
+  mints?: Num;
+  holders?: Num;
+  market_cap?: Num;
+  token_2022?: Num;
+  permanent_delegate?: Num;
+  freeze?: Num;
+  pause?: Num;
+  mint?: Num;
+  multiplier?: Num;
+  transfer_fee?: Num;
+  default_frozen?: Num;
+  hook_reserved?: Num;
+  paused_now?: Num;
+  mint_kind?: Str;
+  freeze_kind?: Str;
+  permanent_delegate_kind?: Str;
+  pause_kind?: Str;
+  mint_keys?: Num;
+  freeze_keys?: Num;
+  permanent_delegate_keys?: Num;
+  pause_keys?: Num;
+  fee_bps_min?: Num;
+  fee_bps_max?: Num;
+}
+
+export interface WidestKey {
+  power?: Str;
+  mints?: Num;
+  holders?: Num;
+  issuer?: Str;
+  kind?: Str;
+  holders_pct?: Num;
+}
+
+export interface IssuerControls {
+  summary?: {
+    as_of?: Str;
+    mints?: Num;
+    holders?: Num;
+    issuers?: Num;
+    token_2022_pct?: Num;
+    permanent_delegate?: PowerShare;
+    freeze?: PowerShare;
+    pause?: PowerShare;
+    mint?: PowerShare;
+    multiplier?: PowerShare;
+    transfer_fee?: PowerShare;
+    default_frozen?: PowerShare;
+    hook_set?: PowerShare;
+    hook_reserved?: PowerShare;
+    paused_now?: Num;
+    issuers_delegate?: string[];
+    issuers_no_delegate?: string[];
+    issuers_fee?: string[];
+    issuers_default_frozen?: string[];
+    fee_bps_max?: Num;
+    plain_key_any?: PowerShare;
+    widest_key?: WidestKey | null;
+    widest_plain_key?: WidestKey | null;
+  };
+  issuers?: IssuerControlRow[];
+  powers?: { key: string; label: string }[];
+  csv?: Str;
+  csv_mints?: Str;
+}
+
+export function getIssuerControls(): IssuerControls {
+  return readJson<IssuerControls>("issuer_controls.json") ?? {};
 }

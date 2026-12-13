@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { HBarChart, HBarPair, TimeSeries } from "@/components/charts";
 import { Figure, LeadFigure, PageHeader, Pending, Section, Stat, StatRow, TableWrap } from "@/components/ui";
-import { asOf, getCards, getIssuerGap, getIssuers, getSolana, type Row } from "@/lib/data";
+import { asOf, getCards, getIssuerControls, getIssuerGap, getIssuers, getSolana, type IssuerControlRow, type Row } from "@/lib/data";
 import { fmtCount, fmtInt, fmtNum, fmtPct, fmtUsd, num } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
@@ -18,6 +18,25 @@ function fmtSignedPct(v: unknown): string {
   const p = n * 100;
   if (Math.abs(p) < 0.005) return "0.00%";
   return `${p > 0 ? "+" : "−"}${Math.abs(p).toFixed(2)}%`;
+}
+
+/** One cell of the powers matrix: Yes / No / share of the issuer's mints, with who holds the key underneath. */
+function PowerCell({ r, p, kind }: { r: IssuerControlRow; p: keyof IssuerControlRow; kind?: boolean }) {
+  const v = num(r[p]);
+  const k = kind ? (r[`${String(p)}_kind` as keyof IssuerControlRow] as string | null | undefined) : null;
+  const keys = kind ? num(r[`${String(p)}_keys` as keyof IssuerControlRow]) : null;
+  if (v === null) return <td className="text-ink-3">n/a</td>;
+  return (
+    <td className={v > 0 ? "" : "text-ink-3"}>
+      {v >= 0.9995 ? "Yes" : v <= 0.0005 ? "No" : fmtPct(v)}
+      {v > 0 && k && (
+        <div className="text-[0.6875rem] leading-tight text-ink-3" title={keys != null ? `${fmtInt(keys)} distinct key${keys === 1 ? "" : "s"} across its mints` : undefined}>
+          {k.toLowerCase()}
+          {keys != null && keys > 1 ? ` · ${fmtInt(keys)} keys` : ""}
+        </div>
+      )}
+    </td>
+  );
 }
 
 export default function IssuersPage() {
@@ -38,6 +57,16 @@ export default function IssuersPage() {
     .map((r) => ({ label: r.symbol ?? r.rwa_id, gap_solana: r.gap_solana, gap: r.gap }));
   const gapIssuers = (G.issuers ?? []).filter((r) => (num(r.stocks) ?? 0) >= 5);
   const gapHist = G.history ?? [];
+  const K = getIssuerControls();
+  const ks = K.summary;
+  const ctlCard = getCards().find((c) => c.id === "issuer-controls");
+  const ctlRows = (K.powers ?? [])
+    .filter((p) => p.key !== "transfer_hook")
+    .map((p) => ({ label: p.label, holders_pct: (ks?.[p.key as keyof NonNullable<typeof ks>] as { holders_pct?: number } | undefined)?.holders_pct ?? null }))
+    .filter((r) => r.holders_pct !== null)
+    .sort((a, b) => (b.holders_pct ?? 0) - (a.holders_pct ?? 0));
+  const wk = ks?.widest_plain_key;
+  const POWER_WORD: Record<string, string> = { mint: "mint", freeze: "freeze", permanent_delegate: "permanent-delegate", pause: "pause" };
 
   return (
     <div>
@@ -135,6 +164,84 @@ export default function IssuersPage() {
           Pool depth per issuer, bucket by bucket: <Link className="link" href="/liquidity#depth" prefetch={false}>Trading → depth</Link>.
         </p>
       </Section>
+
+
+      {ks && (
+        <Section id="controls" title="What the issuer can do to your tokens" lead={ctlCard?.sentence ?? undefined}>
+          <StatRow className="mb-10">
+            <Stat solana label="Holdings the issuer can move or burn" value={fmtPct(ks.permanent_delegate?.holders_pct)} sub={`${fmtInt(ks.permanent_delegate?.mints)} of ${fmtInt(ks.mints)} mints have a permanent delegate`} />
+            <Stat label="Holdings the issuer can freeze" value={fmtPct(ks.freeze?.holders_pct)} sub={`${fmtInt(ks.freeze?.mints)} mints; ${fmtInt(ks.pause?.mints)} can also pause all transfers`} />
+            <Stat label="Holdings with a transfer fee" value={fmtPct(ks.transfer_fee?.holders_pct)} sub={`${fmtInt(ks.transfer_fee?.mints)} mints, up to ${num(ks.fee_bps_max) != null ? `${(num(ks.fee_bps_max)! / 100).toString()}%` : "n/a"} per transfer`} />
+            <Stat label="Tokens paused right now" value={fmtInt(ks.paused_now)} sub={`as of ${String(ks.as_of ?? "").slice(0, 16).replace("T", " ")} UTC`} />
+          </StatRow>
+          <div className="grid gap-12 lg:grid-cols-[1fr_1.6fr]">
+            <Figure
+              title="Share of Solana stock-token holdings under each power"
+              sub="Holdings are wallet-token pairs (holders per mint, summed)."
+              source="Solana RPC: every stock mint account; holders from CoinGecko onchain"
+              asOf={as}
+              csv={K.csv_mints}
+            >
+              <HBarChart data={ctlRows as Row[]} x="label" y="holders_pct" fmt="pct" maxLabel={19} />
+            </Figure>
+            <Figure
+              title="Powers by issuer"
+              sub="Yes: every one of the issuer's Solana stock mints. Under each power, who holds it: a plain key (one signer) or a program (a multisig vault or issuer program)."
+              source="Solana RPC getMultipleAccounts (jsonParsed mint accounts and the authority accounts)"
+              asOf={as}
+              csv={K.csv}
+            >
+              <TableWrap>
+                <table className="data-table">
+                  <thead>
+                    <tr>
+                      <th>Issuer</th>
+                      <th className="num">Mints</th>
+                      <th className="num">Holdings</th>
+                      <th>Move or burn</th>
+                      <th>Freeze</th>
+                      <th>Pause</th>
+                      <th>Mint</th>
+                      <th>Transfer fee</th>
+                      <th>Allowlist</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {(K.issuers ?? []).map((r) => (
+                      <tr key={r.issuer}>
+                        <td className="max-w-[12rem] truncate" title={r.issuer}>
+                          {r.issuer}
+                        </td>
+                        <td className="num">{fmtInt(r.mints)}</td>
+                        <td className="num">{fmtInt(r.holders)}</td>
+                        <PowerCell r={r} p="permanent_delegate" kind />
+                        <PowerCell r={r} p="freeze" kind />
+                        <PowerCell r={r} p="pause" kind />
+                        <PowerCell r={r} p="mint" kind />
+                        <td className={(num(r.transfer_fee) ?? 0) > 0 ? "" : "text-ink-3"}>
+                          {(num(r.transfer_fee) ?? 0) > 0
+                            ? `${num(r.fee_bps_min) === num(r.fee_bps_max) ? "" : `${(num(r.fee_bps_min)! / 100).toString()}–`}${(num(r.fee_bps_max)! / 100).toString()}%${(num(r.transfer_fee) ?? 0) < 0.9995 ? ` (${fmtPct(r.transfer_fee)})` : ""}`
+                            : "No"}
+                        </td>
+                        <td className={(num(r.default_frozen) ?? 0) > 0 ? "" : "text-ink-3"}>{(num(r.default_frozen) ?? 0) >= 0.9995 ? "Yes" : (num(r.default_frozen) ?? 0) > 0 ? fmtPct(r.default_frozen) : "No"}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </TableWrap>
+            </Figure>
+          </div>
+          <p className="caption mt-4">
+            A permanent delegate (a Token-2022 extension) can transfer or burn tokens in any account without the holder&rsquo;s signature: the
+            on-chain tool for court orders, sanctions and recovering stolen tokens. Freeze stops one account; pause stops every transfer of the
+            token. Allowlist: new token accounts start frozen until the issuer approves them.
+            {wk ? ` The widest single plain key: one ${POWER_WORD[wk.power ?? ""] ?? wk.power} key covers ${fmtInt(wk.mints)} ${wk.issuer} mints (${fmtPct(wk.holders_pct)} of holdings).` : ""}{" "}
+            {num(ks.hook_reserved?.mints) ? `${fmtInt(ks.hook_reserved?.mints)} mints reserve a transfer hook with no program set yet, so the issuer could add transfer rules later. ` : ""}
+            A plain key may itself be an MPC or hardware-wallet setup the chain cannot see. Per token: the &ldquo;Issuer can&rdquo; column on each{" "}
+            <Link className="link" href="/stocks" prefetch={false}>stock page</Link>; definitions on <Link className="link" href="/method#issuer-control-powers" prefetch={false}>Method</Link>.
+          </p>
+        </Section>
+      )}
 
       {G.summary && (
         <Section title="Same stock, different issuer: how far apart are the prices?" lead={gapCard?.sentence ?? undefined}>

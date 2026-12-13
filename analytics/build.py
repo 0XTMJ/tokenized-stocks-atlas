@@ -288,6 +288,7 @@ def build(out_dir: pathlib.Path) -> dict:
     hold_ser = M.holder_series(d, dep, rwas)
     sp = M.share_prices(d, now)
     gap = M.issuer_gap(d, sp, rwas)
+    ctl = M.issuer_controls(d, dep, rwas)
 
     # ---------------------------------------------------------------- coverage / meta
     runs = d.runs.set_index("task") if len(d.runs) else pd.DataFrame()
@@ -364,6 +365,19 @@ def build(out_dir: pathlib.Path) -> dict:
     else:
         tok[["price_vs_median", "price_counted"]] = None
     ga = gap["assets"].set_index("rwa_id") if len(gap["assets"]) else pd.DataFrame()
+    # issuer control powers per Solana mint (metrics.issuer_controls)
+    cm = ctl["mints"].set_index("address") if len(ctl["mints"]) else pd.DataFrame()
+
+    def powers(mint):
+        if not len(cm) or mint not in cm.index:
+            return None
+        c = cm.loc[mint]
+        out = [p for p, _ in M.CONTROL_POWERS if p not in ("transfer_hook",) and bool(c.get(p))]
+        return {"powers": out, "fee_bps": float(c.transfer_fee_bps) if bool(c.transfer_fee) else None,
+                "paused": bool(c.paused), "hook_reserved": bool(c.transfer_hook and not c.hook_program_set),
+                "kinds": {p: c.get(f"{p}_kind") for p in ("mint", "freeze", "permanent_delegate", "pause")
+                          if isinstance(c.get(f"{p}_kind"), str)}}
+    tok["controls"] = tok.solana_mint.map(lambda m: powers(m) if isinstance(m, str) else None)
     pools = sol.get("pools", pd.DataFrame())
     hist_tok = d.token_history
     for r in rwas[rwas.has_detail].itertuples():
@@ -381,7 +395,7 @@ def build(out_dir: pathlib.Path) -> dict:
             "stock": rec,
             "tokens": t[["token_id", "name", "token_symbol", "issuer_id", "issuer_name", "price", "price_quoted",
                          "price_basis", "price_multiplier", "price_vs_median", "price_counted", "market_cap", "volume",
-                         "solana_mint", "perp_volume", "perp_oi"]],
+                         "solana_mint", "perp_volume", "perp_oi", "controls"]],
             "price_gap": (ga.loc[r.rwa_id][["n", "gap", "n_solana", "gap_solana", "cheapest", "dearest"]].to_dict()
                           if len(ga) and r.rwa_id in ga.index else None),
             "deployments": dd[["token_id", "issuer_name", "network", "network_name", "address", "holders", "top10_pct",
@@ -405,6 +419,11 @@ def build(out_dir: pathlib.Path) -> dict:
                               "assets": gap["assets"].head(60), "csv": w.csv("issuer_gap", gap["assets"]),
                               "csv_issuers": w.csv("issuer_gap_by_issuer", gap["issuers"]),
                               "csv_history": w.csv("issuer_gap_history", gap["history"]) if gap["history"] else None})
+    if len(ctl["mints"]):
+        w.json("issuer_controls", {"summary": ctl["summary"], "issuers": ctl["issuers"],
+                                   "powers": [{"key": k, "label": v} for k, v in M.CONTROL_POWERS],
+                                   "csv": w.csv("issuer_controls", ctl["issuers"]),
+                                   "csv_mints": w.csv("mint_controls_solana", ctl["mints"])})
     hold_top = all_dep.sort_values("holders", ascending=False).head(60) if len(all_dep) else pd.DataFrame()
     w.json("chains", {"rows": chains, "mix": chain_mix, "csv": w.csv("chains", chains), "csv_mix": w.csv("chain_issuer_mix", chain_mix)})
     hs = hold_ser.pivot_table(index="d", columns="network", values="holders").reset_index() if len(hold_ser) else pd.DataFrame()
@@ -556,6 +575,7 @@ def build(out_dir: pathlib.Path) -> dict:
                sol=sol, offh=offh, growth=growth, hold_ser=hold_ser, kpis=kpis, fc=fc, dep=dep, solana_block=sblock,
                sectors=secb, wallets=wc)
     ctx["gap"] = gap
+    ctx["controls"] = ctl
     cards = build_cards(ctx, w)
     w.json("cards", {"cards": cards})
     note = build_note(ctx, now)

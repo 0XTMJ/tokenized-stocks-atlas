@@ -8,6 +8,7 @@ Tasks (snapshots into Postgres):
   tickers     daily    venues per RWA (CEX + DEX, depth, spread)                  (CoinGecko paid key only)
   history     daily    tokenized market cap / volume history backfill per RWA     (CoinGecko paid key only)
   wallets     daily    every holder of every Solana stock mint over Solana RPC, grouped by wallet; aggregates only
+  controls    daily    each Solana stock mint's issuer powers (freeze, permanent delegate, pause, fees, ...)
   + collector/sources.py: networks, token_markets, chain_tokens, holder_snaps, pool_ohlcv, token_history
 
 Run: python -m collector.main            (needs DATABASE_URL)
@@ -256,6 +257,16 @@ async def task_wallets(pool, http: Http) -> tuple[int, dict]:
     return res["wallets"], {k: res[k] for k in ("wallets", "token_accounts", "mints_scanned", "mints_failed", "seconds")}
 
 
+async def task_controls(pool, http: Http) -> tuple[int, dict]:
+    """Issuer control powers per Solana stock mint (raw_payloads kind mint_controls; key ids hashed)."""
+    from . import controls as CT
+    from .wallets import Rpc
+    mints = sorted({m for m, _ in await solana_mints(pool)})
+    res = await CT.scan(Rpc(http), mints)
+    await _save(pool, "mint_controls", "solana", res)
+    return len(res["mints"]), {"mints": len(res["mints"]), "missing": res["missing"], "keys": len(res["keys"])}
+
+
 # ------------------------------------------------------------------------------------------------- publish
 async def task_publish() -> tuple[int, dict]:
     """Rebuild the site's JSON/CSV (analytics.build) into OUT_DIR; runs in a thread (pandas is CPU-bound)."""
@@ -305,6 +316,7 @@ async def main() -> None:
         every(pool, "pool_ohlcv", 12 * 3600, lambda: S.task_pool_ohlcv(pool, cg), initial_delay_s=3300),
         every(pool, "token_history", 6 * 3600, lambda: S.task_token_history(pool, cg), initial_delay_s=3600),
         every(pool, "wallets", 24 * 3600, lambda: task_wallets(pool, http), initial_delay_s=4200),
+        every(pool, "controls", 24 * 3600, lambda: task_controls(pool, http), initial_delay_s=240),
         every(pool, "publish", 3600, task_publish, initial_delay_s=120),
         every(pool, "usage", 6 * 3600, lambda: task_usage(cg), initial_delay_s=60),
     )
@@ -324,6 +336,7 @@ async def run_once(name: str) -> None:
         "chain_tokens": lambda: S.task_chain_tokens(pool, cg), "holder_snaps": lambda: S.task_holder_snaps(pool, cg),
         "pool_ohlcv": lambda: S.task_pool_ohlcv(pool, cg), "token_history": lambda: S.task_token_history(pool, cg),
         "publish": task_publish, "usage": lambda: task_usage(cg), "wallets": lambda: task_wallets(pool, http),
+        "controls": lambda: task_controls(pool, http),
     }
     print(name, await tasks[name]())
     await pool.close()

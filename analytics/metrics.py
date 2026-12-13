@@ -701,3 +701,139 @@ def issuer_gap_history(d, fac: dict, rwas: pd.DataFrame, min_volume: float = GAP
         out.append({"t": s.ts.min().isoformat(), "median_gap": float(ga.gap.median()), "stocks": int(len(ga)),
                     "solana_median_gap": float(gs.gap.median()) if len(gs) >= 5 else None, "solana_stocks": int(len(gs))})
     return out
+
+
+# ------------------------------------------------------------------------------------------------- issuer control powers
+# What each power lets the issuer do to a holder (labels used on the site and in the CSVs).
+CONTROL_POWERS = [
+    ("permanent_delegate", "Move or burn"),
+    ("freeze", "Freeze a wallet"),
+    ("pause", "Pause transfers"),
+    ("mint", "Mint new tokens"),
+    ("multiplier", "Change multiplier"),
+    ("transfer_fee", "Transfer fee"),
+    ("transfer_hook", "Transfer hook"),
+    ("default_frozen", "Allowlist only"),
+]
+
+
+def control_frame(d, dep: pd.DataFrame) -> pd.DataFrame:
+    """One row per Solana stock mint from the latest mint_controls payload (collector/controls.py): which powers
+    the issuer holds, whether each is a plain key or program-controlled, and the mint's holders and market cap."""
+    mc = getattr(d, "mint_controls", None)
+    if mc is None or mc.empty or dep is None or dep.empty:
+        return pd.DataFrame()
+    pay = mc.payload.iloc[0] or {}
+    keys = pay.get("keys") or {}
+    sd = dep[dep.network == "solana"].drop_duplicates("address")
+    cap = d.token_mkt.set_index("token_id").market_cap if len(d.token_mkt) else pd.Series(dtype=float)
+    rows = []
+    for r in sd.itertuples():
+        m = (pay.get("mints") or {}).get(r.address)
+        if not m:
+            continue
+        roles = m.get("roles") or {}
+        row = {"address": r.address, "token_id": r.token_id, "rwa_id": r.rwa_id, "issuer": r.issuer_name,
+               "holders": r.holders, "market_cap": cap.get(r.token_id), "program": m.get("program"),
+               "paused": bool(m.get("paused")), "default_frozen": bool(m.get("default_frozen")),
+               "hook_program_set": bool(m.get("hook_program_set")),
+               "transfer_fee_bps": m.get("transfer_fee_bps"), "transfer_fee_next_bps": m.get("transfer_fee_next_bps"),
+               "confidential": "confidential" in roles and roles["confidential"] is not None}
+        for role in ("mint", "freeze", "permanent_delegate", "pause", "multiplier", "transfer_fee", "transfer_hook",
+                     "metadata"):
+            kid = roles.get(role)
+            row[role] = kid is not None
+            row[f"{role}_key"] = kid
+            row[f"{role}_kind"] = (keys.get(kid) or {}).get("kind") if kid else None
+        # a transfer fee only bites when its rate is above zero; a hook only when a program is set
+        row["transfer_fee"] = bool(row["transfer_fee"] and ((m.get("transfer_fee_bps") or 0) > 0
+                                                            or (m.get("transfer_fee_next_bps") or 0) > 0))
+        rows.append(row)
+    return pd.DataFrame(rows)
+
+
+def _kind_label(s: pd.Series) -> str | None:
+    k = set(s.dropna())
+    return None if not k else ("Plain key" if k == {"key"} else "Program" if k == {"program"} else "Mixed")
+
+
+def issuer_controls(d, dep: pd.DataFrame, rwas: pd.DataFrame | None = None) -> dict:
+    """Issuer control powers on Solana, per issuer and over every stock-token holding.
+
+    A power is "held" when the mint names a key for it (base mint: mint and freeze authority; Token-2022 extensions:
+    permanent delegate, pausable, scaled-UI amount, transfer fee, transfer hook). A transfer fee counts only at a rate
+    above zero; a transfer-hook authority with no program set is reported as a reserved power ("add a hook later").
+    Key kind: a plain key is on the ed25519 curve (one signer, though that signer may itself be an MPC or hardware
+    setup the chain cannot see); a program-controlled key is a PDA (a multisig vault or an issuer program).
+    Holdings are wallet-token pairs (CoinGecko holder counts per mint, summed); one wallet holding two tokens counts
+    twice.
+    """
+    if rwas is not None and len(dep):
+        dep = dep[dep.rwa_id.isin(set(rwas.rwa_id))]
+    f = control_frame(d, dep)
+    if f.empty:
+        return {"mints": pd.DataFrame(), "issuers": pd.DataFrame(), "summary": {}}
+    f["holders"] = pd.to_numeric(f.holders, errors="coerce").fillna(0)
+    f["market_cap"] = pd.to_numeric(f.market_cap, errors="coerce").fillna(0)
+    f["hook_reserved"] = f.transfer_hook & ~f.hook_program_set
+    H, C = f.holders.sum(), f.market_cap.sum()
+    rows = []
+    for iss, g in f.groupby("issuer"):
+        h = g.holders.sum()
+        row = {"issuer": iss, "mints": int(len(g)), "holders": float(h), "market_cap": float(g.market_cap.sum()),
+               "token_2022": float((g.program == "token-2022").mean())}
+        for p, _ in CONTROL_POWERS:
+            col = "hook_program_set" if p == "transfer_hook" else p
+            row[p] = float(g[col].mean())
+        row["hook_reserved"] = float(g.hook_reserved.mean())
+        row["paused_now"] = int(g.paused.sum())
+        for p in ("mint", "freeze", "permanent_delegate", "pause"):
+            held = g[g[p]]
+            row[f"{p}_kind"] = _kind_label(held[f"{p}_kind"])
+            row[f"{p}_keys"] = int(held[f"{p}_key"].nunique())
+        fee = g.transfer_fee_bps.where(g.transfer_fee)
+        row["fee_bps_min"] = float(fee.min()) if fee.notna().any() else None
+        row["fee_bps_max"] = float(fee.max()) if fee.notna().any() else None
+        rows.append(row)
+    iss = pd.DataFrame(rows).sort_values("holders", ascending=False).reset_index(drop=True)
+
+    def share(mask):
+        return {"mints": int(mask.sum()), "holders_pct": float(f.holders[mask].sum() / H) if H else None,
+                "mcap_pct": float(f.market_cap[mask].sum() / C) if C else None}
+
+    def issuers_with(col, at=0.5):
+        return iss[iss[col] >= at].issuer.tolist()
+    # the widest single key (one key holding a power over the most holdings), overall and among plain keys
+    def widest(plain_only: bool):
+        best = None
+        for p in ("permanent_delegate", "freeze", "pause", "mint"):
+            g = f[f[p] & (f[f"{p}_kind"].eq("key") if plain_only else True)]
+            vc = g.groupby(f"{p}_key").agg(mints=("address", "size"), holders=("holders", "sum"),
+                                           issuer=("issuer", "first"), kind=(f"{p}_kind", "first"))
+            if len(vc):
+                top = vc.sort_values("holders", ascending=False).iloc[0]
+                if best is None or top.holders > best["holders"]:
+                    best = {"power": p, "mints": int(top.mints), "holders": float(top.holders), "issuer": top.issuer,
+                            "kind": top.kind, "holders_pct": float(top.holders / H) if H else None}
+        return best
+    summary = {
+        "as_of": str(d.mint_controls.ts.iloc[0]), "mints": int(len(f)), "holders": float(H), "issuers": int(len(iss)),
+        "token_2022_pct": float((f.program == "token-2022").mean()),
+        "permanent_delegate": share(f.permanent_delegate), "freeze": share(f.freeze), "pause": share(f.pause),
+        "mint": share(f.mint), "multiplier": share(f.multiplier), "transfer_fee": share(f.transfer_fee),
+        "default_frozen": share(f.default_frozen), "hook_set": share(f.hook_program_set),
+        "hook_reserved": share(f.hook_reserved), "paused_now": int(f.paused.sum()),
+        "issuers_delegate": issuers_with("permanent_delegate"),
+        "issuers_no_delegate": iss[iss.permanent_delegate < 0.5].issuer.tolist(),
+        "issuers_fee": iss[iss.transfer_fee > 0].issuer.tolist(),
+        "issuers_default_frozen": issuers_with("default_frozen"),
+        "fee_bps_max": float(f.transfer_fee_bps.where(f.transfer_fee).max()) if f.transfer_fee.any() else None,
+        "plain_key_any": share(f.mint_kind.eq("key") | f.freeze_kind.eq("key") | f.permanent_delegate_kind.eq("key")
+                               | f.pause_kind.eq("key")),
+        "widest_key": widest(False), "widest_plain_key": widest(True),
+    }
+    cols = ["address", "token_id", "rwa_id", "issuer", "holders", "market_cap", "program", "mint", "freeze",
+            "permanent_delegate", "pause", "multiplier", "transfer_fee", "transfer_fee_bps", "transfer_fee_next_bps",
+            "transfer_hook", "hook_program_set", "default_frozen", "confidential", "metadata", "paused",
+            "mint_kind", "freeze_kind", "permanent_delegate_kind", "pause_kind"]
+    return {"mints": f[cols].copy(), "issuers": iss, "summary": summary}

@@ -51,6 +51,22 @@ The same stock is wrapped by several issuers, and their tokens trade separately,
 - Each stock page shows every token's price against the stock's median ("vs median"); the Issuers page shows, per issuer, its median distance from the other issuers and how often it is the cheapest or dearest.
 - **Pre-IPO tokens are reported apart.** Each issuer's pre-IPO token is a claim on its own vehicle, with no listed price to anchor it, so their gaps are a different thing and are left out of the medians.
 
+## Issuer control powers
+
+Every Solana stock token is a Token-2022 mint, and the mint account says what its issuer can do to holders. Once a day the collector reads every stock mint account (Solana RPC `getMultipleAccounts`, jsonParsed) and records which powers are held:
+
+- **Move or burn (permanent delegate):** a Token-2022 extension that can transfer or burn tokens in any account without the holder's signature. It is how an issuer carries out a court order or sanctions freeze-and-seize, or recovers stolen tokens.
+- **Freeze:** the mint's freeze authority can freeze one token account, so it can neither send nor receive.
+- **Pause:** the pausable extension stops every transfer of the token at once. The site also counts how many tokens are paused right now.
+- **Mint** and **change multiplier:** the mint authority can create new tokens; the scaled-UI amount authority can change the multiplier that turns raw tokens into shares (used for splits and dividends), which changes every holder's displayed balance.
+- **Transfer fee:** a fee taken on every transfer, including DEX trades, at the rate in force this epoch. A fee extension set to 0% is not counted.
+- **Allowlist:** new token accounts start frozen (the default-account-state extension) until the issuer approves them.
+- **Transfer hook:** a program the token runs on every transfer. Most mints reserve the extension with no program set; the issuer could add one later.
+
+A power counts as held when the mint names a key for it; an extension present with no key means the power was given up. For the mint, freeze, permanent-delegate and pause keys we also read each key's account once: a **plain key** is on the ed25519 curve (one signer, though that signer may be an MPC or hardware setup the chain cannot see); a **program** key is a program-derived address, such as a multisig vault or an issuer program. Keys are stored only as short hashes, enough to count how many keys an issuer uses and how many mints one key controls.
+
+Shares are weighted by **holdings**: wallet-token pairs, the CoinGecko holder count of each mint summed. A wallet holding two tokens counts twice. These are powers the code allows, not a record of their use, and the issuer's terms decide when it may use them.
+
 ## Holder concentration after exclusions
 
 Raw "top-10 share" counts pools, issuer treasuries and exchanges as if they were owners. For Solana tokens worth $100k or more we take CoinGecko's top 40 holders (`top_holders`) and exclude:
@@ -144,6 +160,7 @@ Read-only. The site reads a Solana address's token accounts (SPL Token and Token
 | Per-chain volume and liquidity | every 12 h | `/onchain/networks/{net}/tokens/multi` |
 | Pool OHLCV | daily | `/onchain/.../pools/{pool}/ohlcv/day` and `/hour` (top 150 Solana pools) |
 | Issuer token markets | every 6 h | `/coins/markets` |
+| Issuer control powers | daily | Solana RPC `getMultipleAccounts` (every stock mint, about a dozen calls) |
 
 The collector logs how many requests each run made (`collector_runs.detail.calls`); the total is about 8,000 a day.
 

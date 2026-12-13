@@ -48,6 +48,30 @@ function fmtDev(v: unknown): string {
   return `${p > 0 ? "+" : "−"}${Math.abs(p).toFixed(2)}%`;
 }
 
+/** "Move · Freeze · Pause · 1% fee": the issuer powers that touch a holder (mint and multiplier are on every token). */
+const POWER_TAG: Record<string, string> = { permanent_delegate: "Move", freeze: "Freeze", pause: "Pause", default_frozen: "Allowlist" };
+function PowersCell({ t }: { t?: Token }) {
+  const c = t?.controls;
+  if (!c) return <td className="text-ink-3">n/a</td>;
+  const tags = (c.powers ?? []).filter((p) => POWER_TAG[p]).map((p) => POWER_TAG[p]);
+  const fee = num(c.fee_bps);
+  if (fee !== null && fee > 0) tags.push(`${fee / 100}% fee`);
+  const title = [
+    c.powers?.includes("permanent_delegate") ? "Permanent delegate: the issuer can move or burn tokens in any wallet" : "No permanent delegate",
+    c.kinds?.permanent_delegate ? `(${c.kinds.permanent_delegate === "key" ? "plain key" : "program"})` : "",
+    c.paused ? "· paused now" : "",
+  ].filter(Boolean).join(" ");
+  return (
+    <td className="whitespace-nowrap" title={title}>
+      {c.paused ? <span className="font-medium">Paused · </span> : null}
+      {tags.length ? tags.join(" · ") : <span className="text-ink-3">none</span>}
+    </td>
+  );
+}
+
+const CONTROLS_NOTE =
+  "Issuer can: Move = permanent delegate (move or burn tokens in any wallet); Freeze = freeze one wallet; Pause = stop all transfers; Allowlist = new accounts start frozen; fee = charged on every transfer. Every token can also be minted by its issuer.";
+
 const PER_TOKEN_NOTE =
   "Prices are per share. † CoinGecko quotes this token per raw token, so its price is divided by the token's Token-2022 multiplier (hover for CoinGecko's figure).";
 
@@ -144,7 +168,7 @@ export default async function StockPage({ params }: Props) {
         <>
           <Section title="Its Solana tokens" lead="One row per Solana mint. The mint links to Solscan.">
             <Figure
-              sub={solDeps.some((d) => tokenById.get(d.token_id)?.price_basis === "token") ? PER_TOKEN_NOTE : undefined}
+              sub={[solDeps.some((d) => tokenById.get(d.token_id)?.price_basis === "token") ? PER_TOKEN_NOTE : null, solDeps.some((d) => tokenById.get(d.token_id)?.controls) ? CONTROLS_NOTE : null].filter(Boolean).join(" ") || undefined}
               source="CoinGecko /rwas/{id}?tokens=true, onchain token info and tokens/multi"
               asOf={as}
             >
@@ -161,6 +185,7 @@ export default async function StockPage({ params }: Props) {
                         <th className="num">DEX volume 24 h</th>
                         <th className="num">DEX liquidity</th>
                         <th className="num">Price</th>
+                        <th>Issuer can</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -178,6 +203,7 @@ export default async function StockPage({ params }: Props) {
                             <td className="num">{fmtUsd(d.volume_h24)}</td>
                             <td className="num">{fmtUsd(d.reserve_usd)}</td>
                             <PriceCell t={t} />
+                            <PowersCell t={t} />
                           </tr>
                         );
                       })}

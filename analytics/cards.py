@@ -11,7 +11,7 @@ from .reference_external import company_caps
 
 CONTEXT = {"perps-eat-spot", "crypto-overbuys", "pre-ipo", "long-tail", "fragmentation", "etfs-vs-stocks"}
 # Solana cards first, in this order; everything in CONTEXT goes under "Context" on the site
-ORDER = ["holders-vs-volume", "weekend-market", "amm-gap", "solana-venues", "solana-issuers", "issuer-gap", "solana-holder-growth",
+ORDER = ["holders-vs-volume", "weekend-market", "amm-gap", "solana-venues", "solana-issuers", "issuer-controls", "issuer-gap", "solana-holder-growth",
          "sector-mix", "stocks-as-quote", "perps-eat-spot", "etfs-vs-stocks", "fragmentation", "long-tail", "crypto-overbuys",
          "pre-ipo"]
 
@@ -228,6 +228,7 @@ def build_cards(c: dict, w) -> list[dict]:
                 caveat="Manifest order books are listed by CoinGecko with no reserve figure, so tokens traded only there show no liquidity here."))
     cards += sector_cards(c, w)
     cards += issuer_gap_cards(c, w)
+    cards += issuer_control_cards(c, w)
     rank = {cid: i for i, cid in enumerate(ORDER)}
     return sorted(cards, key=lambda x: rank.get(x["id"], len(ORDER)))
 
@@ -336,3 +337,38 @@ def issuer_gap_cards(c: dict, w) -> list[dict]:
                 f"{usd(s['min_volume'], 0)} or more in 24 h and its price is no more than {s['max_stale_h']} hours older than "
                 "the freshest token of the same stock. The 15 most-traded stocks with two or more Solana issuers are shown; "
                 "every stock is in the CSV."))]
+
+
+def issuer_control_cards(c: dict, w) -> list[dict]:
+    """What the issuer can do to a holder: each Token-2022 power, weighted by Solana stock-token holdings."""
+    k = c.get("controls") or {}
+    s, iss = k.get("summary") or {}, k.get("issuers")
+    if not s or iss is None or not len(iss):
+        return []
+    from .metrics import CONTROL_POWERS
+    rows = []
+    for key, label in CONTROL_POWERS:
+        src = s.get("hook_set" if key == "transfer_hook" else key) or {}
+        if key == "transfer_hook" or src.get("holders_pct") is None:
+            continue
+        rows.append({"label": label, "holders_pct": src["holders_pct"], "mints": src["mints"]})
+    data = pd.DataFrame(rows).sort_values("holders_pct", ascending=False)
+    pdl = s["permanent_delegate"]
+    nod = [i for i in s.get("issuers_no_delegate") or []]
+    sentence = (f"{pct(pdl['holders_pct'])} of Solana stock-token holdings are in tokens the issuer can move or burn from any "
+                f"wallet, and every token can be frozen.")
+    if nod:
+        sentence += f" Only {' and '.join(nod)} tokens can't be moved by their issuer."
+    tf = s.get("transfer_fee") or {}
+    if tf.get("mints"):
+        sentence += (f" {' and '.join(s.get('issuers_fee') or [])} charge up to {s['fee_bps_max'] / 100:g}% on every "
+                     f"transfer ({pct(tf['holders_pct'])} of holdings).")
+    return [_card(
+        "issuer-controls", "Your token, the issuer's keys", sentence,
+        {"type": "bar", "x": "label", "y": "holders_pct", "ylabel": "Share of Solana stock-token holdings", "fmt": "pct",
+         "data": data},
+        w.csv("card_issuer_controls", iss),
+        "Solana RPC getMultipleAccounts (every stock mint account, jsonParsed); holders from CoinGecko onchain",
+        caveat=("Holdings are wallet-token pairs: a wallet holding two tokens counts twice. A power is held when the mint "
+                "names a key for it; whether a key is a single signer or a multisig is read from the chain where it can be "
+                f"(plain key or program-controlled). {s.get('paused_now', 0)} tokens are paused right now."))]

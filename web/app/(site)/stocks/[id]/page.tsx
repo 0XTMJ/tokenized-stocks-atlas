@@ -301,7 +301,7 @@ export default async function StockPage({ params }: Props) {
         <Section
           kicker="Context"
           title="Perps on this stock"
-          lead={`${fmtInt(psum.venues)} perp venues carry ${fmtUsd(psum.oi)} of open interest.${num(psum.spot_vs_perp) !== null ? ` Its Solana tokens trade ${fmtSigned(psum.spot_vs_perp)} against the OI-weighted perp price.` : ""}`}
+          lead={`${(num(psum.tickers) ?? 0) > (num(psum.venues) ?? 0) ? `${fmtInt(psum.tickers)} perps on ${fmtInt(psum.venues)} venues carry` : `${fmtInt(psum.venues)} perp venues carry`} ${fmtUsd(psum.oi)} of open interest.${num(psum.spot_vs_perp) !== null ? ` Its Solana tokens trade ${fmtSigned(psum.spot_vs_perp)} against the OI-weighted perp price.` : ""}`}
         >
           <Figure
             sub="Perp vs index: each venue's price against its own index. Funding as the venue reports it, per funding interval (intervals differ by venue); Hyperliquid's is also shown a year."

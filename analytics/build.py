@@ -416,7 +416,7 @@ def build(out_dir: pathlib.Path) -> dict:
                       .sort_values("oi", ascending=False)[["venue", "symbol", "last", "index", "premium", "funding",
                                                             "funding_apr", "oi", "volume", "onchain", "solana"]].head(25)
                       if len(pf["tickers"]) else []),
-            "perp_summary": (pf["stocks"].set_index("rwa_id").loc[r.rwa_id][["venues", "oi", "volume", "premium",
+            "perp_summary": (pf["stocks"].set_index("rwa_id").loc[r.rwa_id][["venues", "tickers", "oi", "volume", "premium",
                              "perp_price", "solana_spot", "spot_vs_perp", "hl_funding_apr", "onchain_oi_share"]].to_dict()
                              if len(pf["stocks"]) and r.rwa_id in set(pf["stocks"].rwa_id) else None),
             "price_gap": (ga.loc[r.rwa_id][["n", "gap", "n_solana", "gap_solana", "cheapest", "dearest"]].to_dict()

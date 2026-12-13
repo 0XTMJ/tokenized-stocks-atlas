@@ -1054,7 +1054,8 @@ def perp_funding(d, rwas: pd.DataFrame, spot: pd.DataFrame | None = None) -> dic
     for rid, g in t.groupby("rwa_id"):
         hl = g[g.funding_apr.notna()]
         rows.append({"rwa_id": rid, "symbol": meta.symbol.get(rid), "name": meta.name.get(rid),
-                     "venues": int(len(g)), "oi": float(g.oi.sum()), "volume": float(g.volume.sum()),
+                     "venues": int(g.ex.nunique()), "tickers": int(len(g)),   # a venue can list a stock twice
+                     "oi": float(g.oi.sum()), "volume": float(g.volume.sum()),
                      "premium": _oiw(g.premium, g.oi), "perp_price": _oiw(g["last"], g.oi) or float(g["last"].median()),
                      "index": float(g["index"].median()),
                      "funding_live_share": float(g.oi[g.funding.fillna(0) != 0].sum() / g.oi.sum()) if g.oi.sum() else None,

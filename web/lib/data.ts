@@ -251,7 +251,7 @@ export interface StockDetail {
   history_source?: Str;
   price_gap?: PriceGap | null;
   perps?: PerpTicker[] | null;
-  perp_summary?: Pick<PerpStock, "venues" | "oi" | "volume" | "premium" | "perp_price" | "solana_spot" | "spot_vs_perp" | "hl_funding_apr" | "onchain_oi_share"> | null;
+  perp_summary?: Pick<PerpStock, "venues" | "tickers" | "oi" | "volume" | "premium" | "perp_price" | "solana_spot" | "spot_vs_perp" | "hl_funding_apr" | "onchain_oi_share"> | null;
 }
 
 export interface IssuerRow {
@@ -911,7 +911,10 @@ export interface PerpStock {
   rwa_id: string;
   symbol?: Str;
   name?: Str;
+  /** Distinct venues listing a perp on this stock. */
   venues?: Num;
+  /** Perp tickers (a venue can list the same stock more than once). */
+  tickers?: Num;
   oi?: Num;
   volume?: Num;
   /** OI-weighted perp price against each venue's index (0.001 = 0.1% above). */

@@ -244,6 +244,8 @@ export interface StockDetail {
   history?: { d: string; market_cap?: Num; volume?: Num }[] | null;
   history_source?: Str;
   price_gap?: PriceGap | null;
+  perps?: PerpTicker[] | null;
+  perp_summary?: Pick<PerpStock, "venues" | "oi" | "volume" | "premium" | "perp_price" | "solana_spot" | "spot_vs_perp" | "hl_funding_apr" | "onchain_oi_share"> | null;
 }
 
 export interface IssuerRow {
@@ -895,4 +897,89 @@ export interface TradeCosts {
 
 export function getTradeCosts(): TradeCosts {
   return readJson<TradeCosts>("trade_costs.json") ?? {};
+}
+
+// ---------------------------------------------------------------- perps on the same stocks: funding and basis
+
+export interface PerpStock {
+  rwa_id: string;
+  symbol?: Str;
+  name?: Str;
+  venues?: Num;
+  oi?: Num;
+  volume?: Num;
+  /** OI-weighted perp price against each venue's index (0.001 = 0.1% above). */
+  premium?: Num;
+  perp_price?: Num;
+  solana_spot?: Num;
+  /** Median Solana issuer-token price per share against the OI-weighted perp price. */
+  spot_vs_perp?: Num;
+  hl_funding_apr?: Num;
+  onchain_oi_share?: Num;
+  funding_live_share?: Num;
+  pre_ipo?: boolean | null;
+}
+
+export interface PerpVenue {
+  ex: string;
+  venue?: Str;
+  onchain?: boolean | null;
+  solana?: boolean | null;
+  stocks?: Num;
+  oi?: Num;
+  volume?: Num;
+  funding_live?: Num;
+  premium?: Num;
+}
+
+export interface PerpTicker {
+  venue?: Str;
+  symbol?: Str;
+  last?: Num;
+  index?: Num;
+  premium?: Num;
+  /** Venue-reported funding per interval (fraction). */
+  funding?: Num;
+  funding_apr?: Num;
+  oi?: Num;
+  volume?: Num;
+  onchain?: boolean | null;
+  solana?: boolean | null;
+}
+
+export interface PerpFunding {
+  summary?: {
+    as_of?: Str;
+    nyse_open?: boolean | null;
+    stocks?: Num;
+    tickers?: Num;
+    venues?: Num;
+    oi?: Num;
+    volume?: Num;
+    onchain_oi_share?: Num;
+    onchain_venues?: Num;
+    solana_tickers?: Num;
+    solana_oi?: Num;
+    solana_venues?: string[];
+    premium_oiw?: Num;
+    premium_abs_median?: Num;
+    funding_live_share?: Num;
+    hl_funding_apr?: Num;
+    hl_stocks?: Num;
+    spot_vs_perp_n?: Num;
+    spot_vs_perp_median?: Num;
+    spot_vs_perp_abs_median?: Num;
+    oi_over_tokenized_mcap?: Num;
+  };
+  stocks?: PerpStock[];
+  venues?: PerpVenue[];
+  history?: { t: string; oi?: Num; premium?: Num; funding_live_share?: Num; nyse_open?: boolean | null }[];
+  csv?: Str;
+  csv_venues?: Str;
+  csv_tickers?: Str;
+  csv_history?: Str;
+}
+
+export function getPerpFunding(): PerpFunding {
+  return readJson<PerpFunding>("perp_funding.json") ?? {};
 }

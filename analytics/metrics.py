@@ -950,3 +950,131 @@ def trade_costs(d, dep: pd.DataFrame, rwas: pd.DataFrame, pools: pd.DataFrame | 
         "min_holders": pay.get("min_holders"), "per_issuer": pay.get("per_issuer"),
     }
     return {"mints": mints, "long": lg, "issuers": iw, "venues": venues, "summary": summary}
+
+
+# ------------------------------------------------------------------------------------------------- perps: funding and basis
+# Venues whose perps settle onchain (exchange ids as CoinGecko names them); the rest are centralised exchanges.
+PERP_ONCHAIN = {"hyperliquid", "aster", "lighter", "robinhood-chain-lighter-futures", "variational-omni", "edgex",
+                "grvt_futures", "phoenix", "pacifica", "gmx-perpetuals-v2-solana", "gmx-perpetuals-v2-arbitrum",
+                "gmx-perpetuals-v2-avalanche", "apex-omni", "paradex", "extended", "dydx_chain",
+                "orderly_network_derivatives_evm", "aevo", "gtrade-arbitrum", "gtrade-base", "gtrade-polygon",
+                "synthetix-perps", "injective_futures", "derive-futures", "drift_protocol"}
+PERP_SOLANA = {"phoenix", "pacifica", "gmx-perpetuals-v2-solana", "drift_protocol"}
+# Funding interval, hours, only where it is fixed and documented; funding is annualised only for these venues.
+PERP_FUNDING_HOURS = {"hyperliquid": 1}
+PERP_MAX_PREMIUM = 0.2   # |last / index - 1| above this is a broken ticker (stale index, unit mismatch), not a basis
+
+
+def perp_frame(d, rwas: pd.DataFrame) -> pd.DataFrame:
+    """Latest perp tickers on stock and ETF underlyings (collector/perps.py), one row per venue ticker."""
+    pl = getattr(d, "perps_latest", None)
+    if pl is None or pl.empty:
+        return pd.DataFrame()
+    pay = pl.payload.iloc[0] or {}
+    t = pd.DataFrame(pay.get("tickers") or [])
+    if t.empty:
+        return t
+    names = {v["ex"]: v.get("name") for v in pay.get("venues") or []}
+    t = t[t.rwa_id.isin(set(rwas.rwa_id)) & (t["last"] > 0) & (t["index"] > 0)].copy()
+    t["premium"] = t["last"] / t["index"] - 1
+    t = t[t.premium.abs() <= PERP_MAX_PREMIUM]
+    t["oi"] = t.oi.fillna(0)
+    t["volume"] = t.volume.fillna(0)
+    t["funding"] = t.funding / 100            # CoinGecko reports percent per funding interval
+    t["venue"] = t.ex.map(lambda e: (names.get(e) or e).replace(" (Futures)", "").replace(" Futures", ""))
+    t["onchain"] = t.ex.isin(PERP_ONCHAIN)
+    t["solana"] = t.ex.isin(PERP_SOLANA)
+    t["funding_apr"] = t.apply(lambda r: r.funding * 24 / PERP_FUNDING_HOURS[r.ex] * 365
+                               if r.ex in PERP_FUNDING_HOURS and pd.notna(r.funding) else np.nan, axis=1)
+    t["ts"] = pl.ts.iloc[0]
+    return t
+
+
+def _oiw(v: pd.Series, w: pd.Series) -> float | None:
+    m = v.notna() & (w > 0)
+    return float((v[m] * w[m]).sum() / w[m].sum()) if m.any() else None
+
+
+def perp_funding(d, rwas: pd.DataFrame, spot: pd.DataFrame | None = None) -> dict:
+    """Perps on the same stocks: open interest, basis (perp price against its index) and funding, per stock and venue.
+
+    premium = last / index - 1 per venue ticker (positive: the perp trades above the venue's index price, longs pay
+    up); stock figures weight venues by open interest. Funding is the venue's reported rate per funding interval;
+    venues fund at different intervals (1 to 8 hours), so funding is only annualised where the interval is fixed and
+    documented (Hyperliquid, hourly). spot_vs_perp compares the median Solana issuer-token price per share (tokens that
+    count in the issuer price gap: traded, fresh) with the OI-weighted perp price; the two come from different CoinGecko
+    snapshots up to a few hours apart.
+    """
+    empty = {"stocks": pd.DataFrame(), "venues": pd.DataFrame(), "tickers": pd.DataFrame(), "history": [], "summary": {}}
+    t = perp_frame(d, rwas)
+    if t.empty:
+        return empty
+    meta = rwas.set_index("rwa_id")
+    rows = []
+    for rid, g in t.groupby("rwa_id"):
+        hl = g[g.funding_apr.notna()]
+        rows.append({"rwa_id": rid, "symbol": meta.symbol.get(rid), "name": meta.name.get(rid),
+                     "venues": int(len(g)), "oi": float(g.oi.sum()), "volume": float(g.volume.sum()),
+                     "premium": _oiw(g.premium, g.oi), "perp_price": _oiw(g["last"], g.oi) or float(g["last"].median()),
+                     "index": float(g["index"].median()),
+                     "funding_live_share": float(g.oi[g.funding.fillna(0) != 0].sum() / g.oi.sum()) if g.oi.sum() else None,
+                     "hl_funding_apr": _oiw(hl.funding_apr, hl.oi.where(hl.oi > 0, 1)) if len(hl) else None,
+                     "onchain_oi_share": float(g.oi[g.onchain].sum() / g.oi.sum()) if g.oi.sum() else None,
+                     "solana_venues": int(g.solana.sum()),
+                     "tokenized_volume": meta.volume.get(rid), "tokenized_mcap": meta.market_cap.get(rid),
+                     "pre_ipo": bool(meta.pre_ipo.get(rid)) if "pre_ipo" in meta else False})
+    st = pd.DataFrame(rows)
+    if spot is not None and len(spot):
+        st["solana_spot"] = st.rwa_id.map(spot)
+        st["spot_vs_perp"] = st.solana_spot / st.perp_price - 1
+    else:
+        st[["solana_spot", "spot_vs_perp"]] = np.nan
+    st = st.sort_values("oi", ascending=False).reset_index(drop=True)
+    ven = (t.groupby(["ex", "venue", "onchain", "solana"])
+           .agg(stocks=("rwa_id", "nunique"), oi=("oi", "sum"), volume=("volume", "sum"),
+                funding_live=("funding", lambda s: float((s.fillna(0) != 0).mean())))
+           .reset_index().sort_values("oi", ascending=False))
+    ven["premium"] = ven.ex.map({e: _oiw(g.premium, g.oi) for e, g in t.groupby("ex")})
+    OI = t.oi.sum()
+    sv = st.dropna(subset=["spot_vs_perp"])
+    sv = sv[~sv.pre_ipo.astype(bool)]
+    ts = pd.Timestamp(t.ts.iloc[0])
+    summary = {
+        "as_of": ts.isoformat(), "nyse_open": bool(nyse_open(pd.Series([ts.tz_convert("UTC") if ts.tzinfo else ts.tz_localize("UTC")])).iloc[0]),
+        "stocks": int(st.rwa_id.nunique()), "tickers": int(len(t)), "venues": int(t.ex.nunique()),
+        "oi": float(OI), "volume": float(t.volume.sum()),
+        "onchain_oi_share": float(t.oi[t.onchain].sum() / OI) if OI else None,
+        "onchain_venues": int(t[t.onchain].ex.nunique()),
+        "solana_tickers": int(t.solana.sum()), "solana_oi": float(t.oi[t.solana].sum()),
+        "solana_venues": sorted(t[t.solana].venue.unique().tolist()),
+        "premium_oiw": _oiw(t.premium, t.oi),
+        "premium_abs_median": float(st.premium.abs().median()) if st.premium.notna().any() else None,
+        "funding_live_share": float(t.oi[t.funding.fillna(0) != 0].sum() / OI) if OI else None,
+        "hl_funding_apr": _oiw(t.funding_apr, t.oi.where(t.oi > 0, 1)) if t.funding_apr.notna().any() else None,
+        "hl_stocks": int(t[t.funding_apr.notna()].rwa_id.nunique()),
+        "spot_vs_perp_n": int(len(sv)),
+        "spot_vs_perp_median": float(sv.spot_vs_perp.median()) if len(sv) else None,
+        "spot_vs_perp_abs_median": float(sv.spot_vs_perp.abs().median()) if len(sv) else None,
+        "top": (st.iloc[0][["rwa_id", "name", "venues", "oi"]].to_dict() if len(st) else None),
+        "oi_over_tokenized_mcap": (float(OI / st.tokenized_mcap.fillna(0).sum()) if st.tokenized_mcap.fillna(0).sum() else None),
+    }
+    return {"stocks": st, "venues": ven, "tickers": t, "history": perp_history(d, rwas), "summary": summary}
+
+
+def perp_history(d, rwas: pd.DataFrame) -> list[dict]:
+    """Per perp sweep: total OI on stock and ETF underlyings, OI-weighted premium, and the share of OI whose venue
+    was charging non-zero funding (venues often stop funding while the underlying market is closed)."""
+    h = getattr(d, "perps_runs", None)
+    if h is None or h.empty:
+        return []
+    h = h[h.rwa_id.isin(set(rwas.rwa_id))]
+    out = []
+    for ts, g in h.groupby("ts"):
+        oi = g.oi.sum()
+        if not oi:
+            continue
+        t = pd.Timestamp(ts)
+        out.append({"t": t.isoformat(), "oi": float(oi), "premium": float(g.oi_premium.sum() / oi),
+                    "funding_live_share": float(g.oi_funding_live.fillna(0).sum() / oi),
+                    "nyse_open": bool(nyse_open(pd.Series([t.tz_convert("UTC") if t.tzinfo else t.tz_localize("UTC")])).iloc[0])})
+    return sorted(out, key=lambda r: r["t"])

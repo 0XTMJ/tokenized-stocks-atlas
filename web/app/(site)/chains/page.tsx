@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import CardView from "@/components/CardView";
-import { HBarChart, StackedShare } from "@/components/charts";
-import { ChainLabel, Figure, PageHeader, Pending, Section, TableWrap } from "@/components/ui";
-import { asOf, getCards, getChains } from "@/lib/data";
-import { fmtInt, fmtPct, fmtUsd, num } from "@/lib/format";
+import { HBarChart, StackedShare, TimeSeries } from "@/components/charts";
+import Link from "next/link";
+import { ChainLabel, Figure, PageHeader, Pending, Section, Stat, StatRow, TableWrap } from "@/components/ui";
+import { asOf, getCards, getChains, getPerpFunding, type Row } from "@/lib/data";
+import { fmtInt, fmtPct, fmtUsd, fmtX, num } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
@@ -12,6 +13,15 @@ export const metadata: Metadata = {
 };
 
 type Key = "holders" | "dex_volume" | "dex_liquidity" | "deployments";
+
+/** +0.12% / −0.04% */
+function fmtSigned(v: unknown, digits = 2): string {
+  const n = num(v);
+  if (n === null) return "n/a";
+  const p = n * 100;
+  if (Math.abs(p) < 0.5 * 10 ** -digits) return `0.${"0".repeat(digits)}%`;
+  return `${p > 0 ? "+" : "−"}${Math.abs(p).toFixed(digits)}%`;
+}
 
 export default function ChainsPage() {
   const { rows, mix, csv, csv_mix } = getChains();
@@ -42,6 +52,11 @@ export default function ChainsPage() {
   const ctxIds = ["perps-eat-spot", "fragmentation", "long-tail", "crypto-overbuys", "pre-ipo"];
   const ctx = ctxIds.map((id) => cards.find((c) => c.id === id)).filter((c) => c && c.sentence);
   const hv = cards.find((c) => c.id === "holders-vs-volume");
+  const P = getPerpFunding();
+  const ps = P.summary;
+  const perpCard = cards.find((c) => c.id === "perp-basis");
+  const perpVen = (P.venues ?? []).slice(0, 14).map((v) => ({ ...v, label: v.venue ?? v.ex })) as Row[];
+  const perpHist = P.history ?? [];
 
   return (
     <div>
@@ -146,6 +161,81 @@ export default function ChainsPage() {
           </TableWrap>
         </Figure>
       </Section>
+
+
+      {ps && (
+        <Section id="perps" kicker="Context" title="Perps on the same stocks: open interest, basis and funding" lead={perpCard?.sentence ?? undefined}>
+          <StatRow className="mb-10">
+            <Stat label="Open interest on stock and ETF perps" value={fmtUsd(ps.oi)} sub={`${fmtX(ps.oi_over_tokenized_mcap)} the tokenized market cap of the same stocks`} />
+            <Stat label="On onchain venues" value={fmtPct(ps.onchain_oi_share)} sub={`${fmtInt(ps.onchain_venues)} onchain venues of ${fmtInt(ps.venues)}`} />
+            <Stat solana label="Solana spot vs perp, typical gap" value={fmtPct(ps.spot_vs_perp_abs_median, 2)} sub={`median over ${fmtInt(ps.spot_vs_perp_n)} stocks; signed median ${fmtSigned(ps.spot_vs_perp_median)}`} />
+            <Stat label="Open interest paying funding now" value={fmtPct(ps.funding_live_share)} sub={ps.nyse_open ? "NYSE open at this snapshot" : "NYSE closed at this snapshot"} />
+          </StatRow>
+          <div className="grid gap-12 lg:grid-cols-[1fr_1.6fr]">
+            <Figure title="Open interest by venue" sub="Perps CoinGecko maps to a tokenized stock or ETF." source="CoinGecko /derivatives/exchanges/{id}" asOf={as} csv={P.csv_venues}>
+              <HBarChart data={perpVen} x="label" y="oi" fmt="usd" maxLabel={16} tone="context" />
+            </Figure>
+            <Figure
+              title="The stocks with the most perp open interest"
+              sub="Perp vs index: the OI-weighted perp price against each venue's own index. Solana spot vs perp: the median Solana issuer-token price per share against the OI-weighted perp price. Hyperliquid funding is annualised from its hourly rate."
+              source="CoinGecko /derivatives/exchanges/{id}; Solana prices from /coins/markets"
+              asOf={as}
+              csv={P.csv}
+            >
+              <TableWrap>
+                <table className="data-table">
+                  <thead>
+                    <tr>
+                      <th>Stock</th>
+                      <th className="num">Venues</th>
+                      <th className="num">Open interest</th>
+                      <th className="num">Perp vs index</th>
+                      <th className="num">Solana spot vs perp</th>
+                      <th className="num">Hyperliquid funding, a year</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {(P.stocks ?? []).slice(0, 20).map((r) => (
+                      <tr key={r.rwa_id}>
+                        <td className="max-w-[12rem] truncate font-medium" title={r.name ?? ""}>
+                          <Link className="link" href={`/stocks/${r.rwa_id}`} prefetch={false}>
+                            {r.symbol ?? r.rwa_id}
+                          </Link>
+                        </td>
+                        <td className="num">{fmtInt(r.venues)}</td>
+                        <td className="num">{fmtUsd(r.oi)}</td>
+                        <td className="num">{fmtSigned(r.premium)}</td>
+                        <td className={`num ${num(r.spot_vs_perp) === null ? "text-ink-3" : ""}`}>{num(r.spot_vs_perp) === null ? "no Solana price" : fmtSigned(r.spot_vs_perp)}</td>
+                        <td className="num text-ink-2">{num(r.hl_funding_apr) === null ? "n/a" : fmtSigned(r.hl_funding_apr, 1)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </TableWrap>
+            </Figure>
+          </div>
+          {perpHist.length >= 4 && (
+            <Figure className="mt-12" title="Basis and funding over time" sub="At each twice-daily sweep: the OI-weighted perp premium over index, and the share of open interest on venues charging non-zero funding." source="CoinGecko /derivatives/exchanges/{id}" asOf={as} csv={P.csv_history}>
+              <TimeSeries
+                data={perpHist as Row[]}
+                xKey="t"
+                fmt="pct2"
+                series={[
+                  { key: "premium", name: "Perp premium over index" },
+                  { key: "funding_live_share", name: "Share of OI paying funding" },
+                ]}
+              />
+            </Figure>
+          )}
+          <p className="caption mt-4">
+            {fmtInt(ps.tickers)} perp tickers on {fmtInt(ps.stocks)} stocks and ETFs across the {fmtInt(ps.venues)} venues among CoinGecko&rsquo;s top 100 derivatives exchanges that list them.
+            {(ps.solana_venues ?? []).length ? ` Solana venues: ${(ps.solana_venues ?? []).join(", ")} (${fmtUsd(ps.solana_oi)} of open interest).` : " None of them is a Solana venue."}{" "}
+            Funding intervals differ by venue (1 to 8 hours), so funding is annualised only for Hyperliquid, and CoinGecko&rsquo;s three-decimal rounding
+            means its hourly rate shows in steps of about 8.8% a year. Spot and perp prices come from snapshots up to a few hours apart. Per stock: the perps
+            table on each <Link className="link" href="/stocks" prefetch={false}>stock page</Link>; definitions on <Link className="link" href="/method#perps-funding-and-basis" prefetch={false}>Method</Link>.
+          </p>
+        </Section>
+      )}
 
       {ctx.length > 0 && (
         <Section kicker="Context" title="Beyond Solana" lead="Findings about tokenized stocks on every chain, kept here for scale. None of them is specific to Solana.">

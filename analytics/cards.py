@@ -9,10 +9,10 @@ from .reference import DEX_NAMES
 from .reference_external import company_caps
 
 
-CONTEXT = {"perps-eat-spot", "crypto-overbuys", "pre-ipo", "long-tail", "fragmentation", "etfs-vs-stocks"}
+CONTEXT = {"perps-eat-spot", "perp-basis", "crypto-overbuys", "pre-ipo", "long-tail", "fragmentation", "etfs-vs-stocks"}
 # Solana cards first, in this order; everything in CONTEXT goes under "Context" on the site
 ORDER = ["holders-vs-volume", "weekend-market", "amm-gap", "cost-to-trade", "solana-venues", "solana-issuers", "issuer-controls", "issuer-gap", "solana-holder-growth",
-         "sector-mix", "stocks-as-quote", "perps-eat-spot", "etfs-vs-stocks", "fragmentation", "long-tail", "crypto-overbuys",
+         "sector-mix", "stocks-as-quote", "perps-eat-spot", "perp-basis", "etfs-vs-stocks", "fragmentation", "long-tail", "crypto-overbuys",
          "pre-ipo"]
 
 
@@ -230,6 +230,7 @@ def build_cards(c: dict, w) -> list[dict]:
     cards += issuer_gap_cards(c, w)
     cards += issuer_control_cards(c, w)
     cards += trade_cost_cards(c, w)
+    cards += perp_basis_cards(c, w)
     rank = {cid: i for i, cid in enumerate(ORDER)}
     return sorted(cards, key=lambda x: rank.get(x["id"], len(ORDER)))
 
@@ -405,3 +406,30 @@ def trade_cost_cards(c: dict, w) -> list[dict]:
         caveat=(f"Quotes for {s['mints']:,} Solana stock tokens: every token with {s.get('min_holders')}+ holders and each "
                 f"issuer's {s.get('per_issuer')} most-held. Cost includes pool fees and price impact on both legs, not "
                 "network or front-end fees. One snapshot a day; costs widen when the NYSE is closed."))]
+
+
+def perp_basis_cards(c: dict, w) -> list[dict]:
+    """Perps on the same stocks: where open interest sits, and how far perp prices sit from their index and from
+    Solana spot."""
+    p = c.get("perp_funding") or {}
+    s, ven = p.get("summary") or {}, p.get("venues")
+    if not s or ven is None or not len(ven):
+        return []
+    sentence = (f"Perps on {s['stocks']:,} tokenized stocks and ETFs trade on {s['venues']} venues with "
+                f"{usd(s['oi'])} of open interest; {pct(s['onchain_oi_share'])} of it sits on onchain venues.")
+    if ok(s.get("spot_vs_perp_abs_median")):
+        sentence += (f" For the {s['spot_vs_perp_n']:,} stocks with a traded Solana token, Solana spot sits a median "
+                     f"{pct(s['spot_vs_perp_abs_median'], 2)} from the perp price.")
+    if ok(s.get("funding_live_share")) and s["funding_live_share"] < 0.5:
+        sentence += (f" At this snapshot{' (NYSE closed)' if not s.get('nyse_open') else ''}, venues holding "
+                     f"{pct(1 - s['funding_live_share'])} of the open interest were charging no funding.")
+    data = ven.head(12).assign(label=lambda x: x.venue)
+    return [_card(
+        "perp-basis", "Perps on the same stocks", sentence,
+        {"type": "bar", "x": "label", "y": "oi", "ylabel": "Open interest on stock and ETF perps", "fmt": "usd",
+         "data": data[["label", "oi", "stocks", "onchain"]]},
+        w.csv("card_perp_basis", ven),
+        "CoinGecko /derivatives/exchanges/{id} (tickers tagged with rwa_id)",
+        caveat=("Open interest and price as each venue reports them to CoinGecko, for perps CoinGecko maps to a "
+                "tokenized stock or ETF. Funding intervals differ by venue (1 to 8 hours), so funding is shown as "
+                "reported and annualised only for Hyperliquid (hourly)."))]

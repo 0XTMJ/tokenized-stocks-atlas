@@ -66,6 +66,16 @@ Q = {
     "wallet_conc": """select ts, payload from raw_payloads where kind = 'wallet_concentration' order by ts desc limit 120""",
     "mint_controls": """select ts, payload from raw_payloads where kind = 'mint_controls' order by ts desc limit 1""",
     "quotes": """select ts, payload from raw_payloads where kind = 'jupiter_quotes' order by ts desc limit 1""",
+    "perps_latest": """select ts, payload from raw_payloads where kind = 'perp_tickers' order by ts desc limit 1""",
+    # every perp sweep, aggregated per stock in SQL (the raw payloads are large): OI and OI-weighted premium/funding
+    "perps_runs": """select p.ts, t->>'rwa_id' as rwa_id, count(*) as venues, sum((t->>'oi')::float) as oi,
+                            sum((t->>'oi')::float * ((t->>'last')::float / (t->>'index')::float - 1)) as oi_premium,
+                            sum((t->>'oi')::float * coalesce((t->>'funding')::float, 0)) as oi_funding,
+                            sum((t->>'oi')::float) filter (where coalesce((t->>'funding')::float, 0) <> 0) as oi_funding_live
+                     from raw_payloads p, jsonb_array_elements(p.payload->'tickers') t
+                     where p.kind = 'perp_tickers' and p.ts > now() - interval '60 days'
+                       and (t->>'oi')::float > 0 and (t->>'last')::float > 0 and (t->>'index')::float > 0
+                     group by p.ts, t->>'rwa_id'""",
 }
 
 

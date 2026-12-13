@@ -290,6 +290,10 @@ def build(out_dir: pathlib.Path) -> dict:
     gap = M.issuer_gap(d, sp, rwas)
     ctl = M.issuer_controls(d, dep, rwas)
     tc = M.trade_costs(d, dep, rwas, sol.get("pools"))
+    gt0 = gap["tokens"]
+    sol_spot = (gt0[gt0.counted & gt0.solana_mint.notna()].groupby("rwa_id").px.median()
+                if len(gt0) and "counted" in gt0 else None)
+    pf = M.perp_funding(d, rwas, sol_spot)
 
     # ---------------------------------------------------------------- coverage / meta
     runs = d.runs.set_index("task") if len(d.runs) else pd.DataFrame()
@@ -404,6 +408,13 @@ def build(out_dir: pathlib.Path) -> dict:
                          "price_basis", "price_multiplier", "price_vs_median", "price_counted", "market_cap", "volume",
                          "solana_mint", "perp_volume", "perp_oi", "controls", "trade_cost_100", "trade_cost_1000",
                          "trade_cost_10000", "trade_quoted"]],
+            "perps": (pf["tickers"][pf["tickers"].rwa_id == r.rwa_id]
+                      .sort_values("oi", ascending=False)[["venue", "symbol", "last", "index", "premium", "funding",
+                                                            "funding_apr", "oi", "volume", "onchain", "solana"]].head(25)
+                      if len(pf["tickers"]) else []),
+            "perp_summary": (pf["stocks"].set_index("rwa_id").loc[r.rwa_id][["venues", "oi", "volume", "premium",
+                             "perp_price", "solana_spot", "spot_vs_perp", "hl_funding_apr", "onchain_oi_share"]].to_dict()
+                             if len(pf["stocks"]) and r.rwa_id in set(pf["stocks"].rwa_id) else None),
             "price_gap": (ga.loc[r.rwa_id][["n", "gap", "n_solana", "gap_solana", "cheapest", "dearest"]].to_dict()
                           if len(ga) and r.rwa_id in ga.index else None),
             "deployments": dd[["token_id", "issuer_name", "network", "network_name", "address", "holders", "top10_pct",
@@ -427,6 +438,13 @@ def build(out_dir: pathlib.Path) -> dict:
                               "assets": gap["assets"].head(60), "csv": w.csv("issuer_gap", gap["assets"]),
                               "csv_issuers": w.csv("issuer_gap_by_issuer", gap["issuers"]),
                               "csv_history": w.csv("issuer_gap_history", gap["history"]) if gap["history"] else None})
+    if len(pf["stocks"]):
+        w.json("perp_funding", {"summary": pf["summary"], "stocks": pf["stocks"].head(60), "venues": pf["venues"].head(40),
+                                "history": pf["history"],
+                                "csv": w.csv("perp_funding_by_stock", pf["stocks"]),
+                                "csv_venues": w.csv("perp_venues", pf["venues"]),
+                                "csv_tickers": w.csv("perp_tickers", pf["tickers"].drop(columns=["ts"], errors="ignore")),
+                                "csv_history": w.csv("perp_history", pf["history"]) if pf["history"] else None})
     if len(tc["mints"]):
         tv = tc["venues"]
         w.json("trade_costs", {"summary": tc["summary"], "issuers": tc["issuers"],
@@ -594,6 +612,7 @@ def build(out_dir: pathlib.Path) -> dict:
     ctx["gap"] = gap
     ctx["controls"] = ctl
     ctx["trade"] = tc
+    ctx["perp_funding"] = pf
     cards = build_cards(ctx, w)
     w.json("cards", {"cards": cards})
     note = build_note(ctx, now)

@@ -84,6 +84,15 @@ function TradeCell({ t }: { t?: Token }) {
 const TRADE_NOTE =
   "$1k round trip: buy $1,000 of the token with USDC and sell it straight back, at Jupiter's quoted route; the share lost to fees and price impact (hover for $100 and $10,000).";
 
+/** +0.12% / −0.04% */
+function fmtSigned(v: unknown, digits = 2): string {
+  const n = num(v);
+  if (n === null) return "n/a";
+  const p = n * 100;
+  if (Math.abs(p) < 0.5 * 10 ** -digits) return `0.${"0".repeat(digits)}%`;
+  return `${p > 0 ? "+" : "−"}${Math.abs(p).toFixed(digits)}%`;
+}
+
 const CONTROLS_NOTE =
   "Issuer can: Move = permanent delegate (move or burn tokens in any wallet); Freeze = freeze one wallet; Pause = stop all transfers; Allowlist = new accounts start frozen; fee = charged on every transfer. Every token can also be minted by its issuer.";
 
@@ -101,6 +110,8 @@ export default async function StockPage({ params }: Props) {
   const pools = detail?.pools ?? [];
   const history = detail?.history ?? [];
   const tokenById = new Map(tokens.map((t) => [t.token_id, t]));
+  const perps = detail?.perps ?? [];
+  const psum = detail?.perp_summary;
   const pg = detail?.price_gap;
   const gapLine = pg
     ? `“vs median” is each token's price per share against the median of the ${fmtInt(pg.n)} issuer tokens that traded $10k or more: ` +
@@ -273,6 +284,56 @@ export default async function StockPage({ params }: Props) {
             )}
           </Section>
         </>
+      )}
+
+
+      {perps.length > 0 && psum && (
+        <Section
+          kicker="Context"
+          title="Perps on this stock"
+          lead={`${fmtInt(psum.venues)} perp venues carry ${fmtUsd(psum.oi)} of open interest.${num(psum.spot_vs_perp) !== null ? ` Its Solana tokens trade ${fmtSigned(psum.spot_vs_perp)} against the OI-weighted perp price.` : ""}`}
+        >
+          <Figure
+            sub="Perp vs index: each venue's price against its own index. Funding as the venue reports it, per funding interval (intervals differ by venue); Hyperliquid's is also shown a year."
+            source="CoinGecko /derivatives/exchanges/{id}"
+            asOf={as}
+          >
+            <TableWrap>
+              <table className="data-table">
+                <thead>
+                  <tr>
+                    <th>Venue</th>
+                    <th>Ticker</th>
+                    <th className="num">Price</th>
+                    <th className="num">Perp vs index</th>
+                    <th className="num">Funding</th>
+                    <th className="num">Open interest</th>
+                    <th className="num">Volume 24 h</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {perps.slice(0, 15).map((p, i) => (
+                    <tr key={`${p.venue}-${p.symbol}-${i}`} className={p.solana ? "solana-row" : ""}>
+                      <td className="whitespace-nowrap">
+                        {p.venue}
+                        {p.onchain ? <span className="text-ink-3"> · onchain</span> : null}
+                      </td>
+                      <td className="text-ink-2">{p.symbol}</td>
+                      <td className="num">{fmtPrice(p.last)}</td>
+                      <td className="num">{fmtSigned(p.premium)}</td>
+                      <td className="num text-ink-2">
+                        {num(p.funding) === null ? "n/a" : fmtSigned(p.funding, 3)}
+                        {num(p.funding_apr) !== null ? ` (${fmtSigned(p.funding_apr, 1)} a year)` : ""}
+                      </td>
+                      <td className="num">{fmtUsd(p.oi)}</td>
+                      <td className="num">{fmtUsd(p.volume)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </TableWrap>
+          </Figure>
+        </Section>
       )}
 
       <Section kicker="Context" title="Other chains" lead={`${fmtInt(s.n_tokens)} tokens from ${fmtInt(s.n_issuers)} issuers on ${fmtInt(s.n_chains)} chains. Solana first, then by holders.`}>

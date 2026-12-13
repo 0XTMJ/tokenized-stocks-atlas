@@ -51,6 +51,16 @@ The same stock is wrapped by several issuers, and their tokens trade separately,
 - Each stock page shows every token's price against the stock's median ("vs median"); the Issuers page shows, per issuer, its median distance from the other issuers and how often it is the cheapest or dearest.
 - **Pre-IPO tokens are reported apart.** Each issuer's pre-IPO token is a claim on its own vehicle, with no listed price to anchor it, so their gaps are a different thing and are left out of the medians.
 
+## Perps: funding and basis
+
+Perpetual futures on the same stocks trade on dozens of crypto venues, centralised and onchain, and dwarf tokenized spot. CoinGecko's `/derivatives` lists only the 100 largest perps, so twice a day the collector reads the unexpired tickers of each of CoinGecko's top 100 derivatives exchanges by open interest (`/derivatives/exchanges/{id}`) and keeps the perps CoinGecko tags with an `rwa_id`. Atlas shows those on stocks and ETFs.
+
+- **Open interest and volume** as each venue reports them to CoinGecko, in USD.
+- **Perp vs index:** last price ÷ the venue's index price − 1. Positive means the perp trades above the venue's own index (longs pay up). Stock figures weight venues by open interest. A ticker more than 20% from its index is treated as broken (a stale index or a unit mismatch) and left out.
+- **Funding** is the venue's reported rate per funding interval. Venues fund every 1 to 8 hours, so rates from different venues aren't comparable as they stand, and Atlas annualises only where the interval is fixed and documented: Hyperliquid, hourly (rate × 24 × 365). CoinGecko rounds funding to three decimals of a percent, so Hyperliquid's hourly rate shows in steps of about 8.8% a year. Many venues charge no funding while the underlying market is closed; "open interest paying funding" is the share of open interest on venues charging a non-zero rate at that sweep.
+- **Solana spot vs perp:** the median price per share of the stock's Solana issuer tokens that count in the issuer price gap (traded $10k+, fresh), against the OI-weighted perp price. The two come from CoinGecko snapshots up to a few hours apart, so small gaps are within timing noise.
+- **Onchain venues** are perp exchanges that settle onchain (Hyperliquid, Lighter, Aster, edgeX, GRVT, Variational, and others); the list is in `analytics/metrics.py`.
+
 ## Cost to trade
 
 Pool reserves say how much liquidity sits in an AMM, not what a trade costs: concentrated-liquidity pools, order books (Manifest has no reserve figure) and prop AMMs all escape them. So once a day the collector asks Jupiter's router for a real round trip at three sizes, $100, $1,000 and $10,000: quote buying that many dollars of the token with USDC, then quote selling exactly the tokens received back to USDC. **Round-trip cost = 1 − USDC back ÷ USDC in.** Nothing is signed or sent; these are quotes only.
@@ -170,6 +180,7 @@ Read-only. The site reads a Solana address's token accounts (SPL Token and Token
 | Per-chain volume and liquidity | every 12 h | `/onchain/networks/{net}/tokens/multi` |
 | Pool OHLCV | daily | `/onchain/.../pools/{pool}/ohlcv/day` and `/hour` (top 150 Solana pools) |
 | Issuer token markets | every 6 h | `/coins/markets` |
+| Perp tickers | every 12 h | `/derivatives/exchanges` + `/derivatives/exchanges/{id}` (top 100 venues, about 200 calls a day) |
 | Cost to trade | daily | Jupiter swap quotes, both legs at $100 / $1k / $10k (about 1,200 quotes) |
 | Issuer control powers | daily | Solana RPC `getMultipleAccounts` (every stock mint, about a dozen calls) |
 

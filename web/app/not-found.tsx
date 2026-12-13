@@ -17,7 +17,7 @@ export default function NotFound() {
           <span className="mx-2 text-rule-strong">·</span>Not found
         </div>
         <h1 className="h1 max-w-[18ch] text-ink">Not in the atlas</h1>
-        <p className="standfirst prose-col mt-5">
+        <p className="standfirst mt-5">
           This page or record does not exist in the current data snapshot. Some detail pages appear only after the collector reaches them.
         </p>
         <p className="ui mt-8 border-t border-ink pt-5">

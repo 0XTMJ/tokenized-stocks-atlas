@@ -55,7 +55,7 @@ export default function Home() {
       <header className="pb-12 sm:pb-16">
         <div className="kicker mb-5">BasisPoint Atlas · Snapshot {as ?? "n/a"}</div>
         <h1 className="display-hero max-w-[16ch] text-ink">Tokenized stocks on Solana</h1>
-        <p className="standfirst prose-col mt-5">
+        <p className="standfirst mt-5">
           Who holds them, where and when they trade, which issuers lead, and where it is heading. Other chains appear only as context.
         </p>
 
@@ -66,7 +66,7 @@ export default function Home() {
                 <div className="display-number-hero text-solana">{fmtPct(k.holder_share)}</div>
                 <div className="ui mt-2 text-ink-2">of holder positions</div>
               </div>
-              <div className="standfirst pb-2 text-ink-3">vs</div>
+              <div className="standfirst pb-2 italic text-ink-3">vs</div>
               <div>
                 <div className="display-number-hero text-green">{fmtPct(k.dex_volume_share)}</div>
                 <div className="ui mt-2 text-ink-2">of onchain DEX volume</div>

@@ -57,7 +57,7 @@ export default async function NotePage({ params }: Props) {
           <span className="figure num">{n.week}</span>
         </div>
         <h1 className="h1 text-ink">{n.title || n.week}</h1>
-        {n.summary && <p className="standfirst prose-col mt-5">{n.summary}</p>}
+        {n.summary && <p className="standfirst mt-5">{n.summary}</p>}
         <p className="caption mt-5">
           Generated <span className="figure">{fmtDateTime(n.generated_at)}</span> from the weekly snapshot
           <span className="mx-1.5">·</span>

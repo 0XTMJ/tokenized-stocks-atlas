@@ -23,7 +23,7 @@ export function PageHeader({
     <header className="mb-10 sm:mb-14">
       {k && <div className="kicker mb-4">{k}</div>}
       <h1 className="h1 max-w-[22ch] text-ink">{title}</h1>
-      {lead && <p className="standfirst prose-col mt-4">{lead}</p>}
+      {lead && <p className="standfirst mt-4">{lead}</p>}
       {children}
     </header>
   );

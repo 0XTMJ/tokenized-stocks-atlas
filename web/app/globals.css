@@ -171,11 +171,14 @@
     letter-spacing: -0.01em;
     text-wrap: balance;
   }
+  /* Roman, not italic: italic is only for a one-line phrase. */
   .standfirst {
-    font-style: italic;
+    font-style: normal;
     font-size: 20px;
-    line-height: 1.4;
+    line-height: 1.45;
     color: var(--ink-2);
+    max-width: 60ch;
+    text-wrap: pretty;
   }
   .body {
     font-family: var(--font-sans);

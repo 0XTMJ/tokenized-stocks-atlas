@@ -34,10 +34,10 @@ import {
   isSolana,
   type Tone,
 } from "@/lib/colors";
-import { fmtCount, fmtNum, fmtPct, fmtUsd, fmtX, num } from "@/lib/format";
+import { fmtCount, fmtNum, fmtPct, fmtShare, fmtUsd, fmtX, num } from "@/lib/format";
 
 /** pct2: a percentage with two decimals (small gaps such as 0.04%). */
-export type Fmt = "usd" | "pct" | "pct2" | "x" | "int" | "num";
+export type Fmt = "usd" | "pct" | "pct2" | "share" | "x" | "int" | "num";
 
 export function fmtBy(f: Fmt | undefined, v: unknown): string {
   switch (f) {
@@ -47,6 +47,8 @@ export function fmtBy(f: Fmt | undefined, v: unknown): string {
       return fmtPct(v);
     case "pct2":
       return fmtPct(v, 2);
+    case "share":
+      return fmtShare(v);
     case "x":
       return fmtX(v);
     case "int":

@@ -47,6 +47,17 @@ export function fmtPct(v: unknown, digits?: number): string {
   return `${trim(p.toFixed(d))}%`;
 }
 
+/** Like fmtPct, but a non-zero share that would round to "0%" gets finer precision: 0.03%, or <0.01% when tinier. */
+export function fmtShare(v: unknown, digits?: number): string {
+  const n = num(v);
+  if (n !== null && n > 0) {
+    const p = n * 100;
+    const d = digits ?? (p < 1 ? 1 : 0);
+    if (p < 0.5 * 10 ** -d) return p < 0.005 ? "<0.01%" : `${trim(p.toFixed(2))}%`;
+  }
+  return fmtPct(v, digits);
+}
+
 /** Already-in-percent values such as CoinGecko's 24h change (0.87 -> +0.9%). */
 export function fmtChange(v: unknown): string {
   const n = num(v);

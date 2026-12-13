@@ -3,7 +3,7 @@ import Link from "next/link";
 import { HBarPair } from "@/components/charts";
 import { Figure, LeadFigure, PageHeader, Pending, Section, Stat, StatRow, TableWrap } from "@/components/ui";
 import { asOf, getCards, getSectors, type Row, type SectorGroup } from "@/lib/data";
-import { fmtInt, fmtPct as fmtPctRaw, fmtUsd, fmtX, num } from "@/lib/format";
+import { fmtInt, fmtShare as fmtPct, fmtUsd, fmtX, num } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
@@ -13,14 +13,6 @@ export const metadata: Metadata = {
 };
 
 const SRC = "CoinGecko /rwas/markets and onchain token info per deployment; sectors from Nasdaq.com listings + hand-checked labels";
-
-/** Like fmtPct, but a small positive share shows as "<0.1%" instead of rounding to "0%". */
-function fmtPct(v: unknown, digits?: number): string {
-  const n = num(v);
-  const d = digits ?? 1;
-  if (n !== null && n > 0 && n * 100 < 0.5 * 10 ** -d) return `<${(10 ** -d).toFixed(d)}%`;
-  return fmtPctRaw(v, digits);
-}
 
 type Top = Record<string, { symbol: string; name: string; holders: unknown }[]> | undefined;
 
@@ -207,24 +199,24 @@ export default function SectorsPage() {
         <div className="grid gap-12 lg:grid-cols-2">
           <Figure title="Solana: share of holder positions and of DEX volume" sub="Single stocks, by the company's sector." source={SRC} asOf={as} csv={S.csv_sectors}>
             <HBarPair
+              fmt="share"
               data={chartSec as unknown as Row[]}
               x="label"
               series={[
                 ["holders_solana_share", "Share of Solana holder positions"],
                 ["dex_volume_solana_share", "Share of Solana DEX volume (24 h)"],
               ]}
-              fmt="pct"
             />
           </Figure>
           <Figure title="All chains: share of holder positions and of market cap" sub="Above its market-cap bar, a sector has more holders than its value suggests." source={SRC} asOf={as} csv={S.csv_sectors}>
             <HBarPair
+              fmt="share"
               data={chartSec as unknown as Row[]}
               x="label"
               series={[
                 ["holders_all_share", "Share of holder positions"],
                 ["market_cap_share", "Share of tokenized market cap"],
               ]}
-              fmt="pct"
               tone="context"
             />
           </Figure>
@@ -260,25 +252,25 @@ export default function SectorsPage() {
         <div className="grid gap-12 lg:grid-cols-2">
           <Figure title="By fund type: holder positions against market cap" sub="All chains. Single stocks are one type; ETFs split by what they hold." source="CoinGecko /rwas/markets and onchain token info; fund types hand-checked" asOf={as} csv={S.csv_fund_types}>
             <HBarPair
+              fmt="share"
               data={ft as unknown as Row[]}
               x="label"
               series={[
                 ["holders_all_share", "Share of holder positions"],
                 ["market_cap_share", "Share of tokenized market cap"],
               ]}
-              fmt="pct"
               tone="context"
             />
           </Figure>
           <Figure title="ETFs only: holder positions against 24 h volume" sub="Leveraged funds trade far more than they are held; fixed income is held for value, not by many wallets." source="CoinGecko /rwas/markets and onchain token info; fund types hand-checked" asOf={as} csv={S.csv_etf_types}>
             <HBarPair
+              fmt="share"
               data={etfTypes as unknown as Row[]}
               x="label"
               series={[
                 ["holders_all_share", "Share of ETF holder positions"],
                 ["volume_share", "Share of ETF volume (24 h)"],
               ]}
-              fmt="pct"
               tone="context"
             />
           </Figure>
@@ -306,13 +298,13 @@ export default function SectorsPage() {
         <div className="grid gap-12 lg:grid-cols-2">
           <Figure title="Single stocks by listing: holder positions on Solana and all chains" source={SRC} asOf={as} csv={S.csv_stock_listing}>
             <HBarPair
+              fmt="share"
               data={listing as unknown as Row[]}
               x="label"
               series={[
                 ["holders_solana_share", "Share of Solana holder positions"],
                 ["holders_all_share", "Share of all holder positions"],
               ]}
-              fmt="pct"
             />
           </Figure>
           <Figure title="Foreign companies by country" sub="Single stocks whose company is outside the US, wherever listed." source={SRC} asOf={as} csv={S.csv_countries}>

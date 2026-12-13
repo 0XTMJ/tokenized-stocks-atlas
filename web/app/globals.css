@@ -358,3 +358,12 @@
 .recharts-rectangle:focus {
   outline: none;
 }
+
+/* Mobile menu: a short fade and slide, none under reduced motion. */
+@keyframes menu-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes menu-drop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.menu-fade { animation: menu-fade 120ms ease-out; }
+.menu-drop { animation: menu-drop 140ms ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .menu-fade, .menu-drop { animation: none; }
+}

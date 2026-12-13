@@ -48,8 +48,10 @@ Q = {
     "ohlcv": """select pool_address, tf, t, c, v_usd from pool_ohlcv""",
     "token_history": """select token_id, d, price, market_cap, volume from token_history""",
     "rwa_history": """select rwa_id, d, price, market_cap, volume from rwa_history""",
-    "meta": """select distinct on (mint) mint, usd_price, liquidity, stock_price, multiplier from token_meta
-               order by mint, ts desc""",
+    # usd_price is Jupiter's price per share (per UI amount); stock_price is the issuer's underlying stock price
+    "meta": """select distinct on (mint) mint, usd_price, liquidity, stock_price, multiplier, new_multiplier,
+                      raw->'scaledUiConfig'->>'newMultiplierEffectiveAt' as new_multiplier_at, ts
+               from token_meta order by mint, ts desc""",
     "network_map": """select platform_id, network_id, name from network_map""",
     "runs": """select task, max(ts) filter (where ok) as last_ok, count(*) filter (where not ok and ts > now() - interval '1 day') as fails_24h
                from collector_runs group by task""",

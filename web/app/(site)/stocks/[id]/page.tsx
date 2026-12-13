@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { TimeSeries } from "@/components/charts";
 import { ChainLabel, ExtLink, Figure, PageHeader, Pending, Section, ShareBars, Solscan, Stat, StatRow, TableWrap } from "@/components/ui";
-import { asOf, dataFileExists, getStockDetail, getStocks, type Deployment } from "@/lib/data";
+import { asOf, dataFileExists, getStockDetail, getStocks, type Deployment, type Token } from "@/lib/data";
 import { dexName } from "@/lib/dex";
 import { fmtChange, fmtCount, fmtInt, fmtPct, fmtPrice, fmtUsd, fmtX, num } from "@/lib/format";
 
@@ -23,6 +23,24 @@ function pct01(v: unknown): number | null {
   if (n === null) return null;
   return n > 1.0001 ? n / 100 : n;
 }
+
+/** Price per share; a dagger marks tokens CoinGecko quotes per raw token (shown converted with the multiplier). */
+function PriceCell({ t }: { t?: Token }) {
+  const perToken = t?.price_basis === "token" && num(t?.price_quoted) !== null;
+  return (
+    <td className="num">
+      {fmtPrice(t?.price)}
+      {perToken && (
+        <span className="text-ink-3" title={`CoinGecko quotes ${fmtPrice(t?.price_quoted)} per token; one token is ${num(t?.price_multiplier)?.toPrecision(4)} shares`}>
+          {" "}†
+        </span>
+      )}
+    </td>
+  );
+}
+
+const PER_TOKEN_NOTE =
+  "Prices are per share. † CoinGecko quotes this token per raw token, so its price is divided by the token's Token-2022 multiplier (hover for CoinGecko's figure).";
 
 export default async function StockPage({ params }: Props) {
   const { id } = await params;
@@ -109,7 +127,11 @@ export default async function StockPage({ params }: Props) {
       {detail && nSol > 0 && (
         <>
           <Section title="Its Solana tokens" lead="One row per Solana mint. The mint links to Solscan.">
-            <Figure source="CoinGecko /rwas/{id}?tokens=true, onchain token info and tokens/multi" asOf={as}>
+            <Figure
+              sub={solDeps.some((d) => tokenById.get(d.token_id)?.price_basis === "token") ? PER_TOKEN_NOTE : undefined}
+              source="CoinGecko /rwas/{id}?tokens=true, onchain token info and tokens/multi"
+              asOf={as}
+            >
               {solDeps.length ? (
                 <TableWrap>
                   <table className="data-table">
@@ -139,7 +161,7 @@ export default async function StockPage({ params }: Props) {
                             <td className="num">{fmtPct(pct01(d.top10_pct))}</td>
                             <td className="num">{fmtUsd(d.volume_h24)}</td>
                             <td className="num">{fmtUsd(d.reserve_usd)}</td>
-                            <td className="num">{fmtPrice(t?.price)}</td>
+                            <PriceCell t={t} />
                           </tr>
                         );
                       })}
@@ -253,7 +275,7 @@ export default async function StockPage({ params }: Props) {
         )}
 
         {tokens.length > 0 && (
-          <Figure className="mt-12" title="Every issuer token" source="CoinGecko /rwas/{id}?tokens=true" asOf={as}>
+          <Figure className="mt-12" title="Every issuer token" sub={tokens.some((t) => t.price_basis === "token") ? PER_TOKEN_NOTE : undefined} source="CoinGecko /rwas/{id}?tokens=true" asOf={as}>
             <TableWrap>
               <table className="data-table">
                 <thead>
@@ -271,7 +293,7 @@ export default async function StockPage({ params }: Props) {
                     <tr key={`${t.token_id}-${i}`} className={t.solana_mint ? "solana-row" : ""}>
                       <td>{t.token_id ? <ExtLink href={`https://www.coingecko.com/en/coins/${t.token_id}`}>{t.token_symbol || t.name || t.token_id}</ExtLink> : t.token_symbol || "n/a"}</td>
                       <td>{t.issuer_name ?? "n/a"}</td>
-                      <td className="num">{fmtPrice(t.price)}</td>
+                      <PriceCell t={t} />
                       <td className="num">{fmtUsd(t.market_cap)}</td>
                       <td className="num">{fmtUsd(t.volume)}</td>
                       <td>{t.solana_mint ? <Solscan mint={t.solana_mint} /> : <span className="text-ink-3">none</span>}</td>

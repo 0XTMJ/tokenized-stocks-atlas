@@ -177,7 +177,12 @@ export interface Token {
   token_symbol?: Str;
   issuer_id?: Str;
   issuer_name?: Str;
+  /** Price per share (Solana tokens: CoinGecko's price divided by the Token-2022 multiplier when it quotes per raw token). */
   price?: Num;
+  /** CoinGecko's own price, set only when it quotes per raw token rather than per share. */
+  price_quoted?: Num;
+  price_basis?: "share" | "token" | "unknown" | null;
+  price_multiplier?: Num;
   market_cap?: Num;
   volume?: Num;
   solana_mint?: Str;
@@ -414,7 +419,10 @@ export interface WalletMint {
   p11_20_pct?: Num;
   p21_40_pct?: Num;
   rest_pct?: Num;
+  /** USD per share; value = token units x multiplier x price. */
   price?: Num;
+  price_basis?: "share" | "token" | "unknown" | null;
+  /** Token-2022 scaled-UI multiplier in force now (newMultiplier once effective). */
   multiplier?: Num;
   top40_amounts?: number[] | null;
 }

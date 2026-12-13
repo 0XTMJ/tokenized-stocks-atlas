@@ -29,8 +29,18 @@ This is an atlas of tokenized stocks **on Solana**: who holds them, where and wh
 | Holder positions on Solana, and Solana's share over time | Daily holder history per Solana mint, carried forward between observations and summed; share = Solana ÷ all chains on the same basis | `holders_chart` |
 | Wallets (Solana) | Unique wallets holding more than zero of at least one Solana stock token, from the chain itself: every token account of every Solana stock mint, grouped by owner. Pools, programs, issuer keys and custodians are left out (see below). Counted daily | Helius `getProgramAccountsV2` |
 | Stocks held per wallet | Different underlying stocks in a wallet; two issuers' tokens for the same stock count as one | same |
-| Wallet value | Σ token units × the issuer's scaled-UI multiplier × CoinGecko token price, over the wallet's priced stock tokens | same + CoinGecko prices |
+| Wallet value | Σ token units × the scaled-UI multiplier in force × the token's price per share, over the wallet's priced stock tokens (see "Prices per share") | same + CoinGecko prices |
 | Over-owned onchain | Tokenized market cap ÷ the company's market cap, in basis points (1 bp = 0.01%) | CoinGecko + Nasdaq.com quote summary (external, dated) |
+
+## Prices per share (Token-2022 multipliers)
+
+Many Solana stock tokens use the Token-2022 scaled-UI extension: a wallet's balance is its raw token amount × a multiplier, so one displayed unit is one share after splits and reinvested dividends. CoinGecko quotes some of these tokens per share and others **per raw token**. On 13 Dec 2026 Ondo's Netflix token was quoted at $619 against about $62 for every other Netflix token, because its multiplier is 10 (Netflix split 10:1). Multiplying a per-token price by the multiplier again would make a holding look ten times bigger.
+
+So for each Solana token we compare CoinGecko's price with a per-share reference: the issuer's underlying stock price (from Jupiter's Price API), else Jupiter's own per-share price, else the median price of the stock's other issuer tokens that have no multiplier. If the price is nearer reference × multiplier than the reference, it is a per-token quote and we divide it by the multiplier. Multipliers within 1% of 1 are taken as per share. For small dividend multipliers (about 1.02–1.08) the two candidates are close, so the call can be wrong by up to the multiplier's size; for splits it is clear-cut.
+
+- The multiplier is the one **in force now**: the token's `newMultiplier` once its effective time has passed. Jupiter's `multiplier` field can lag a split by months (xStocks' Netflix token still showed 1 there a year after its 10× multiplier took effect).
+- A price still outside 0.5–2× the reference after conversion is not used for wallet values; Jupiter's per-share price is used instead if it is within 2× of an independent reference, otherwise the token is unpriced.
+- Stock pages show prices per share and mark (†) tokens CoinGecko quotes per raw token. How many multiplier tokens are quoted per token is in the live coverage panel (`multiplier_tokens_quoted_per_token` of `multiplier_tokens`).
 
 ## Holder concentration after exclusions
 
@@ -44,7 +54,7 @@ We publish the full exclusion list (address, reason, how many tokens) as a CSV, 
 
 ## Wallet concentration on Solana
 
-CoinGecko counts holders per token, so it cannot say how many wallets hold several stocks. Once a day the collector lists every token account of every Solana stock mint, under both the SPL Token and Token-2022 programs, through Helius `getProgramAccountsV2` in pages of 10,000 (about 1,600 calls and five minutes for 2.3M accounts). It reads only each account's owner and amount, and groups the accounts by owner in memory. Amounts use each mint's decimals and its current scaled-UI multiplier, and are valued at the CoinGecko token prices the site already has. It uses no CoinGecko calls.
+CoinGecko counts holders per token, so it cannot say how many wallets hold several stocks. Once a day the collector lists every token account of every Solana stock mint, under both the SPL Token and Token-2022 programs, through Helius `getProgramAccountsV2` in pages of 10,000 (about 1,600 calls and five minutes for 2.3M accounts). It reads only each account's owner and amount, and groups the accounts by owner in memory. Amounts use each mint's decimals and its current scaled-UI multiplier, and are valued at the per-share prices the site already has (see "Prices per share"). It uses no CoinGecko calls.
 
 Three kinds of owner are left out of the wallet counts, and each is shown with its owner count and value:
 
@@ -95,7 +105,7 @@ The note is written by code, not by hand. It leads with Solana (holders, trading
 
 ## Wallet ("Where do I sit?")
 
-Read-only. The site reads a Solana address's token accounts (SPL Token and Token-2022) from a public RPC, keeps tokenized-stock mints, values them at the issuer token's CoinGecko price (an onchain pool price only when CoinGecko has none and it is within 2× of the stock's price) and the Token-2022 multiplier, and places each holding against the token's holder count and supply distribution. Nothing is signed and nothing is stored.
+Read-only. The site reads a Solana address's token accounts (SPL Token and Token-2022) from a public RPC, keeps tokenized-stock mints, values them at the token's price per share (see "Prices per share"; Jupiter's onchain price only when CoinGecko has none, or an implausible one, and it is within 2× of the stock's price) and the Token-2022 multiplier in force, and places each holding against the token's holder count and supply distribution. Nothing is signed and nothing is stored.
 
 ## Collection schedule and API budget
 

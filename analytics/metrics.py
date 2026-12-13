@@ -469,3 +469,97 @@ def holder_exclusions(d, tokens: pd.DataFrame) -> dict:
     return {"per_mint": per, "exclusions": excl, "n_mints": int(per.mint.nunique()),
             "median_top10": float(per.top10_pct.median()), "median_top10_owner": float(per.top10_owner_pct.median()),
             "median_excluded": float(per.excluded_pct.median())}
+
+
+# ------------------------------------------------------------------------------------------------- per-share prices
+def _pos(v) -> float | None:
+    try:
+        f = float(v)
+    except (TypeError, ValueError):
+        return None
+    return f if f > 0 and math.isfinite(f) else None
+
+
+def effective_multiplier(mult, new_mult, new_at, now: dt.datetime) -> float:
+    """The Token-2022 scaled-UI multiplier in force now: newMultiplier once its effective time has passed (Jupiter's
+    `multiplier` field can lag a split by months), else multiplier; 1 when the token has none."""
+    m, nm = _pos(mult), _pos(new_mult)
+    if nm is not None and new_at:
+        try:
+            if dt.datetime.fromisoformat(str(new_at).replace("Z", "+00:00")) <= now:
+                return nm
+        except ValueError:
+            pass
+    return m if m is not None else 1.0
+
+
+def share_prices(d, now: dt.datetime | None = None) -> pd.DataFrame:
+    """Per-share USD price of every Solana stock token.
+
+    A Token-2022 scaled-UI token shows raw amount x multiplier as the wallet balance, one UI unit per share. CoinGecko
+    quotes some of these tokens per share and others per raw token (a 10:1 split token at ten times the share price).
+    To tell which, its price is compared with a per-share reference: the issuer's underlying stock price (Jupiter
+    stockData), else Jupiter's own per-share price, else the median price of the stock's other issuer tokens that
+    have no multiplier. If the price is nearer reference x multiplier than the reference, it is per token and is
+    divided by the multiplier. Multipliers within 1% of 1 are taken as per share.
+
+    `price` (used for wallet values) also drops a CoinGecko price still outside 0.5-2x the reference after that and
+    uses Jupiter's per-share price instead when that is within the band of an independent reference.
+    """
+    now = now or dt.datetime.now(dt.timezone.utc)
+    cols = ["mint", "token_id", "rwa_id", "multiplier", "price_quoted", "ref", "ref_source", "basis", "price_cg_share",
+            "price", "price_source"]
+    if d.tokens.empty:
+        return pd.DataFrame(columns=cols)
+    tok = d.tokens[d.tokens.solana_mint.notna()][["token_id", "rwa_id", "solana_mint"]]
+    cg = d.token_mkt.set_index("token_id").price.to_dict() if len(d.token_mkt) else {}
+    meta = d.meta.set_index("mint") if len(d.meta) else pd.DataFrame()
+
+    def mget(mint, col):
+        return meta[col].get(mint) if len(meta) and col in meta.columns else None
+
+    eff = {r.solana_mint: effective_multiplier(mget(r.solana_mint, "multiplier"), mget(r.solana_mint, "new_multiplier"),
+                                               mget(r.solana_mint, "new_multiplier_at"), now)
+           for r in tok.itertuples()}
+    # peers for the issuer-median reference: every issuer token of the asset (any chain) without a multiplier
+    allt = d.tokens[["token_id", "rwa_id", "solana_mint"]].copy()
+    allt["p"] = allt.token_id.map(cg)
+    allt["m"] = allt.solana_mint.map(lambda x: eff.get(x, 1.0) if isinstance(x, str) else 1.0)
+    peers = allt[allt.p.map(_pos).notna() & (allt.m.map(lambda m: abs(math.log(m))) < 0.01)]
+
+    rows = []
+    for r in tok.itertuples():
+        mint, m = r.solana_mint, eff[r.solana_mint]
+        p = _pos(cg.get(r.token_id))
+        stock, jup = _pos(mget(mint, "stock_price")), _pos(mget(mint, "usd_price"))
+        pp = peers[(peers.rwa_id == r.rwa_id) & (peers.token_id != r.token_id)].p
+        med = _pos(pp.median()) if len(pp) else None
+        ref, src = next(((v, s) for v, s in ((stock, "stock"), (jup, "jupiter"), (med, "issuers")) if v), (None, None))
+        basis = None
+        if p is not None:
+            if abs(math.log(m)) < 0.01:
+                basis = "share"
+            elif ref is not None:
+                basis = "token" if abs(math.log(p / (ref * m))) < abs(math.log(p / ref)) else "share"
+            else:
+                basis = "unknown"
+        cg_share = (p / m if basis == "token" else p) if p is not None else None
+        price, psrc = cg_share, "coingecko" if cg_share is not None else None
+        if price is not None and ref is not None and not 0.5 <= price / ref <= 2:
+            price, psrc = None, None
+        if price is None and jup is not None:
+            ind = stock or med   # an independent check: thin pools quote nonsense
+            if ind is not None and 0.5 <= jup / ind <= 2:
+                price, psrc = jup, "jupiter"
+        rows.append({"mint": mint, "token_id": r.token_id, "rwa_id": r.rwa_id, "multiplier": m, "price_quoted": p,
+                     "ref": ref, "ref_source": src, "basis": basis, "price_cg_share": cg_share, "price": price,
+                     "price_source": psrc})
+    return pd.DataFrame(rows, columns=cols)
+
+
+def share_price_summary(sp: pd.DataFrame) -> dict:
+    """How many multiplier tokens CoinGecko quotes per raw token rather than per share."""
+    if sp.empty:
+        return {"multiplier_tokens": 0, "multiplier_tokens_quoted_per_token": 0}
+    mt = sp[(sp.multiplier.map(lambda m: abs(math.log(m))) >= 0.01) & sp.basis.isin(["token", "share"])]
+    return {"multiplier_tokens": int(len(mt)), "multiplier_tokens_quoted_per_token": int((mt.basis == "token").sum())}

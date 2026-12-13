@@ -259,6 +259,7 @@ def build(out_dir: pathlib.Path) -> dict:
             rwas[c] = rwas.rwa_id.map(per[c])
     growth = M.growth_series(d, rwas)
     hold_ser = M.holder_series(d, dep, rwas)
+    sp = M.share_prices(d, now)
 
     # ---------------------------------------------------------------- coverage / meta
     runs = d.runs.set_index("task") if len(d.runs) else pd.DataFrame()
@@ -275,6 +276,7 @@ def build(out_dir: pathlib.Path) -> dict:
         "holder_history_source": hold_ser.source.iloc[0] if len(hold_ser) else None,
         "key_tier": "pro" if len(d.rwa_history) or len(d.holder_history) else "keyless",
         "collector_last_ok": {k: clean(v) for k, v in (runs.last_ok.to_dict().items() if len(runs) else [])},
+        **M.share_price_summary(sp),
         "attribution": ATTRIBUTION,
         "api_usage": ({k: d.usage.detail.iloc[0].get(k) for k in ("plan", "monthly_call_credit", "current_total_monthly_calls",
                                                                  "current_remaining_monthly_calls")} | {"ts": d.usage.ts.iloc[0]})
@@ -317,6 +319,14 @@ def build(out_dir: pathlib.Path) -> dict:
     w.json("stocks", {"rows": rwas[cols], "csv": w.csv("stocks", rwas[cols]), "as_of": coverage["markets_snapshot"]})
 
     tok = d.tokens.merge(d.token_mkt[["token_id", "name", "price", "market_cap", "volume"]], on="token_id", how="left")
+    # Solana tokens: show the price per share; keep CoinGecko's own figure when it quotes per raw token
+    if len(sp):
+        tok = tok.merge(sp[["token_id", "basis", "multiplier", "price_cg_share"]].rename(
+            columns={"basis": "price_basis", "multiplier": "price_multiplier"}), on="token_id", how="left")
+        tok["price_quoted"] = tok.price.where(tok.price_basis == "token")
+        tok["price"] = tok.price_cg_share.where(tok.price_cg_share.notna(), tok.price)
+    else:
+        tok[["price_basis", "price_multiplier", "price_quoted"]] = None
     pools = sol.get("pools", pd.DataFrame())
     hist_tok = d.token_history
     for r in rwas[rwas.has_detail].itertuples():
@@ -332,8 +342,8 @@ def build(out_dir: pathlib.Path) -> dict:
         rec = rwas[rwas.rwa_id == r.rwa_id][cols].iloc[0].to_dict()
         w.json(f"stock/{r.rwa_id}", {
             "stock": rec,
-            "tokens": t[["token_id", "name", "token_symbol", "issuer_id", "issuer_name", "price", "market_cap", "volume",
-                         "solana_mint", "perp_volume", "perp_oi"]],
+            "tokens": t[["token_id", "name", "token_symbol", "issuer_id", "issuer_name", "price", "price_quoted",
+                         "price_basis", "price_multiplier", "market_cap", "volume", "solana_mint", "perp_volume", "perp_oi"]],
             "deployments": dd[["token_id", "issuer_name", "network", "network_name", "address", "holders", "top10_pct",
                                "volume_h24", "reserve_usd"]] if len(dd) else [],
             "pools": pp[["pool_address", "name", "dex", "issuer", "reserve_usd", "volume_h24", "tx_h24"]]
@@ -381,24 +391,10 @@ def build(out_dir: pathlib.Path) -> dict:
         hl = (((payload or {}).get("data") or {}).get("attributes") or {}).get("holders") or []
         top40[addr] = sorted([float(h.get("amount") or 0) for h in hl], reverse=True)
     sd = all_dep[all_dep.network == "solana"] if len(all_dep) else pd.DataFrame()
-    meta = d.meta.set_index("mint") if len(d.meta) else pd.DataFrame()
-    # price: the issuer token's CoinGecko price (aggregated across venues); the onchain pool price is used only
-    # when CoinGecko has none and it is within 2x of the underlying's price, because thin pools quote nonsense
-    cg_px = d.token_mkt.set_index("token_id").price.to_dict() if len(d.token_mkt) else {}
-    rwa_px = {}
-    if len(d.token_mkt):
-        tm = d.token_mkt.merge(d.tokens[["token_id", "rwa_id"]], on="token_id", how="left")
-        rwa_px = tm.groupby("rwa_id").price.median().to_dict()
-
-    def wallet_price(token_id, rwa_id, mint):
-        p = cg_px.get(token_id)
-        if p is not None and p == p and p > 0:
-            return float(p)
-        m = meta.usd_price.get(mint) if len(meta) else None
-        ref = rwa_px.get(rwa_id)
-        if m is not None and m == m and m > 0 and ref and 0.5 <= m / ref <= 2:
-            return float(m)
-        return None
+    # price per share (see metrics.share_prices): CoinGecko's issuer-token price, divided by the Token-2022 multiplier
+    # where CoinGecko quotes per raw token; Jupiter's per-share price only when CoinGecko has none (or an implausible
+    # one) and it is within 2x of the underlying, because thin pools quote nonsense
+    spx = sp.set_index("mint") if len(sp) else pd.DataFrame()
     wallet = []
     for r in sd.itertuples():
         rw = rwas[rwas.rwa_id == r.rwa_id]
@@ -406,8 +402,9 @@ def build(out_dir: pathlib.Path) -> dict:
                        "symbol": rw.symbol.iloc[0] if len(rw) else None, "name": rw.name.iloc[0] if len(rw) else None,
                        "issuer": r.issuer_name, "holders": r.holders, "top10_pct": r.top10_pct, "p11_20_pct": r.p11_20_pct,
                        "p21_40_pct": r.p21_40_pct, "rest_pct": r.rest_pct,
-                       "price": wallet_price(r.token_id, r.rwa_id, r.address),
-                       "multiplier": meta.multiplier.get(r.address) if len(meta) else None,
+                       "price": spx.price.get(r.address) if len(spx) else None,
+                       "price_basis": spx.basis.get(r.address) if len(spx) else None,
+                       "multiplier": spx.multiplier.get(r.address) if len(spx) else None,
                        "top40_amounts": top40.get(r.address)})
     w.json("wallet_mints", {"mints": wallet, "note": "Holder counts are wallets holding > 0 (CoinGecko onchain token info)."})
 

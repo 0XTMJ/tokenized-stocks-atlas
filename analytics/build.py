@@ -289,6 +289,7 @@ def build(out_dir: pathlib.Path) -> dict:
     sp = M.share_prices(d, now)
     gap = M.issuer_gap(d, sp, rwas)
     ctl = M.issuer_controls(d, dep, rwas)
+    tc = M.trade_costs(d, dep, rwas, sol.get("pools"))
 
     # ---------------------------------------------------------------- coverage / meta
     runs = d.runs.set_index("task") if len(d.runs) else pd.DataFrame()
@@ -378,6 +379,12 @@ def build(out_dir: pathlib.Path) -> dict:
                 "kinds": {p: c.get(f"{p}_kind") for p in ("mint", "freeze", "permanent_delegate", "pause")
                           if isinstance(c.get(f"{p}_kind"), str)}}
     tok["controls"] = tok.solana_mint.map(lambda m: powers(m) if isinstance(m, str) else None)
+    # round-trip cost at $100 / $1k / $10k per Solana mint (metrics.trade_costs); NaN = not sampled or no route
+    tcm = tc["mints"].set_index("mint") if len(tc["mints"]) else pd.DataFrame()
+    for usd in M.TRADE_SIZES:
+        col = f"cost_{usd}"
+        tok[f"trade_{col}"] = tok.solana_mint.map(tcm[col]) if len(tcm) and col in tcm.columns else None
+    tok["trade_quoted"] = tok.solana_mint.isin(set(tcm.index)) if len(tcm) else False
     pools = sol.get("pools", pd.DataFrame())
     hist_tok = d.token_history
     for r in rwas[rwas.has_detail].itertuples():
@@ -395,7 +402,8 @@ def build(out_dir: pathlib.Path) -> dict:
             "stock": rec,
             "tokens": t[["token_id", "name", "token_symbol", "issuer_id", "issuer_name", "price", "price_quoted",
                          "price_basis", "price_multiplier", "price_vs_median", "price_counted", "market_cap", "volume",
-                         "solana_mint", "perp_volume", "perp_oi", "controls"]],
+                         "solana_mint", "perp_volume", "perp_oi", "controls", "trade_cost_100", "trade_cost_1000",
+                         "trade_cost_10000", "trade_quoted"]],
             "price_gap": (ga.loc[r.rwa_id][["n", "gap", "n_solana", "gap_solana", "cheapest", "dearest"]].to_dict()
                           if len(ga) and r.rwa_id in ga.index else None),
             "deployments": dd[["token_id", "issuer_name", "network", "network_name", "address", "holders", "top10_pct",
@@ -419,6 +427,15 @@ def build(out_dir: pathlib.Path) -> dict:
                               "assets": gap["assets"].head(60), "csv": w.csv("issuer_gap", gap["assets"]),
                               "csv_issuers": w.csv("issuer_gap_by_issuer", gap["issuers"]),
                               "csv_history": w.csv("issuer_gap_history", gap["history"]) if gap["history"] else None})
+    if len(tc["mints"]):
+        tv = tc["venues"]
+        w.json("trade_costs", {"summary": tc["summary"], "issuers": tc["issuers"],
+                               "mints": tc["mints"].head(80),
+                               "venues": tv[tv.usd == 1_000].head(15) if len(tv) else [],
+                               "csv": w.csv("trade_costs_solana", tc["mints"]),
+                               "csv_long": w.csv("trade_costs_solana_by_size", tc["long"]),
+                               "csv_issuers": w.csv("trade_costs_by_issuer", tc["issuers"]),
+                               "csv_venues": w.csv("trade_costs_venues", tv) if len(tv) else None})
     if len(ctl["mints"]):
         w.json("issuer_controls", {"summary": ctl["summary"], "issuers": ctl["issuers"],
                                    "powers": [{"key": k, "label": v} for k, v in M.CONTROL_POWERS],
@@ -576,6 +593,7 @@ def build(out_dir: pathlib.Path) -> dict:
                sectors=secb, wallets=wc)
     ctx["gap"] = gap
     ctx["controls"] = ctl
+    ctx["trade"] = tc
     cards = build_cards(ctx, w)
     w.json("cards", {"cards": cards})
     note = build_note(ctx, now)

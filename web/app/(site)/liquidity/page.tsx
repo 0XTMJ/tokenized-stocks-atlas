@@ -3,7 +3,7 @@ import Link from "next/link";
 import { HBarChart, HBarPair, TimeSeries } from "@/components/charts";
 import Heatmap from "@/components/Heatmap";
 import { ExtLink, Figure, LeadFigure, PageHeader, Pending, Section, Stat, StatRow, TableWrap } from "@/components/ui";
-import { asOf, dataUrl, getCards, getLiquidity, getSolana, type Row } from "@/lib/data";
+import { asOf, dataUrl, getCards, getLiquidity, getSolana, getTradeCosts, type Row } from "@/lib/data";
 import { dexName } from "@/lib/dex";
 import { fmtInt, fmtPct, fmtUsd, fmtX, num } from "@/lib/format";
 
@@ -33,6 +33,13 @@ function seriesKeys(rows: Row[], xKey: string) {
     .map((k) => ({ key: k.key, name: k.key }));
 }
 
+/** Round-trip cost cell: 0.12%, or "no route" when the mint was quoted but Jupiter found none at that size. */
+function CostCell({ v, quoted = true }: { v: unknown; quoted?: boolean }) {
+  const n = num(v);
+  if (n === null) return <td className="num text-ink-3">{quoted ? "no route" : "n/a"}</td>;
+  return <td className={`num ${n > 0.05 ? "text-ink-2" : ""}`}>{fmtPct(n, 2)}</td>;
+}
+
 export default function TradingPage() {
   const L = getLiquidity();
   const S = getSolana();
@@ -58,6 +65,14 @@ export default function TradingPage() {
   const bucketTot = buckets.reduce((a, [, v]) => a + (num(v) ?? 0), 0);
   const outl = (L as Record<string, unknown>).ohlcv_outliers as { rule?: string; n?: number; excluded_volume?: number; csv?: string } | undefined;
   const manifest = byDex.find((d) => d.dex === "manifest");
+  const T = getTradeCosts();
+  const ts = T.summary;
+  const costCard = cards.find((c) => c.id === "cost-to-trade");
+  const tsz = (usd: number) => ts?.by_size?.[String(usd)] ?? {};
+  const costIssuers = (T.issuers ?? []).filter((r) => (num(r.quoted) ?? 0) >= 5);
+  const costChart = [...costIssuers]
+    .filter((r) => num(r.median_1000) !== null)
+    .sort((a, b) => (num(a.median_1000) ?? 0) - (num(b.median_1000) ?? 0)) as Row[];
 
   return (
     <div>
@@ -233,6 +248,135 @@ export default function TradingPage() {
           )}
         </Figure>
       </Section>
+
+
+      {ts && (
+        <Section id="cost" title="What a trade costs" lead={costCard?.sentence ?? undefined}>
+          <StatRow className="mb-10">
+            {[100, 1000, 10000].map((usd) => (
+              <Stat
+                key={usd}
+                solana={usd === 1000}
+                label={`$${usd.toLocaleString("en-US")} round trip, typical holder's token`}
+                value={fmtPct(tsz(usd).holder_median, 2)}
+                sub={`median token ${fmtPct(tsz(usd).median, 2)} · ${fmtPct(tsz(usd).under_1pct)} cost 1% or less`}
+              />
+            ))}
+            <Stat label="No route at $10,000" value={fmtPct(num(tsz(10000).routed) !== null ? 1 - (num(tsz(10000).routed) as number) : null)} sub={`of ${fmtInt(ts.mints)} tokens quoted`} />
+          </StatRow>
+          <div className="grid gap-12 lg:grid-cols-[1fr_1.6fr]">
+            <Figure
+              title="Median $1,000 round-trip cost by issuer"
+              sub="Buy $1,000 of the token with USDC, sell the tokens straight back: the share lost. Issuers with five or more tokens quoted."
+              source="Jupiter swap quotes, USDC to token and back"
+              asOf={as}
+              csv={T.csv_issuers}
+            >
+              <HBarChart data={costChart} x="issuer" y="median_1000" fmt="pct2" maxLabel={18} />
+            </Figure>
+            <Figure
+              title="By issuer and size"
+              sub="Median round-trip cost over each issuer's quoted tokens; “No route” counts tokens Jupiter could not route at that size (or that already cost over 25% at a smaller size)."
+              source="Jupiter swap quotes"
+              asOf={as}
+              csv={T.csv_issuers}
+            >
+              <TableWrap>
+                <table className="data-table">
+                  <thead>
+                    <tr>
+                      <th>Issuer</th>
+                      <th className="num">Quoted</th>
+                      <th className="num">$100</th>
+                      <th className="num">$1,000</th>
+                      <th className="num">$10,000</th>
+                      <th className="num">No route at $10k</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {costIssuers.map((r) => (
+                      <tr key={r.issuer}>
+                        <td className="max-w-[12rem] truncate" title={r.issuer}>
+                          {r.issuer}
+                        </td>
+                        <td className="num">{fmtInt(r.quoted)}</td>
+                        <CostCell v={r.median_100} />
+                        <CostCell v={r.median_1000} />
+                        <CostCell v={r.median_10000} />
+                        <td className="num text-ink-2">{fmtPct(num(r.routed_10000) !== null ? 1 - (num(r.routed_10000) as number) : null)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </TableWrap>
+            </Figure>
+          </div>
+          <div className="mt-12 grid gap-12 lg:grid-cols-[1.6fr_1fr]">
+            <Figure
+              title="The most-held tokens"
+              sub="Round-trip cost at each size, and the deepest indexed pool touching the token. A token can be cheap to trade with no deep pool when Jupiter routes it through an order book or a prop AMM."
+              source="Jupiter swap quotes; pools from CoinGecko onchain"
+              asOf={as}
+              csv={T.csv}
+            >
+              <TableWrap>
+                <table className="data-table">
+                  <thead>
+                    <tr>
+                      <th>Token</th>
+                      <th>Issuer</th>
+                      <th className="num">Holders</th>
+                      <th className="num">Deepest pool</th>
+                      <th className="num">$100</th>
+                      <th className="num">$1,000</th>
+                      <th className="num">$10,000</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {(T.mints ?? []).slice(0, 25).map((r) => (
+                      <tr key={r.mint}>
+                        <td className="font-medium">
+                          {r.rwa_id ? (
+                            <Link className="link" href={`/stocks/${r.rwa_id}`} prefetch={false}>
+                              {r.symbol ?? r.rwa_id}
+                            </Link>
+                          ) : (
+                            r.symbol
+                          )}
+                        </td>
+                        <td className="max-w-[10rem] truncate" title={r.issuer ?? ""}>
+                          {r.issuer}
+                        </td>
+                        <td className="num">{fmtInt(r.holders)}</td>
+                        <td className="num text-ink-2">{num(r.best_pool) !== null ? fmtUsd(r.best_pool) : "none"}</td>
+                        <CostCell v={r.cost_100} />
+                        <CostCell v={r.cost_1000} />
+                        <CostCell v={r.cost_10000} />
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </TableWrap>
+            </Figure>
+            <Figure
+              title="Venues in $1,000 buy routes"
+              sub="How many quoted tokens' $1,000 buy route touches each venue (a route can split across several)."
+              source="Jupiter swap quotes (route plan labels)"
+              asOf={as}
+              csv={T.csv_venues}
+            >
+              <HBarChart data={(T.venues ?? []) as Row[]} x="venue" y="mints" fmt="int" maxLabel={16} />
+            </Figure>
+          </div>
+          <p className="caption mt-4">
+            Quotes from Jupiter&rsquo;s router for {fmtInt(ts.mints)} Solana stock tokens (every token with {fmtInt(ts.min_holders)}+ holders and each
+            issuer&rsquo;s {fmtInt(ts.per_issuer)} most-held; {fmtPct(ts.holders_pct)} of holdings), taken {String(ts.as_of ?? "").slice(0, 16).replace("T", " ")} UTC. Cost
+            includes pool fees and price impact on both legs, not network or front-end fees. Typical holder&rsquo;s token: the median weighted by
+            holders. Per token: the round-trip column on each <Link className="link" href="/stocks" prefetch={false}>stock page</Link>; definitions on{" "}
+            <Link className="link" href="/method#cost-to-trade" prefetch={false}>Method</Link>.
+          </p>
+        </Section>
+      )}
 
       <Section
         id="when"

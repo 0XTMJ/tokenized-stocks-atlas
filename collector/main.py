@@ -9,6 +9,7 @@ Tasks (snapshots into Postgres):
   history     daily    tokenized market cap / volume history backfill per RWA     (CoinGecko paid key only)
   wallets     daily    every holder of every Solana stock mint over Solana RPC, grouped by wallet; aggregates only
   controls    daily    each Solana stock mint's issuer powers (freeze, permanent delegate, pause, fees, ...)
+  quotes      daily    Jupiter round-trip quotes at $100 / $1k / $10k for the most-held Solana stock mints
   + collector/sources.py: networks, token_markets, chain_tokens, holder_snaps, pool_ohlcv, token_history
 
 Run: python -m collector.main            (needs DATABASE_URL)
@@ -38,6 +39,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 def make_http() -> Http:
     http = Http(os.getenv("HTTP_USER_AGENT", "tokenized-stocks-atlas/0.1 (hackathon research collector)"))
     http.limit("jupiter", float(os.getenv("JUP_RPS", "0.5")))
+    http.limit("jupiter_quote", float(os.getenv("JUP_QUOTE_RPS", "0.8")))
     return http
 
 
@@ -267,6 +269,17 @@ async def task_controls(pool, http: Http) -> tuple[int, dict]:
     return len(res["mints"]), {"mints": len(res["mints"]), "missing": res["missing"], "keys": len(res["keys"])}
 
 
+async def task_quotes(pool, http: Http) -> tuple[int, dict]:
+    """Cost to trade: Jupiter round-trip quotes at fixed sizes (raw_payloads kind jupiter_quotes)."""
+    from . import quotes as QT
+    out = pathlib.Path(os.getenv("OUT_DIR", "/data"))
+    if not (out / "wallet_mints.json").exists():
+        return 0, {"skipped": "wallet_mints.json not published yet"}
+    res = await QT.scan(http, out)
+    await _save(pool, "jupiter_quotes", "solana", res)
+    return len(res["mints"]), {"mints": len(res["mints"]), "errors": res["errors"], "seconds": res["seconds"]}
+
+
 # ------------------------------------------------------------------------------------------------- publish
 async def task_publish() -> tuple[int, dict]:
     """Rebuild the site's JSON/CSV (analytics.build) into OUT_DIR; runs in a thread (pandas is CPU-bound)."""
@@ -317,6 +330,7 @@ async def main() -> None:
         every(pool, "token_history", 6 * 3600, lambda: S.task_token_history(pool, cg), initial_delay_s=3600),
         every(pool, "wallets", 24 * 3600, lambda: task_wallets(pool, http), initial_delay_s=4200),
         every(pool, "controls", 24 * 3600, lambda: task_controls(pool, http), initial_delay_s=240),
+        every(pool, "quotes", 24 * 3600, lambda: task_quotes(pool, http), initial_delay_s=480),
         every(pool, "publish", 3600, task_publish, initial_delay_s=120),
         every(pool, "usage", 6 * 3600, lambda: task_usage(cg), initial_delay_s=60),
     )
@@ -337,6 +351,7 @@ async def run_once(name: str) -> None:
         "pool_ohlcv": lambda: S.task_pool_ohlcv(pool, cg), "token_history": lambda: S.task_token_history(pool, cg),
         "publish": task_publish, "usage": lambda: task_usage(cg), "wallets": lambda: task_wallets(pool, http),
         "controls": lambda: task_controls(pool, http),
+        "quotes": lambda: task_quotes(pool, http),
     }
     print(name, await tasks[name]())
     await pool.close()

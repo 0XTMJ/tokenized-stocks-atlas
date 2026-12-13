@@ -11,7 +11,7 @@ from .reference_external import company_caps
 
 CONTEXT = {"perps-eat-spot", "crypto-overbuys", "pre-ipo", "long-tail", "fragmentation", "etfs-vs-stocks"}
 # Solana cards first, in this order; everything in CONTEXT goes under "Context" on the site
-ORDER = ["holders-vs-volume", "weekend-market", "amm-gap", "solana-venues", "solana-issuers", "issuer-controls", "issuer-gap", "solana-holder-growth",
+ORDER = ["holders-vs-volume", "weekend-market", "amm-gap", "cost-to-trade", "solana-venues", "solana-issuers", "issuer-controls", "issuer-gap", "solana-holder-growth",
          "sector-mix", "stocks-as-quote", "perps-eat-spot", "etfs-vs-stocks", "fragmentation", "long-tail", "crypto-overbuys",
          "pre-ipo"]
 
@@ -229,6 +229,7 @@ def build_cards(c: dict, w) -> list[dict]:
     cards += sector_cards(c, w)
     cards += issuer_gap_cards(c, w)
     cards += issuer_control_cards(c, w)
+    cards += trade_cost_cards(c, w)
     rank = {cid: i for i, cid in enumerate(ORDER)}
     return sorted(cards, key=lambda x: rank.get(x["id"], len(ORDER)))
 
@@ -372,3 +373,31 @@ def issuer_control_cards(c: dict, w) -> list[dict]:
         caveat=("Holdings are wallet-token pairs: a wallet holding two tokens counts twice. A power is held when the mint "
                 "names a key for it; whether a key is a single signer or a multisig is read from the chain where it can be "
                 f"(plain key or program-controlled). {s.get('paused_now', 0)} tokens are paused right now."))]
+
+
+def trade_cost_cards(c: dict, w) -> list[dict]:
+    """What a $1,000 round trip costs on Solana, per issuer (Jupiter quotes)."""
+    t = c.get("trade") or {}
+    s, iw = t.get("summary") or {}, t.get("issuers")
+    bs = s.get("by_size") or {}
+    k1, k10 = bs.get("1000") or {}, bs.get("10000") or {}
+    if iw is None or not len(iw) or not ok(k1.get("holder_median")):
+        return []
+    sentence = (f"For the token the typical Solana holder holds, buying $1,000 and selling it straight back costs "
+                f"{pct(k1['holder_median'], 2)}")
+    if ok(k10.get("holder_median")):
+        sentence += f"; at $10,000 it costs {pct(k10['holder_median'], 2)}"
+    sentence += "."
+    if s.get("no_10k_pool_under_1pct"):
+        sentence += (f" {s['no_10k_pool_under_1pct']:,} of the {s['no_10k_pool']:,} sampled tokens with no $10k pool still "
+                     f"round-trip $1,000 for 1% or less, through order books and prop AMMs that pool reserves miss.")
+    data = iw[iw.quoted >= 5].dropna(subset=["median_1000"]).sort_values("median_1000")
+    return [_card(
+        "cost-to-trade", "What a $1,000 round trip costs", sentence,
+        {"type": "bar", "x": "issuer", "y": "median_1000", "ylabel": "Median $1,000 round-trip cost", "fmt": "pct2",
+         "data": data[["issuer", "median_1000", "quoted"]]},
+        w.csv("card_cost_to_trade", iw),
+        "Jupiter swap quotes (lite-api.jup.ag/swap/v1/quote), USDC to token and back; holders from CoinGecko onchain",
+        caveat=(f"Quotes for {s['mints']:,} Solana stock tokens: every token with {s.get('min_holders')}+ holders and each "
+                f"issuer's {s.get('per_issuer')} most-held. Cost includes pool fees and price impact on both legs, not "
+                "network or front-end fees. One snapshot a day; costs widen when the NYSE is closed."))]

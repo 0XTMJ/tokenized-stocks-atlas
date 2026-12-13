@@ -65,6 +65,7 @@ Q = {
     "raw_top_holders": """select distinct on (key) key, payload from raw_payloads where kind = 'top_holders' order by key, ts desc""",
     "wallet_conc": """select ts, payload from raw_payloads where kind = 'wallet_concentration' order by ts desc limit 120""",
     "mint_controls": """select ts, payload from raw_payloads where kind = 'mint_controls' order by ts desc limit 1""",
+    "quotes": """select ts, payload from raw_payloads where kind = 'jupiter_quotes' order by ts desc limit 1""",
 }
 
 

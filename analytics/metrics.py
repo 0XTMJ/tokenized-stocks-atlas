@@ -837,3 +837,116 @@ def issuer_controls(d, dep: pd.DataFrame, rwas: pd.DataFrame | None = None) -> d
             "transfer_hook", "hook_program_set", "default_frozen", "confidential", "metadata", "paused",
             "mint_kind", "freeze_kind", "permanent_delegate_kind", "pause_kind"]
     return {"mints": f[cols].copy(), "issuers": iss, "summary": summary}
+
+
+# ------------------------------------------------------------------------------------------------- cost to trade
+TRADE_SIZES = (100, 1_000, 10_000)
+
+
+def _wmedian(v: pd.Series, w: pd.Series) -> float | None:
+    """Weighted median (the value the middle holder sees); None if there are no positive weights."""
+    m = v.notna() & w.notna() & (w > 0)
+    if not m.any():
+        return None
+    o = np.argsort(v[m].to_numpy())
+    vv, ww = v[m].to_numpy()[o], w[m].to_numpy()[o]
+    return float(vv[np.searchsorted(np.cumsum(ww), ww.sum() / 2)])
+
+
+def _cost_median(cost: pd.Series, w: pd.Series | None = None) -> float | None:
+    """Median round-trip cost where "no route" counts as worse than any cost; None if the median token has no route."""
+    c = cost.astype(float).fillna(np.inf)
+    v = float(c.median()) if w is None else _wmedian(c, w)
+    return None if v is None or not np.isfinite(v) else v
+
+
+def trade_costs(d, dep: pd.DataFrame, rwas: pd.DataFrame, pools: pd.DataFrame | None = None) -> dict:
+    """What a round trip costs on Solana at $100, $1,000 and $10,000 (collector/quotes.py: Jupiter quotes).
+
+    cost = 1 - USDC back / USDC in, buying the token with USDC and selling the same tokens straight back, at the
+    route Jupiter quotes (every Solana venue it routes through: AMMs, CLMMs, order books, prop AMMs). It includes
+    pool fees and price impact on both legs; not Solana network fees or any front-end fee. A size with no route
+    (or skipped because a smaller size already cost more than 25%) counts as "no route" at that size. Holder-
+    weighted medians weight each sampled mint by its holder count: the cost the typical holder's token faces. In every
+    median "no route" ranks as worse than any cost, so a median that lands on it is reported as None (no route).
+    """
+    empty = {"mints": pd.DataFrame(), "long": pd.DataFrame(), "issuers": pd.DataFrame(), "venues": pd.DataFrame(),
+             "summary": {}}
+    qq = getattr(d, "quotes", None)
+    if qq is None or qq.empty or dep is None or dep.empty:
+        return empty
+    pay = qq.payload.iloc[0] or {}
+    sizes = pay.get("sizes") or list(TRADE_SIZES)
+    sd = dep[(dep.network == "solana") & dep.rwa_id.isin(set(rwas.rwa_id))].drop_duplicates("address")
+    meta = sd.set_index("address")
+    sym = rwas.set_index("rwa_id").symbol
+    best = pools.groupby("mint").reserve_usd.max() if pools is not None and len(pools) else pd.Series(dtype=float)
+    long_rows, venue_rows = [], []
+    for r in pay.get("mints") or []:
+        mint = r.get("mint")
+        if mint not in meta.index:
+            continue
+        m = meta.loc[mint]
+        legs = {int(leg["usd"]): leg for leg in r.get("legs") or []}
+        for usd in sizes:
+            leg = legs.get(int(usd)) or {}
+            st = leg.get("status") or ("ok" if leg.get("route") else "no_route" if leg else "skipped")
+            if st == "error":
+                continue   # unknown, not "no route"
+            long_rows.append({"mint": mint, "rwa_id": m.rwa_id, "symbol": sym.get(m.rwa_id), "issuer": m.issuer_name,
+                              "token_id": m.token_id, "holders": m.holders, "usd": int(usd),
+                              "route": st == "ok", "cost": leg.get("cost") if st == "ok" else None,
+                              "buy_venues": ", ".join(leg.get("buy_venues") or []),
+                              "hops": leg.get("buy_hops")})
+            if st == "ok":
+                for v in leg.get("buy_venues") or []:
+                    venue_rows.append({"usd": int(usd), "venue": v, "mint": mint, "holders": m.holders})
+    lg = pd.DataFrame(long_rows)
+    if lg.empty:
+        return empty
+    lg["holders"] = pd.to_numeric(lg.holders, errors="coerce").fillna(0)
+    lg["best_pool"] = lg.mint.map(best)
+    # wide: one row per mint, cost at each size
+    wide = lg.pivot_table(index="mint", columns="usd", values="cost", aggfunc="first")
+    wide.columns = [f"cost_{c}" for c in wide.columns]
+    mints = (lg.drop_duplicates("mint")[["mint", "rwa_id", "symbol", "issuer", "token_id", "holders", "best_pool"]]
+             .merge(wide.reset_index(), on="mint", how="left").sort_values("holders", ascending=False))
+    rows = []
+    for (iss, usd), g in lg.groupby(["issuer", "usd"]):
+        rows.append({"issuer": iss, "usd": int(usd), "quoted": int(len(g)), "routed": float(g.route.mean()),
+                     "median": _cost_median(g.cost), "holder_median": _cost_median(g.cost, g.holders),
+                     "under_1pct": float((g.cost <= 0.01).mean())})
+    iss = pd.DataFrame(rows)
+    # one row per issuer: median cost and route share at each size
+    iw = iss.pivot_table(index="issuer", columns="usd", values=["median", "holder_median", "routed", "under_1pct"],
+                         aggfunc="first")
+    iw.columns = [f"{a}_{b}" for a, b in iw.columns]
+    iw = iw.reset_index().merge(lg.groupby("issuer").agg(quoted=("mint", "nunique"), holders=("holders", "sum"))
+                                .reset_index(), on="issuer").sort_values("holders", ascending=False)
+    ven = pd.DataFrame(venue_rows)
+    venues = (ven.groupby(["usd", "venue"]).agg(mints=("mint", "nunique"), holders=("holders", "sum")).reset_index()
+              .sort_values(["usd", "mints"], ascending=[True, False])) if len(ven) else pd.DataFrame()
+    k1 = lg[lg.usd == 1_000]
+    nopool = k1[k1.best_pool.fillna(0) < 10_000]
+    by_size = {}
+    for usd, g in lg.groupby("usd"):
+        by_size[str(int(usd))] = {"quoted": int(len(g)), "routed": float(g.route.mean()),
+                                  "median": _cost_median(g.cost), "holder_median": _cost_median(g.cost, g.holders),
+                                  "under_1pct": float((g.cost <= 0.01).mean()),
+                                  "over_5pct_or_none": float(((g.cost > 0.05) | ~g.route).mean())}
+    summary = {
+        "as_of": pay.get("as_of"), "sizes": [int(s) for s in sizes], "mints": int(lg.mint.nunique()),
+        "holders_covered": float(mints.holders.sum()),
+        "holders_pct": float(mints.holders.sum() / pd.to_numeric(sd.holders, errors="coerce").fillna(0).sum())
+                       if len(sd) else None,
+        "by_size": by_size,
+        # mints without a $10k pool that still round-trip $1k for 1% or less: liquidity pool reserves don't show
+        "no_10k_pool": int(len(nopool)), "no_10k_pool_under_1pct": int((nopool.cost <= 0.01).sum()),
+        "with_10k_pool": int(len(k1) - len(nopool)),
+        "cheapest_1k": (k1.dropna(subset=["cost"]).sort_values("cost").iloc[0][["symbol", "issuer", "cost"]].to_dict()
+                        if k1.cost.notna().any() else None),
+        "top_venue_1k": (venues[venues.usd == 1_000].iloc[0][["venue", "mints"]].to_dict()
+                         if len(venues) and (venues.usd == 1_000).any() else None),
+        "min_holders": pay.get("min_holders"), "per_issuer": pay.get("per_issuer"),
+    }
+    return {"mints": mints, "long": lg, "issuers": iw, "venues": venues, "summary": summary}

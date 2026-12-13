@@ -194,6 +194,12 @@ export interface Token {
   perp_oi?: Num;
   /** Issuer powers over this Solana mint (null for tokens with no Solana mint). */
   controls?: MintControls | null;
+  /** Round-trip cost (buy with USDC, sell straight back) at $100 / $1k / $10k from Jupiter quotes; null = no route or not sampled. */
+  trade_cost_100?: Num;
+  trade_cost_1000?: Num;
+  trade_cost_10000?: Num;
+  /** Whether this mint was in the quote sample (so a null cost means no route). */
+  trade_quoted?: boolean | null;
 }
 
 export interface MintControls {
@@ -849,4 +855,44 @@ export interface IssuerControls {
 
 export function getIssuerControls(): IssuerControls {
   return readJson<IssuerControls>("issuer_controls.json") ?? {};
+}
+
+// ---------------------------------------------------------------- cost to trade (Jupiter round-trip quotes)
+
+export interface TradeSize {
+  quoted?: Num;
+  routed?: Num;
+  median?: Num;
+  holder_median?: Num;
+  under_1pct?: Num;
+  over_5pct_or_none?: Num;
+}
+
+export interface TradeCosts {
+  summary?: {
+    as_of?: Str;
+    sizes?: number[];
+    mints?: Num;
+    holders_covered?: Num;
+    holders_pct?: Num;
+    by_size?: Record<string, TradeSize>;
+    no_10k_pool?: Num;
+    no_10k_pool_under_1pct?: Num;
+    with_10k_pool?: Num;
+    cheapest_1k?: { symbol?: Str; issuer?: Str; cost?: Num } | null;
+    top_venue_1k?: { venue?: Str; mints?: Num } | null;
+    min_holders?: Num;
+    per_issuer?: Num;
+  };
+  issuers?: (Record<string, Num | Str> & { issuer: string; quoted?: Num; holders?: Num })[];
+  mints?: { mint: string; rwa_id?: Str; symbol?: Str; issuer?: Str; holders?: Num; best_pool?: Num; cost_100?: Num; cost_1000?: Num; cost_10000?: Num }[];
+  venues?: { venue?: Str; mints?: Num; holders?: Num }[];
+  csv?: Str;
+  csv_long?: Str;
+  csv_issuers?: Str;
+  csv_venues?: Str;
+}
+
+export function getTradeCosts(): TradeCosts {
+  return readJson<TradeCosts>("trade_costs.json") ?? {};
 }

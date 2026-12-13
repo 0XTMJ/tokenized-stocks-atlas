@@ -69,6 +69,21 @@ function PowersCell({ t }: { t?: Token }) {
   );
 }
 
+/** $1,000 round-trip cost (Jupiter quote); hover shows $100 and $10,000. */
+function TradeCell({ t }: { t?: Token }) {
+  const c = num(t?.trade_cost_1000);
+  const f = (v: unknown) => (num(v) !== null ? fmtPct(v, 2) : t?.trade_quoted ? "no route" : "n/a");
+  const title = t?.trade_quoted ? `Round trip: $100 ${f(t?.trade_cost_100)} · $1,000 ${f(t?.trade_cost_1000)} · $10,000 ${f(t?.trade_cost_10000)}` : "Not in the quote sample";
+  return (
+    <td className={`num ${c === null ? "text-ink-3" : ""}`} title={title}>
+      {c !== null ? fmtPct(c, 2) : t?.trade_quoted ? "no route" : "n/a"}
+    </td>
+  );
+}
+
+const TRADE_NOTE =
+  "$1k round trip: buy $1,000 of the token with USDC and sell it straight back, at Jupiter's quoted route; the share lost to fees and price impact (hover for $100 and $10,000).";
+
 const CONTROLS_NOTE =
   "Issuer can: Move = permanent delegate (move or burn tokens in any wallet); Freeze = freeze one wallet; Pause = stop all transfers; Allowlist = new accounts start frozen; fee = charged on every transfer. Every token can also be minted by its issuer.";
 
@@ -168,7 +183,7 @@ export default async function StockPage({ params }: Props) {
         <>
           <Section title="Its Solana tokens" lead="One row per Solana mint. The mint links to Solscan.">
             <Figure
-              sub={[solDeps.some((d) => tokenById.get(d.token_id)?.price_basis === "token") ? PER_TOKEN_NOTE : null, solDeps.some((d) => tokenById.get(d.token_id)?.controls) ? CONTROLS_NOTE : null].filter(Boolean).join(" ") || undefined}
+              sub={[solDeps.some((d) => tokenById.get(d.token_id)?.price_basis === "token") ? PER_TOKEN_NOTE : null, solDeps.some((d) => tokenById.get(d.token_id)?.trade_quoted) ? TRADE_NOTE : null, solDeps.some((d) => tokenById.get(d.token_id)?.controls) ? CONTROLS_NOTE : null].filter(Boolean).join(" ") || undefined}
               source="CoinGecko /rwas/{id}?tokens=true, onchain token info and tokens/multi"
               asOf={as}
             >
@@ -185,6 +200,7 @@ export default async function StockPage({ params }: Props) {
                         <th className="num">DEX volume 24 h</th>
                         <th className="num">DEX liquidity</th>
                         <th className="num">Price</th>
+                        <th className="num">$1k round trip</th>
                         <th>Issuer can</th>
                       </tr>
                     </thead>
@@ -203,6 +219,7 @@ export default async function StockPage({ params }: Props) {
                             <td className="num">{fmtUsd(d.volume_h24)}</td>
                             <td className="num">{fmtUsd(d.reserve_usd)}</td>
                             <PriceCell t={t} />
+                            <TradeCell t={t} />
                             <PowersCell t={t} />
                           </tr>
                         );

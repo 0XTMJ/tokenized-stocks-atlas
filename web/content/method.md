@@ -51,6 +51,16 @@ The same stock is wrapped by several issuers, and their tokens trade separately,
 - Each stock page shows every token's price against the stock's median ("vs median"); the Issuers page shows, per issuer, its median distance from the other issuers and how often it is the cheapest or dearest.
 - **Pre-IPO tokens are reported apart.** Each issuer's pre-IPO token is a claim on its own vehicle, with no listed price to anchor it, so their gaps are a different thing and are left out of the medians.
 
+## Cost to trade
+
+Pool reserves say how much liquidity sits in an AMM, not what a trade costs: concentrated-liquidity pools, order books (Manifest has no reserve figure) and prop AMMs all escape them. So once a day the collector asks Jupiter's router for a real round trip at three sizes, $100, $1,000 and $10,000: quote buying that many dollars of the token with USDC, then quote selling exactly the tokens received back to USDC. **Round-trip cost = 1 − USDC back ÷ USDC in.** Nothing is signed or sent; these are quotes only.
+
+- **What it includes:** pool and venue fees and price impact on both legs, along whatever route Jupiter picks across every Solana venue it knows. It leaves out Solana network fees and any front-end or platform fee.
+- **Sample:** every Solana stock token with 100 or more holders, plus each issuer's 40 most-held tokens, so an issuer with many thinly held tokens is still compared fairly. A larger size is not quoted once a smaller one found no route or cost more than 25%, and counts as "no route". A quote that failed (rate limit, outage) is left out, not counted as no route.
+- **Typical holder's token:** the median weighted by each token's holder count, so it describes the token most holders actually hold. The plain median treats every token the same.
+- **One snapshot a day.** Costs move with the hour: pools widen and prop AMMs pull quotes when the NYSE is closed, so a snapshot taken in market hours flatters the weekend.
+- Jupiter's route labels name the venue (Raydium CLMM, Meteora DLMM, Manifest, prop AMMs such as GoonFi or Scorch); the venue chart counts how many tokens' $1,000 buy route touches each one.
+
 ## Issuer control powers
 
 Every Solana stock token is a Token-2022 mint, and the mint account says what its issuer can do to holders. Once a day the collector reads every stock mint account (Solana RPC `getMultipleAccounts`, jsonParsed) and records which powers are held:
@@ -160,6 +170,7 @@ Read-only. The site reads a Solana address's token accounts (SPL Token and Token
 | Per-chain volume and liquidity | every 12 h | `/onchain/networks/{net}/tokens/multi` |
 | Pool OHLCV | daily | `/onchain/.../pools/{pool}/ohlcv/day` and `/hour` (top 150 Solana pools) |
 | Issuer token markets | every 6 h | `/coins/markets` |
+| Cost to trade | daily | Jupiter swap quotes, both legs at $100 / $1k / $10k (about 1,200 quotes) |
 | Issuer control powers | daily | Solana RPC `getMultipleAccounts` (every stock mint, about a dozen calls) |
 
 The collector logs how many requests each run made (`collector_runs.detail.calls`); the total is about 8,000 a day.

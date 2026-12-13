@@ -37,7 +37,9 @@ function seriesKeys(rows: Row[], xKey: string) {
 function CostCell({ v, quoted = true }: { v: unknown; quoted?: boolean }) {
   const n = num(v);
   if (n === null) return <td className="num text-ink-3">{quoted ? "no route" : "n/a"}</td>;
-  return <td className={`num ${n > 0.05 ? "text-ink-2" : ""}`}>{fmtPct(n, 2)}</td>;
+  // a quote can return a hair more than it took (rounding, a stale pool): show it as 0.00% unless it is material
+  const txt = n > -0.00005 && n < 0.00005 ? "0.00%" : fmtPct(n, 2);
+  return <td className={`num ${n > 0.05 ? "text-ink-2" : ""}`}>{txt}</td>;
 }
 
 export default function TradingPage() {
@@ -71,8 +73,8 @@ export default function TradingPage() {
   const tsz = (usd: number) => ts?.by_size?.[String(usd)] ?? {};
   const costIssuers = (T.issuers ?? []).filter((r) => (num(r.quoted) ?? 0) >= 5);
   const costChart = [...costIssuers]
-    .filter((r) => num(r.median_1000) !== null)
-    .sort((a, b) => (num(a.median_1000) ?? 0) - (num(b.median_1000) ?? 0)) as Row[];
+    .filter((r) => num(r.holder_median_1000) !== null)
+    .sort((a, b) => (num(a.holder_median_1000) ?? 0) - (num(b.holder_median_1000) ?? 0)) as Row[];
 
   return (
     <div>
@@ -259,24 +261,24 @@ export default function TradingPage() {
                 solana={usd === 1000}
                 label={`$${usd.toLocaleString("en-US")} round trip, typical holder's token`}
                 value={fmtPct(tsz(usd).holder_median, 2)}
-                sub={`median token ${fmtPct(tsz(usd).median, 2)} · ${fmtPct(tsz(usd).under_1pct)} cost 1% or less`}
+                sub={`median token ${num(tsz(usd).median) !== null ? fmtPct(tsz(usd).median, 2) : "no route"} · ${fmtPct(tsz(usd).under_1pct)} cost 1% or less`}
               />
             ))}
             <Stat label="No route at $10,000" value={fmtPct(num(tsz(10000).routed) !== null ? 1 - (num(tsz(10000).routed) as number) : null)} sub={`of ${fmtInt(ts.mints)} tokens quoted`} />
           </StatRow>
           <div className="grid gap-12 lg:grid-cols-[1fr_1.6fr]">
             <Figure
-              title="Median $1,000 round-trip cost by issuer"
-              sub="Buy $1,000 of the token with USDC, sell the tokens straight back: the share lost. Issuers with five or more tokens quoted."
+              title="$1,000 round-trip cost of the typical holder's token, by issuer"
+              sub="Buy $1,000 of the token with USDC, sell the tokens straight back: the share lost. Median over each issuer's quoted tokens, weighted by holders. Issuers with five or more tokens quoted; an issuer whose typical token has no route is left off."
               source="Jupiter swap quotes, USDC to token and back"
               asOf={as}
               csv={T.csv_issuers}
             >
-              <HBarChart data={costChart} x="issuer" y="median_1000" fmt="pct2" maxLabel={18} />
+              <HBarChart data={costChart} x="issuer" y="holder_median_1000" fmt="pct2" maxLabel={18} />
             </Figure>
             <Figure
               title="By issuer and size"
-              sub="Median round-trip cost over each issuer's quoted tokens; “No route” counts tokens Jupiter could not route at that size (or that already cost over 25% at a smaller size)."
+              sub="Round-trip cost of each issuer's typical holder's token (median weighted by holders); the plain median over tokens is in the CSV. “No route at $10k” is the share of quoted tokens Jupiter could not route at $10,000 (or that already cost over 25% at a smaller size)."
               source="Jupiter swap quotes"
               asOf={as}
               csv={T.csv_issuers}
@@ -300,9 +302,9 @@ export default function TradingPage() {
                           {r.issuer}
                         </td>
                         <td className="num">{fmtInt(r.quoted)}</td>
-                        <CostCell v={r.median_100} />
-                        <CostCell v={r.median_1000} />
-                        <CostCell v={r.median_10000} />
+                        <CostCell v={r.holder_median_100} />
+                        <CostCell v={r.holder_median_1000} />
+                        <CostCell v={r.holder_median_10000} />
                         <td className="num text-ink-2">{fmtPct(num(r.routed_10000) !== null ? 1 - (num(r.routed_10000) as number) : null)}</td>
                       </tr>
                     ))}

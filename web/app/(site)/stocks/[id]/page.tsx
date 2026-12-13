@@ -76,7 +76,7 @@ function TradeCell({ t }: { t?: Token }) {
   const title = t?.trade_quoted ? `Round trip: $100 ${f(t?.trade_cost_100)} · $1,000 ${f(t?.trade_cost_1000)} · $10,000 ${f(t?.trade_cost_10000)}` : "Not in the quote sample";
   return (
     <td className={`num ${c === null ? "text-ink-3" : ""}`} title={title}>
-      {c !== null ? fmtPct(c, 2) : t?.trade_quoted ? "no route" : "n/a"}
+      {c !== null ? (Math.abs(c) < 0.00005 ? "0.00%" : fmtPct(c, 2)) : t?.trade_quoted ? "no route" : "n/a"}
     </td>
   );
 }

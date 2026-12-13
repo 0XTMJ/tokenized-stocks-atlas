@@ -388,14 +388,18 @@ def trade_cost_cards(c: dict, w) -> list[dict]:
     if ok(k10.get("holder_median")):
         sentence += f"; at $10,000 it costs {pct(k10['holder_median'], 2)}"
     sentence += "."
+    big = iw[iw.quoted >= 5]
+    dead = big[big.holder_median_100.isna()].issuer.tolist() if "holder_median_100" in big else []
+    if dead:
+        sentence += (f" For the typical {' and '.join(dead)} token Jupiter finds no route at all, even for $100.")
     if s.get("no_10k_pool_under_1pct"):
         sentence += (f" {s['no_10k_pool_under_1pct']:,} of the {s['no_10k_pool']:,} sampled tokens with no $10k pool still "
                      f"round-trip $1,000 for 1% or less, through order books and prop AMMs that pool reserves miss.")
-    data = iw[iw.quoted >= 5].dropna(subset=["median_1000"]).sort_values("median_1000")
+    data = iw[iw.quoted >= 5].dropna(subset=["holder_median_1000"]).sort_values("holder_median_1000")
     return [_card(
         "cost-to-trade", "What a $1,000 round trip costs", sentence,
-        {"type": "bar", "x": "issuer", "y": "median_1000", "ylabel": "Median $1,000 round-trip cost", "fmt": "pct2",
-         "data": data[["issuer", "median_1000", "quoted"]]},
+        {"type": "bar", "x": "issuer", "y": "holder_median_1000", "ylabel": "$1,000 round trip, typical holder's token",
+         "fmt": "pct2", "data": data[["issuer", "holder_median_1000", "quoted"]]},
         w.csv("card_cost_to_trade", iw),
         "Jupiter swap quotes (lite-api.jup.ag/swap/v1/quote), USDC to token and back; holders from CoinGecko onchain",
         caveat=(f"Quotes for {s['mints']:,} Solana stock tokens: every token with {s.get('min_holders')}+ holders and each "

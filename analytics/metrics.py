@@ -518,7 +518,8 @@ def share_prices(d, now: dt.datetime | None = None, pre_ipo: set | None = None) 
          and it is within the band of the reference;
       2. Jupiter's per-share price, if Jupiter's snapshot is current (within JUP_STALE_H of its latest run) and it is
          within the band of an independent reference (the stock price, else the issuer median);
-      3. the underlying stock price itself (a listed-stock token is a claim on one share), unless pre-IPO.
+      3. the underlying stock price itself (a listed-stock token is a claim on one share), unless pre-IPO, and only
+         for a token with some market price (CoinGecko or Jupiter); a token with none stays unpriced.
     The band is +-20% (0.8-1.25x) against a listed stock's price and 0.5-2x otherwise (pre-IPO marks, issuer medians).
     """
     now = now or dt.datetime.now(dt.timezone.utc)
@@ -580,7 +581,9 @@ def share_prices(d, now: dt.datetime | None = None, pre_ipo: set | None = None) 
             ind = stock or med   # an independent check: thin pools quote nonsense
             if _in_band(jup, ind, BAND_STOCK if (stock and listed) else BAND_WIDE):
                 price, psrc = jup, "jupiter"
-        if price is None and stock is not None and listed:
+        # last resort, only for a token that has a market somewhere (a stale or off-band quote): a token with no
+        # price anywhere is mostly issuer or market-maker inventory, and valuing it would inflate wallet values
+        if price is None and stock is not None and listed and (p is not None or jup is not None):
             price, psrc = stock, "stock"
         rows.append({"mint": mint, "token_id": r.token_id, "rwa_id": r.rwa_id, "multiplier": m, "price_quoted": p,
                      "ref": ref, "ref_source": src, "basis": basis, "price_cg_share": cg_share, "price": price,

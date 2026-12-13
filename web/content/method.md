@@ -42,7 +42,7 @@ So for each Solana token we compare CoinGecko's price with a per-share reference
 - **Wallet values use a guarded price.** CoinGecko only updates a token's price when it trades, so thin tokens can carry a price days old, and the odd one sits far from the stock. A token's wallet price is the first of these that passes:
   1. CoinGecko's per-share price, if CoinGecko updated it no more than 3 hours before its snapshot and it is within ±20% of the stock price (0.5–2× for pre-IPO marks and other references);
   2. Jupiter's per-share price from the current pools, if its snapshot is current and it is within the same band of the stock price (or the issuer median);
-  3. the underlying stock price itself, since a listed-stock token is a claim on one share (not for pre-IPO tokens).
+  3. the underlying stock price itself, since a listed-stock token is a claim on one share, but only for a token that has some market price (a stale or off-band quote). Tokens with no price anywhere are mostly issuer or market-maker inventory and stay unpriced, and so do pre-IPO tokens.
   Stock pages show CoinGecko's figure as quoted, marked ◦ when stale and ≠ when outside the band. How many tokens each step priced is in `coverage.json` (`wallet_price_source`).
 - Stock pages show prices per share and mark (†) tokens CoinGecko quotes per raw token. How many multiplier tokens are quoted per token is in the live coverage panel (`multiplier_tokens_quoted_per_token` of `multiplier_tokens`).
 

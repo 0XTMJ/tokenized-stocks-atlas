@@ -295,6 +295,7 @@ def build(out_dir: pathlib.Path) -> dict:
                 if len(gt0) and "counted" in gt0 else None)
     pf = M.perp_funding(d, rwas, sol_spot)
     ps = M.premium_sessions(d, rwas)
+    gold = M.gold_context(d, dep, rwas)
 
     # ---------------------------------------------------------------- coverage / meta
     runs = d.runs.set_index("task") if len(d.runs) else pd.DataFrame()
@@ -627,6 +628,7 @@ def build(out_dir: pathlib.Path) -> dict:
     ctx["trade"] = tc
     ctx["perp_funding"] = pf
     ctx["premium"] = ps
+    ctx["gold"] = gold
     cards = build_cards(ctx, w)
     w.json("cards", {"cards": cards})
     note = build_note(ctx, now)

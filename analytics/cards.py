@@ -9,11 +9,12 @@ from .reference import DEX_NAMES
 from .reference_external import company_caps
 
 
-CONTEXT = {"perps-eat-spot", "perp-basis", "crypto-overbuys", "pre-ipo", "long-tail", "fragmentation", "etfs-vs-stocks"}
+CONTEXT = {"perps-eat-spot", "perp-basis", "crypto-overbuys", "pre-ipo", "long-tail", "fragmentation", "etfs-vs-stocks",
+           "gold-on-solana"}
 # Solana cards first, in this order; everything in CONTEXT goes under "Context" on the site
 ORDER = ["holders-vs-volume", "weekend-market", "session-premium", "amm-gap", "cost-to-trade", "solana-venues", "solana-issuers", "issuer-controls", "issuer-gap", "solana-holder-growth",
          "sector-mix", "stocks-as-quote", "perps-eat-spot", "perp-basis", "etfs-vs-stocks", "fragmentation", "long-tail", "crypto-overbuys",
-         "pre-ipo"]
+         "pre-ipo", "gold-on-solana"]
 
 
 def _card(cid, title, sentence, chart, csv, source, status="ok", detail=None, caveat=None):
@@ -232,6 +233,7 @@ def build_cards(c: dict, w) -> list[dict]:
     cards += trade_cost_cards(c, w)
     cards += perp_basis_cards(c, w)
     cards += session_premium_cards(c, w)
+    cards += gold_cards(c, w)
     rank = {cid: i for i, cid in enumerate(ORDER)}
     return sorted(cards, key=lambda x: rank.get(x["id"], len(ORDER)))
 
@@ -458,3 +460,29 @@ def session_premium_cards(c: dict, w) -> list[dict]:
         caveat=(f"Every hourly snapshot of each Solana stock token with ${s['min_liquidity']:,}+ of Jupiter liquidity since "
                 f"{str(s['from'])[:10]}; pre-IPO tokens are left out. The stock price is the issuer's feed as Jupiter shows it: "
                 "it follows extended-hours and overnight trading and stops moving from Friday night to Sunday night."))]
+
+
+def gold_cards(c: dict, w) -> list[dict]:
+    """Gold on Solana as context: the gold-ETF token against tokens of physical gold."""
+    g = c.get("gold") or {}
+    s, tok = g.get("summary") or {}, g.get("tokens")
+    if tok is None or not len(tok) or not s.get("physical_holders"):
+        return []
+    te = s.get("top_etf") or {}
+    sentence = (f"On Solana, the gold-ETF token {te.get('symbol', 'GLDx')} ({te.get('issuer', 'xStocks')}) has "
+                f"{num(te.get('holders'))} holders and {usd(te.get('volume'))} of 24 h DEX volume; all "
+                f"{s['physical_tokens']} tokens of physical gold together have {num(s['physical_holders'])} holders and "
+                f"{usd(s['physical_volume'])}.")
+    if ok(s.get("solana_share_physical_holders")):
+        sentence += (f" Physical-gold tokens are a {usd(s['physical_mcap_all_chains'])} market across chains, but Solana "
+                     f"has {pct(s['solana_share_physical_holders'])} of their holders.")
+    data = tok.head(10).assign(label=lambda x: x.symbol)
+    return [_card(
+        "gold-on-solana", "Gold on Solana: the ETF token beats the bullion", sentence,
+        {"type": "bar", "x": "label", "y": "holders", "ylabel": "Solana holders", "fmt": "int",
+         "data": data[["label", "holders", "kind", "issuer", "volume", "liquidity"]]},
+        w.csv("card_gold_on_solana", tok),
+        "CoinGecko /rwas (asset types), onchain token info and tokens/multi per Solana mint",
+        caveat=("Context only: commodities stay out of Atlas's headline figures. Physical gold is CoinGecko's commodity "
+                "asset \"Gold\" (XAUt0, PAXG, VNXAU, XAUm, DGLD…); gold ETFs are ETF tokens whose fund holds gold (not "
+                "miners). Liquidity is CoinGecko's DEX reserve figure per token."))]

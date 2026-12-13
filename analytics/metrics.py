@@ -1210,3 +1210,52 @@ def premium_sessions(d, rwas: pd.DataFrame) -> dict:
     latest = (last.groupby("rwa_id").premium.median().rename("premium").reset_index()
               .merge(rwas[["rwa_id", "symbol", "name"]], on="rwa_id", how="left"))
     return {"sessions": ses, "issuers": iss, "series": series, "latest": latest, "summary": summary, "frame": f}
+
+
+# ------------------------------------------------------------------------------------------------- gold context
+def gold_context(d, dep: pd.DataFrame, rwas: pd.DataFrame) -> dict:
+    """Gold on Solana, as context (commodities stay out of the headline figures): tokens of physical gold (CoinGecko
+    asset_type commodity, the "gold" asset) against tokens of gold ETFs (ETFs whose name says gold, excluding miners).
+    Holders, 24 h DEX volume and DEX liquidity per Solana mint are CoinGecko's onchain token figures (the same as for
+    stock tokens); the all-chain share uses every chain deployment of the physical-gold asset."""
+    if dep is None or dep.empty or d.markets.empty:
+        return {"tokens": pd.DataFrame(), "summary": {}}
+    m = d.markets
+    phys = set(m[m.asset_type == "commodity"].rwa_id) & set(m[m.name.str.contains("gold", case=False)].rwa_id)
+    etf = rwas[(rwas.asset_type == "etf") & rwas.name.str.contains("gold", case=False)
+               & ~rwas.name.str.contains("miner", case=False)]
+    etf_ids = set(etf.rwa_id)
+    sym = dict(zip(d.tokens.token_id, d.tokens.token_symbol)) if "token_symbol" in d.tokens else {}
+    sd = dep[(dep.network == "solana") & dep.rwa_id.isin(phys | etf_ids)].drop_duplicates("address").copy()
+    if sd.empty:
+        return {"tokens": pd.DataFrame(), "summary": {}}
+    sd["kind"] = np.where(sd.rwa_id.isin(phys), "Physical gold", "Gold ETF")
+    sd["symbol"] = sd.token_id.map(sym).fillna(sd.token_id)
+    for c in ("holders", "volume_h24", "reserve_usd"):
+        sd[c] = pd.to_numeric(sd[c], errors="coerce")
+    tok = (sd[["symbol", "issuer_name", "kind", "rwa_id", "address", "holders", "volume_h24", "reserve_usd"]]
+           .rename(columns={"issuer_name": "issuer", "address": "mint", "volume_h24": "volume", "reserve_usd": "liquidity"})
+           .sort_values("holders", ascending=False).reset_index(drop=True))
+    tok = tok[tok.holders.fillna(0) > 0]
+    by = tok.groupby("kind").agg(tokens=("mint", "size"), holders=("holders", "sum"), volume=("volume", "sum"),
+                                 liquidity=("liquidity", "sum"))
+    allg = dep[dep.rwa_id.isin(phys)].copy()
+    for c in ("holders", "volume_h24"):
+        allg[c] = pd.to_numeric(allg[c], errors="coerce").fillna(0)
+    sol = allg[allg.network == "solana"]
+
+    def kv(kind, col):
+        return float(by.loc[kind, col]) if kind in by.index else 0.0
+    ph, eh = kv("Physical gold", "holders"), kv("Gold ETF", "holders")
+    top_e = tok[tok.kind == "Gold ETF"].head(1)
+    summary = {
+        "physical_tokens": int(kv("Physical gold", "tokens")), "physical_holders": ph,
+        "physical_volume": kv("Physical gold", "volume"), "physical_liquidity": kv("Physical gold", "liquidity"),
+        "etf_tokens": int(kv("Gold ETF", "tokens")), "etf_holders": eh, "etf_volume": kv("Gold ETF", "volume"),
+        "etf_liquidity": kv("Gold ETF", "liquidity"), "etf_x_physical_holders": (eh / ph) if ph else None,
+        "top_etf": top_e.iloc[0][["symbol", "issuer", "holders", "volume", "liquidity"]].to_dict() if len(top_e) else None,
+        "physical_mcap_all_chains": float(m[m.rwa_id.isin(phys)].market_cap.sum()),
+        "solana_share_physical_holders": float(sol.holders.sum() / allg.holders.sum()) if allg.holders.sum() else None,
+        "solana_share_physical_volume": float(sol.volume_h24.sum() / allg.volume_h24.sum()) if allg.volume_h24.sum() else None,
+    }
+    return {"tokens": tok, "summary": summary}

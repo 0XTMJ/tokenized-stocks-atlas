@@ -4,7 +4,7 @@ This is an atlas of tokenized stocks **on Solana**: who holds them, where and wh
 
 ## Universe
 
-- **Assets:** every real-world asset CoinGecko tracks with `asset_type` = `stock` or `etf` (`/rwas/markets`, all pages, daily). Commodities (gold) are excluded from the headline figures.
+- **Assets:** every real-world asset CoinGecko tracks with `asset_type` = `stock` or `etf` (`/rwas/markets`, all pages, daily). Commodities (gold) are excluded from the headline figures; one context card on the Chains page sets Solana's tokens of physical gold (CoinGecko's commodity asset "Gold") against its gold-ETF tokens, with the same holder, volume and liquidity measures.
 - **Issuer tokens:** `/rwas/{id}?tokens=true&tokenized_market_data=true&perps_market_data=true` lists each issuer's token for an asset and the chains it is deployed on (`platforms`). One asset can have many tokens (Tesla has more than ten).
 - **Pre-IPO:** we follow CoinGecko's own label ("(Pre-IPO)" in the name). We do not guess from company names: SpaceX (SPCX) and Anthropic (ANT) are listed on Nasdaq, so their listed-stock tokens are not pre-IPO.
 

@@ -36,7 +36,8 @@ import {
 } from "@/lib/colors";
 import { fmtCount, fmtNum, fmtPct, fmtUsd, fmtX, num } from "@/lib/format";
 
-export type Fmt = "usd" | "pct" | "x" | "int" | "num";
+/** pct2: a percentage with two decimals (small gaps such as 0.04%). */
+export type Fmt = "usd" | "pct" | "pct2" | "x" | "int" | "num";
 
 export function fmtBy(f: Fmt | undefined, v: unknown): string {
   switch (f) {
@@ -44,6 +45,8 @@ export function fmtBy(f: Fmt | undefined, v: unknown): string {
       return fmtUsd(v);
     case "pct":
       return fmtPct(v);
+    case "pct2":
+      return fmtPct(v, 2);
     case "x":
       return fmtX(v);
     case "int":
@@ -373,6 +376,8 @@ export type CardChartSpec = {
   data?: Record<string, unknown>[] | null;
   log?: boolean | null;
   ylabel?: string | null;
+  /** value format; inferred from the y key when absent */
+  fmt?: Fmt | null;
 };
 
 export function CardChart({ chart, tone = "solana" }: { chart: CardChartSpec | null | undefined; tone?: Tone }) {
@@ -380,7 +385,7 @@ export function CardChart({ chart, tone = "solana" }: { chart: CardChartSpec | n
   if (!chart || !chart.type || !data.length) return <Empty msg="Chart data pending." />;
   switch (chart.type) {
     case "bar":
-      return <HBarChart data={data} x={chart.x || "x"} y={chart.y || "y"} label={chart.ylabel || undefined} tone={tone} />;
+      return <HBarChart data={data} x={chart.x || "x"} y={chart.y || "y"} label={chart.ylabel || undefined} fmt={chart.fmt || undefined} tone={tone} />;
     case "bar_pair":
       return <HBarPair data={data} x={chart.x || "x"} series={Array.isArray(chart.series) ? chart.series : []} log={!!chart.log} tone={tone} />;
     case "stacked_share":

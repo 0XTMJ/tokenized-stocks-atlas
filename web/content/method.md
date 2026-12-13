@@ -42,6 +42,15 @@ So for each Solana token we compare CoinGecko's price with a per-share reference
 - A price still outside 0.5–2× the reference after conversion is not used for wallet values; Jupiter's per-share price is used instead if it is within 2× of an independent reference, otherwise the token is unpriced.
 - Stock pages show prices per share and mark (†) tokens CoinGecko quotes per raw token. How many multiplier tokens are quoted per token is in the live coverage panel (`multiplier_tokens_quoted_per_token` of `multiplier_tokens`).
 
+## Issuer price gap
+
+The same stock is wrapped by several issuers, and their tokens trade separately, so they need not cost the same. For each stock we take every issuer token's CoinGecko price, convert it to a price per share (see above), and keep a token only if it traded $10,000 or more in 24 hours, its price was updated no more than 3 hours before the freshest token of the same stock, and it is within 0.5–2× of the stock's median (anything further is a unit or data error, not a price). For each stock with two or more such tokens, **gap = (dearest − cheapest) ÷ median**. The Solana figure uses only tokens with a Solana mint; the all-issuer figure uses every chain.
+
+- CoinGecko's token price aggregates every venue the token trades on, so this compares issuers, not individual pools. It is not the cost of a trade: buying also pays the spread and price impact of the pool you use.
+- Prices are snapshots taken every 6 hours. Outside NYSE hours the tokens keep trading while the underlying doesn't, so gaps can widen at weekends; the history chart on the Issuers page shows each snapshot.
+- Each stock page shows every token's price against the stock's median ("vs median"); the Issuers page shows, per issuer, its median distance from the other issuers and how often it is the cheapest or dearest.
+- **Pre-IPO tokens are reported apart.** Each issuer's pre-IPO token is a claim on its own vehicle, with no listed price to anchor it, so their gaps are a different thing and are left out of the medians.
+
 ## Holder concentration after exclusions
 
 Raw "top-10 share" counts pools, issuer treasuries and exchanges as if they were owners. For Solana tokens worth $100k or more we take CoinGecko's top 40 holders (`top_holders`) and exclude:

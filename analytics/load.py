@@ -28,8 +28,11 @@ Q = {
                         (perps->>'open_interest_24h')::float as perp_oi
                  from rwa_tokens order by token_id, snap_date desc""",
     "token_mkt": """select distinct on (token_id) token_id, price, market_cap, fdv, volume, circ_supply, total_supply, ts,
-                           raw->>'name' as name
+                           raw->>'name' as name, raw->>'last_updated' as last_updated
                     from token_market_snap order by token_id, ts desc""",
+    # every /coins/markets snapshot (6-hourly): issuer price gaps over time
+    "token_mkt_hist": """select token_id, ts, price, volume, raw->>'last_updated' as last_updated
+                         from token_market_snap where price > 0""",
     "chain": """select distinct on (network, address) network, address, token_id, supply, price, reserve_usd, volume_h24, ts
                 from chain_token_snap order by network, address, ts desc""",
     "holders": """select distinct on (network, address) network, address, token_id, holders, top10_pct, p11_20_pct,

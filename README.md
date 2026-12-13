@@ -39,6 +39,7 @@ Every figure below is on the site with its CSV. The site updates hourly and the 
 - **Most Solana stock tokens have no usable pool.** Only **121 of 1,098** have a pool with $10k or more. **4 of Ondo's 462** Solana tokens have one, against 67 of 78 for Backpack.
 - **Three venues carry the volume.** Raydium CLMM (44%), Orca (26%) and Meteora (22%) take 92% of 24 h volume in Solana stock-token pools; 410 of 1,589 such pools hold $10k or more.
 - **xStocks leads, Backpack is close.** xStocks has 47% of Solana holder positions and 48% of DEX volume across 533 tokens; Backpack Securities has 37% and 38% with 78 tokens.
+- **Same stock, nearly the same price.** Among 35 stocks with two or more traded Solana issuer tokens, the cheapest and dearest are a median **0.22%** apart (0.50% across every issuer on every chain), once Token-2022 multipliers are applied. Pre-IPO tokens are the exception: OpenAI's four tokens are 24% apart.
 - **Most dollars trade while the NYSE is closed, but trading still leans to the session.** 57% of Solana stock-token volume trades while the NYSE is closed, against 81% of hours being closed hours.
 - **Solana-native: stocks as money.** 1,550 Solana pools, mostly launchpad memecoins, use a tokenized stock as their quote currency.
 - **Holder concentration is mostly plumbing.** The median Solana stock token's top 10 addresses hold 99% of supply; excluding pools, labelled accounts and multi-token custodians, the top 10 *owners* hold 19%.
@@ -53,8 +54,8 @@ Every figure below is on the site with its CSV. The site updates hourly and the 
 | `/holders` | Unique wallets on Solana (stocks held, value bands, concentration, daily history), holder positions and Solana's share over time, the most-held tokens (with Solscan links), concentration before and after excluding pools and custodians; other chains as context |
 | `/liquidity` | Trading on Solana: venues, depth per token and issuer, AMM coverage, the hour-of-week heatmap, daily volume by venue, stock-quoted pools, the largest pools |
 | `/sectors` | Do holders mostly hold tech? Holder positions on Solana and all chains by sector, fund type (ETFs vs single stocks, index vs sector funds, fixed income) and listing (US vs foreign), against market cap and volume; wallets by what they hold |
-| `/issuers` | Issuers on Solana by tokens, holders, volume and liquidity; all issuers on all chains as context |
-| `/stocks`, `/stocks/[id]` | Every stock with a Solana token, sorted by Solana holders; each stock page leads with its Solana mints, pools and venues, with other chains as one comparison table |
+| `/issuers` | Issuers on Solana by tokens, holders, volume and liquidity; how far apart issuers price the same stock, which issuer is usually cheapest, and the gap over time; all issuers on all chains as context |
+| `/stocks`, `/stocks/[id]` | Every stock with a Solana token, sorted by Solana holders; each stock page leads with its Solana mints, pools and venues, with other chains as one comparison table, and every issuer token's price per share against the stock's median |
 | `/forecasts` | Solana holder and DEX-volume forecasts with 10–90% ranges, parameters and the backtest; all-chain series as context |
 | `/chains` | Solana vs other chains: holders, volume, liquidity, deployments, issuer mix, and the all-chain context findings |
 | `/notes/[week]` | The weekly note (Solana first), with every number traced to its metric and an X-thread draft |

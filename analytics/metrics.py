@@ -563,3 +563,141 @@ def share_price_summary(sp: pd.DataFrame) -> dict:
         return {"multiplier_tokens": 0, "multiplier_tokens_quoted_per_token": 0}
     mt = sp[(sp.multiplier.map(lambda m: abs(math.log(m))) >= 0.01) & sp.basis.isin(["token", "share"])]
     return {"multiplier_tokens": int(len(mt)), "multiplier_tokens_quoted_per_token": int((mt.basis == "token").sum())}
+
+
+# ------------------------------------------------------------------------------------------------- issuer price gap
+GAP_MIN_VOLUME = 10_000     # a token's 24 h volume (CoinGecko, all venues) before its price counts
+GAP_MAX_STALE_H = 3         # a price last updated this many hours before the freshest token of the same stock is dropped
+
+
+def _share_factor(sp: pd.DataFrame) -> dict:
+    """token_id -> factor turning CoinGecko's quote into a price per share (1/multiplier for per-token quotes)."""
+    if sp.empty:
+        return {}
+    t = sp[sp.basis == "token"]
+    return dict(zip(t.token_id, 1 / t.multiplier))
+
+
+def _gap_frame(px: pd.DataFrame, min_volume: float, max_stale_h: float) -> pd.DataFrame:
+    """Keep the usable prices of one snapshot: per-share, traded, fresh, within 0.5-2x of the stock's median."""
+    q = px[(px.volume.fillna(0) >= min_volume) & (px.px > 0)].copy()
+    if q.empty:
+        return q
+    lu = pd.to_datetime(q.last_updated, utc=True, errors="coerce")
+    fresh = lu.groupby(q.rwa_id).transform("max")
+    q = q[lu.isna() | (fresh - lu <= pd.Timedelta(hours=max_stale_h))]
+    q["med"] = q.groupby("rwa_id").px.transform("median")
+    return q[(q.px / q.med).between(0.5, 2)]
+
+
+def _gap_stats(q: pd.DataFrame) -> pd.DataFrame:
+    g = q.groupby("rwa_id").agg(n=("px", "size"), lo=("px", "min"), hi=("px", "max"), median=("px", "median"),
+                                volume=("volume", "sum"))
+    g = g[g.n >= 2]
+    g["gap"] = (g.hi - g.lo) / g["median"]
+    return g
+
+
+def issuer_gap(d, sp: pd.DataFrame, rwas: pd.DataFrame, min_volume: float = GAP_MIN_VOLUME,
+               max_stale_h: float = GAP_MAX_STALE_H) -> dict:
+    """The same stock from different issuers: how far apart are their prices?
+
+    Each issuer token's CoinGecko price is turned into a price per share (Token-2022 per-token quotes divided by the
+    multiplier, see share_prices). A token counts when it traded at least `min_volume` in 24 h, its price is no more
+    than `max_stale_h` hours older than the freshest token of the same stock, and it is within 0.5-2x of the stock's
+    median (anything further is a unit or data error, not a price). For each stock with two or more such tokens:
+    gap = (dearest - cheapest) / median. "Solana" uses only tokens with a Solana mint. Pre-IPO tokens have no common
+    underlying price (each issuer's SPV is its own claim), so they are reported apart from the listed stocks.
+    """
+    empty = {"assets": pd.DataFrame(), "tokens": pd.DataFrame(), "issuers": pd.DataFrame(), "history": [], "summary": {}}
+    if d.tokens.empty or d.token_mkt.empty:
+        return empty
+    fac = _share_factor(sp)
+    meta = rwas.set_index("rwa_id")
+    tok = d.tokens[["token_id", "rwa_id", "issuer_name", "solana_mint"]].merge(
+        d.token_mkt[["token_id", "price", "volume"] + (["last_updated"] if "last_updated" in d.token_mkt.columns else [])],
+        on="token_id", how="inner")
+    tok = tok[tok.rwa_id.isin(meta.index)]
+    if "last_updated" not in tok.columns:
+        tok["last_updated"] = None
+    tok["px"] = tok.price * tok.token_id.map(fac).fillna(1.0)
+    tok["solana"] = tok.solana_mint.notna()
+    tok["pre_ipo"] = tok.rwa_id.map(meta.pre_ipo).fillna(False).astype(bool)
+
+    q = _gap_frame(tok, min_volume, max_stale_h)
+    if q.empty:
+        return empty
+    g_all = _gap_stats(q)
+    g_sol = _gap_stats(_gap_frame(tok[tok.solana], min_volume, max_stale_h))
+    a = g_all.join(g_sol[["n", "gap"]].rename(columns={"n": "n_solana", "gap": "gap_solana"}), how="left")
+    cheap = q.sort_values("px").groupby("rwa_id").issuer_name.first()
+    dear = q.sort_values("px").groupby("rwa_id").issuer_name.last()
+    a["cheapest"], a["dearest"] = cheap.reindex(a.index), dear.reindex(a.index)
+    for c in ("symbol", "name", "asset_type", "pre_ipo"):
+        a[c] = meta[c].reindex(a.index)
+    a = a.reset_index().sort_values("volume", ascending=False)
+
+    # per token: deviation from its stock's median of usable prices (every priced token, so stock pages can show all)
+    med = q.groupby("rwa_id").px.median()
+    tok["median"] = tok.rwa_id.map(med)
+    tok["dev"] = tok.px / tok["median"] - 1
+    tok["counted"] = tok.token_id.isin(set(q.token_id))
+
+    # per issuer, over listed stocks it is counted in with at least one other issuer
+    multi = q[q.rwa_id.isin(set(a[~a.pre_ipo.astype(bool)].rwa_id))].copy()
+    multi["dev"] = multi.px / multi.med - 1
+    multi["is_cheapest"] = multi.issuer_name == multi.rwa_id.map(cheap)
+    multi["is_dearest"] = multi.issuer_name == multi.rwa_id.map(dear)
+    iss = (multi.groupby("issuer_name").agg(stocks=("rwa_id", "nunique"), median_dev=("dev", "median"),
+                                            mean_abs_dev=("dev", lambda s: s.abs().mean()),
+                                            cheapest=("is_cheapest", "sum"), dearest=("is_dearest", "sum"),
+                                            solana=("solana", "any"))
+           .reset_index().sort_values("stocks", ascending=False))
+
+    listed = a[~a.pre_ipo.astype(bool)]
+    sol = listed[listed.n_solana.fillna(0) >= 2]
+    pi = a[a.pre_ipo.astype(bool)]
+    summary = {
+        "min_volume": min_volume, "max_stale_h": max_stale_h,
+        "stocks": int(len(listed)), "median_gap": float(listed.gap.median()) if len(listed) else None,
+        "share_over_half_pct": float((listed.gap > 0.005).mean()) if len(listed) else None,
+        "n_over_1pct": int((listed.gap > 0.01).sum()),
+        "solana_stocks": int(len(sol)), "solana_median_gap": float(sol.gap_solana.median()) if len(sol) else None,
+        "solana_n_over_1pct": int((sol.gap_solana > 0.01).sum()),
+        "widest_liquid": (listed.head(30).sort_values("gap", ascending=False).iloc[0][["rwa_id", "name", "gap", "cheapest",
+                          "dearest"]].to_dict() if len(listed) else None),
+        "pre_ipo_stocks": int(len(pi)),
+        "pre_ipo_max": (pi.sort_values("gap", ascending=False).iloc[0][["rwa_id", "name", "gap", "n"]].to_dict()
+                        if len(pi) else None),
+    }
+    return {"assets": a, "tokens": tok, "issuers": iss, "history": issuer_gap_history(d, fac, rwas, min_volume, max_stale_h),
+            "summary": summary}
+
+
+def issuer_gap_history(d, fac: dict, rwas: pd.DataFrame, min_volume: float = GAP_MIN_VOLUME,
+                       max_stale_h: float = GAP_MAX_STALE_H) -> list[dict]:
+    """Median issuer gap of listed stocks at every /coins/markets snapshot (all issuers, and Solana tokens only).
+    Today's multipliers are applied to past prices; a snapshot is one collector run (rows less than 30 min apart)."""
+    h = getattr(d, "token_mkt_hist", None)
+    if h is None or h.empty:
+        return []
+    listed = set(rwas[(~rwas.pre_ipo.astype(bool))].rwa_id)
+    h = h.merge(d.tokens[["token_id", "rwa_id", "solana_mint"]], on="token_id", how="inner")
+    h = h[h.rwa_id.isin(listed)].copy()
+    if h.empty:
+        return []
+    h["ts"] = pd.to_datetime(h.ts, utc=True)
+    starts = h.ts.drop_duplicates().sort_values()
+    run = (starts.diff() > pd.Timedelta(minutes=30)).cumsum()
+    h["run"] = h.ts.map(dict(zip(starts, run)))
+    h["px"] = h.price * h.token_id.map(fac).fillna(1.0)
+    out = []
+    for _, s in h.groupby("run"):
+        s = s.sort_values("ts").drop_duplicates("token_id", keep="last")
+        ga = _gap_stats(_gap_frame(s, min_volume, max_stale_h))
+        gs = _gap_stats(_gap_frame(s[s.solana_mint.notna()], min_volume, max_stale_h))
+        if len(ga) < 10:
+            continue
+        out.append({"t": s.ts.min().isoformat(), "median_gap": float(ga.gap.median()), "stocks": int(len(ga)),
+                    "solana_median_gap": float(gs.gap.median()) if len(gs) >= 5 else None, "solana_stocks": int(len(gs))})
+    return out

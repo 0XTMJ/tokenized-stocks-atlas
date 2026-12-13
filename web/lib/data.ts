@@ -183,6 +183,10 @@ export interface Token {
   price_quoted?: Num;
   price_basis?: "share" | "token" | "unknown" | null;
   price_multiplier?: Num;
+  /** Price per share against the stock's median issuer price (0.01 = 1% dearer). */
+  price_vs_median?: Num;
+  /** Whether this token's price counts toward the issuer gap (traded, fresh, plausible). */
+  price_counted?: boolean | null;
   market_cap?: Num;
   volume?: Num;
   solana_mint?: Str;
@@ -222,6 +226,7 @@ export interface StockDetail {
   pools?: Pool[] | null;
   history?: { d: string; market_cap?: Num; volume?: Num }[] | null;
   history_source?: Str;
+  price_gap?: PriceGap | null;
 }
 
 export interface IssuerRow {
@@ -715,4 +720,42 @@ export interface Sectors {
 
 export function getSectors(): Sectors {
   return readJson<Sectors>("sectors.json") ?? {};
+}
+
+// ---------------------------------------------------------------- issuer price gap
+
+export interface PriceGap {
+  n?: Num;
+  gap?: Num;
+  n_solana?: Num;
+  gap_solana?: Num;
+  cheapest?: Str;
+  dearest?: Str;
+}
+
+export interface IssuerGap {
+  summary?: {
+    min_volume?: Num;
+    max_stale_h?: Num;
+    stocks?: Num;
+    median_gap?: Num;
+    share_over_half_pct?: Num;
+    n_over_1pct?: Num;
+    solana_stocks?: Num;
+    solana_median_gap?: Num;
+    solana_n_over_1pct?: Num;
+    widest_liquid?: { rwa_id?: Str; name?: Str; gap?: Num; cheapest?: Str; dearest?: Str } | null;
+    pre_ipo_stocks?: Num;
+    pre_ipo_max?: { rwa_id?: Str; name?: Str; gap?: Num; n?: Num } | null;
+  };
+  issuers?: { issuer_name?: Str; stocks?: Num; median_dev?: Num; mean_abs_dev?: Num; cheapest?: Num; dearest?: Num; solana?: boolean | null }[];
+  history?: { t: string; median_gap?: Num; stocks?: Num; solana_median_gap?: Num; solana_stocks?: Num }[];
+  assets?: (PriceGap & { rwa_id: string; symbol?: Str; name?: Str; asset_type?: Str; pre_ipo?: boolean | null; volume?: Num; median?: Num })[];
+  csv?: Str;
+  csv_issuers?: Str;
+  csv_history?: Str;
+}
+
+export function getIssuerGap(): IssuerGap {
+  return readJson<IssuerGap>("issuer_gap.json") ?? {};
 }

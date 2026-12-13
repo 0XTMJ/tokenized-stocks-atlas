@@ -11,7 +11,7 @@ from .reference_external import company_caps
 
 CONTEXT = {"perps-eat-spot", "crypto-overbuys", "pre-ipo", "long-tail", "fragmentation", "etfs-vs-stocks"}
 # Solana cards first, in this order; everything in CONTEXT goes under "Context" on the site
-ORDER = ["holders-vs-volume", "weekend-market", "amm-gap", "solana-venues", "solana-issuers", "solana-holder-growth",
+ORDER = ["holders-vs-volume", "weekend-market", "amm-gap", "solana-venues", "solana-issuers", "issuer-gap", "solana-holder-growth",
          "sector-mix", "stocks-as-quote", "perps-eat-spot", "etfs-vs-stocks", "fragmentation", "long-tail", "crypto-overbuys",
          "pre-ipo"]
 
@@ -227,6 +227,7 @@ def build_cards(c: dict, w) -> list[dict]:
                 w.csv("card_amm_gap", cov), "CoinGecko onchain pools per Solana mint",
                 caveat="Manifest order books are listed by CoinGecko with no reserve figure, so tokens traded only there show no liquidity here."))
     cards += sector_cards(c, w)
+    cards += issuer_gap_cards(c, w)
     rank = {cid: i for i, cid in enumerate(ORDER)}
     return sorted(cards, key=lambda x: rank.get(x["id"], len(ORDER)))
 
@@ -304,3 +305,34 @@ def sector_cards(c: dict, w) -> list[dict]:
             caveat="All chains. Fund types are hand-labelled per ETF; leveraged funds are listed under their own type, "
                    "whatever they track."))
     return out
+
+
+# ------------------------------------------------------------------------------------------------- issuer price gap
+def issuer_gap_cards(c: dict, w) -> list[dict]:
+    """Same stock, different issuer: how far apart the prices are (Solana issuers first, all issuers as context)."""
+    g = c.get("gap") or {}
+    s, a = g.get("summary") or {}, g.get("assets")
+    if a is None or not len(a) or not s.get("solana_stocks"):
+        return []
+    sol = a[(~a.pre_ipo.astype(bool)) & (a.n_solana.fillna(0) >= 2)].sort_values("volume", ascending=False)
+    small = (s.get("solana_median_gap") or 0) < 0.005
+    title = "Same stock, nearly the same price on Solana" if small else "Same stock, different price on Solana"
+    sentence = (f"Across the {s['solana_stocks']:,} stocks with two or more traded Solana issuer tokens, the cheapest and dearest "
+                f"are a median {pct(s['solana_median_gap'], 2)} apart, and {s['solana_n_over_1pct']:,} are more than 1% apart; "
+                f"across every issuer on every chain ({s['stocks']:,} stocks) the median gap is {pct(s['median_gap'], 2)}.")
+    pm = s.get("pre_ipo_max")
+    if pm and ok(pm.get("gap")) and pm["gap"] > 0.02:
+        sentence += (f" Pre-IPO tokens have no listed price to anchor them: {pm['name'].replace(' (Pre-IPO)', '')}'s "
+                     f"{int(pm['n'])} tokens are {pct(pm['gap'])} apart.")
+    top = sol.head(15).assign(label=lambda x: x.symbol)
+    return [_card(
+        "issuer-gap", title, sentence,
+        {"type": "bar", "x": "label", "y": "gap_solana", "ylabel": "Gap between cheapest and dearest Solana issuer", "fmt": "pct2",
+         "data": top[["label", "gap_solana", "n_solana"]]},
+        w.csv("card_issuer_gap", a[["rwa_id", "symbol", "name", "asset_type", "pre_ipo", "n", "lo", "hi", "median", "gap",
+                                    "n_solana", "gap_solana", "cheapest", "dearest", "volume"]]),
+        "CoinGecko /coins/markets (issuer-token prices), /rwas/{id} tokens; Token-2022 multipliers via Jupiter",
+        caveat=(f"Prices per share, from CoinGecko's aggregate price for each issuer token. A token counts if it traded "
+                f"{usd(s['min_volume'], 0)} or more in 24 h and its price is no more than {s['max_stale_h']} hours older than "
+                "the freshest token of the same stock. The 15 most-traded stocks with two or more Solana issuers are shown; "
+                "every stock is in the CSV."))]

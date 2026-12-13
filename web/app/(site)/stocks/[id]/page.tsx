@@ -39,6 +39,15 @@ function PriceCell({ t }: { t?: Token }) {
   );
 }
 
+/** +0.12% / −0.89%: a token's price against the stock's median issuer price. */
+function fmtDev(v: unknown): string {
+  const n = num(v);
+  if (n === null) return "n/a";
+  const p = n * 100;
+  if (Math.abs(p) < 0.005) return "0.00%";
+  return `${p > 0 ? "+" : "−"}${Math.abs(p).toFixed(2)}%`;
+}
+
 const PER_TOKEN_NOTE =
   "Prices are per share. † CoinGecko quotes this token per raw token, so its price is divided by the token's Token-2022 multiplier (hover for CoinGecko's figure).";
 
@@ -53,6 +62,13 @@ export default async function StockPage({ params }: Props) {
   const pools = detail?.pools ?? [];
   const history = detail?.history ?? [];
   const tokenById = new Map(tokens.map((t) => [t.token_id, t]));
+  const pg = detail?.price_gap;
+  const gapLine = pg
+    ? `“vs median” is each token's price per share against the median of the ${fmtInt(pg.n)} issuer tokens that traded $10k or more: ` +
+      `${pg.cheapest} is cheapest and ${pg.dearest} dearest, ${fmtPct(pg.gap, 2)} apart` +
+      (num(pg.n_solana) !== null && (num(pg.n_solana) ?? 0) >= 2 ? ` (${fmtPct(pg.gap_solana, 2)} among its ${fmtInt(pg.n_solana)} Solana tokens).` : ".") +
+      " Grey: not counted."
+    : null;
   const chg = num(s.mcap_chg_24h);
   const solDeps = deps.filter((d) => d.network === "solana").sort((a, b) => (num(b.holders) ?? -1) - (num(a.holders) ?? -1));
   const nSol = num(s.n_solana_tokens) ?? solDeps.length;
@@ -275,7 +291,13 @@ export default async function StockPage({ params }: Props) {
         )}
 
         {tokens.length > 0 && (
-          <Figure className="mt-12" title="Every issuer token" sub={tokens.some((t) => t.price_basis === "token") ? PER_TOKEN_NOTE : undefined} source="CoinGecko /rwas/{id}?tokens=true" asOf={as}>
+          <Figure
+            className="mt-12"
+            title="Every issuer token"
+            sub={[gapLine, tokens.some((t) => t.price_basis === "token") ? PER_TOKEN_NOTE : null].filter(Boolean).join(" ") || undefined}
+            source="CoinGecko /rwas/{id}?tokens=true, /coins/markets"
+            asOf={as}
+          >
             <TableWrap>
               <table className="data-table">
                 <thead>
@@ -283,6 +305,7 @@ export default async function StockPage({ params }: Props) {
                     <th>Token</th>
                     <th>Issuer</th>
                     <th className="num">Price</th>
+                    <th className="num">vs median</th>
                     <th className="num">Market cap</th>
                     <th className="num">Volume 24 h</th>
                     <th>Solana mint</th>
@@ -294,6 +317,12 @@ export default async function StockPage({ params }: Props) {
                       <td>{t.token_id ? <ExtLink href={`https://www.coingecko.com/en/coins/${t.token_id}`}>{t.token_symbol || t.name || t.token_id}</ExtLink> : t.token_symbol || "n/a"}</td>
                       <td>{t.issuer_name ?? "n/a"}</td>
                       <PriceCell t={t} />
+                      <td
+                        className={`num ${t.price_counted ? "" : "text-ink-3"}`}
+                        title={t.price_counted ? undefined : "Not counted in the gap: under $10k traded in 24 h, a stale price, or no price"}
+                      >
+                        {fmtDev(t.price_vs_median)}
+                      </td>
                       <td className="num">{fmtUsd(t.market_cap)}</td>
                       <td className="num">{fmtUsd(t.volume)}</td>
                       <td>{t.solana_mint ? <Solscan mint={t.solana_mint} /> : <span className="text-ink-3">none</span>}</td>

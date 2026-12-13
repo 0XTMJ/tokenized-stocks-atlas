@@ -63,12 +63,12 @@ export default function Home() {
           <div>
             <div className="flex items-end gap-6 sm:gap-10">
               <div>
-                <div className="display-number is-hero text-solana">{fmtPct(k.holder_share)}</div>
+                <div className="display-number-hero text-solana">{fmtPct(k.holder_share)}</div>
                 <div className="ui mt-2 text-ink-2">of holder positions</div>
               </div>
               <div className="standfirst pb-2 text-ink-3">vs</div>
               <div>
-                <div className="display-number is-hero text-green">{fmtPct(k.dex_volume_share)}</div>
+                <div className="display-number-hero text-green">{fmtPct(k.dex_volume_share)}</div>
                 <div className="ui mt-2 text-ink-2">of onchain DEX volume</div>
               </div>
             </div>
@@ -219,7 +219,7 @@ export default function Home() {
                     <td className="num">{na(fmtPct(r.dex_volume_share))}</td>
                     <td className="num">{na(fmtUsd(r.dex_liquidity_solana))}</td>
                     <td className="num">
-                      {fmtInt(r.with_10k_pool)} <span className="word">of</span> <span className="text-ink-3">{fmtInt(r.mints)}</span>
+                      {fmtInt(r.with_10k_pool)} <span className="unit">of</span> <span className="text-ink-3">{fmtInt(r.mints)}</span>
                     </td>
                   </tr>
                 ))}

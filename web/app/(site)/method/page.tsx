@@ -90,7 +90,7 @@ export default function MethodPage() {
                   {counts.map(([k, v]) => (
                     <tr key={k}>
                       <td className="text-ink-2">{k.replace(/_/g, " ")}</td>
-                      <td className="num">{typeof v === "number" ? fmtInt(v) : v == null ? <span className="word">pending</span> : /\d/.test(String(v)) ? String(v) : <code className="code">{String(v)}</code>}</td>
+                      <td className="num">{typeof v === "number" ? fmtInt(v) : v == null ? <span className="unit">pending</span> : /\d/.test(String(v)) ? String(v) : <code className="code">{String(v)}</code>}</td>
                     </tr>
                   ))}
                 </tbody>

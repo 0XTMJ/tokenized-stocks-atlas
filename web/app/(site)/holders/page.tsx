@@ -122,11 +122,11 @@ export default function HoldersPage() {
                         <td>
                           {st?.has_detail ? (
                             <Link href={`/stocks/${t.rwa_id}`} prefetch={false} className="hover:text-solana">
-                              <span className="font-medium">{t.token_symbol ?? t.symbol}</span> <span className="text-ink-3">{st?.name}</span>
+                              <span className="ticker">{t.token_symbol ?? t.symbol}</span> <span className="text-ink-3">{st?.name}</span>
                             </Link>
                           ) : (
                             <>
-                              <span className="font-medium">{t.token_symbol ?? t.symbol}</span> <span className="text-ink-3">{st?.name}</span>
+                              <span className="ticker">{t.token_symbol ?? t.symbol}</span> <span className="text-ink-3">{st?.name}</span>
                             </>
                           )}
                         </td>
@@ -179,7 +179,7 @@ export default function HoldersPage() {
                   <tbody>
                     {perMintTop.map((r) => (
                       <tr key={r.mint}>
-                        <td className="font-medium">{r.symbol}</td>
+                        <td className="ticker">{r.symbol}</td>
                         <td>{r.issuer}</td>
                         <td className="num text-ink-3">{na(fmtPct(pct01(r.top10_pct)))}</td>
                         <td className="num text-ink-3">{na(fmtPct(pct01(r.excluded_pct)))}</td>

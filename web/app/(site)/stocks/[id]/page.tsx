@@ -280,7 +280,7 @@ export default async function StockPage({ params }: Props) {
                             <td>{p.pool_address ? <ExtLink href={`https://www.geckoterminal.com/solana/pools/${p.pool_address}`}>{p.name || p.pool_address}</ExtLink> : p.name}</td>
                             <td>{dexName(p.dex)}</td>
                             <td>{p.issuer ?? "n/a"}</td>
-                            <td className="num">{num(p.reserve_usd) ? fmtUsd(p.reserve_usd) : <span className="word">n/a</span>}</td>
+                            <td className="num">{num(p.reserve_usd) ? fmtUsd(p.reserve_usd) : <span className="unit">n/a</span>}</td>
                             <td className="num">{na(fmtUsd(p.volume_h24))}</td>
                             <td className="num">{na(fmtInt(p.tx_h24))}</td>
                           </tr>
@@ -336,7 +336,7 @@ export default async function StockPage({ params }: Props) {
                         {na(num(p.funding) === null ? "n/a" : fmtSigned(p.funding, 3))}
                         {num(p.funding_apr) !== null ? (
                           <>
-                            {" "}({fmtSigned(p.funding_apr, 1)} <span className="word">a year</span>)
+                            {" "}({fmtSigned(p.funding_apr, 1)} <span className="unit">a year</span>)
                           </>
                         ) : (
                           ""
@@ -374,9 +374,9 @@ export default async function StockPage({ params }: Props) {
                         <ChainLabel network={k} name={v.name} />
                       </td>
                       <td className="num">{na(fmtInt(v.n))}</td>
-                      <td className="num">{v.holders ? fmtInt(v.holders) : <span className="word">n/a</span>}</td>
-                      <td className="num">{v.vol ? fmtUsd(v.vol) : <span className="word">n/a</span>}</td>
-                      <td className="num">{v.liq ? fmtUsd(v.liq) : <span className="word">n/a</span>}</td>
+                      <td className="num">{v.holders ? fmtInt(v.holders) : <span className="unit">n/a</span>}</td>
+                      <td className="num">{v.vol ? fmtUsd(v.vol) : <span className="unit">n/a</span>}</td>
+                      <td className="num">{v.liq ? fmtUsd(v.liq) : <span className="unit">n/a</span>}</td>
                     </tr>
                   ))}
                 </tbody>

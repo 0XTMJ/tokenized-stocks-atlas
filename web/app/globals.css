@@ -120,6 +120,7 @@
    * Phone steps (under 640px) only where the spec gives one. */
   .display-hero,
   .display-number,
+  .display-number-hero,
   .h1,
   .h2,
   .h3,
@@ -135,14 +136,15 @@
     letter-spacing: -0.02em;
     text-wrap: balance;
   }
-  .display-number {
+  .display-number,
+  .display-number-hero {
     font-size: 64px;
     line-height: 1;
     letter-spacing: -0.02em;
     font-variant-numeric: lining-nums tabular-nums;
     white-space: nowrap;
   }
-  .display-number.is-hero {
+  .display-number-hero {
     font-size: 88px;
   }
   .h1 {
@@ -224,10 +226,13 @@
     font-variant-numeric: tabular-nums;
     letter-spacing: 0;
   }
+  .num-13 {
+    font-size: 13px;
+  }
   .num-stat {
     font-family: var(--font-mono);
     font-size: 22px;
-    line-height: 1;
+    line-height: 1.2;
     font-variant-numeric: tabular-nums;
     letter-spacing: 0;
     white-space: nowrap;
@@ -242,23 +247,40 @@
     font-family: var(--font-sans);
     font-size: 12px;
   }
-  /* The one place weight 600 and 15px are allowed. */
-  [data-wordmark] .wm-basis {
+  /* A word that belongs to a figure ("of 78", "rows") or stands in for one ("n/a"): Sans 12, ink-3. */
+  .unit {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    letter-spacing: 0;
+    color: var(--ink-3);
+  }
+  .ticker {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+  /* The wordmark lockup (inside [data-wordmark]): the one place weight 600 and 15px are allowed. */
+  .wordmark-name {
     font-family: var(--font-sans);
     font-size: 15px;
     font-weight: 600;
     letter-spacing: -0.03em;
+    line-height: 1;
   }
-  [data-wordmark] .wm-product {
+  .wordmark-product {
     font-family: var(--font-display);
     font-size: 19px;
     font-weight: 400;
     letter-spacing: -0.01em;
+    line-height: 1;
+    font-optical-sizing: auto;
   }
-  @media (max-width: 639px) {
+  /* Phone steps below 768px, the same breakpoint as the Desk. */
+  @media (max-width: 767px) {
     .display-hero,
     .display-number,
-    .display-number.is-hero {
+    .display-number-hero {
       font-size: 44px;
     }
     .h1 {
@@ -366,12 +388,10 @@
     font-variant-numeric: tabular-nums;
     font-size: 13px;
   }
-  /* A word inside a figure cell ("n/a", "no price") is text, not a figure. */
-  .data-table .num .word,
-  .word {
+  /* A word inside a figure cell ("n/a", "no route") is text, not a figure. */
+  .data-table .num .unit {
     font-family: var(--font-sans);
     font-size: 12px;
-    color: var(--ink-3);
   }
   .data-table tbody tr:hover td {
     background: var(--wash);
@@ -447,7 +467,7 @@
   .prose-method b code {
     font-weight: 400;
   }
-  @media (max-width: 639px) {
+  @media (max-width: 767px) {
     .prose-method h1 {
       font-size: 36px;
     }

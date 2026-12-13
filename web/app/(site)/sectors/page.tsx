@@ -31,7 +31,7 @@ function find(rows: SectorGroup[] | undefined, group: string): SectorGroup | und
 /** Held relative to value: 1.6x = 1.6 times the holder share its market-cap share would suggest. */
 function Ratio({ v }: { v: unknown }) {
   const n = num(v);
-  if (n === null) return <span className="word">n/a</span>;
+  if (n === null) return <span className="unit">n/a</span>;
   return <span className={n >= 1.15 ? "text-solana" : n <= 0.85 ? "text-ink-3" : "text-ink"}>{fmtX(n)}</span>;
 }
 
@@ -422,7 +422,7 @@ export default function SectorsPage() {
               <tbody>
                 {(S.most_held ?? []).map((r) => (
                   <tr key={String(r.rwa_id)}>
-                    <td className="whitespace-nowrap font-medium">{String(r.symbol ?? "")}</td>
+                    <td className="ticker whitespace-nowrap">{String(r.symbol ?? "")}</td>
                     <td className="max-w-[14rem] truncate" title={String(r.name ?? "")}>
                       {String(r.name ?? "")}
                     </td>

@@ -137,7 +137,7 @@ export default function StocksTable({ rows }: { rows: SlimStock[] }) {
             </button>
           ))}
         </div>
-        <span className="ml-auto text-ink-3"><span className="num">{filtered.length}</span> <span className="caption">rows</span></span>
+        <span className="ml-auto text-ink-3"><span className="num">{filtered.length}</span> <span className="unit">rows</span></span>
       </div>
       <div className="pin-first overflow-x-auto">
         <table className="data-table">
@@ -162,7 +162,7 @@ export default function StocksTable({ rows }: { rows: SlimStock[] }) {
               <tr key={r.id}>
                 <td className="max-w-[300px]">
                   <div className="flex items-baseline gap-3">
-                    <span className="ui w-16 shrink-0 font-medium text-ink-2">{r.symbol}</span>
+                    <span className="ticker w-16 shrink-0 text-ink-2">{r.symbol}</span>
                     {r.detail ? (
                       <Link href={`/stocks/${r.id}`} prefetch={false} className="truncate text-ink hover:text-solana hover:underline" title={r.name}>
                         {r.name}

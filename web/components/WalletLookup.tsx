@@ -137,11 +137,11 @@ function TokenName({ h }: { h: Holding }) {
   return (
     <>
       {h.rwa_id ? (
-        <Link href={`/stocks/${h.rwa_id}`} prefetch={false} className="font-medium text-ink hover:text-solana hover:underline" title={`${h.name ?? ""} across issuers and chains`}>
+        <Link href={`/stocks/${h.rwa_id}`} prefetch={false} className="ticker text-ink hover:text-solana hover:underline" title={`${h.name ?? ""} across issuers and chains`}>
           {h.symbol}
         </Link>
       ) : (
-        <span className="font-medium">{h.symbol}</span>
+        <span className="ticker">{h.symbol}</span>
       )}
     </>
   );
@@ -196,7 +196,7 @@ function Rank({ h }: { h: Holding }) {
   if (h.rank !== null)
     return (
       <>
-        <span className="text-solana">#{h.rank}</span> <span className="word">of</span> <span className="text-ink-3">{fmtCount(h.holders)}</span>
+        <span className="text-solana">#{h.rank}</span> <span className="unit">of</span> <span className="text-ink-3">{fmtCount(h.holders)}</span>
       </>
     );
   if (h.below_top40) return <span className="font-sans text-[12px] text-ink-2">below the {h.top40_n === 40 ? "40th" : `${h.top40_n}th`}-largest</span>;

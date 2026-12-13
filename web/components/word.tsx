@@ -5,5 +5,5 @@ const WORDS = new Set(["n/a", "no route", "no Solana price", "pending"]);
 
 /** Pass a formatted figure through; wrap a placeholder word so it reads as text (plans/type-spec.md rule 3). */
 export function na(v: ReactNode): ReactNode {
-  return typeof v === "string" && WORDS.has(v) ? <span className="word">{v}</span> : v;
+  return typeof v === "string" && WORDS.has(v) ? <span className="unit">{v}</span> : v;
 }

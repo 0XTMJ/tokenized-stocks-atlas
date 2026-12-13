@@ -37,9 +37,9 @@ export function Lockup() {
   return (
     <span data-wordmark className="flex items-center gap-2.5">
       <Mark />
-      <span className="wm-basis text-ink">BasisPoint</span>
+      <span className="wordmark-name text-ink">BasisPoint</span>
       <span className="h-4 w-px bg-rule-strong" aria-hidden />
-      <span className="wm-product text-ink">Atlas</span>
+      <span className="wordmark-product text-ink">Atlas</span>
       <span className="caption hidden md:inline">Tokenized stocks on Solana</span>
     </span>
   );

@@ -165,9 +165,9 @@ export default function TradingPage() {
                       <td>{d.dex_name ?? d.dex}</td>
                       <td className="num">{na(fmtInt(d.pools))}</td>
                       <td className="num">{na(fmtInt(d.mints))}</td>
-                      <td className="num">{num(d.liquidity) ? fmtUsd(d.liquidity) : <span className="word">n/a</span>}</td>
+                      <td className="num">{num(d.liquidity) ? fmtUsd(d.liquidity) : <span className="unit">n/a</span>}</td>
                       <td className="num">{na(fmtUsd(d.volume_h24))}</td>
-                      <td className="num">{num(d.liquidity) ? fmtX((num(d.volume_h24) ?? 0) / (num(d.liquidity) as number)) : <span className="word">n/a</span>}</td>
+                      <td className="num">{num(d.liquidity) ? fmtX((num(d.volume_h24) ?? 0) / (num(d.liquidity) as number)) : <span className="unit">n/a</span>}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -501,7 +501,7 @@ export default function TradingPage() {
                           const c = premCell(iss, x);
                           return (
                             <td key={x} className="num">
-                              {c ? fmtPct(c.abs_median, 2) : <span className="word">n/a</span>}
+                              {c ? fmtPct(c.abs_median, 2) : <span className="unit">n/a</span>}
                               {c && <div className="text-[12px] leading-tight text-ink-3">{fmtSigned(c.median)}</div>}
                             </td>
                           );

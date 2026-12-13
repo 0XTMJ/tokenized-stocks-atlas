@@ -206,7 +206,7 @@ export default function IssuersPage() {
             </Figure>
           )}
           <p className="caption mt-4">
-            Pre-IPO tokens are left out of the medians: each issuer's token is a claim on its own vehicle, with no listed price to anchor it.
+            Pre-IPO tokens are left out of the medians: each issuer&rsquo;s token is a claim on its own vehicle, with no listed price to anchor it.
             {G.summary.pre_ipo_max?.name
               ? ` ${G.summary.pre_ipo_max.name}'s ${fmtInt(G.summary.pre_ipo_max.n)} traded tokens are ${fmtPct(G.summary.pre_ipo_max.gap)} apart.`
               : ""}{" "}

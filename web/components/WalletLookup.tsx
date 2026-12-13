@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { fmtCount, fmtPct, fmtPrice, fmtUsd, fmtNum, shortAddr } from "@/lib/format";
 
 type Holding = {
@@ -86,7 +86,7 @@ function pct01(v: number | null): number | null {
 const OPS = [1, 0.6, 0.35, 0.15];
 
 /** Where the token's supply sits: one hue, darkest = most concentrated. */
-function Dist({ h }: { h: Holding }) {
+function Dist({ h, className = "w-[15rem]" }: { h: Holding; className?: string }) {
   const parts = [
     ["top 10", pct01(h.top10_pct)],
     ["11-20", pct01(h.p11_20_pct)],
@@ -96,7 +96,7 @@ function Dist({ h }: { h: Holding }) {
   const tot = parts.reduce((a, [, v]) => a + (v ?? 0), 0);
   if (!tot) return <span className="text-[0.8125rem] text-ink-3">distribution pending</span>;
   return (
-    <div className="w-[15rem]">
+    <div className={className}>
       <div className="flex h-2 w-full overflow-hidden bg-wash" role="img" aria-label={parts.map(([l, v]) => `${l} ${fmtPct(v)}`).join(", ")}>
         {parts.map(([l, v], i) => (
           <div key={l} title={`${l}: ${fmtPct(v, 1)}`} className="h-full border-r border-paper last:border-r-0" style={{ width: `${((v ?? 0) / tot) * 100}%`, background: "var(--solana)", opacity: OPS[i] }} />
@@ -129,6 +129,65 @@ function MixBars({ rows }: { rows: Mix[] }) {
         </li>
       ))}
     </ul>
+  );
+}
+
+function TokenName({ h }: { h: Holding }) {
+  return (
+    <>
+      {h.rwa_id ? (
+        <Link href={`/stocks/${h.rwa_id}`} prefetch={false} className="font-medium text-ink hover:text-solana hover:underline" title={`${h.name ?? ""} across issuers and chains`}>
+          {h.symbol}
+        </Link>
+      ) : (
+        <span className="font-medium">{h.symbol}</span>
+      )}
+    </>
+  );
+}
+
+/** Below 768px each position is a stacked card instead of a nine-column table row. */
+function PositionCard({ h }: { h: Holding }) {
+  const facts: [string, ReactNode][] = [
+    ["Shares", <span key="shares">{fmtNum(h.shares, 4)}{h.multiplier !== 1 && <span className="block text-[0.6875rem] text-ink-3">× {fmtNum(h.multiplier, 4)} multiplier</span>}</span>],
+    ["Price", fmtPrice(h.price)],
+    ["Token units", fmtNum(h.token_units, 4)],
+    ["Issuer", <span key="issuer" className="font-sans">{h.issuer ?? "n/a"}</span>],
+  ];
+  return (
+    <li className="border-t border-rule py-4 first:border-t-ink">
+      <div className="flex items-start justify-between gap-4">
+        <div className="min-w-0">
+          <div className="text-[1rem]">
+            <TokenName h={h} />
+          </div>
+          <div className="truncate text-[0.8125rem] text-ink-3">{h.name}</div>
+        </div>
+        <div className="shrink-0 text-right">
+          <div className="figure text-[1.125rem] text-ink">{fmtUsd(h.value)}</div>
+          <div className="figure text-[0.8125rem]">
+            <Rank h={h} />
+          </div>
+        </div>
+      </div>
+      <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2">
+        {facts.map(([k, v]) => (
+          <div key={k} className="min-w-0">
+            <dt className="text-[0.6875rem] uppercase tracking-[0.06em] text-ink-3">{k}</dt>
+            <dd className="figure truncate text-[0.875rem] text-ink-2">{v}</dd>
+          </div>
+        ))}
+      </dl>
+      <div className="mt-3 flex items-end justify-between gap-4">
+        <div className="min-w-0 flex-1">
+          <div className="mb-1 text-[0.6875rem] uppercase tracking-[0.06em] text-ink-3">Where the supply sits</div>
+          <Dist h={h} className="w-full max-w-[18rem]" />
+        </div>
+        <div className="shrink-0 pb-0.5">
+          <Solscan mint={h.mint} />
+        </div>
+      </div>
+    </li>
   );
 }
 
@@ -294,7 +353,12 @@ export default function WalletLookup({ ranks }: { ranks?: WalletRanks | null }) 
           {res.holdings.length > 0 && (
             <>
               <h3 className="display mt-10 text-[1.2rem] text-ink">Your positions, and where they rank</h3>
-              <div className="pin-first mt-4 overflow-x-auto">
+              <ul className="mt-4 md:hidden" aria-label="Your positions">
+                {res.holdings.map((h) => (
+                  <PositionCard key={h.mint} h={h} />
+                ))}
+              </ul>
+              <div className="pin-first mt-4 hidden overflow-x-auto md:block">
                 <table className="data-table">
                   <thead>
                     <tr>
@@ -313,13 +377,7 @@ export default function WalletLookup({ ranks }: { ranks?: WalletRanks | null }) 
                     {res.holdings.map((h) => (
                       <tr key={h.mint}>
                         <td>
-                          {h.rwa_id ? (
-                            <Link href={`/stocks/${h.rwa_id}`} prefetch={false} className="font-medium text-ink hover:text-solana hover:underline" title={`${h.name ?? ""} across issuers and chains`}>
-                              {h.symbol}
-                            </Link>
-                          ) : (
-                            <span className="font-medium">{h.symbol}</span>
-                          )}
+                          <TokenName h={h} />
                           <div className="max-w-[8.5rem] truncate text-[0.75rem] text-ink-3 sm:max-w-[14rem]" title={h.name ?? undefined}>
                             {h.name}
                           </div>

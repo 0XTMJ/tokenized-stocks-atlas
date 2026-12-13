@@ -428,7 +428,7 @@ export default function WalletLookup({ ranks }: { ranks?: WalletRanks | null }) 
                 </div>
               )}
               <p className="caption mt-8">
-                Values use the CoinGecko price snapshot; ranks compare your token units with the snapshot&apos;s 40 largest holders.{" "}
+                Values use each token&apos;s price per share: CoinGecko&apos;s when fresh and within 20% of the stock, else Jupiter&apos;s, else the stock price. Ranks compare your token units with the snapshot&apos;s 40 largest holders.{" "}
                 <a className="underline decoration-rule-strong underline-offset-2 hover:text-ink" href={COINGECKO_API} target="_blank" rel="noopener noreferrer">
                   Data: CoinGecko API
                 </a>

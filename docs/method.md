@@ -39,7 +39,11 @@ Many Solana stock tokens use the Token-2022 scaled-UI extension: a wallet's bala
 So for each Solana token we compare CoinGecko's price with a per-share reference: the issuer's underlying stock price (from Jupiter's Price API), else Jupiter's own per-share price, else the median price of the stock's other issuer tokens that have no multiplier. If the price is nearer reference × multiplier than the reference, it is a per-token quote and we divide it by the multiplier. Multipliers within 1% of 1 are taken as per share. For small dividend multipliers (about 1.02–1.08) the two candidates are close, so the call can be wrong by up to the multiplier's size; for splits it is clear-cut.
 
 - The multiplier is the one **in force now**: the token's `newMultiplier` once its effective time has passed. Jupiter's `multiplier` field can lag a split by months (xStocks' Netflix token still showed 1 there a year after its 10× multiplier took effect).
-- A price still outside 0.5–2× the reference after conversion is not used for wallet values; Jupiter's per-share price is used instead if it is within 2× of an independent reference, otherwise the token is unpriced.
+- **Wallet values use a guarded price.** CoinGecko only updates a token's price when it trades, so thin tokens can carry a price days old, and the odd one sits far from the stock. A token's wallet price is the first of these that passes:
+  1. CoinGecko's per-share price, if CoinGecko updated it no more than 3 hours before its snapshot and it is within ±20% of the stock price (0.5–2× for pre-IPO marks and other references);
+  2. Jupiter's per-share price from the current pools, if its snapshot is current and it is within the same band of the stock price (or the issuer median);
+  3. the underlying stock price itself, since a listed-stock token is a claim on one share (not for pre-IPO tokens).
+  Stock pages show CoinGecko's figure as quoted, marked ◦ when stale and ≠ when outside the band. How many tokens each step priced is in `coverage.json` (`wallet_price_source`).
 - Stock pages show prices per share and mark (†) tokens CoinGecko quotes per raw token. How many multiplier tokens are quoted per token is in the live coverage panel (`multiplier_tokens_quoted_per_token` of `multiplier_tokens`).
 
 ## Issuer price gap
@@ -173,7 +177,7 @@ The note is written by code, not by hand. It leads with Solana (holders, trading
 
 ## Wallet ("Where do I sit?")
 
-Read-only. The site reads a Solana address's token accounts (SPL Token and Token-2022) from a public RPC, keeps tokenized-stock mints, values them at the token's price per share (see "Prices per share"; Jupiter's onchain price only when CoinGecko has none, or an implausible one, and it is within 2× of the stock's price) and the Token-2022 multiplier in force, and places each holding against the token's holder count and supply distribution. Nothing is signed and nothing is stored.
+Read-only. The site reads a Solana address's token accounts (SPL Token and Token-2022) from a public RPC, keeps tokenized-stock mints, values them at the token's guarded price per share (see "Prices per share": a fresh, plausible CoinGecko price, else Jupiter's, else the stock price) and the Token-2022 multiplier in force, and places each holding against the token's holder count and supply distribution. Nothing is signed and nothing is stored.
 
 ## Collection schedule and API budget
 

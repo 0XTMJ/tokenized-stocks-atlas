@@ -286,7 +286,7 @@ def build(out_dir: pathlib.Path) -> dict:
             rwas[c] = rwas.rwa_id.map(per[c])
     growth = M.growth_series(d, rwas)
     hold_ser = M.holder_series(d, dep, rwas)
-    sp = M.share_prices(d, now)
+    sp = M.share_prices(d, now, set(rwas[rwas.pre_ipo.astype(bool)].rwa_id) if "pre_ipo" in rwas else set())
     gap = M.issuer_gap(d, sp, rwas)
     ctl = M.issuer_controls(d, dep, rwas)
     tc = M.trade_costs(d, dep, rwas, sol.get("pools"))
@@ -357,12 +357,13 @@ def build(out_dir: pathlib.Path) -> dict:
     tok = d.tokens.merge(d.token_mkt[["token_id", "name", "price", "market_cap", "volume"]], on="token_id", how="left")
     # Solana tokens: show the price per share; keep CoinGecko's own figure when it quotes per raw token
     if len(sp):
-        tok = tok.merge(sp[["token_id", "basis", "multiplier", "price_cg_share"]].rename(
-            columns={"basis": "price_basis", "multiplier": "price_multiplier"}), on="token_id", how="left")
+        tok = tok.merge(sp[["token_id", "basis", "multiplier", "price_cg_share", "cg_age_h", "cg_stale", "cg_outlier"]].rename(
+            columns={"basis": "price_basis", "multiplier": "price_multiplier", "cg_age_h": "price_age_h",
+                     "cg_stale": "price_stale", "cg_outlier": "price_outlier"}), on="token_id", how="left")
         tok["price_quoted"] = tok.price.where(tok.price_basis == "token")
         tok["price"] = tok.price_cg_share.where(tok.price_cg_share.notna(), tok.price)
     else:
-        tok[["price_basis", "price_multiplier", "price_quoted"]] = None
+        tok[["price_basis", "price_multiplier", "price_quoted", "price_age_h", "price_stale", "price_outlier"]] = None
     # each token's price against its stock's median issuer price (metrics.issuer_gap)
     gt = gap["tokens"]
     if len(gt):
@@ -406,7 +407,8 @@ def build(out_dir: pathlib.Path) -> dict:
         w.json(f"stock/{r.rwa_id}", {
             "stock": rec,
             "tokens": t[["token_id", "name", "token_symbol", "issuer_id", "issuer_name", "price", "price_quoted",
-                         "price_basis", "price_multiplier", "price_vs_median", "price_counted", "market_cap", "volume",
+                         "price_basis", "price_multiplier", "price_vs_median", "price_counted", "price_age_h",
+                         "price_stale", "price_outlier", "market_cap", "volume",
                          "solana_mint", "perp_volume", "perp_oi", "controls", "trade_cost_100", "trade_cost_1000",
                          "trade_cost_10000", "trade_quoted"]],
             "perps": (pf["tickers"][pf["tickers"].rwa_id == r.rwa_id]
@@ -515,6 +517,7 @@ def build(out_dir: pathlib.Path) -> dict:
                        "p21_40_pct": r.p21_40_pct, "rest_pct": r.rest_pct,
                        "price": spx.price.get(r.address) if len(spx) else None,
                        "price_basis": spx.basis.get(r.address) if len(spx) else None,
+                       "price_source": spx.price_source.get(r.address) if len(spx) else None,
                        "multiplier": spx.multiplier.get(r.address) if len(spx) else None,
                        "top40_amounts": top40.get(r.address), "groups": wgroups.get(r.rwa_id, [])})
     w.json("wallet_mints", {"mints": wallet, "note": "Holder counts are wallets holding > 0 (CoinGecko onchain token info)."})

@@ -493,7 +493,17 @@ def effective_multiplier(mult, new_mult, new_at, now: dt.datetime) -> float:
     return m if m is not None else 1.0
 
 
-def share_prices(d, now: dt.datetime | None = None) -> pd.DataFrame:
+PRICE_STALE_H = 3            # CoinGecko price older than this (vs its snapshot) is not used for wallet values
+JUP_STALE_H = 6              # Jupiter snapshot this much older than the latest meta run is not used
+BAND_STOCK = (0.8, 1.25)     # price / listed stock price
+BAND_WIDE = (0.5, 2.0)       # price / other references (pre-IPO marks, issuer medians, Jupiter)
+
+
+def _in_band(p, ref, band) -> bool:
+    return p is not None and ref is not None and band[0] <= p / ref <= band[1]
+
+
+def share_prices(d, now: dt.datetime | None = None, pre_ipo: set | None = None) -> pd.DataFrame:
     """Per-share USD price of every Solana stock token.
 
     A Token-2022 scaled-UI token shows raw amount x multiplier as the wallet balance, one UI unit per share. CoinGecko
@@ -503,17 +513,32 @@ def share_prices(d, now: dt.datetime | None = None) -> pd.DataFrame:
     have no multiplier. If the price is nearer reference x multiplier than the reference, it is per token and is
     divided by the multiplier. Multipliers within 1% of 1 are taken as per share.
 
-    `price` (used for wallet values) also drops a CoinGecko price still outside 0.5-2x the reference after that and
-    uses Jupiter's per-share price instead when that is within the band of an independent reference.
+    `price` (used for wallet values) then takes the first price that passes the guard:
+      1. CoinGecko's per-share price, if CoinGecko updated it no more than PRICE_STALE_H hours before its snapshot
+         and it is within the band of the reference;
+      2. Jupiter's per-share price, if Jupiter's snapshot is current (within JUP_STALE_H of its latest run) and it is
+         within the band of an independent reference (the stock price, else the issuer median);
+      3. the underlying stock price itself (a listed-stock token is a claim on one share), unless pre-IPO.
+    The band is +-20% (0.8-1.25x) against a listed stock's price and 0.5-2x otherwise (pre-IPO marks, issuer medians).
     """
     now = now or dt.datetime.now(dt.timezone.utc)
     cols = ["mint", "token_id", "rwa_id", "multiplier", "price_quoted", "ref", "ref_source", "basis", "price_cg_share",
-            "price", "price_source"]
+            "price", "price_source", "cg_age_h", "cg_stale", "cg_outlier"]
+    pre_ipo = pre_ipo or set()
     if d.tokens.empty:
         return pd.DataFrame(columns=cols)
     tok = d.tokens[d.tokens.solana_mint.notna()][["token_id", "rwa_id", "solana_mint"]]
     cg = d.token_mkt.set_index("token_id").price.to_dict() if len(d.token_mkt) else {}
+    cg_age: dict = {}
+    if len(d.token_mkt) and "last_updated" in d.token_mkt:
+        age = (pd.to_datetime(d.token_mkt.ts, utc=True)
+               - pd.to_datetime(d.token_mkt.last_updated, utc=True, errors="coerce")).dt.total_seconds() / 3600
+        cg_age = dict(zip(d.token_mkt.token_id, age))
     meta = d.meta.set_index("mint") if len(d.meta) else pd.DataFrame()
+    jup_fresh: set = set()
+    if len(d.meta) and "ts" in d.meta:
+        mts = pd.to_datetime(d.meta.ts, utc=True)
+        jup_fresh = set(d.meta.mint[mts >= mts.max() - pd.Timedelta(hours=JUP_STALE_H)])
 
     def mget(mint, col):
         return meta[col].get(mint) if len(meta) and col in meta.columns else None
@@ -544,16 +569,22 @@ def share_prices(d, now: dt.datetime | None = None) -> pd.DataFrame:
             else:
                 basis = "unknown"
         cg_share = (p / m if basis == "token" else p) if p is not None else None
-        price, psrc = cg_share, "coingecko" if cg_share is not None else None
-        if price is not None and ref is not None and not 0.5 <= price / ref <= 2:
-            price, psrc = None, None
-        if price is None and jup is not None:
+        listed = r.rwa_id not in pre_ipo
+        band = BAND_STOCK if (src == "stock" and listed) else BAND_WIDE
+        a = cg_age.get(r.token_id)
+        a = float(a) if a is not None and pd.notna(a) else None
+        stale = cg_share is not None and a is not None and a > PRICE_STALE_H
+        outlier = cg_share is not None and ref is not None and not _in_band(cg_share, ref, band)
+        price, psrc = (cg_share, "coingecko") if cg_share is not None and not stale and not outlier else (None, None)
+        if price is None and jup is not None and mint in jup_fresh:
             ind = stock or med   # an independent check: thin pools quote nonsense
-            if ind is not None and 0.5 <= jup / ind <= 2:
+            if _in_band(jup, ind, BAND_STOCK if (stock and listed) else BAND_WIDE):
                 price, psrc = jup, "jupiter"
+        if price is None and stock is not None and listed:
+            price, psrc = stock, "stock"
         rows.append({"mint": mint, "token_id": r.token_id, "rwa_id": r.rwa_id, "multiplier": m, "price_quoted": p,
                      "ref": ref, "ref_source": src, "basis": basis, "price_cg_share": cg_share, "price": price,
-                     "price_source": psrc})
+                     "price_source": psrc, "cg_age_h": a, "cg_stale": bool(stale), "cg_outlier": bool(outlier)})
     return pd.DataFrame(rows, columns=cols)
 
 
@@ -562,7 +593,13 @@ def share_price_summary(sp: pd.DataFrame) -> dict:
     if sp.empty:
         return {"multiplier_tokens": 0, "multiplier_tokens_quoted_per_token": 0}
     mt = sp[(sp.multiplier.map(lambda m: abs(math.log(m))) >= 0.01) & sp.basis.isin(["token", "share"])]
-    return {"multiplier_tokens": int(len(mt)), "multiplier_tokens_quoted_per_token": int((mt.basis == "token").sum())}
+    has_cg = sp.price_cg_share.notna()
+    return {"multiplier_tokens": int(len(mt)), "multiplier_tokens_quoted_per_token": int((mt.basis == "token").sum()),
+            # the wallet price guard: where each Solana token's wallet price came from, and why CoinGecko's was refused
+            "wallet_price_source": {k: int(v) for k, v in sp.price_source.fillna("none").value_counts().items()},
+            "cg_prices": int(has_cg.sum()), "cg_stale": int((has_cg & sp.cg_stale).sum()),
+            "cg_outlier": int((has_cg & sp.cg_outlier).sum()),
+            "price_stale_h": PRICE_STALE_H, "band_stock": list(BAND_STOCK), "band_wide": list(BAND_WIDE)}
 
 
 # ------------------------------------------------------------------------------------------------- issuer price gap

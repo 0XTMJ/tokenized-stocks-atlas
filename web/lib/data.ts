@@ -187,6 +187,12 @@ export interface Token {
   price_vs_median?: Num;
   /** Whether this token's price counts toward the issuer gap (traded, fresh, plausible). */
   price_counted?: boolean | null;
+  /** Hours between CoinGecko's last update of this price and its snapshot. */
+  price_age_h?: Num;
+  /** Older than the guard allows (3 h): not used for wallet values. */
+  price_stale?: boolean | null;
+  /** More than 20% from the listed stock price (0.5-2x for other references): not used for wallet values. */
+  price_outlier?: boolean | null;
   market_cap?: Num;
   volume?: Num;
   solana_mint?: Str;

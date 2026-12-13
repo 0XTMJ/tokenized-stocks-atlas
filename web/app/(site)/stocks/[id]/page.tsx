@@ -27,9 +27,17 @@ function pct01(v: unknown): number | null {
 /** Price per share; a dagger marks tokens CoinGecko quotes per raw token (shown converted with the multiplier). */
 function PriceCell({ t }: { t?: Token }) {
   const perToken = t?.price_basis === "token" && num(t?.price_quoted) !== null;
+  const age = num(t?.price_age_h);
+  const ageTxt = age === null ? "" : age >= 48 ? `${Math.round(age / 24)} days` : `${Math.round(age)} h`;
+  const flag = t?.price_outlier
+    ? "More than 20% from the stock price: not used for wallet values"
+    : t?.price_stale
+      ? `CoinGecko last updated this price ${ageTxt} before its snapshot: wallet values use Jupiter's price or the stock price instead`
+      : null;
   return (
-    <td className="num">
+    <td className={`num ${flag ? "text-ink-3" : ""}`} title={flag ?? undefined}>
       {fmtPrice(t?.price)}
+      {flag && <span>{t?.price_outlier ? " ≠" : " ◦"}</span>}
       {perToken && (
         <span className="text-ink-3" title={`CoinGecko quotes ${fmtPrice(t?.price_quoted)} per token; one token is ${num(t?.price_multiplier)?.toPrecision(4)} shares`}>
           {" "}†
@@ -95,6 +103,8 @@ function fmtSigned(v: unknown, digits = 2): string {
 
 const CONTROLS_NOTE =
   "Issuer can: Move = permanent delegate (move or burn tokens in any wallet); Freeze = freeze one wallet; Pause = stop all transfers; Allowlist = new accounts start frozen; fee = charged on every transfer. Every token can also be minted by its issuer.";
+
+const PRICE_FLAG_NOTE = "◦ stale: CoinGecko had not updated the price for over 3 hours. ≠ more than 20% from the stock price. Flagged prices are not used for wallet values (hover for detail).";
 
 const PER_TOKEN_NOTE =
   "Prices are per share. † CoinGecko quotes this token per raw token, so its price is divided by the token's Token-2022 multiplier (hover for CoinGecko's figure).";
@@ -194,7 +204,7 @@ export default async function StockPage({ params }: Props) {
         <>
           <Section title="Its Solana tokens" lead="One row per Solana mint. The mint links to Solscan.">
             <Figure
-              sub={[solDeps.some((d) => tokenById.get(d.token_id)?.price_basis === "token") ? PER_TOKEN_NOTE : null, solDeps.some((d) => tokenById.get(d.token_id)?.trade_quoted) ? TRADE_NOTE : null, solDeps.some((d) => tokenById.get(d.token_id)?.controls) ? CONTROLS_NOTE : null].filter(Boolean).join(" ") || undefined}
+              sub={[solDeps.some((d) => tokenById.get(d.token_id)?.price_basis === "token") ? PER_TOKEN_NOTE : null, solDeps.some((d) => { const t = tokenById.get(d.token_id); return t?.price_stale || t?.price_outlier; }) ? PRICE_FLAG_NOTE : null, solDeps.some((d) => tokenById.get(d.token_id)?.trade_quoted) ? TRADE_NOTE : null, solDeps.some((d) => tokenById.get(d.token_id)?.controls) ? CONTROLS_NOTE : null].filter(Boolean).join(" ") || undefined}
               source="CoinGecko /rwas/{id}?tokens=true, onchain token info and tokens/multi"
               asOf={as}
             >
@@ -398,7 +408,7 @@ export default async function StockPage({ params }: Props) {
           <Figure
             className="mt-12"
             title="Every issuer token"
-            sub={[gapLine, tokens.some((t) => t.price_basis === "token") ? PER_TOKEN_NOTE : null].filter(Boolean).join(" ") || undefined}
+            sub={[gapLine, tokens.some((t) => t.price_basis === "token") ? PER_TOKEN_NOTE : null, tokens.some((t) => t.price_stale || t.price_outlier) ? PRICE_FLAG_NOTE : null].filter(Boolean).join(" ") || undefined}
             source="CoinGecko /rwas/{id}?tokens=true, /coins/markets"
             asOf={as}
           >

@@ -19,13 +19,17 @@ Built for the CoinGecko API × Superteam **Long Tail** hackathon (Analytics, Dat
 - **Demo video (3 min):** _to be added_ · script in [`docs/demo-script.md`](docs/demo-script.md)
 - **Method and coverage gaps:** [`docs/method.md`](docs/method.md) (also at [`/method`](https://atlas.basispoint.xyz/method))
 
-| Home: Solana first | A stock on Solana (Nvidia): mints, pools, venues |
+| Home: Solana first | A stock on Solana (Nvidia): mints, round-trip cost, issuer powers, pools |
 | --- | --- |
 | ![Home](docs/screenshots/home.png) | ![Nvidia on Solana](docs/screenshots/stock.png) |
-| **Trading on Solana: venues, depth, hours** | **Forecasts: ranges and backtest** |
-| ![Trading on Solana](docs/screenshots/liquidity.png) | ![Forecasts](docs/screenshots/forecasts.png) |
-| **Holders: unique wallets from the chain** | |
-| ![Holders on Solana](docs/screenshots/holders.png) | |
+| **Holders: unique wallets from the chain** | **Trading on Solana: venues, depth, hours** |
+| ![Holders on Solana](docs/screenshots/holders.png) | ![Trading on Solana](docs/screenshots/liquidity.png) |
+| **What a $100 / $1k / $10k round trip costs (Jupiter quotes)** | **What the issuer can do to your tokens (Token-2022 powers)** |
+| ![Cost to trade](docs/screenshots/cost.png) | ![Issuer control powers](docs/screenshots/controls.png) |
+| **Off-hours, the token sets the price (premium by NYSE session)** | **Perps on the same stocks: open interest, basis, funding** |
+| ![Premium by NYSE session](docs/screenshots/premium.png) | ![Perps on the same stocks](docs/screenshots/perps.png) |
+| **Forecasts: ranges and backtest** | |
+| ![Forecasts](docs/screenshots/forecasts.png) | |
 
 ## What the data says (snapshot of 13 Dec 2026)
 

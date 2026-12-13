@@ -31,13 +31,13 @@ export default function NotesPage() {
                     <span className="figure">{fmtDate(n?.generated_at)}</span>
                   </div>
                   <div className="min-w-0">
-                    <h2 className={`display text-ink ${i === 0 ? "text-[1.75rem] sm:text-[2.125rem]" : "text-[1.375rem] sm:text-[1.5rem]"}`}>
+                    <h2 className={`text-ink ${i === 0 ? "h2" : "h3"}`}>
                       <Link href={`/notes/${w}`} prefetch={false} className="hover:text-solana">
                         {n?.title || w}
                       </Link>
                     </h2>
-                    {n?.summary && <p className="prose-col mt-3 text-[1rem] leading-relaxed text-ink-2">{n.summary}</p>}
-                    <Link href={`/notes/${w}`} prefetch={false} className="mt-3 inline-block text-[0.875rem] text-ink underline decoration-rule-strong underline-offset-4 hover:text-solana">
+                    {n?.summary && <p className="body prose-col mt-3 text-ink-2">{n.summary}</p>}
+                    <Link href={`/notes/${w}`} prefetch={false} className="ui mt-3 inline-block text-ink underline decoration-rule-strong underline-offset-4 hover:text-solana">
                       Read the note →
                     </Link>
                   </div>

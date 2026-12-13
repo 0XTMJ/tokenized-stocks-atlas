@@ -35,14 +35,12 @@ export function Mark({ size = 22 }: { size?: number }) {
 
 export function Lockup() {
   return (
-    <span className="flex items-center gap-2.5">
+    <span data-wordmark className="flex items-center gap-2.5">
       <Mark />
-      <span className="text-[15px] font-semibold tracking-tight text-ink">BasisPoint</span>
+      <span className="wm-basis text-ink">BasisPoint</span>
       <span className="h-4 w-px bg-rule-strong" aria-hidden />
-      <span className="display text-[19px] text-ink" style={{ letterSpacing: "-0.01em" }}>
-        Atlas
-      </span>
-      <span className="hidden text-[13px] text-ink-3 md:inline">Tokenized stocks on Solana</span>
+      <span className="wm-product text-ink">Atlas</span>
+      <span className="caption hidden md:inline">Tokenized stocks on Solana</span>
     </span>
   );
 }
@@ -117,21 +115,21 @@ export default function Nav() {
             <Lockup />
           </Link>
           {current && (
-            <p className="mt-1 pl-[32px] text-[13px] leading-tight text-ink-2 md:hidden">{current}</p>
+            <p className="caption mt-1 pl-[32px] leading-tight text-ink-2 md:hidden">{current}</p>
           )}
         </div>
         <a
           href="https://www.coingecko.com/en/api"
           target="_blank"
           rel="noopener noreferrer"
-          className="hidden text-[12px] text-ink-3 hover:text-ink md:block"
+          className="caption hidden hover:text-ink md:block"
         >
           Data: CoinGecko API
         </a>
         <button
           ref={button}
           type="button"
-          className="-mr-2 flex shrink-0 items-center gap-1.5 self-start px-2 py-2 text-[15px] font-medium text-ink md:hidden"
+          className="-mr-2 flex shrink-0 items-center gap-1.5 self-start ui px-2 py-2 font-medium text-ink md:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           onClick={() => setOpen((o) => !o)}
@@ -151,7 +149,7 @@ export default function Nav() {
 
       {/* 768px and up: the underlined text nav. */}
       <nav aria-label="Main" className="mx-auto hidden max-w-[1200px] px-5 sm:px-8 md:block">
-        <ul className="flex flex-wrap gap-x-4 text-[14px] lg:gap-x-6">
+        <ul className="ui flex flex-wrap gap-x-4 lg:gap-x-6">
           {NAV.map(([href, label]) => {
             const on = active(href);
             return (
@@ -196,7 +194,7 @@ export default function Nav() {
                         prefetch={false}
                         aria-current={on ? "page" : undefined}
                         onClick={close}
-                        className={`-mx-5 flex min-h-12 items-center border-l-2 px-[18px] text-[16px] ${
+                        className={`-mx-5 flex min-h-12 items-center border-l-2 px-[18px] body ${
                           on ? "border-solana font-medium text-ink" : "border-transparent text-ink-2 active:bg-wash"
                         }`}
                       >
@@ -207,7 +205,7 @@ export default function Nav() {
                 })}
               </ul>
             </nav>
-            <p className="border-t border-rule px-5 py-3 text-[12px] text-ink-3">
+            <p className="caption border-t border-rule px-5 py-3">
               Data:{" "}
               <a className="link" href="https://www.coingecko.com/en/api" target="_blank" rel="noopener noreferrer">
                 CoinGecko API

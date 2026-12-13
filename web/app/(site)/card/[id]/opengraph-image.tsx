@@ -16,7 +16,9 @@ const RULE = "#E4E0D8";
 const SOLANA = "#7A2EFF";
 
 // Satori reads TTF/OTF/WOFF but not WOFF2, so static WOFF copies of Newsreader and IBM Plex Sans (OFL, from
-// @fontsource) live in web/assets/og and ship in the image. Falls back to next/og's default font if missing.
+// @fontsource) live in web/assets/og and ship in the image. The image has no figures outside the sentence, so it
+// needs no Plex Mono. Same families and wordmark as the site (plans/type-spec.md); next/og's default font is
+// only a fallback if a file is missing.
 const FONT_DIR = path.join(process.cwd(), "assets", "og");
 
 type OgFont = { name: string; data: Buffer; weight: 400 | 500 | 600; style: "normal" };
@@ -69,9 +71,9 @@ export default async function Image({ params }: { params: Promise<{ id: string }
       >
         <div style={{ display: "flex", height: 8, width: "100%", background: SOLANA }} />
         <div style={{ display: "flex", flexDirection: "column", flex: 1, padding: "48px 72px 44px" }}>
-          <div style={{ display: "flex", fontSize: 20, fontWeight: 500, letterSpacing: 2, color: INK_3 }}>BASISPOINT ATLAS · TOKENIZED STOCKS ON SOLANA</div>
+          <div style={{ display: "flex", fontSize: 20, fontWeight: 500, letterSpacing: 1.2, color: INK_3 }}>BASISPOINT ATLAS · TOKENIZED STOCKS ON SOLANA</div>
           <div style={{ display: "flex", marginTop: 34, fontSize: 26, fontWeight: 500, color: SOLANA }}>{title}</div>
-          <div style={{ display: "flex", marginTop: 18, fontSize: sentenceSize(sentence.length), lineHeight: 1.2, fontWeight: 400, letterSpacing: -0.5, color: INK, fontFamily: serif }}>{sentence}</div>
+          <div style={{ display: "flex", marginTop: 18, fontSize: sentenceSize(sentence.length), lineHeight: 1.2, fontWeight: 400, letterSpacing: "-0.01em", color: INK, fontFamily: serif }}>{sentence}</div>
           <div style={{ display: "flex", flex: 1 }} />
           <div
             style={{
@@ -85,8 +87,8 @@ export default async function Image({ params }: { params: Promise<{ id: string }
             }}
           >
             <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-              <span style={{ fontWeight: 600, color: INK }}>BasisPoint</span>
-              <span style={{ color: INK_3 }}>Atlas</span>
+              <span style={{ fontWeight: 600, letterSpacing: "-0.03em", color: INK }}>BasisPoint</span>
+              <span style={{ fontFamily: serif, fontSize: 28, color: INK }}>Atlas</span>
             </div>
             <span>Data: CoinGecko API</span>
           </div>

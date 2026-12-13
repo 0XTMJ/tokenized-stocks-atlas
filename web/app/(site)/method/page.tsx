@@ -6,6 +6,7 @@ import remarkGfm from "remark-gfm";
 import { COINGECKO_API, PageHeader, TableWrap } from "@/components/ui";
 import { asOf, dataUrl, getMeta } from "@/lib/data";
 import { fmtDateTime, fmtInt } from "@/lib/format";
+import { na } from "@/components/word";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Method", description: "Sources, definitions, caveats and live data coverage." };
@@ -38,7 +39,7 @@ const SKIP = new Set(["attribution", "collector_last_ok", "counts", "generated_a
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="rule-top pt-4">
-      <h3 className="display text-[1.2rem] leading-snug text-ink">{title}</h3>
+      <h3 className="h3 text-ink">{title}</h3>
       <div className="mt-3">{children}</div>
     </section>
   );
@@ -69,15 +70,15 @@ export default function MethodPage() {
               <tbody>
                 <tr>
                   <td className="text-ink-2">Generated</td>
-                  <td className="num">{fmtDateTime(meta.generated_at)}</td>
+                  <td className="num">{na(fmtDateTime(meta.generated_at))}</td>
                 </tr>
                 <tr>
                   <td className="text-ink-2">Markets snapshot</td>
-                  <td className="num">{meta.markets_snapshot ?? "n/a"}</td>
+                  <td className="num">{na(meta.markets_snapshot ?? "n/a")}</td>
                 </tr>
                 <tr>
                   <td className="text-ink-2">CoinGecko key tier</td>
-                  <td className="num">{meta.key_tier ?? "n/a"}</td>
+                  <td className="text-right">{meta.key_tier ?? "n/a"}</td>
                 </tr>
               </tbody>
             </table>
@@ -89,7 +90,7 @@ export default function MethodPage() {
                   {counts.map(([k, v]) => (
                     <tr key={k}>
                       <td className="text-ink-2">{k.replace(/_/g, " ")}</td>
-                      <td className="num">{typeof v === "number" ? fmtInt(v) : v == null ? <span className="font-sans text-ink-3">pending</span> : String(v)}</td>
+                      <td className="num">{typeof v === "number" ? fmtInt(v) : v == null ? <span className="word">pending</span> : /\d/.test(String(v)) ? String(v) : <code className="code">{String(v)}</code>}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -104,14 +105,14 @@ export default function MethodPage() {
                     {runs.map(([k, v]) => (
                       <tr key={k}>
                         <td className="text-ink-2">{k.replace(/_/g, " ")}</td>
-                        <td className="num">{fmtDateTime(v)}</td>
+                        <td className="num">{na(fmtDateTime(v))}</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </TableWrap>
             ) : (
-              <p className="text-[0.875rem] text-ink-2">No collector runs recorded.</p>
+              <p className="ui text-ink-2">No collector runs recorded.</p>
             )}
           </Block>
           <p className="caption">

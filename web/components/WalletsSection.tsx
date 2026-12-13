@@ -2,6 +2,7 @@ import { HBarChart, TimeSeries } from "@/components/charts";
 import { Figure, LeadFigure, Section, Stat, StatRow, TableWrap } from "@/components/ui";
 import type { Wallets } from "@/lib/data";
 import { fmtCount, fmtInt, fmtNum, fmtPct, fmtUsd, num } from "@/lib/format";
+import { na } from "@/components/word";
 
 /** A share with enough digits that small ones don't read as 0%. */
 function pctFine(x: number | null): string {
@@ -105,9 +106,9 @@ export default function WalletsSection({ w, showLead = true }: { w: Wallets; sho
                 {(w.value_bands ?? []).map((b) => (
                   <tr key={b.label}>
                     <td>{b.label}</td>
-                    <td className="num">{fmtInt(b.wallets)}</td>
-                    <td className="num">{share(b.wallets, n)}</td>
-                    <td className="num">{share(b.value, totalValue)}</td>
+                    <td className="num">{na(fmtInt(b.wallets))}</td>
+                    <td className="num">{na(share(b.wallets, n))}</td>
+                    <td className="num">{na(share(b.value, totalValue))}</td>
                   </tr>
                 ))}
               </tbody>
@@ -135,9 +136,9 @@ export default function WalletsSection({ w, showLead = true }: { w: Wallets; sho
                   return (
                     <tr key={k}>
                       <td>{label}</td>
-                      <td className="num">{fmtInt(total)}</td>
-                      <td className="num">{share(c?.["2"], total)}</td>
-                      <td className="num">{share(c?.["5"], total)}</td>
+                      <td className="num">{na(fmtInt(total))}</td>
+                      <td className="num">{na(share(c?.["2"], total))}</td>
+                      <td className="num">{na(share(c?.["5"], total))}</td>
                     </tr>
                   );
                 })}
@@ -163,10 +164,10 @@ export default function WalletsSection({ w, showLead = true }: { w: Wallets; sho
                   <tr key={key}>
                     <td>
                       {label}
-                      <div className="text-[0.75rem] text-ink-3">{why}</div>
+                      <div className="caption">{why}</div>
                     </td>
-                    <td className="num">{fmtInt(w.excluded?.[key]?.owners)}</td>
-                    <td className="num">{fmtUsd(w.excluded?.[key]?.value)}</td>
+                    <td className="num">{na(fmtInt(w.excluded?.[key]?.owners))}</td>
+                    <td className="num">{na(fmtUsd(w.excluded?.[key]?.value))}</td>
                   </tr>
                 ))}
               </tbody>

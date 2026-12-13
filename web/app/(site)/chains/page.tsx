@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ChainLabel, Figure, PageHeader, Pending, Section, Stat, StatRow, TableWrap } from "@/components/ui";
 import { asOf, getCards, getChains, getPerpFunding, type Row } from "@/lib/data";
 import { fmtInt, fmtPct, fmtUsd, fmtX, num } from "@/lib/format";
+import { na } from "@/components/word";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
@@ -69,8 +70,8 @@ export default function ChainsPage() {
       <div className="mb-14 grid grid-cols-2 gap-x-6 gap-y-10 border-t border-ink pt-8 md:grid-cols-4">
         {measures.map((m) => (
           <div key={m.key}>
-            <div className="display text-[3rem] leading-none text-solana sm:text-[3.5rem]">{fmtPct(m.share)}</div>
-            <div className="mt-2 text-[0.875rem] text-ink-2">{m.of}</div>
+            <div className="display-number text-solana">{fmtPct(m.share)}</div>
+            <div className="ui mt-2 text-ink-2">{m.of}</div>
             <div className="caption mt-1">
               {ord(rank(m.key))} of {fmtInt(withData(m.key).length)} chains{withData(m.key).length < rows.length ? " with data" : ""}
             </div>
@@ -145,15 +146,15 @@ export default function ChainsPage() {
                     <td>
                       <ChainLabel network={r.network} name={r.network_name} />
                     </td>
-                    <td className="num">{fmtInt(r.holders)}</td>
-                    <td className="num text-ink-2">{fmtPct(r.holders_share)}</td>
-                    <td className="num">{fmtUsd(r.dex_volume)}</td>
-                    <td className="num text-ink-2">{fmtPct(r.dex_volume_share)}</td>
-                    <td className="num">{fmtUsd(r.dex_liquidity)}</td>
-                    <td className="num text-ink-2">{fmtPct(r.dex_liquidity_share)}</td>
-                    <td className="num">{fmtInt(r.deployments)}</td>
-                    <td className="num">{fmtInt(r.rwas)}</td>
-                    <td className="num">{fmtInt(r.issuers)}</td>
+                    <td className="num">{na(fmtInt(r.holders))}</td>
+                    <td className="num text-ink-2">{na(fmtPct(r.holders_share))}</td>
+                    <td className="num">{na(fmtUsd(r.dex_volume))}</td>
+                    <td className="num text-ink-2">{na(fmtPct(r.dex_volume_share))}</td>
+                    <td className="num">{na(fmtUsd(r.dex_liquidity))}</td>
+                    <td className="num text-ink-2">{na(fmtPct(r.dex_liquidity_share))}</td>
+                    <td className="num">{na(fmtInt(r.deployments))}</td>
+                    <td className="num">{na(fmtInt(r.rwas))}</td>
+                    <td className="num">{na(fmtInt(r.issuers))}</td>
                   </tr>
                 ))}
               </tbody>
@@ -202,11 +203,11 @@ export default function ChainsPage() {
                             {r.symbol ?? r.rwa_id}
                           </Link>
                         </td>
-                        <td className="num">{fmtInt(r.venues)}</td>
-                        <td className="num">{fmtUsd(r.oi)}</td>
-                        <td className="num">{fmtSigned(r.premium)}</td>
-                        <td className={`num ${num(r.spot_vs_perp) === null ? "text-ink-3" : ""}`}>{num(r.spot_vs_perp) === null ? "no Solana price" : fmtSigned(r.spot_vs_perp)}</td>
-                        <td className="num text-ink-2">{num(r.hl_funding_apr) === null ? "n/a" : fmtSigned(r.hl_funding_apr, 1)}</td>
+                        <td className="num">{na(fmtInt(r.venues))}</td>
+                        <td className="num">{na(fmtUsd(r.oi))}</td>
+                        <td className="num">{na(fmtSigned(r.premium))}</td>
+                        <td className={`num ${num(r.spot_vs_perp) === null ? "text-ink-3" : ""}`}>{na(num(r.spot_vs_perp) === null ? "no Solana price" : fmtSigned(r.spot_vs_perp))}</td>
+                        <td className="num text-ink-2">{na(num(r.hl_funding_apr) === null ? "n/a" : fmtSigned(r.hl_funding_apr, 1))}</td>
                       </tr>
                     ))}
                   </tbody>

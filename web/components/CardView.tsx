@@ -33,10 +33,10 @@ export default function CardView({
         </Title>
       )}
       {pending ? (
-        <p className="mt-3 text-[0.9375rem] text-ink-2">{card.detail || "This finding needs data the collector is still gathering."}</p>
+        <p className="ui mt-3 text-ink-2">{card.detail || "This finding needs data the collector is still gathering."}</p>
       ) : (
         <>
-          <p className={`display mt-3 text-ink ${standalone ? "text-[1.75rem] leading-[1.2] sm:text-[2rem] [text-wrap:balance]" : compact ? "text-[1.2rem] leading-snug" : "text-[1.375rem] leading-[1.3] sm:text-[1.5rem]"}`}>
+          <p className={`mt-3 text-ink ${standalone ? "h2" : compact ? "h3" : "lead"}`}>
             {card.sentence}
           </p>
           {!compact && (

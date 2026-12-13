@@ -6,6 +6,7 @@ import { Chapter, Figure, Pending, ShareBars, Stat, StatRow, TableWrap } from "@
 import { asOf, getCards, getForecasts, getLiquidity, getNote, getNoteWeeks, getOverview, getSolana, type Card } from "@/lib/data";
 import { forecastPoints, unitFmt } from "@/lib/forecast";
 import { fmtCount, fmtInt, fmtPct, fmtUsd, fmtX, fracWords, num, ordinalWord, signedPct } from "@/lib/format";
+import { na } from "@/components/word";
 
 export const dynamic = "force-dynamic";
 
@@ -53,7 +54,7 @@ export default function Home() {
       {/* ------------------------------------------------------------ hero */}
       <header className="pb-12 sm:pb-16">
         <div className="kicker mb-5">BasisPoint Atlas · Snapshot {as ?? "n/a"}</div>
-        <h1 className="display max-w-[16ch] text-[2.75rem] text-ink sm:text-[4.25rem]">Tokenized stocks on Solana</h1>
+        <h1 className="display-hero max-w-[16ch] text-ink">Tokenized stocks on Solana</h1>
         <p className="standfirst prose-col mt-5">
           Who holds them, where and when they trade, which issuers lead, and where it is heading. Other chains appear only as context.
         </p>
@@ -62,16 +63,16 @@ export default function Home() {
           <div>
             <div className="flex items-end gap-6 sm:gap-10">
               <div>
-                <div className="display text-[4rem] leading-none text-solana sm:text-[5.5rem]">{fmtPct(k.holder_share)}</div>
-                <div className="mt-2 text-[0.875rem] text-ink-2">of holder positions</div>
+                <div className="display-number is-hero text-solana">{fmtPct(k.holder_share)}</div>
+                <div className="ui mt-2 text-ink-2">of holder positions</div>
               </div>
-              <div className="pb-3 text-[1.5rem] text-ink-3 display italic">vs</div>
+              <div className="standfirst pb-2 text-ink-3">vs</div>
               <div>
-                <div className="display text-[4rem] leading-none text-green sm:text-[5.5rem]">{fmtPct(k.dex_volume_share)}</div>
-                <div className="mt-2 text-[0.875rem] text-ink-2">of onchain DEX volume</div>
+                <div className="display-number is-hero text-green">{fmtPct(k.dex_volume_share)}</div>
+                <div className="ui mt-2 text-ink-2">of onchain DEX volume</div>
               </div>
             </div>
-            <p className="display mt-6 max-w-[34ch] text-[1.375rem] leading-snug text-ink">
+            <p className="lead mt-6 max-w-[34ch] text-ink">
               {k.holders_rank === 1
                 ? "Solana holds more tokenized-stock holders than any other chain"
                 : `Solana has the ${ordinalWord(k.holders_rank)}-largest share of tokenized-stock holders`}
@@ -151,7 +152,7 @@ export default function Home() {
           </Figure>
         </div>
         {card("amm-gap") && (
-          <p className="display mt-10 max-w-[44ch] border-l-2 border-solana pl-5 text-[1.375rem] leading-snug text-ink">{card("amm-gap")!.sentence}</p>
+          <p className="lead mt-10 max-w-[44ch] border-l-2 border-solana pl-5 text-ink">{card("amm-gap")!.sentence}</p>
         )}
       </Chapter>
 
@@ -211,14 +212,14 @@ export default function Home() {
                 {issuers.map((r) => (
                   <tr key={r.issuer_name ?? ""}>
                     <td>{r.issuer_name}</td>
-                    <td className="num">{fmtInt(r.n_solana)}</td>
-                    <td className="num">{fmtInt(r.holders_solana)}</td>
-                    <td className="num">{fmtPct(r.holders_share)}</td>
-                    <td className="num">{fmtUsd(r.dex_volume_solana)}</td>
-                    <td className="num">{fmtPct(r.dex_volume_share)}</td>
-                    <td className="num">{fmtUsd(r.dex_liquidity_solana)}</td>
+                    <td className="num">{na(fmtInt(r.n_solana))}</td>
+                    <td className="num">{na(fmtInt(r.holders_solana))}</td>
+                    <td className="num">{na(fmtPct(r.holders_share))}</td>
+                    <td className="num">{na(fmtUsd(r.dex_volume_solana))}</td>
+                    <td className="num">{na(fmtPct(r.dex_volume_share))}</td>
+                    <td className="num">{na(fmtUsd(r.dex_liquidity_solana))}</td>
                     <td className="num">
-                      {fmtInt(r.with_10k_pool)} <span className="text-ink-3">of {fmtInt(r.mints)}</span>
+                      {fmtInt(r.with_10k_pool)} <span className="word">of</span> <span className="text-ink-3">{fmtInt(r.mints)}</span>
                     </td>
                   </tr>
                 ))}
@@ -289,10 +290,10 @@ export default function Home() {
             <ul>
               {moreContext.map((c) => (
                 <li key={c.id} className="rule-top grid gap-1 py-4 sm:grid-cols-[14rem_1fr] sm:gap-6">
-                  <Link href={`/card/${c.id}`} prefetch={false} className="text-[0.875rem] font-medium text-ink hover:text-solana">
+                  <Link href={`/card/${c.id}`} prefetch={false} className="ui font-medium text-ink hover:text-solana">
                     {c.title} →
                   </Link>
-                  <p className="display text-[1.125rem] leading-snug text-ink-2">{c.sentence}</p>
+                  <p className="h3 text-ink-2">{c.sentence}</p>
                 </li>
               ))}
             </ul>
@@ -309,10 +310,10 @@ export default function Home() {
         {note ? (
           <div className="grid gap-4 md:grid-cols-[1fr_auto] md:items-end">
             <div>
-              <h2 className="display text-[1.75rem] text-ink">{note.title || note.week}</h2>
-              {note.summary && <p className="prose-col mt-2 text-ink-2">{note.summary}</p>}
+              <h2 className="h2 text-ink">{note.title || note.week}</h2>
+              {note.summary && <p className="body prose-col mt-3 text-ink-2">{note.summary}</p>}
             </div>
-            <Link href={`/notes/${note.week}`} prefetch={false} className="text-[0.9375rem] text-ink underline decoration-rule-strong underline-offset-4 hover:text-solana">
+            <Link href={`/notes/${note.week}`} prefetch={false} className="ui text-ink underline decoration-rule-strong underline-offset-4 hover:text-solana">
               Read the note →
             </Link>
           </div>

@@ -22,7 +22,7 @@ export function PageHeader({
   return (
     <header className="mb-10 sm:mb-14">
       {k && <div className="kicker mb-4">{k}</div>}
-      <h1 className="display max-w-[22ch] text-[2.5rem] text-ink sm:text-[3.25rem]">{title}</h1>
+      <h1 className="h1 max-w-[22ch] text-ink">{title}</h1>
       {lead && <p className="standfirst prose-col mt-4">{lead}</p>}
       {children}
     </header>
@@ -51,19 +51,19 @@ export function Chapter({
     <section id={id} className="rule-top scroll-mt-6 pb-4 pt-6 sm:pt-8">
       <div className="kicker mb-4 flex items-baseline justify-between gap-4">
         <span>
-          {n && <span className="num figure">{n}</span>}
+          {n && <span className="num">{n}</span>}
           {n && <span className="mx-2 text-rule-strong">·</span>}
           {kicker}
         </span>
         {more && (
-          <Link href={more.href} prefetch={false} className="shrink-0 normal-case tracking-normal text-[13px] text-ink-2 hover:text-solana">
+          <Link href={more.href} prefetch={false} className="ui shrink-0 normal-case tracking-normal font-normal text-ink-2 hover:text-solana">
             {more.label} →
           </Link>
         )}
       </div>
-      {headline && <h2 className="display max-w-[30ch] text-[1.75rem] text-ink sm:text-[2.125rem]">{headline}</h2>}
-      {lead && <div className="prose-col mt-3 text-[1rem] leading-relaxed text-ink-2">{lead}</div>}
-      {children && <div className="mt-8">{children}</div>}
+      {headline && <h2 className="h2 max-w-[30ch] text-ink">{headline}</h2>}
+      {lead && <div className="body prose-col mt-3 text-ink-2">{lead}</div>}
+      {children && <div className="mt-6">{children}</div>}
     </section>
   );
 }
@@ -85,8 +85,8 @@ export function Section({
   return (
     <section id={id} className="rule-top mb-12 scroll-mt-6 pt-6">
       {kicker && <div className="kicker mb-3">{kicker}</div>}
-      <h2 className="display text-[1.5rem] text-ink sm:text-[1.75rem]">{title}</h2>
-      {lead && <div className="prose-col mt-2 text-[0.95rem] leading-relaxed text-ink-2">{lead}</div>}
+      <h2 className="h2 text-ink">{title}</h2>
+      {lead && <div className="body prose-col mt-3 text-ink-2">{lead}</div>}
       <div className="mt-6">{children}</div>
     </section>
   );
@@ -98,8 +98,8 @@ export function Section({
 export function LeadFigure({ value, label, solana = true }: { value: React.ReactNode; label: React.ReactNode; solana?: boolean }) {
   return (
     <div>
-      <div className={`display text-[3.25rem] leading-none sm:text-[4rem] ${solana ? "text-solana" : "text-ink"}`}>{value}</div>
-      <div className="mt-2 max-w-[28ch] text-[0.875rem] leading-snug text-ink-2">{label}</div>
+      <div className={`display-number ${solana ? "text-solana" : "text-ink"}`}>{value}</div>
+      <div className="ui mt-2 max-w-[28ch] text-ink-2">{label}</div>
     </div>
   );
 }
@@ -107,9 +107,9 @@ export function LeadFigure({ value, label, solana = true }: { value: React.React
 export function Stat({ label, value, sub, solana }: { label: React.ReactNode; value: React.ReactNode; sub?: React.ReactNode; solana?: boolean }) {
   return (
     <div className="min-w-0 border-t border-rule pt-3">
-      <div className="text-[0.75rem] leading-tight text-ink-3">{label}</div>
-      <div className={`figure mt-1.5 text-[1.375rem] leading-none ${solana ? "text-solana" : "text-ink"}`}>{value}</div>
-      {sub && <div className="mt-1.5 text-[0.75rem] leading-snug text-ink-3">{sub}</div>}
+      <div className="caption leading-tight">{label}</div>
+      <div className={`num-stat mt-1.5 ${solana ? "text-solana" : "text-ink"}`}>{value}</div>
+      {sub && <div className="caption mt-1.5 leading-snug">{sub}</div>}
     </div>
   );
 }
@@ -129,7 +129,7 @@ export function KpiGrid({ children }: { children: React.ReactNode }) {
 
 export function Pending({ children, title = "Not available" }: { children: React.ReactNode; title?: string }) {
   return (
-    <div className="border-l-2 border-rule-strong py-1 pl-4 text-[0.875rem] text-ink-2">
+    <div className="ui border-l-2 border-rule-strong py-1 pl-4 text-ink-2">
       <span className="kicker mr-2">{title}</span>
       {children}
     </div>
@@ -181,8 +181,8 @@ export function Figure({
 }) {
   return (
     <figure className={`min-w-0 ${className}`}>
-      {title && <h3 className="display text-[1.2rem] leading-snug text-ink">{title}</h3>}
-      {sub && <p className="mt-1 text-[0.8125rem] leading-relaxed text-ink-2">{sub}</p>}
+      {title && <h3 className="h3 text-ink">{title}</h3>}
+      {sub && <p className="ui mt-1 text-ink-2">{sub}</p>}
       <div className={title || sub ? "mt-4" : ""}>{children}</div>
       <SourceFooter source={source} asOf={asOf} csv={csv} extra={extra} />
     </figure>
@@ -233,8 +233,8 @@ export function ExtLink({ href, children, className = "" }: { href: string; chil
 export function Solscan({ mint, label }: { mint?: string | null; label?: React.ReactNode }) {
   if (!mint) return <span className="text-ink-3">n/a</span>;
   return (
-    <a className="figure text-[0.8125rem] underline decoration-rule-strong underline-offset-2 hover:text-solana" href={`https://solscan.io/token/${mint}`} target="_blank" rel="noopener noreferrer" title={mint}>
-      {label ?? `${mint.slice(0, 4)}…${mint.slice(-4)}`}
+    <a className="underline decoration-rule-strong underline-offset-2 hover:text-solana" href={`https://solscan.io/token/${mint}`} target="_blank" rel="noopener noreferrer" title={mint}>
+      {label ?? <code className="code">{`${mint.slice(0, 4)}…${mint.slice(-4)}`}</code>}
     </a>
   );
 }
@@ -291,7 +291,7 @@ export function ShareBars({
       {rows.map((r) => {
         const sol = allSolana || r.solana;
         return (
-          <li key={r.label} className="grid grid-cols-[minmax(0,10rem)_1fr_4.5rem] items-center gap-3 text-[0.875rem]">
+          <li key={r.label} className="ui grid grid-cols-[minmax(0,10rem)_1fr_4.5rem] items-center gap-3">
             <span className={`truncate ${r.solana ? "font-medium text-solana" : "text-ink"}`} title={r.label}>
               {r.href ? (
                 <Link href={r.href} prefetch={false} className="hover:underline">
@@ -310,7 +310,7 @@ export function ShareBars({
                 }}
               />
             </span>
-            <span className="figure text-right text-[0.8125rem] text-ink">{r.display}</span>
+            <span className="num text-right text-ink">{r.display}</span>
           </li>
         );
       })}

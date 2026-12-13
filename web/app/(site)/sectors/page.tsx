@@ -3,7 +3,7 @@ import Link from "next/link";
 import { HBarPair } from "@/components/charts";
 import { Figure, LeadFigure, PageHeader, Pending, Section, Stat, StatRow, TableWrap } from "@/components/ui";
 import { asOf, getCards, getSectors, type Row, type SectorGroup } from "@/lib/data";
-import { fmtInt, fmtPct, fmtUsd, fmtX, num } from "@/lib/format";
+import { fmtInt, fmtPct as fmtPctRaw, fmtUsd, fmtX, num } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
@@ -13,6 +13,14 @@ export const metadata: Metadata = {
 };
 
 const SRC = "CoinGecko /rwas/markets and onchain token info per deployment; sectors from Nasdaq.com listings + hand-checked labels";
+
+/** Like fmtPct, but a small positive share shows as "<0.1%" instead of rounding to "0%". */
+function fmtPct(v: unknown, digits?: number): string {
+  const n = num(v);
+  const d = digits ?? 1;
+  if (n !== null && n > 0 && n * 100 < 0.5 * 10 ** -d) return `<${(10 ** -d).toFixed(d)}%`;
+  return fmtPctRaw(v, digits);
+}
 
 type Top = Record<string, { symbol: string; name: string; holders: unknown }[]> | undefined;
 

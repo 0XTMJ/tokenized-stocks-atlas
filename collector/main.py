@@ -3,7 +3,7 @@
 Tasks (snapshots into Postgres):
   rwa_daily   daily    /rwas/markets (all pages) + /rwas/{id} detail sweep -> tokens, issuers, chains, perps
   pools       6 h      Solana pools for every Solana tokenized-stock mint (liquidity history starts here)
-  meta        6 h      Jupiter price v3 per Solana mint (price, liquidity, underlying stock price, multiplier)
+  meta        1 h      Jupiter price v3 per Solana mint (price, liquidity, underlying stock price, multiplier)
   holders     daily    holder-count history + top holders per Solana mint        (CoinGecko Analyst key only)
   tickers     daily    venues per RWA (CEX + DEX, depth, spread)                  (CoinGecko paid key only)
   history     daily    tokenized market cap / volume history backfill per RWA     (CoinGecko paid key only)
@@ -327,7 +327,7 @@ async def main() -> None:
     await asyncio.gather(
         every(pool, "rwa_daily", 24 * 3600, lambda: task_rwa_daily(pool, cg)),
         every(pool, "pools", 12 * 3600, lambda: task_pools(pool, cg), initial_delay_s=600),
-        every(pool, "meta", 6 * 3600, lambda: task_meta(pool, http), initial_delay_s=900),
+        every(pool, "meta", 3600, lambda: task_meta(pool, http), initial_delay_s=900),   # hourly: premium by NYSE session
         every(pool, "holders", 24 * 3600, lambda: task_holders(pool, cg), initial_delay_s=1500),
         every(pool, "tickers", 24 * 3600, lambda: task_tickers(pool, cg), initial_delay_s=1800),
         every(pool, "history", 24 * 3600, lambda: task_history(pool, cg), initial_delay_s=2100),

@@ -11,7 +11,7 @@ from .reference_external import company_caps
 
 CONTEXT = {"perps-eat-spot", "perp-basis", "crypto-overbuys", "pre-ipo", "long-tail", "fragmentation", "etfs-vs-stocks"}
 # Solana cards first, in this order; everything in CONTEXT goes under "Context" on the site
-ORDER = ["holders-vs-volume", "weekend-market", "amm-gap", "cost-to-trade", "solana-venues", "solana-issuers", "issuer-controls", "issuer-gap", "solana-holder-growth",
+ORDER = ["holders-vs-volume", "weekend-market", "session-premium", "amm-gap", "cost-to-trade", "solana-venues", "solana-issuers", "issuer-controls", "issuer-gap", "solana-holder-growth",
          "sector-mix", "stocks-as-quote", "perps-eat-spot", "perp-basis", "etfs-vs-stocks", "fragmentation", "long-tail", "crypto-overbuys",
          "pre-ipo"]
 
@@ -231,6 +231,7 @@ def build_cards(c: dict, w) -> list[dict]:
     cards += issuer_control_cards(c, w)
     cards += trade_cost_cards(c, w)
     cards += perp_basis_cards(c, w)
+    cards += session_premium_cards(c, w)
     rank = {cid: i for i, cid in enumerate(ORDER)}
     return sorted(cards, key=lambda x: rank.get(x["id"], len(ORDER)))
 
@@ -433,3 +434,27 @@ def perp_basis_cards(c: dict, w) -> list[dict]:
         caveat=("Open interest and price as each venue reports them to CoinGecko, for perps CoinGecko maps to a "
                 "tokenized stock or ETF. Funding intervals differ by venue (1 to 8 hours), so funding is shown as "
                 "reported and annualised only for Hyperliquid (hourly)."))]
+
+
+def session_premium_cards(c: dict, w) -> list[dict]:
+    """How far Solana stock tokens drift from the stock price in each NYSE session (Jupiter, hourly)."""
+    p = c.get("premium") or {}
+    s, ses = p.get("summary") or {}, p.get("sessions")
+    if ses is None or not len(ses) or not ok(s.get("regular_abs")):
+        return []
+    sentence = (f"In NYSE regular hours, Solana stock tokens trade a median {pct(s['regular_abs'], 2)} from the stock "
+                f"price")
+    if ok(s.get("weekend_abs")):
+        sentence += (f"; at weekends, against Friday's last price, they drift {pct(s['weekend_abs'], 2)} "
+                     f"({times(s['weekend_x_regular'])} as far), and {'above' if (s.get('weekend_median') or 0) > 0 else 'below'} "
+                     f"it more often than not")
+    sentence += "."
+    return [_card(
+        "session-premium", "Off-hours, the token sets the price", sentence,
+        {"type": "bar", "x": "session", "y": "abs_median", "ylabel": "Median distance from the stock price", "fmt": "pct2",
+         "data": ses[["session", "abs_median", "median", "hours"]]},
+        w.csv("card_session_premium", ses),
+        "Jupiter Price API v3 (token price per share and the issuer's underlying stock price), hourly",
+        caveat=(f"Every hourly snapshot of each Solana stock token with ${s['min_liquidity']:,}+ of Jupiter liquidity since "
+                f"{str(s['from'])[:10]}; pre-IPO tokens are left out. The stock price is the issuer's feed as Jupiter shows it: "
+                "it follows extended-hours and overnight trading and stops moving from Friday night to Sunday night."))]

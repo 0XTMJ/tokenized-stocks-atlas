@@ -294,6 +294,7 @@ def build(out_dir: pathlib.Path) -> dict:
     sol_spot = (gt0[gt0.counted & gt0.solana_mint.notna()].groupby("rwa_id").px.median()
                 if len(gt0) and "counted" in gt0 else None)
     pf = M.perp_funding(d, rwas, sol_spot)
+    ps = M.premium_sessions(d, rwas)
 
     # ---------------------------------------------------------------- coverage / meta
     runs = d.runs.set_index("task") if len(d.runs) else pd.DataFrame()
@@ -438,6 +439,15 @@ def build(out_dir: pathlib.Path) -> dict:
                               "assets": gap["assets"].head(60), "csv": w.csv("issuer_gap", gap["assets"]),
                               "csv_issuers": w.csv("issuer_gap_by_issuer", gap["issuers"]),
                               "csv_history": w.csv("issuer_gap_history", gap["history"]) if gap["history"] else None})
+    if len(ps["sessions"]):
+        iss5 = ps["issuers"][ps["issuers"].tokens >= 5]
+        w.json("premium_sessions", {"summary": ps["summary"], "sessions": ps["sessions"], "issuers": iss5,
+                                    "series": ps["series"][-24 * 45:],
+                                    "latest": ps["latest"].sort_values("premium", ascending=False),
+                                    "csv": w.csv("premium_by_session", ps["sessions"]),
+                                    "csv_issuers": w.csv("premium_by_session_issuer", ps["issuers"]),
+                                    "csv_series": w.csv("premium_hourly", ps["series"]),
+                                    "csv_latest": w.csv("premium_latest_by_stock", ps["latest"])})
     if len(pf["stocks"]):
         w.json("perp_funding", {"summary": pf["summary"], "stocks": pf["stocks"].head(60), "venues": pf["venues"].head(40),
                                 "history": pf["history"],
@@ -613,6 +623,7 @@ def build(out_dir: pathlib.Path) -> dict:
     ctx["controls"] = ctl
     ctx["trade"] = tc
     ctx["perp_funding"] = pf
+    ctx["premium"] = ps
     cards = build_cards(ctx, w)
     w.json("cards", {"cards": cards})
     note = build_note(ctx, now)

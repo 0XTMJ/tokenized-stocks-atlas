@@ -51,6 +51,15 @@ The same stock is wrapped by several issuers, and their tokens trade separately,
 - Each stock page shows every token's price against the stock's median ("vs median"); the Issuers page shows, per issuer, its median distance from the other issuers and how often it is the cheapest or dearest.
 - **Pre-IPO tokens are reported apart.** Each issuer's pre-IPO token is a claim on its own vehicle, with no listed price to anchor it, so their gaps are a different thing and are left out of the medians.
 
+## Premium to the stock, by NYSE session
+
+Solana stock tokens trade around the clock; the stock doesn't. Every hour the collector reads Jupiter's Price API for every Solana stock mint, which gives the token's USD price per share and the issuer's underlying stock price (`stockData`). **Premium = token price per share ÷ stock price − 1**, for every token with $10,000 or more of Jupiter liquidity (thinner tokens quote noise).
+
+- **Sessions** are in US Eastern time: regular 9:30–16:00 (13:00 on early-close days), pre-market 4:00–9:30, after-hours 16:00–20:00, overnight 20:00–4:00 between trading days (from Sunday 20:00), and weekend from Friday 20:00 to Sunday 20:00 plus NYSE holidays.
+- **The stock price is the issuer's feed as Jupiter shows it.** It follows extended-hours and overnight trading and stops moving from Friday night to Sunday night, so a weekend premium is the token market's move since Friday's last price, not a mispricing against a live stock.
+- Per session: the median premium (signed: above or below the stock) and the median distance (absolute premium) over every token-hour; the same per issuer. One observation per token per hour.
+- Pre-IPO tokens are left out (their "stock price" is an issuer mark, not a market), and a token-hour more than 25% from the stock is treated as a broken price or reference.
+
 ## Perps: funding and basis
 
 Perpetual futures on the same stocks trade on dozens of crypto venues, centralised and onchain, and dwarf tokenized spot. CoinGecko's `/derivatives` lists only the 100 largest perps, so twice a day the collector reads the unexpired tickers of each of CoinGecko's top 100 derivatives exchanges by open interest (`/derivatives/exchanges/{id}`) and keeps the perps CoinGecko tags with an `rwa_id`. Atlas shows those on stocks and ETFs.
@@ -181,6 +190,7 @@ Read-only. The site reads a Solana address's token accounts (SPL Token and Token
 | Pool OHLCV | daily | `/onchain/.../pools/{pool}/ohlcv/day` and `/hour` (top 150 Solana pools) |
 | Issuer token markets | every 6 h | `/coins/markets` |
 | Perp tickers | every 12 h | `/derivatives/exchanges` + `/derivatives/exchanges/{id}` (top 100 venues, about 200 calls a day) |
+| Token price vs stock | hourly | Jupiter Price API v3 (about 22 calls an hour) |
 | Cost to trade | daily | Jupiter swap quotes, both legs at $100 / $1k / $10k (about 1,200 quotes) |
 | Issuer control powers | daily | Solana RPC `getMultipleAccounts` (every stock mint, about a dozen calls) |
 

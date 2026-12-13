@@ -983,3 +983,50 @@ export interface PerpFunding {
 export function getPerpFunding(): PerpFunding {
   return readJson<PerpFunding>("perp_funding.json") ?? {};
 }
+
+// ---------------------------------------------------------------- premium to the underlying, by NYSE session
+
+export interface SessionStat {
+  session: string;
+  issuer?: Str;
+  obs?: Num;
+  hours?: Num;
+  tokens?: Num;
+  /** Median of token price per share / underlying stock price - 1. */
+  median?: Num;
+  abs_median?: Num;
+  share_above?: Num;
+  p90_abs?: Num;
+}
+
+export interface PremiumSessions {
+  summary?: {
+    from?: Str;
+    to?: Str;
+    hours?: Num;
+    tokens?: Num;
+    obs?: Num;
+    min_liquidity?: Num;
+    regular_abs?: Num;
+    weekend_abs?: Num;
+    weekend_x_regular?: Num;
+    regular_median?: Num;
+    weekend_median?: Num;
+    sessions_seen?: string[];
+    latest_session?: Str;
+    latest_median?: Num;
+    latest_abs?: Num;
+  };
+  sessions?: SessionStat[];
+  issuers?: SessionStat[];
+  series?: (Record<string, Num | Str> & { t: string; session?: Str })[];
+  latest?: { rwa_id: string; symbol?: Str; name?: Str; premium?: Num }[];
+  csv?: Str;
+  csv_issuers?: Str;
+  csv_series?: Str;
+  csv_latest?: Str;
+}
+
+export function getPremiumSessions(): PremiumSessions {
+  return readJson<PremiumSessions>("premium_sessions.json") ?? {};
+}

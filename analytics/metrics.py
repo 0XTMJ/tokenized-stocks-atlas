@@ -1078,3 +1078,95 @@ def perp_history(d, rwas: pd.DataFrame) -> list[dict]:
                     "funding_live_share": float(g.oi_funding_live.fillna(0).sum() / oi),
                     "nyse_open": bool(nyse_open(pd.Series([t.tz_convert("UTC") if t.tzinfo else t.tz_localize("UTC")])).iloc[0])})
     return sorted(out, key=lambda r: r["t"])
+
+
+# ------------------------------------------------------------------------------------------------- premium by NYSE session
+SESSIONS = ["Regular", "Pre-market", "After-hours", "Overnight", "Weekend"]
+PREMIUM_MIN_LIQ = 10_000     # Jupiter liquidity, USD: thinner tokens quote noise
+PREMIUM_MAX = 0.25           # |premium| above this is a broken price or reference, not a premium
+
+
+def nyse_session(ts_utc: pd.Series) -> pd.Series:
+    """NYSE session for each UTC timestamp (US/Eastern): Regular 9:30-16:00 (13:00 on early-close days), Pre-market
+    4:00-9:30, After-hours to 20:00, Overnight from 20:00 to 4:00 between trading days (Sunday 20:00 on), Weekend
+    from Friday 20:00 to Sunday 20:00 and on NYSE holidays."""
+    et = ts_utc.dt.tz_convert("America/New_York")
+    day = et.dt.strftime("%Y-%m-%d")
+    wd = et.dt.weekday
+    m = et.dt.hour * 60 + et.dt.minute
+    close = np.where(day.isin(NYSE_EARLY_CLOSE), 13 * 60, 16 * 60)
+    trading = (wd < 5) & ~day.isin(NYSE_HOLIDAYS)
+    out = np.full(len(et), "Weekend", dtype=object)
+    out[trading & (m >= 4 * 60) & (m < 9 * 60 + 30)] = "Pre-market"
+    out[trading & (m >= 9 * 60 + 30) & (m < close)] = "Regular"
+    out[trading & (m >= close) & (m < 20 * 60)] = "After-hours"
+    # nights: after 20:00 when the next day trades (Mon-Thu, and Sunday), before 4:00 when the day trades (Tue-Fri, Mon)
+    nxt = (et + pd.Timedelta(days=1)).dt.strftime("%Y-%m-%d")
+    next_trades = ((wd <= 3) | (wd == 6)) & ~nxt.isin(NYSE_HOLIDAYS)
+    out[(m >= 20 * 60) & next_trades] = "Overnight"
+    out[trading & (m < 4 * 60)] = "Overnight"
+    return pd.Series(out, index=ts_utc.index)
+
+
+def premium_sessions(d, rwas: pd.DataFrame) -> dict:
+    """Solana stock tokens' price against the underlying stock price, by NYSE session.
+
+    premium = Jupiter's USD price per share / the underlying stock price Jupiter shows from the issuer (stockData)
+    - 1, for every hourly meta snapshot of each mint with Jupiter liquidity >= $10k. The issuer's stock price follows
+    pre-market, after-hours and overnight trading and stops moving from Friday night to Sunday night, so weekend
+    premiums are measured against Friday's last price. Per session: the median premium and the median absolute premium
+    over every token-hour, and the same per issuer.
+    """
+    empty = {"sessions": pd.DataFrame(), "issuers": pd.DataFrame(), "series": [], "latest": pd.DataFrame(), "summary": {}}
+    h = getattr(d, "meta_hist", None)
+    if h is None or h.empty:
+        return empty
+    tok = d.tokens[d.tokens.solana_mint.notna() & d.tokens.rwa_id.isin(rwas.rwa_id)][["solana_mint", "rwa_id", "issuer_name"]]
+    tok = tok.drop_duplicates("solana_mint")
+    pi = set(rwas[rwas.pre_ipo.astype(bool)].rwa_id) if "pre_ipo" in rwas else set()
+    f = h.merge(tok, left_on="mint", right_on="solana_mint", how="inner")
+    f = f[~f.rwa_id.isin(pi)].copy()           # pre-IPO "stock prices" are issuer marks, not a market
+    if f.empty:
+        return empty
+    f["ts"] = pd.to_datetime(f.ts, utc=True)
+    f["premium"] = f.usd_price / f.stock_price - 1
+    f = f[f.premium.abs() <= PREMIUM_MAX]
+    f["run"] = f.ts.dt.floor("h")
+    f = f.sort_values("ts").drop_duplicates(["mint", "run"], keep="last")   # one observation per token-hour
+    f["session"] = nyse_session(f.run)
+
+    def stats(g):
+        return {"obs": int(len(g)), "hours": int(g.run.nunique()), "tokens": int(g.mint.nunique()),
+                "median": float(g.premium.median()), "abs_median": float(g.premium.abs().median()),
+                "share_above": float((g.premium > 0).mean()), "p90_abs": float(g.premium.abs().quantile(0.9))}
+    ses = pd.DataFrame([{"session": s, **stats(g)} for s, g in f.groupby("session")])
+    ses["order"] = ses.session.map({s: i for i, s in enumerate(SESSIONS)})
+    ses = ses.sort_values("order").drop(columns="order")
+    iss = pd.DataFrame([{"issuer": i, "session": s, **stats(g)} for (i, s), g in f.groupby(["issuer_name", "session"])])
+    series = []
+    for run, g in f.groupby("run"):
+        row = {"t": run.isoformat(), "session": g.session.iloc[0], "median": float(g.premium.median()),
+               "abs_median": float(g.premium.abs().median()), "tokens": int(g.mint.nunique())}
+        for i, gi in g.groupby("issuer_name"):
+            if gi.mint.nunique() >= 5:
+                row[i] = float(gi.premium.median())
+        series.append(row)
+    last = f[f.run == f.run.max()]
+    by = ses.set_index("session")
+
+    def get(s, k):
+        return float(by.loc[s, k]) if s in by.index else None
+    reg, wk = get("Regular", "abs_median"), get("Weekend", "abs_median")
+    summary = {
+        "from": f.ts.min().isoformat(), "to": f.ts.max().isoformat(), "hours": int(f.run.nunique()),
+        "tokens": int(f.mint.nunique()), "obs": int(len(f)), "min_liquidity": PREMIUM_MIN_LIQ,
+        "regular_abs": reg, "weekend_abs": wk, "weekend_x_regular": (wk / reg) if reg and wk else None,
+        "regular_median": get("Regular", "median"), "weekend_median": get("Weekend", "median"),
+        "sessions_seen": ses.session.tolist(),
+        "latest_session": last.session.iloc[0] if len(last) else None,
+        "latest_median": float(last.premium.median()) if len(last) else None,
+        "latest_abs": float(last.premium.abs().median()) if len(last) else None,
+    }
+    latest = (last.groupby("rwa_id").premium.median().rename("premium").reset_index()
+              .merge(rwas[["rwa_id", "symbol", "name"]], on="rwa_id", how="left"))
+    return {"sessions": ses, "issuers": iss, "series": series, "latest": latest, "summary": summary, "frame": f}

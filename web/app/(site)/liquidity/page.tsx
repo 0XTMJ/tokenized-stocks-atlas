@@ -3,7 +3,7 @@ import Link from "next/link";
 import { HBarChart, HBarPair, TimeSeries } from "@/components/charts";
 import Heatmap from "@/components/Heatmap";
 import { ExtLink, Figure, LeadFigure, PageHeader, Pending, Section, Stat, StatRow, TableWrap } from "@/components/ui";
-import { asOf, dataUrl, getCards, getLiquidity, getSolana, getTradeCosts, type Row } from "@/lib/data";
+import { asOf, dataUrl, getCards, getLiquidity, getPremiumSessions, getSolana, getTradeCosts, type Row } from "@/lib/data";
 import { dexName } from "@/lib/dex";
 import { fmtInt, fmtPct, fmtUsd, fmtX, num } from "@/lib/format";
 
@@ -42,6 +42,17 @@ function CostCell({ v, quoted = true }: { v: unknown; quoted?: boolean }) {
   return <td className={`num ${n > 0.05 ? "text-ink-2" : ""}`}>{txt}</td>;
 }
 
+/** +0.12% / −0.04% */
+function fmtSigned(v: unknown, digits = 2): string {
+  const n = num(v);
+  if (n === null) return "n/a";
+  const p = n * 100;
+  if (Math.abs(p) < 0.5 * 10 ** -digits) return `0.${"0".repeat(digits)}%`;
+  return `${p > 0 ? "+" : "−"}${Math.abs(p).toFixed(digits)}%`;
+}
+
+const SESSION_ORDER = ["Regular", "Pre-market", "After-hours", "Overnight", "Weekend"];
+
 export default function TradingPage() {
   const L = getLiquidity();
   const S = getSolana();
@@ -67,6 +78,13 @@ export default function TradingPage() {
   const bucketTot = buckets.reduce((a, [, v]) => a + (num(v) ?? 0), 0);
   const outl = (L as Record<string, unknown>).ohlcv_outliers as { rule?: string; n?: number; excluded_volume?: number; csv?: string } | undefined;
   const manifest = byDex.find((d) => d.dex === "manifest");
+  const PS = getPremiumSessions();
+  const pss = PS.summary;
+  const premCard = cards.find((c) => c.id === "session-premium");
+  const sesRows = (PS.sessions ?? []) as unknown as Row[];
+  const premIssuers = [...new Set((PS.issuers ?? []).map((r) => r.issuer ?? ""))].filter(Boolean);
+  const premCell = (iss: string, ses: string) => (PS.issuers ?? []).find((r) => r.issuer === iss && r.session === ses);
+  const premSeriesKeys = premIssuers.filter((i) => (PS.series ?? []).some((r) => num(r[i]) !== null));
   const T = getTradeCosts();
   const ts = T.summary;
   const costCard = cards.find((c) => c.id === "cost-to-trade");
@@ -433,6 +451,85 @@ export default function TradingPage() {
           <Pending>Needs hourly pool OHLCV for the top Solana pools.</Pending>
         )}
       </Section>
+
+
+      {pss && sesRows.length > 0 && (
+        <Section id="premium" title="Off-hours, the token sets the price" lead={premCard?.sentence ?? undefined}>
+          <StatRow className="mb-10">
+            <Stat label="Distance from the stock, regular hours" value={fmtPct(pss.regular_abs, 2)} sub="median over token-hours" />
+            <Stat solana label="Distance from the stock, weekends" value={fmtPct(pss.weekend_abs, 2)} sub={num(pss.weekend_x_regular) !== null ? `${fmtX(pss.weekend_x_regular)} regular hours; signed median ${fmtSigned(pss.weekend_median)}` : "no weekend hours yet"} />
+            <Stat label="Right now" value={fmtSigned(pss.latest_median)} sub={`${pss.latest_session ?? ""} · median distance ${fmtPct(pss.latest_abs, 2)}`} />
+            <Stat label="Token-hours measured" value={fmtInt(pss.obs)} sub={`${fmtInt(pss.tokens)} tokens over ${fmtInt(pss.hours)} hours`} />
+          </StatRow>
+          <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr]">
+            <Figure
+              title="Median distance from the stock price, by NYSE session"
+              sub="Token price per share against the issuer's stock price, every hour, for Solana stock tokens with $10k+ of Jupiter liquidity."
+              source="Jupiter Price API v3, hourly"
+              asOf={as}
+              csv={PS.csv}
+            >
+              <HBarChart data={sesRows} x="session" y="abs_median" fmt="pct2" maxLabel={12} />
+            </Figure>
+            <Figure
+              title="By issuer and session"
+              sub="Median distance from the stock price; the signed median (above or below) underneath. Sessions in US Eastern time: pre-market 4:00–9:30, after-hours to 20:00, overnight 20:00–4:00 between trading days, weekend Friday 20:00 to Sunday 20:00 and holidays."
+              source="Jupiter Price API v3, hourly"
+              asOf={as}
+              csv={PS.csv_issuers}
+            >
+              <TableWrap>
+                <table className="data-table">
+                  <thead>
+                    <tr>
+                      <th>Issuer</th>
+                      {SESSION_ORDER.filter((x) => (pss.sessions_seen ?? []).includes(x)).map((x) => (
+                        <th key={x} className="num">
+                          {x}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {premIssuers.map((iss) => (
+                      <tr key={iss}>
+                        <td className="max-w-[12rem] truncate" title={iss}>
+                          {iss}
+                        </td>
+                        {SESSION_ORDER.filter((x) => (pss.sessions_seen ?? []).includes(x)).map((x) => {
+                          const c = premCell(iss, x);
+                          return (
+                            <td key={x} className="num">
+                              {c ? fmtPct(c.abs_median, 2) : <span className="text-ink-3">n/a</span>}
+                              {c && <div className="text-[0.6875rem] leading-tight text-ink-3">{fmtSigned(c.median)}</div>}
+                            </td>
+                          );
+                        })}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </TableWrap>
+            </Figure>
+          </div>
+          {(PS.series ?? []).length >= 12 && (
+            <Figure className="mt-12" title="Median premium to the stock, hour by hour" sub="Signed: above zero, tokens trade above the stock price." source="Jupiter Price API v3, hourly" asOf={as} csv={PS.csv_series}>
+              <TimeSeries
+                data={(PS.series ?? []) as Row[]}
+                xKey="t"
+                fmt="pct2"
+                series={[{ key: "median", name: "All Solana stock tokens" }, ...premSeriesKeys.map((k) => ({ key: k, name: k }))]}
+              />
+            </Figure>
+          )}
+          <p className="caption mt-4">
+            The stock price is the issuer&rsquo;s own feed as Jupiter shows it. It follows pre-market, after-hours and overnight trading and stops moving
+            from Friday night to Sunday night, so weekend figures are measured against Friday&rsquo;s last price: what the token market thinks happened
+            since. Pre-IPO tokens are left out, and any token-hour more than 25% from the stock is treated as a broken price. Hourly since{" "}
+            {String(pss.from ?? "").slice(0, 10)}. Definitions on <Link className="link" href="/method#premium-to-the-stock-by-nyse-session" prefetch={false}>Method</Link>.
+          </p>
+        </Section>
+      )}
 
       <Section title="Daily volume by venue" lead="Daily volume in the 150 Solana stock-token pools with the most 24 h volume today, by venue. Picking today's busiest pools understates the past: pools that have since died are missing.">
         <Figure

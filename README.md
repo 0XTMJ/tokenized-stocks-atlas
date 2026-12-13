@@ -2,7 +2,7 @@
 
 **An atlas of tokenized stocks on Solana**: who holds them, where and when they trade, which issuers lead, and where it is heading. A live research site with an auto-written weekly note, built on the CoinGecko API. Other chains appear only as context, so every Solana figure has a baseline.
 
-- **Holders:** holder positions on Solana and their growth, the most-held tokens, and concentration once pools and custodians are taken out.
+- **Holders:** unique wallets read from the chain (how many hold 2+ or 5+ stocks, how much they hold), holder positions and their growth, the most-held tokens, and concentration once pools and custodians are taken out.
 - **Where they trade:** Solana venues by DEX (Raydium, Meteora, Orca, ZeroFi, Manifest…), pool depth for every Solana stock token, and which issuers' tokens have a usable pool.
 - **When they trade:** volume by hour of the week against the NYSE session.
 - **Issuers on Solana:** xStocks, Backpack, Ondo, PreStocks and the rest, by tokens, holders, volume and liquidity.
@@ -23,35 +23,39 @@ Built for the CoinGecko API × Superteam **Long Tail** hackathon (Analytics, Dat
 | ![Home](docs/screenshots/home.png) | ![Nvidia on Solana](docs/screenshots/stock.png) |
 | **Trading on Solana: venues, depth, hours** | **Forecasts: ranges and backtest** |
 | ![Trading on Solana](docs/screenshots/liquidity.png) | ![Forecasts](docs/screenshots/forecasts.png) |
+| **Holders: unique wallets from the chain** | |
+| ![Holders on Solana](docs/screenshots/holders.png) | |
 
-## What the data says (snapshot of 11 Dec 2026)
+## What the data says (snapshot of 13 Dec 2026)
 
-Every figure below is on the site with its CSV; the site updates hourly, so live numbers will differ.
+Every figure below is on the site with its CSV. The site updates hourly and the wallet scan daily, so live numbers will differ; 13 Dec was a Sunday, when DEX volume is low.
 
-- **Most of the holders, a fifth of the volume.** Solana has **41%** of tokenized-stock holder positions across 21 chains, more than any other chain, but only **19%** of onchain DEX volume and 27% of DEX liquidity.
-- **Holders are growing fast.** 2.19M holder positions across 1,058 Solana stock tokens, **+22% in 30 days**. 109 tokens have more than 1,000 holders; the ten most-held take 57% of all positions.
-- **Most Solana stock tokens have no usable pool.** Only **120 of 1,097** have a pool with $10k or more; 849 have no stock-pair pool at all. **4 of Ondo's 462** Solana tokens have a $10k pool, against 67 of 78 for Backpack.
-- **Three venues carry the volume.** Raydium CLMM (38%), Meteora (30%) and Orca (18%) take 87% of 24 h volume in Solana stock-token pools; 403 of 1,589 such pools hold $10k or more.
-- **xStocks has the holders; Backpack has the trading.** xStocks holds 47% of Solana holder positions across 532 tokens; Backpack Securities has 78 tokens but takes 52% of Solana DEX volume.
-- **Trading leans towards the session, but most dollars trade outside it.** 58% of Solana stock-token volume trades while the NYSE is closed, against 81% of hours being closed hours; weekends take 16% of volume in 29% of the time.
-- **Solana-native: stocks as money.** 1,300 Solana pools, mostly memecoins launched on Pump.fun, Stonkfun and Raydium LaunchLab, use a tokenized stock as their quote currency.
-- **Holder concentration is mostly plumbing.** The median Solana stock token's top 10 addresses hold 99% of supply; excluding pools, labelled accounts and multi-token custodians, the top 10 *owners* hold 20%.
-- **Forecasts, honestly.** A Bass curve fits Solana holder positions with a 5.7% error over the 8 held-out weeks. Weekly Solana DEX volume misses by 74% on the same test, so its range is wide and shown only as a trend.
-- **Context.** Across every chain, perps on the same 500 stocks traded $55.1B in 24 h, **73×** their tokenized spot volume.
+- **855,000 wallets, and most hold almost nothing.** Read from the chain, **855,432** wallets hold at least one Solana stock token, after leaving out pools, programs, issuer keys and custodians. **298,201** hold two or more different stocks and **71,861** hold five or more. Only **11,652** are worth $500 or more, **7,990** $1,000 or more and **1,977** $10,000 or more. The median wallet holds $0.27, 70% hold under $1, and the top 1% of wallets hold 96% of the value.
+- **Bigger wallets hold more stocks.** 35% of all wallets hold two or more stocks; among wallets worth $1,000 or more, 55% do.
+- **Most of the holders, about an eighth of the volume.** Solana has **41%** of tokenized-stock holder positions, more than any other chain, but **12%** of onchain DEX volume (fourth among chains) and 27% of DEX liquidity (first).
+- **Holder positions keep growing.** 2.20M positions across 1,059 Solana stock tokens, **+17% in 30 days**. 109 tokens have more than 1,000 holders; the ten most-held take 57% of all positions.
+- **Most Solana stock tokens have no usable pool.** Only **121 of 1,098** have a pool with $10k or more. **4 of Ondo's 462** Solana tokens have one, against 67 of 78 for Backpack.
+- **Three venues carry the volume.** Raydium CLMM (44%), Orca (26%) and Meteora (22%) take 92% of 24 h volume in Solana stock-token pools; 410 of 1,589 such pools hold $10k or more.
+- **xStocks leads, Backpack is close.** xStocks has 47% of Solana holder positions and 48% of DEX volume across 533 tokens; Backpack Securities has 37% and 38% with 78 tokens.
+- **Most dollars trade while the NYSE is closed, but trading still leans to the session.** 57% of Solana stock-token volume trades while the NYSE is closed, against 81% of hours being closed hours.
+- **Solana-native: stocks as money.** 1,550 Solana pools, mostly launchpad memecoins, use a tokenized stock as their quote currency.
+- **Holder concentration is mostly plumbing.** The median Solana stock token's top 10 addresses hold 99% of supply; excluding pools, labelled accounts and multi-token custodians, the top 10 *owners* hold 19%.
+- **Forecasts, honestly.** A Bass curve fits Solana holder positions with a 7.5% error over the 8 held-out weeks. Weekly Solana DEX volume misses by 76% on the same test, so its range is wide and shown only as a trend.
+- **Context.** Across every chain, perps on the same stocks traded $16.6B in 24 h, **44×** their tokenized spot volume.
 
 ## What you can see
 
 | Page | What it answers |
 | --- | --- |
 | `/` | Solana headline numbers and seven numbered chapters: holders, where, when, issuers, Solana-native behaviour, forecasts, and Solana in context |
-| `/holders` | Holder positions on Solana and Solana's share over time, the most-held tokens (with Solscan links), concentration before and after excluding pools and custodians; other chains as context |
+| `/holders` | Unique wallets on Solana (stocks held, value bands, concentration, daily history), holder positions and Solana's share over time, the most-held tokens (with Solscan links), concentration before and after excluding pools and custodians; other chains as context |
 | `/liquidity` | Trading on Solana: venues, depth per token and issuer, AMM coverage, the hour-of-week heatmap, daily volume by venue, stock-quoted pools, the largest pools |
 | `/issuers` | Issuers on Solana by tokens, holders, volume and liquidity; all issuers on all chains as context |
 | `/stocks`, `/stocks/[id]` | Every stock with a Solana token, sorted by Solana holders; each stock page leads with its Solana mints, pools and venues, with other chains as one comparison table |
 | `/forecasts` | Solana holder and DEX-volume forecasts with 10–90% ranges, parameters and the backtest; all-chain series as context |
 | `/chains` | Solana vs other chains: holders, volume, liquidity, deployments, issuer mix, and the all-chain context findings |
 | `/notes/[week]` | The weekly note (Solana first), with every number traced to its metric and an X-thread draft |
-| `/wallet` | "Where do I sit?": paste or connect a Solana wallet (read-only) to see your tokenized stocks and where you sit in each holder distribution |
+| `/wallet` | "Where do I sit?": paste or connect a Solana wallet (read-only) to see your tokenized stocks, where you sit in each holder distribution, and your percentile among all Solana stock wallets by value and by stocks held |
 | `/card/[id]`, `/embed/[id]` | Shareable story cards and live iframes for newsletters and blogs, with attribution |
 | `/method` | Definitions, sources, coverage gaps and live collector status |
 
@@ -82,6 +86,7 @@ Without a key the collector still runs: RWA endpoints use the public API and onc
 - **Onchain data is the core of the Solana view:** SPL and Token-2022 mints for every tokenized stock on Solana, their pools on every Solana DEX, hourly and daily pool volume, holder counts and holder concentration, and Token-2022 scaled-UI multipliers (from Jupiter's Price API) so per-token amounts match shares.
 - **Solana's share is measured three ways** (holder positions, DEX volume, DEX liquidity) against every other chain the same tokens live on.
 - **Solana-only analysis:** venue share across Raydium, Meteora, Orca, ZeroFi, Manifest and others; pool depth for every Solana stock token; which issuers' Solana tokens have real pool liquidity (and which trade only on order books, which CoinGecko lists without a reserve figure); memecoin pools that use tokenized stocks as their quote currency; off-hours trading; holder growth and forecasts.
+- **Unique wallets:** once a day the collector lists every token account of every Solana stock mint through Helius `getProgramAccountsV2` (about 1,600 calls, five minutes), groups them by owner in memory, and stores only totals: wallets by stocks held and by value, concentration, and a daily history. Program-derived owners (pools, launchpad curves), issuer authority keys and known custodians are left out. No wallet address is logged or stored. Needs `HELIUS_API_KEY`; without it the task falls back to plain RPC, which the public endpoint rate-limits hard.
 - **Wallet:** "Where do I sit?" reads any Solana address's token accounts (SPL Token + Token-2022) read-only and places each tokenized-stock holding in that token's holder distribution. Phantom connect is used only to read the public key; nothing is signed.
 
 ## Run it
@@ -99,7 +104,7 @@ npm run dev        # http://localhost:3000
 ### The full pipeline (collector + Postgres + analytics + site)
 
 ```bash
-cp .env.example .env          # set POSTGRES_PASSWORD; add COINGECKO_PRO_API_KEY if you have one
+cp .env.example .env          # set POSTGRES_PASSWORD; add COINGECKO_PRO_API_KEY and HELIUS_API_KEY if you have them
 docker compose up -d --build  # site on http://127.0.0.1:3061 once the first publish has run
 docker compose logs -f collector
 ```

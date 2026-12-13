@@ -27,6 +27,35 @@ type Holding = {
 };
 type Mix = { label: string; value: number; share: number | null };
 type Result = { tracked_mints: number; holdings: Holding[]; total_value: number; issuer_mix: Mix[]; stock_mix: Mix[] };
+/** Aggregate distributions from the daily wallet scan, for placing one wallet among all of them. */
+export type WalletRanks = {
+  wallets: number;
+  as_of: string;
+  cdf_value: { usd: number; below: number | null }[];
+  cdf_stocks: { stocks: number; below: number | null }[];
+};
+
+/** Share of wallets worth less than `v` (step lookup on the scan's log-spaced edges). */
+function belowValue(r: WalletRanks, v: number): number | null {
+  let out: number | null = 0;
+  for (const e of r.cdf_value) {
+    if (e.usd <= v) out = e.below;
+    else break;
+  }
+  return out;
+}
+/** A rank share that never reads as 100% or 0% when it isn't. */
+function rankPct(x: number | null): string {
+  if (x === null) return "n/a";
+  if (x > 0.99) return `${Math.min(99.9, Math.floor(x * 1000) / 10)}%`;
+  return fmtPct(x);
+}
+/** Share of wallets holding fewer different stocks than `k`. */
+function belowStocks(r: WalletRanks, k: number): number | null {
+  const last = r.cdf_stocks[r.cdf_stocks.length - 1];
+  if (last && k > last.stocks) return last.below;
+  return r.cdf_stocks.find((e) => e.stocks === k)?.below ?? null;
+}
 
 // ui.tsx imports lib/data (node:fs), so this client component keeps its own copies of these two.
 const COINGECKO_API = "https://www.coingecko.com/en/api";
@@ -114,7 +143,7 @@ function Rank({ h }: { h: Holding }) {
   return <span className="font-sans text-[0.8125rem] text-ink-3">pending</span>;
 }
 
-export default function WalletLookup() {
+export default function WalletLookup({ ranks }: { ranks?: WalletRanks | null }) {
   const [addr, setAddr] = useState("");
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
@@ -218,7 +247,42 @@ export default function WalletLookup() {
                 mints.
               </p>
             </div>
-          ) : (
+          ) : null}
+          {res.holdings.length > 0 && ranks ? (
+            (() => {
+              const nStocks = new Set(res.holdings.filter((h) => h.token_units > 0).map((h) => h.rwa_id ?? h.mint)).size;
+              const bv = belowValue(ranks, res.total_value);
+              const bs = belowStocks(ranks, nStocks);
+              const same = (belowStocks(ranks, nStocks + 1) ?? 0) - (bs ?? 0);
+              return (
+                <div className="mt-8 grid gap-6 border-t border-rule pt-6 sm:grid-cols-2">
+                  <div>
+                    <div className="kicker mb-1">Value</div>
+                    <p className="text-[0.9375rem] leading-relaxed text-ink-2">
+                      Worth more than <span className="figure text-[1.25rem] text-solana">{rankPct(bv)}</span> of the <span className="figure text-ink">{fmtCount(ranks.wallets)}</span> Solana wallets holding stock tokens.
+                    </p>
+                  </div>
+                  <div>
+                    <div className="kicker mb-1">Spread</div>
+                    <p className="text-[0.9375rem] leading-relaxed text-ink-2">
+                      Holds <span className="figure text-ink">{nStocks}</span> different stock{nStocks === 1 ? "" : "s"}
+                      {bs !== null && bs > 0 ? (
+                        <>
+                          , more than <span className="figure text-[1.25rem] text-solana">{rankPct(bs)}</span> of those wallets.
+                        </>
+                      ) : (
+                        <>
+                          , like <span className="figure text-[1.25rem] text-solana">{fmtPct(same)}</span> of those wallets.
+                        </>
+                      )}
+                    </p>
+                  </div>
+                  <p className="caption sm:col-span-2">This wallet&apos;s live balances, ranked against the daily scan of every Solana stock wallet ({ranks.as_of.slice(0, 10)}). The full distribution is on the Holders page.</p>
+                </div>
+              );
+            })()
+          ) : null}
+          {res.holdings.length > 0 ? null : (
             <p className="display max-w-[36ch] text-[1.5rem] leading-snug text-ink">
               No tracked tokenized stocks in this wallet.
               <span className="mt-2 block font-sans text-[0.9375rem] text-ink-2">

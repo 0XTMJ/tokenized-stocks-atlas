@@ -56,7 +56,7 @@ export default function ChainsPage() {
       </div>
 
       {hv && (
-        <Section title="Most of the holders, a fifth of the volume">
+        <Section title={hv.title}>
           <CardView card={hv} asOf={as} showKicker={false} />
         </Section>
       )}

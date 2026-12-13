@@ -58,6 +58,7 @@ Q = {
                       and ts > (select max(ts) from raw_payloads where kind = 'rwa_tickers') - interval '2 days'
                       order by key, ts desc""",
     "raw_top_holders": """select distinct on (key) key, payload from raw_payloads where kind = 'top_holders' order by key, ts desc""",
+    "wallet_conc": """select ts, payload from raw_payloads where kind = 'wallet_concentration' order by ts desc limit 120""",
 }
 
 

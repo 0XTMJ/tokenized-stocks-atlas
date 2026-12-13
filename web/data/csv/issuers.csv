@@ -1,19 +1,19 @@
 issuer_id,issuer_name,n_tokens,n_rwas,market_cap,volume,n_solana,n_chains,chains,holders,holders_solana,dex_volume_solana,dex_liquidity_solana,mcap_share
-bstocks-ecosystem,BTech Holdings Limited,122,122,1140855715.0,499508687.69,0,1.0,"[""bsc""]",1301862.0,,,,0.30793683203036065
-xstocks-ecosystem,xStocks,596,535,1048515643.2,87331851.58,532,17.0,"[""arbitrum"", ""avax"", ""base"", ""bsc"", ""eth"", ""hyperevm"", ""hyperliquid"", ""ink"", ""mantle"", ""monad"", ""optimism"", ""polygon_pos"", ""solana"", ""ton"", ""tron"", ""x-layer"", ""xdai""]",1082728.0,1026213.0,34400717.680981874,22668700.729646098,0.2830126380190715
-ondo-tokenized-assets,Ondo Finance,463,463,931813913.08,86426855.556,462,5.0,"[""bsc"", ""eth"", ""hyperevm"", ""robinhood"", ""solana""]",518209.0,38784.0,89.8480759525,171154.71349007654,0.25151280802907583
-reality-ecosystem,Reality,816,816,209910843.12171382,113840461.23909445,0,2.0,"[""arbitrum"", ""morph-l2""]",930.0,,,,0.05665859336096903
-robinhood-chain-stocks-ecosystem,Robinhood Assets (Jersey) Limited,210,210,146514554.12,97408749.94500001,0,1.0,"[""robinhood""]",1183976.0,,,,0.03954683054907923
-coinbase-ecosystem,Coinbase,222,222,59273517.41,167902438.55,0,1.0,"[""base""]",85607.0,,,,0.015998954937550387
-eqx-ecosystem,EQX SPC Ltd.,12,12,50068604.0,58013.69,0,2.0,"[""hyperevm"", ""hyperliquid""]",228.0,,,,0.0135143884517795
-backpack-securities-ecosystem,Backpack Securities,78,78,42545072.47,32440670.27,78,1.0,"[""solana""]",805429.0,805429.0,40500029.71588775,16713698.061883416,0.011483656226338764
-republic-tokenized-pre-ipo-assets,Republic,1,1,22540690.0,802789.0,1,1.0,"[""solana""]",3.0,3.0,,,0.006084124906521094
-securitize-ecosystem,Securitize,13,13,22534266.0,0.0,13,3.0,"[""avax"", ""eth"", ""solana""]",239.0,215.0,,,0.006082390957010254
-dinari-ecosystem,Dinari,254,253,16242827.28418524,299650.27999999997,0,6.0,"[""arbitrum"", ""avax"", ""base"", ""eth"", ""hyperevm"", ""hyperliquid""]",2284.0,,,,0.004384222046087844
-prestocks-ecosystem,PreStocks,8,8,9958175.0,2058254.16,8,1.0,"[""solana""]",300032.0,300032.0,2560160.5360967796,4650849.278933614,0.002687884911286908
-tessera-tokenized-pre-ipo-assets,Tessera Tokenized Pre-IPO Assets,3,3,2377554.0,373909.0,3,1.0,"[""solana""]",17907.0,17907.0,430181.0232774978,1390039.682100556,0.0006417432433523043
-anchored-ecosystem,Anchored Capital Ltd (BVI),113,113,1012638.3945680001,0.0,0,6.0,"[""arbitrum"", ""base"", ""bsc"", ""eth"", ""monad"", ""robinhood""]",,,,,0.00027332874360504064
-st0x-ecosystem,ST0x,21,21,575237.9,40281.45,0,1.0,"[""base""]",,,,,0.00015526673028043464
-stove-ecosystem,Stove Finance,138,138,97573.76000000001,18338.7,0,3.0,"[""arbitrum"", ""bsc"", ""pharos""]",,,,,2.6336857631195482e-05
+bstocks-ecosystem,BTech Holdings Limited,122,122,1087855169.0,68897185.38,0,1.0,"[""bsc""]",1302901.0,,,,0.29472314112071424
+xstocks-ecosystem,xStocks,597,536,1062005980.08,21890328.38,533,17.0,"[""arbitrum"", ""avax"", ""base"", ""bsc"", ""eth"", ""hyperevm"", ""hyperliquid"", ""ink"", ""mantle"", ""monad"", ""optimism"", ""polygon_pos"", ""solana"", ""ton"", ""tron"", ""x-layer"", ""xdai""]",1082792.0,1026168.0,9906312.771423155,23294899.84943903,0.2877200451470763
+ondo-tokenized-assets,Ondo Finance,463,463,938499099.27,39906181.158663,462,5.0,"[""bsc"", ""eth"", ""hyperevm"", ""robinhood"", ""solana""]",521252.0,38809.0,42.6036659014,169463.40729410673,0.2542593999255202
+reality-ecosystem,Reality,817,817,224721094.23171258,14000357.2402956,0,2.0,"[""arbitrum"", ""morph-l2""]",935.0,,,,0.060881731921112334
+robinhood-chain-stocks-ecosystem,Robinhood Assets (Jersey) Limited,211,211,148071011.11,29736584.612,0,1.0,"[""robinhood""]",1184375.0,,,,0.04011559143794387
+coinbase-ecosystem,Coinbase,222,222,59759643.41,93333000.568,0,1.0,"[""base""]",86369.0,,,,0.016190160528665915
+eqx-ecosystem,EQX SPC Ltd.,12,12,50284237.0,11840.9,0,2.0,"[""hyperevm"", ""hyperliquid""]",228.0,,,,0.013623071066639791
+backpack-securities-ecosystem,Backpack Securities,78,78,42522750.519999996,4567736.17,78,1.0,"[""solana""]",807149.0,807149.0,7919756.242597121,17696299.926548835,0.011520319027271988
+republic-tokenized-pre-ipo-assets,Republic,1,1,24092399.0,1572243.0,1,1.0,"[""solana""]",3.0,3.0,,,0.006527144157379607
+securitize-ecosystem,Securitize,13,13,22538974.0,0.0,13,3.0,"[""avax"", ""eth"", ""solana""]",239.0,215.0,,,0.006106288230467662
+dinari-ecosystem,Dinari,254,253,16785727.60418524,12408.127,0,6.0,"[""arbitrum"", ""avax"", ""base"", ""eth"", ""hyperevm"", ""hyperliquid""]",2293.0,,,,0.0045476112137700885
+prestocks-ecosystem,PreStocks,8,8,9994461.0,1367100.61,8,1.0,"[""solana""]",306442.0,306442.0,2473901.6567089986,4680615.232347436,0.0027077124084782236
+tessera-tokenized-pre-ipo-assets,Tessera Tokenized Pre-IPO Assets,3,3,2274271.0,268463.0,3,1.0,"[""solana""]",17867.0,17867.0,276304.47047056723,1325359.2766201354,0.0006161484653291636
+anchored-ecosystem,Anchored Capital Ltd (BVI),113,113,1012995.794568,0.0,0,6.0,"[""arbitrum"", ""base"", ""bsc"", ""eth"", ""monad"", ""robinhood""]",,,,,0.0002744421417711301
+st0x-ecosystem,ST0x,21,21,591306.73,4889.55,0,1.0,"[""base""]",,,,,0.000160197590449118
+stove-ecosystem,Stove Finance,138,138,99643.76000000001,856.88,0,3.0,"[""arbitrum"", ""bsc"", ""pharos""]",,,,,2.6995617410426243e-05
 figure-markets-ecosystem,"Figure Technology Solutions, Inc.",1,1,0.0,0.0,0,1.0,"[""provenance""]",,,,,0.0
-gate-ecosystem,Gate,1,1,0.0,149302.0,0,,,,,,,0.0
+gate-ecosystem,Gate,1,1,0.0,293453.0,0,,,,,,,0.0

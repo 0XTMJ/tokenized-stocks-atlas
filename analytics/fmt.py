@@ -44,3 +44,24 @@ def times(x) -> str:
     if not ok(x):
         return "n/a"
     return f"{x:,.0f}×" if x >= 10 else f"{x:,.1f}×"
+
+
+FRACTIONS = {2: "half", 3: "a third", 4: "a quarter", 5: "a fifth", 6: "a sixth", 7: "a seventh", 8: "an eighth",
+             9: "a ninth", 10: "a tenth"}
+
+
+def frac_words(x) -> str:
+    """A share in words that follows the data: 0.142 -> 'about a seventh'; falls back to a percentage."""
+    if not ok(x) or x <= 0:
+        return "n/a"
+    for n, word in FRACTIONS.items():
+        rel = abs(x - 1 / n) * n
+        if rel <= 0.015:
+            return word
+        if rel <= 0.07:
+            return f"about {word}"
+    return pct(x)
+
+
+def ordinal(n: int) -> str:
+    return {1: "first", 2: "second", 3: "third", 4: "fourth", 5: "fifth"}.get(n, f"{n}th")

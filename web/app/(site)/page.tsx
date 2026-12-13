@@ -5,7 +5,7 @@ import { CardChart, ForecastChart, HBarChart, TimeSeries, type CardChartSpec } f
 import { Chapter, Figure, Pending, ShareBars, Stat, StatRow, TableWrap } from "@/components/ui";
 import { asOf, getCards, getForecasts, getLiquidity, getNote, getNoteWeeks, getOverview, getSolana, type Card } from "@/lib/data";
 import { forecastPoints, unitFmt } from "@/lib/forecast";
-import { fmtCount, fmtInt, fmtPct, fmtUsd, fmtX, num } from "@/lib/format";
+import { fmtCount, fmtInt, fmtPct, fmtUsd, fmtX, fracWords, num, ordinalWord, signedPct } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
 
@@ -72,15 +72,23 @@ export default function Home() {
               </div>
             </div>
             <p className="display mt-6 max-w-[34ch] text-[1.375rem] leading-snug text-ink">
-              Solana holds more tokenized-stock holders than any other chain, but carries only a fifth of the onchain trading.
+              {k.holders_rank === 1
+                ? "Solana holds more tokenized-stock holders than any other chain"
+                : `Solana has the ${ordinalWord(k.holders_rank)}-largest share of tokenized-stock holders`}
+              , but carries {(num(k.dex_volume_share) ?? 0) < (num(k.holder_share) ?? 0) ? "only " : ""}
+              {fracWords(k.dex_volume_share)} of the onchain trading.
             </p>
             <p className="caption mt-3 max-w-[60ch]">
               Shares across {fmtInt(ov.n_chains)} chains. A holder position is one wallet holding one token; CoinGecko reports holders per token, so a wallet
-              holding five tokens counts five times and unique wallets are not available. {fmtPct(k.dex_liquidity_share)} of DEX liquidity sits on Solana.
+              holding five tokens counts five times{k.wallets ? `; counted from the chain, ${fmtCount(k.wallets)} unique Solana wallets hold them` : ""}. {fmtPct(k.dex_liquidity_share)} of DEX liquidity sits on Solana.
             </p>
           </div>
           <StatRow className="content-start sm:!grid-cols-2">
-            <Stat label="Holder positions on Solana" value={fmtCount(k.holder_positions)} sub={k.holders_30d_change != null ? `+${fmtPct(k.holders_30d_change)} in 30 days` : undefined} solana />
+            {k.wallets ? (
+              <Stat label="Wallets holding Solana stock tokens" value={fmtCount(k.wallets)} sub={`${fmtCount(k.holder_positions)} holder positions, ${signedPct(k.holders_30d_change)} in 30 days`} solana />
+            ) : (
+              <Stat label="Holder positions on Solana" value={fmtCount(k.holder_positions)} sub={k.holders_30d_change != null ? `${signedPct(k.holders_30d_change)} in 30 days` : undefined} solana />
+            )}
             <Stat label="Solana DEX volume, 24 h" value={fmtUsd(k.dex_volume_24h)} sub={`DEX liquidity ${fmtUsd(k.dex_liquidity)}`} />
             <Stat label="Stocks with a Solana token" value={fmtInt(k.stocks_with_token)} sub={`of ${fmtInt(k.n_stocks)} tokenized stocks; ${fmtInt(k.n_mints)} Solana tokens`} />
             <Stat label="Pools with $10k+ liquidity" value={fmtInt(k.pools_10k)} sub={`${fmtInt(k.mints_10k)} of ${fmtInt(k.n_mints)} tokens have one`} />
@@ -93,8 +101,8 @@ export default function Home() {
       <Chapter
         n="01"
         kicker="Who holds them"
-        headline={k.holders_30d_change != null ? `Holder positions on Solana rose ${fmtPct(k.holders_30d_change)} in thirty days.` : "Who holds them"}
-        lead={`${fmtCount(k.holder_positions)} holder positions across ${fmtInt(S.tokens_with_holders)} Solana stock tokens. ${fmtInt(S.tokens_over_1k_holders)} tokens have more than a thousand holders, and the ten most-held take ${fmtPct(S.holders_top10_tokens_share)} of all positions.`}
+        headline={k.wallets ? `${fmtInt(k.wallets)} wallets hold tokenized stocks on Solana.` : k.holders_30d_change != null ? `Holder positions on Solana ${(num(k.holders_30d_change) ?? 0) >= 0 ? "rose" : "fell"} ${fmtPct(Math.abs(num(k.holders_30d_change) ?? 0))} in thirty days.` : "Who holds them"}
+        lead={`${fmtCount(k.holder_positions)} holder positions across ${fmtInt(S.tokens_with_holders)} Solana stock tokens. ${fmtInt(S.tokens_over_1k_holders)} tokens have more than a thousand holders, and the ten most-held take ${fmtPct(S.holders_top10_tokens_share)} of all positions.${k.wallets ? ` Of the wallets, ${fmtCount(k.wallets_2plus)} hold two or more different stocks and ${fmtCount(k.wallets_1k)} hold $1,000 or more.` : ""}`}
         more={{ href: "/holders", label: "Holders" }}
       >
         <div className="grid gap-12 lg:grid-cols-[1.5fr_1fr]">

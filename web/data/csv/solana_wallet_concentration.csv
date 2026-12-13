@@ -1,0 +1,25 @@
+measure,value
+wallets holding any Solana stock token,855432.0
+positions (wallet x token) in this scan,1722562.0
+"CoinGecko holder positions, same mints",2196653.0
+wallets holding 1+ different stocks,855432.0
+wallets holding 2+ different stocks,298201.0
+wallets holding 3+ different stocks,165950.0
+wallets holding 5+ different stocks,71861.0
+wallets holding 10+ different stocks,14084.0
+wallets holding 25+ different stocks,701.0
+wallets worth >= $1,258807.0
+wallets worth >= $100,26014.0
+wallets worth >= $500,11652.0
+"wallets worth >= $1,000",7990.0
+"wallets worth >= $10,000",1977.0
+"wallets worth >= $100,000",287.0
+"wallets worth >= $1,000,000",20.0
+wallets worth Under $500,843780.0
+wallets worth $500–1k,3662.0
+wallets worth $1k–10k,6013.0
+wallets worth $10k–100k,1690.0
+wallets worth $100k or more,287.0
+excluded issuer owners,3.0
+excluded program owners,417089.0
+excluded custodian owners,836.0

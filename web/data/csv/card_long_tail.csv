@@ -1,708 +1,702 @@
 rwa_id,symbol,name,asset_type,volume,market_cap
-nvidia,NVDA,Nvidia,stock,154275053.0,424522026.0
-spacex,SPCX,SpaceX,stock,78151318.0,295633442.0
-circle-internet-group,CRCL,Circle Internet Group,stock,23898577.0,291323581.0
-spdr-s-p-500-etf-trust,SPY,SPDR S&P 500 ETF Trust,etf,38950912.0,201716263.0
-alphabet-class-a,GOOGL,Alphabet Class A,stock,48457646.0,198627314.0
-invesco-qqq-etf,QQQ,Invesco QQQ ETF,etf,24014083.0,154254286.0
-strategy-pp-variable,STRC,Strategy PP Variable,stock,357263.0,139355490.0
-microstrategy,MSTR,Strategy,stock,33783773.0,130559439.0
-tesla,TSLA,Tesla,stock,28062320.0,115687944.0
-micron-technology,MU,Micron Technology,stock,51720703.0,91996437.0
-anthropic,ANT,Anthropic,stock,46503517.0,75525095.0
-direxion-daily-semi-bull-3x-etf,SOXL,Direxion Daily Semi Bull 3X ETF,etf,132568049.0,75339476.0
-intel,INTC,Intel,stock,6840186.0,67811480.0
-ishares-core-s-p-500-etf,IVV,iShares Core S&P 500 ETF,etf,7250.48,60465285.0
-nebius-group,NBIS,Nebius Group,stock,4889613.0,40854845.0
-openai-pre-ipo,OPENAI,OpenAI (Pre-IPO),stock,2322703.0,40226651.0
-meta-platforms,META,Meta Platforms,stock,30361980.0,40006229.0
-apple,AAPL,Apple,stock,14120894.0,38747100.0
-amazon,AMZN,Amazon,stock,20225972.0,36124954.0
-sandisk,SNDK,SanDisk,stock,43606093.0,34982404.0
-proshares-ultrapro-qqq,TQQQ,ProShares UltraPro QQQ,etf,28533192.0,33563260.0
-sk-hynix,SKHY,SK Hynix - ADR,stock,13098413.0,31992455.0
-coinbase,COIN,Coinbase,stock,10316358.0,31774446.0
-tradr-2x-long-sndk-daily-etf,SNXX,Tradr 2X Long SNDK Daily ETF,etf,4892602.0,27252819.0
-ishares-0-3-month-treasury-bond-etf,SGOV,iShares 0-3 Month Treasury Bond ETF,etf,150735.0,26094607.0
-spdr-gold-shares,GLD,SPDR Gold Shares,etf,3867704.0,25406464.0
-ishares-silver-trust,SLV,iShares Silver Trust,etf,1455932.0,25363912.0
-microsoft,MSFT,Microsoft,stock,6984589.0,24023158.0
-taiwan-semiconductor-manufacturing,TSM,Taiwan Semiconductor Manufacturing - ADR,stock,2010204.0,23872109.0
-broadcom,AVGO,Broadcom,stock,5487444.0,23276261.0
-securitize,SECZ,Securitize,stock,1230749.0,22908732.0
-cea-industries,BNC,CEA Industries,stock,10193214.0,21906270.0
-bitmine-immersion-technologies,BMNR,BitMine Immersion Technologies,stock,2609383.0,20495814.0
-ishares-20-year-treasury-bond-etf,TLT,iShares 20+ Year Treasury Bond ETF,etf,142698.0,20393425.0
-marvell-technology,MRVL,Marvell Technology,stock,1882842.0,20134368.0
-hims-hers-health,HIMS,Hims & Hers Health,stock,3303683.0,19833680.0
+nvidia,NVDA,Nvidia,stock,71895348.0,433259422.0
+circle-internet-group,CRCL,Circle Internet Group,stock,12101459.0,298325404.0
+spacex,SPCX,SpaceX,stock,43994683.0,294707819.0
+spdr-s-p-500-etf-trust,SPY,SPDR S&P 500 ETF Trust,etf,16725427.0,202181958.0
+alphabet-class-a,GOOGL,Alphabet Class A,stock,18916545.0,201034677.0
+invesco-qqq-etf,QQQ,Invesco QQQ ETF,etf,10664171.0,154976708.0
+strategy-pp-variable,STRC,Strategy PP Variable,stock,289634.0,139302183.0
+microstrategy,MSTR,Strategy,stock,17341431.0,134806742.0
+tesla,TSLA,Tesla,stock,14236442.0,117173902.0
+micron-technology,MU,Micron Technology,stock,15347253.0,96813395.0
+anthropic,ANT,Anthropic,stock,28087620.0,75918238.0
+intel,INTC,Intel,stock,2399992.0,68214009.0
+ishares-core-s-p-500-etf,IVV,iShares Core S&P 500 ETF,etf,153.9,61005312.0
+direxion-daily-semi-bull-3x-etf,SOXL,Direxion Daily Semi Bull 3X ETF,etf,39247660.0,53475038.0
+openai-pre-ipo,OPENAI,OpenAI (Pre-IPO),stock,4594108.0,43169819.0
+nebius-group,NBIS,Nebius Group,stock,1269875.0,41817549.0
+meta-platforms,META,Meta Platforms,stock,11805001.0,40122779.0
+apple,AAPL,Apple,stock,8864770.0,39083264.0
+sandisk,SNDK,SanDisk,stock,22372832.0,35505085.0
+amazon,AMZN,Amazon,stock,10526001.0,35432887.0
+sk-hynix,SKHY,SK Hynix - ADR,stock,2680309.0,33569807.0
+proshares-ultrapro-qqq,TQQQ,ProShares UltraPro QQQ,etf,5474161.0,33430727.0
+coinbase,COIN,Coinbase,stock,6029747.0,32329911.0
+ishares-0-3-month-treasury-bond-etf,SGOV,iShares 0-3 Month Treasury Bond ETF,etf,94520.0,26279859.0
+ishares-silver-trust,SLV,iShares Silver Trust,etf,720277.0,25891065.0
+spdr-gold-shares,GLD,SPDR Gold Shares,etf,2519321.0,25305558.0
+taiwan-semiconductor-manufacturing,TSM,Taiwan Semiconductor Manufacturing - ADR,stock,679570.0,24463865.0
+microsoft,MSFT,Microsoft,stock,3967524.0,24228040.0
+broadcom,AVGO,Broadcom,stock,2785358.0,23631141.0
+cea-industries,BNC,CEA Industries,stock,6670965.0,22961031.0
+tradr-2x-long-sndk-daily-etf,SNXX,Tradr 2X Long SNDK Daily ETF,etf,3510398.0,22681288.0
+bitmine-immersion-technologies,BMNR,BitMine Immersion Technologies,stock,1054596.0,21384261.0
+securitize,SECZ,Securitize,stock,1211091.0,21095117.0
+marvell-technology,MRVL,Marvell Technology,stock,1266129.0,20567268.0
+hims-hers-health,HIMS,Hims & Hers Health,stock,3192904.0,20074963.0
+ishares-20-year-treasury-bond-etf,TLT,iShares 20+ Year Treasury Bond ETF,etf,530437.0,19981202.0
 ishares-treasury-bond-0-1yr-ucits-etf,IB01.L,iShares $ Treasury Bond 0-1yr UCITS ETF,etf,0.0,18960097.0
-amd,AMD,Advanced Micro Devices,stock,9679051.0,17594742.0
-ishares-core-msci-eafe-etf,IEFA,iShares Core MSCI EAFE ETF,etf,256084.0,16150788.0
-oracle,ORCL,Oracle,stock,6328007.0,15604303.0
-robinhood-markets,HOOD,Robinhood Markets,stock,10547152.0,14713326.0
-ishares-core-us-aggregate-bond-etf,AGG,iShares Core US Aggregate Bond ETF,etf,122780.0,14393489.0
-direxion-daily-semi-bear-3x-etf,SOXS,Direxion Daily Semi Bear 3X ETF,etf,39192970.0,13964215.0
-pdd-holdings,PDD,PDD Holdings,stock,453805.0,13923991.0
-ishares-msci-south-korea-etf,EWY,iShares MSCI South Korea ETF,etf,6874346.0,13629654.0
-roundhill-memory-etf,DRAM,Roundhill Memory ETF,etf,3449214.0,13252319.0
-cypherpunk-technologies,CYPH,Cypherpunk Technologies,stock,682679.0,12765542.0
+amd,AMD,Advanced Micro Devices,stock,7192005.0,18066556.0
+ishares-core-msci-eafe-etf,IEFA,iShares Core MSCI EAFE ETF,etf,240008.0,15904968.0
+direxion-daily-semi-bear-3x-etf,SOXS,Direxion Daily Semi Bear 3X ETF,etf,15938504.0,15577065.0
+oracle,ORCL,Oracle,stock,3573321.0,15233439.0
+robinhood-markets,HOOD,Robinhood Markets,stock,5046810.0,14875274.0
+ishares-core-us-aggregate-bond-etf,AGG,iShares Core US Aggregate Bond ETF,etf,68390.0,14561362.0
+pdd-holdings,PDD,PDD Holdings,stock,356645.0,13848422.0
+roundhill-memory-etf,DRAM,Roundhill Memory ETF,etf,2158170.0,13705951.0
+cypherpunk-technologies,CYPH,Cypherpunk Technologies,stock,283758.0,13407539.0
+ishares-msci-south-korea-etf,EWY,iShares MSCI South Korea ETF,etf,1817453.0,13116339.0
 ishares-us-equity-factor-rotation-active-etf,DYNF,iShares US Equity Factor Rotation Active ETF,etf,861.71,12681042.0
-ishares-core-s-p-total-us-stock-market-etf,ITOT,iShares Core S&P Total US Stock Market ETF,etf,108.92,11682131.0
+ishares-core-s-p-total-us-stock-market-etf,ITOT,iShares Core S&P Total US Stock Market ETF,etf,9.5,11777499.0
+palantir-technologies,PLTR,Palantir Technologies,stock,2725613.0,11403892.0
 ishares-international-country-rotation-active-etf,CORO,iShares International Country Rotation Active ETF,etf,778.2,11300394.0
-alibaba,BABA,Alibaba - ADR,stock,3356405.0,11062689.0
-palantir-technologies,PLTR,Palantir Technologies,stock,5363639.0,11041555.0
-ishares-tips-bond-etf,TIP,iShares TIPS Bond ETF,etf,27.54,11017455.0
-gamestop,GME,GameStop,stock,4416639.0,10819401.0
-ishares-msci-eafe-etf,EFA,iShares MSCI EAFE ETF,etf,2067.62,10524300.0
-ishares-core-msci-emerging-markets-etf,IEMG,iShares Core MSCI Emerging Markets ETF,etf,20312.0,8931958.0
-sofi-technologies,SOFI,SoFi Technologies,stock,339841.0,8705570.0
-coherent,COHR,Coherent,stock,689512.0,8645563.0
-direxion-daily-msci-south-korea-bull-3x-etf,KORU,Direxion Daily MSCI South Korea Bull 3X ETF,etf,22257709.0,8291356.0
-ishares-russell-1000-growth-etf,IWF,iShares Russell 1000 Growth ETF,etf,3.92,8071927.0
+ishares-tips-bond-etf,TIP,iShares TIPS Bond ETF,etf,3.0,11110547.0
+alibaba,BABA,Alibaba - ADR,stock,1034667.0,11059675.0
+ishares-msci-eafe-etf,EFA,iShares MSCI EAFE ETF,etf,4.99,10621896.0
+gamestop,GME,GameStop,stock,665164.0,9722585.0
+coherent,COHR,Coherent,stock,568169.0,9154395.0
+direxion-daily-msci-south-korea-bull-3x-etf,KORU,Direxion Daily MSCI South Korea Bull 3X ETF,etf,7040967.0,9120975.0
+ishares-core-msci-emerging-markets-etf,IEMG,iShares Core MSCI Emerging Markets ETF,etf,16763.45,8938354.0
+sofi-technologies,SOFI,SoFi Technologies,stock,395341.0,8390744.0
+ishares-russell-1000-growth-etf,IWF,iShares Russell 1000 Growth ETF,etf,3.81,7843654.0
 ishares-us-industry-rotation-active-etf,INRO,iShares US Industry Rotation Active ETF,etf,494.36,7225524.0
 ishares-large-cap-core-active-etf,BLCR,iShares Large Cap Core Active ETF,etf,498.57,7097151.0
-applied-optoelectronics,AAOI,Applied Optoelectronics,stock,1323569.0,6942401.0
-netflix,NFLX,Netflix,stock,2661753.0,6336426.0
-ishares-msci-emerging-markets-etf,EEM,iShares MSCI Emerging Markets ETF,etf,720.98,6305859.0
-united-states-oil-fund,USO,United States Oil Fund,etf,2835359.0,6118737.0
-ibm,IBM,IBM,stock,433129.0,5989488.0
-iren,IREN,IREN,stock,1575479.0,5795332.0
-cerebras-systems,CBRS,Cerebras Systems,stock,1770919.0,5784004.0
-direxion-daily-mu-bull-2x-shares,MUU,Direxion Daily MU Bull 2X Shares,etf,5817359.0,5604748.0
-take-two-interactive-software,TTWO,Take-Two Interactive Software,stock,4238574.0,5518530.0
-alphabet-class-c,GOOG,Alphabet Class C,stock,7860.65,5384705.0
-asml-holding-nv,ASML,ASML Holding NV,stock,363081.0,5321297.0
-mcdonald-s,MCD,McDonald's,stock,1276031.0,5116396.0
-proshares-ultrapro-short-qqq,SQQQ,ProShares UltraPro Short QQQ,etf,3755224.0,5080055.0
-ishares-russell-2000-value-etf,IWN,iShares Russell 2000 Value ETF,etf,5.26,4982904.0
-qualcomm,QCOM,Qualcomm,stock,596852.0,4910478.0
-applovin,APP,AppLovin,stock,553784.0,4841009.0
-ishares-a-i-innovation-and-tech-active-etf,BAI,iShares A.I. Innovation and Tech Active ETF,etf,6.17,4696988.0
-axe-compute,AGPU,Axe Compute,stock,383942.0,4674567.0
-ishares-bitcoin-trust,IBIT,iShares Bitcoin Trust,etf,51833.0,4582071.0
-eli-lilly,LLY,Eli Lilly,stock,1280798.0,4362992.0
-ast-spacemobile,ASTS,AST SpaceMobile,stock,567718.0,4119407.0
-ishares-russell-2000-etf,IWM,iShares Russell 2000 ETF,etf,14100.65,4101718.0
-anthropic-pre-ipo,ANTHROPIC,Anthropic (Pre-IPO),stock,173162.0,3982976.0
-rocket-lab,RKLB,Rocket Lab,stock,898368.0,3967346.0
-coreweave,CRWV,CoreWeave,stock,1320859.0,3885660.0
-bloom-energy,BE,Bloom Energy,stock,2153448.0,3765794.0
-moderna,MRNA,Moderna,stock,1391280.0,3688594.0
-t-rex-2x-long-mstr-daily-target-etf,MSTU,T-Rex 2X Long MSTR Daily Target ETF,etf,925857.0,3674591.0
-cisco-systems,CSCO,Cisco Systems,stock,363468.0,3661528.0
-berkshire-hathaway,BRK.B,Berkshire Hathaway,stock,683372.0,3650363.0
-currenc-group-inc,CURR,CURRENC Group,stock,0.0,3538490.0
-arm-holdings-plc,ARM,Arm Holdings plc,stock,426897.0,3449139.0
-graniteshares-2x-long-intc-daily-etf,INTW,GraniteShares 2X Long INTC Daily ETF,etf,1402763.0,3223601.0
-ishares-china-large-cap-etf,FXI,iShares China Large-Cap ETF,etf,9343308.0,3220057.0
-amc-entertainment,AMC,AMC Entertainment,stock,1576559.0,3151397.0
-chevron,CVX,Chevron,stock,407529.0,3018393.0
-vaneck-semiconductor-etf,SMH,VanEck Semiconductor ETF,etf,613052.0,2977155.0
+applied-optoelectronics,AAOI,Applied Optoelectronics,stock,761672.0,7041750.0
+netflix,NFLX,Netflix,stock,2074744.0,6532592.0
+ishares-msci-emerging-markets-etf,EEM,iShares MSCI Emerging Markets ETF,etf,14.81,6330722.0
+united-states-oil-fund,USO,United States Oil Fund,etf,433560.0,6035404.0
+iren,IREN,IREN,stock,602275.0,5894889.0
+cerebras-systems,CBRS,Cerebras Systems,stock,720215.0,5779829.0
+direxion-daily-mu-bull-2x-shares,MUU,Direxion Daily MU Bull 2X Shares,etf,1107798.0,5759403.0
+asml-holding-nv,ASML,ASML Holding NV,stock,440510.0,5607100.0
+take-two-interactive-software,TTWO,Take-Two Interactive Software,stock,2485992.0,5496428.0
+qualcomm,QCOM,Qualcomm,stock,479329.0,5074113.0
+ishares-a-i-innovation-and-tech-active-etf,BAI,iShares A.I. Innovation and Tech Active ETF,etf,239744.0,5058380.0
+mcdonald-s,MCD,McDonald's,stock,707698.0,5024025.0
+ishares-russell-2000-value-etf,IWN,iShares Russell 2000 Value ETF,etf,6.36,4995245.0
+ibm,IBM,IBM,stock,247908.0,4964516.0
+t-rex-2x-long-mstr-daily-target-etf,MSTU,T-Rex 2X Long MSTR Daily Target ETF,etf,517702.0,4799930.0
+axe-compute,AGPU,Axe Compute,stock,152178.0,4749619.0
+ishares-bitcoin-trust,IBIT,iShares Bitcoin Trust,etf,23999.0,4689266.0
+wisdomtree-floating-rate-treasury-fund,USFR,WisdomTree Floating Rate Treasury Fund,etf,1814.79,4379583.0
+proshares-ultrapro-short-qqq,SQQQ,ProShares UltraPro Short QQQ,etf,1064910.0,4251061.0
+eli-lilly,LLY,Eli Lilly,stock,654845.0,4156949.0
+ast-spacemobile,ASTS,AST SpaceMobile,stock,274214.0,4103459.0
+coreweave,CRWV,CoreWeave,stock,1099637.0,4029060.0
+anthropic-pre-ipo,ANTHROPIC,Anthropic (Pre-IPO),stock,131099.0,4007647.0
+rocket-lab,RKLB,Rocket Lab,stock,316782.0,3932391.0
+bloom-energy,BE,Bloom Energy,stock,1052450.0,3916566.0
+ishares-china-large-cap-etf,FXI,iShares China Large-Cap ETF,etf,10298174.0,3806949.0
+arm-holdings-plc,ARM,Arm Holdings plc,stock,614076.0,3760505.0
+cisco-systems,CSCO,Cisco Systems,stock,246955.0,3697175.0
+berkshire-hathaway,BRK.B,Berkshire Hathaway,stock,75069.0,3615443.0
+graniteshares-2x-long-intc-daily-etf,INTW,GraniteShares 2X Long INTC Daily ETF,etf,697570.0,3322504.0
+moderna,MRNA,Moderna,stock,1107268.0,3317543.0
+corning,GLW,Corning,stock,494631.0,3110446.0
+applovin,APP,AppLovin,stock,425124.0,3102603.0
+super-micro-computer,SMCI,Super Micro Computer,stock,425510.0,3083373.0
+amc-entertainment,AMC,AMC Entertainment,stock,1038015.0,3050655.0
+chevron,CVX,Chevron,stock,235694.0,3038288.0
+vaneck-semiconductor-etf,SMH,VanEck Semiconductor ETF,etf,379765.0,2993574.0
 ishares-core-s-p-midcap-etf,IJH,iShares Core S&P MidCap ETF,etf,1.75,2913333.0
-visa,V,Visa,stock,1832.21,2909810.0
-ishares-semiconductor-etf,SOXX,iShares Semiconductor ETF,etf,1283270.0,2879397.0
-super-micro-computer,SMCI,Super Micro Computer,stock,305469.0,2842195.0
-corning,GLW,Corning,stock,439815.0,2829232.0
-strive-preferred,SATA,Strive Preferred,stock,11677.19,2791489.0
-novo-nordisk,NVO,Novo Nordisk,stock,189469.0,2674223.0
-vanguard-total-stock-market-etf,VTI,Vanguard Total Stock Market ETF,etf,96620.0,2614125.0
+ishares-semiconductor-etf,SOXX,iShares Semiconductor ETF,etf,457687.0,2903290.0
+ge-vernova,GEV,GE Vernova,stock,601845.0,2890507.0
+visa,V,Visa,stock,86.86,2844468.0
+vanguard-total-stock-market-etf,VTI,Vanguard Total Stock Market ETF,etf,84423.0,2723077.0
+western-digital,WDC,Western Digital,stock,317887.0,2629483.0
+freedom-holding-corp,FRHC,Freedom Holding Corp.,stock,41742.0,2608104.0
 ishares-total-return-active-etf,BRTR,iShares Total Return Active ETF,etf,450.01,2592940.0
-western-digital,WDC,Western Digital,stock,446624.0,2575845.0
-freedom-holding-corp,FRHC,Freedom Holding Corp.,stock,316751.0,2554758.0
+novo-nordisk,NVO,Novo Nordisk,stock,186156.0,2510763.0
 ishares-treasury-bond-1-3yr-ucits-etf,IBTA.L,iShares $ Treasury Bond 1-3yr UCITS ETF,etf,0.0,2463937.0
-ge-vernova,GEV,GE Vernova,stock,391790.0,2440745.0
-reddit,RDDT,Reddit,stock,435672.0,2438054.0
-kraneshares-sse-star-market-50-index-etf,KSTR,KraneShares SSE STAR Market 50 Index ETF,etf,542050.0,2428633.0
-nokia,NOK,Nokia,stock,513246.0,2323872.0
-axt,AXTI,AXT,stock,2436366.0,2207453.0
-toyota,TM,Toyota - ADR,stock,73.16,2200611.0
-blackberry,BB,BlackBerry,stock,358313.0,2186449.0
-starbucks,SBUX,Starbucks,stock,110060.0,2088680.0
-costco,COST,Costco,stock,396207.0,2083737.0
-trump-media-technology-group,DJT,Trump Media & Technology Group,stock,1061768.0,2031354.0
-applied-materials,AMAT,Applied Materials,stock,280580.0,2025104.0
-nike,NKE,Nike,stock,224120.0,2019589.0
-crowdstrike,CRWD,CrowdStrike,stock,163459.0,2009777.0
-petrobras,PBR,Petrobras,stock,226338.0,1928025.0
-ishares-gold-trust,IAU,iShares Gold Trust,etf,324748.0,1919402.0
-lumentum,LITE,Lumentum,stock,2688380.0,1914347.0
-kalshi-pre-ipo,KALSHI,Kalshi (Pre-IPO),stock,64288.0,1849661.0
-palo-alto-networks,PANW,Palo Alto Networks,stock,159200.0,1827252.0
-dell,DELL,Dell,stock,662272.0,1822537.0
-paypal,PYPL,PayPal,stock,292318.0,1801755.0
-linde-plc,LIN,Linde plc,stock,6954.84,1796252.0
-general-electric,GE,General Electric,stock,162989.0,1736143.0
-minimax-group,100.HK,MiniMax Group,stock,2105958.0,1733113.0
-airbnb,ABNB,Airbnb,stock,212777.0,1701105.0
-adobe,ADBE,Adobe,stock,257656.0,1697316.0
-unitedhealth,UNH,UnitedHealth,stock,271966.0,1666417.0
-coca-cola,KO,Coca-Cola,stock,475541.0,1630102.0
-salesforce,CRM,Salesforce,stock,209113.0,1628112.0
-equinix,EQIX,Equinix,stock,148595.0,1608240.0
-mara-holdings,MARA,MARA Holdings,stock,192456.0,1590769.0
-mastercard,MA,Mastercard,stock,310412.0,1588559.0
-robostrategy,BOT,RoboStrategy,stock,318118.0,1572871.0
-abbott,ABT,Abbott,stock,230599.0,1571655.0
-vistra,VST,Vistra,stock,510924.0,1564973.0
-spacex-pre-ipo,SPACEX,SpaceX (Pre-IPO),stock,214359.0,1487737.0
-accenture,ACN,Accenture,stock,389367.0,1477733.0
+currenc-group-inc,CURR,CURRENC Group,stock,0.0,2451466.0
+reddit,RDDT,Reddit,stock,287139.0,2430337.0
+nokia,NOK,Nokia,stock,238891.0,2359147.0
+axt,AXTI,AXT,stock,1032511.0,2297537.0
+applied-materials,AMAT,Applied Materials,stock,431367.0,2292257.0
+kraneshares-sse-star-market-50-index-etf,KSTR,KraneShares SSE STAR Market 50 Index ETF,etf,75360.0,2262627.0
+toyota,TM,Toyota - ADR,stock,12.79,2214209.0
+blackberry,BB,BlackBerry,stock,105730.0,2167718.0
+lumentum,LITE,Lumentum,stock,1306554.0,2076989.0
+dell,DELL,Dell,stock,480612.0,2039108.0
+costco,COST,Costco,stock,202923.0,2028269.0
+starbucks,SBUX,Starbucks,stock,66144.0,2028170.0
+trump-media-technology-group,DJT,Trump Media & Technology Group,stock,471368.0,2015825.0
+nike,NKE,Nike,stock,191153.0,2010831.0
+petrobras,PBR,Petrobras,stock,207943.0,1942353.0
+eaton,ETN,Eaton,stock,573309.0,1835445.0
+coca-cola,KO,Coca-Cola,stock,595629.0,1821915.0
+paypal,PYPL,PayPal,stock,261119.0,1814130.0
+palo-alto-networks,PANW,Palo Alto Networks,stock,150817.0,1784476.0
+ishares-gold-trust,IAU,iShares Gold Trust,etf,259261.0,1758457.0
+kalshi-pre-ipo,KALSHI,Kalshi (Pre-IPO),stock,74734.0,1748765.0
+adobe,ADBE,Adobe,stock,188309.0,1706883.0
+airbnb,ABNB,Airbnb,stock,155053.0,1695665.0
+minimax-group,100.HK,MiniMax Group,stock,388515.0,1667534.0
+general-electric,GE,General Electric,stock,151202.0,1652159.0
+strive-preferred,SATA,Strive Preferred,stock,33.78,1630298.0
+vertiv,VRT,Vertiv,stock,416188.0,1612836.0
+unitedhealth,UNH,UnitedHealth,stock,150334.0,1609124.0
+constellation-energy,CEG,Constellation Energy,stock,553920.0,1608568.0
+equinix,EQIX,Equinix,stock,153248.0,1603165.0
+abbott,ABT,Abbott,stock,71725.0,1566074.0
+robostrategy,BOT,RoboStrategy,stock,40521.0,1565948.0
+mastercard,MA,Mastercard,stock,273882.0,1562414.0
+vistra,VST,Vistra,stock,411933.0,1548156.0
+spacex-pre-ipo,SPACEX,SpaceX (Pre-IPO),stock,188637.0,1522068.0
+arista-networks,ANET,Arista Networks,stock,567909.0,1513117.0
+accenture,ACN,Accenture,stock,319473.0,1510339.0
 iboxx-high-yield-corporate-bond-etf,HYG,iBoxx $ High Yield Corporate Bond ETF,etf,3.97,1459130.0
-anduril-pre-ipo,ANDURIL,Anduril (Pre-IPO),stock,1340.76,1455876.0
-constellation-energy,CEG,Constellation Energy,stock,194424.0,1436436.0
-eaton,ETN,Eaton,stock,257382.0,1431033.0
-vertiv,VRT,Vertiv,stock,260606.0,1409892.0
-proshares-ultra-vix-short-term-futures-etf,UVXY,ProShares Ultra VIX Short-Term Futures ETF,etf,1339465.0,1381906.0
-disney,DIS,Disney,stock,177185.0,1332117.0
+anduril-pre-ipo,ANDURIL,Anduril (Pre-IPO),stock,5819.14,1441238.0
+proshares-ultra-vix-short-term-futures-etf,UVXY,ProShares Ultra VIX Short-Term Futures ETF,etf,1117102.0,1333941.0
 ishares-investment-grade-systematic-bond-etf,IGEB,iShares Investment Grade Systematic Bond ETF,etf,675.09,1317553.0
-jd-com,JD,JD.com,stock,190426.0,1292979.0
-global-x-copper-miners-etf,COPX,Global X Copper Miners ETF,etf,170294.0,1290834.0
-uber,UBER,Uber,stock,226327.0,1284479.0
-chipotle,CMG,Chipotle,stock,158536.0,1250841.0
-boeing,BA,Boeing,stock,197651.0,1242487.0
+disney,DIS,Disney,stock,163918.0,1312190.0
+jd-com,JD,JD.com,stock,160098.0,1302844.0
+boeing,BA,Boeing,stock,183325.0,1231396.0
 wells-fargo,WFC,Wells Fargo,stock,147.4,1221813.0
-goldman-sachs,GS,Goldman Sachs,stock,995667.0,1197335.0
-mercadolibre,MELI,MercadoLibre,stock,24520.0,1180826.0
-graniteshares-2x-long-mrvl-daily-etf,MVLL,GraniteShares 2X Long MRVL Daily ETF,etf,382770.0,1174762.0
-jpmorgan-chase,JPM,JPMorgan Chase,stock,2866303.0,1173519.0
-arista-networks,ANET,Arista Networks,stock,330065.0,1172675.0
-procter-gamble,PG,Procter & Gamble,stock,194593.0,1138515.0
-servicenow,NOW,ServiceNow,stock,163227.0,1126127.0
+chipotle,CMG,Chipotle,stock,265890.0,1219552.0
+graniteshares-2x-long-mrvl-daily-etf,MVLL,GraniteShares 2X Long MRVL Daily ETF,etf,154692.0,1211212.0
+mercadolibre,MELI,MercadoLibre,stock,9414.4,1187037.0
+crowdstrike,CRWD,CrowdStrike,stock,90745.0,1153770.0
+salesforce,CRM,Salesforce,stock,214324.0,1143870.0
+jpmorgan-chase,JPM,JPMorgan Chase,stock,254950.0,1127605.0
+procter-gamble,PG,Procter & Gamble,stock,77695.0,1113004.0
+servicenow,NOW,ServiceNow,stock,162664.0,1102503.0
 ishares-flexible-income-active-etf,BINC,iShares Flexible Income Active ETF,etf,399.94,1100246.0
-quantinuum,QNT,Quantinuum,stock,2195691.0,1092101.0
-usa-rare-earth,USAR,USA Rare Earth,stock,643901.0,1085880.0
-sharonai,SHAZ,SharonAI,stock,555168.0,1084920.0
+quantinuum,QNT,Quantinuum,stock,470228.0,1098220.0
+usa-rare-earth,USAR,USA Rare Earth,stock,356112.0,1096526.0
+credo-technology-group-holding,CRDO,Credo Technology Group Holding,stock,371943.0,1094771.0
+astera-labs,ALAB,Astera Labs,stock,256617.0,1067473.0
+uber,UBER,Uber,stock,177877.0,1045671.0
 franklin-income-equity-focus-etf,INCE,Franklin Income Equity Focus ETF,etf,197.66,1033187.0
 ishares-aaa-a-rated-corporate-bond-etf,QLTA,iShares Aaa - A Rated Corporate Bond ETF,etf,1.79,1026440.0
-baidu,BIDU,Baidu,stock,262720.0,1019596.0
+baidu,BIDU,Baidu,stock,183326.0,1010519.0
+global-x-copper-miners-etf,COPX,Global X Copper Miners ETF,etf,168076.0,1008773.0
 s-p-global,SPGI,S&P Global,stock,9.5,1003098.0
 ishares-systematic-alternatives-active-etf,IALT,iShares Systematic Alternatives Active ETF,etf,51.8,984758.0
-futu-holdings,FUTU,Futu Holdings,stock,218709.0,983257.0
-credo-technology-group-holding,CRDO,Credo Technology Group Holding,stock,370357.0,963555.0
-ishares-ethereum-trust,ETHA,iShares Ethereum Trust,etf,105.59,956814.0
+ishares-ethereum-trust,ETHA,iShares Ethereum Trust,etf,109.68,983109.0
+ciena,CIEN,Ciena,stock,377026.0,971242.0
+futu-holdings,FUTU,Futu Holdings,stock,163911.0,954502.0
+sharonai,SHAZ,SharonAI,stock,222407.0,953737.0
 franklin-us-large-cap-multifactor-index-etf,FLQL,Franklin US Large Cap Multifactor Index ETF,etf,5.26,952001.0
-astera-labs,ALAB,Astera Labs,stock,459490.0,938446.0
-spdr-bloomberg-1-3-month-t-bill-etf,BIL,SPDR Bloomberg 1-3 Month T-Bill ETF,etf,162349.0,929528.0
-tencent,700.HK,Tencent,stock,210649.0,919289.0
-neuralink-pre-ipo,NEURALINK,Neuralink (Pre-IPO),stock,11799.13,917232.0
-fluence-energy,FLNC,Fluence Energy,stock,114606.0,916518.0
+spdr-bloomberg-1-3-month-t-bill-etf,BIL,SPDR Bloomberg 1-3 Month T-Bill ETF,etf,161686.0,930228.0
+fluence-energy,FLNC,Fluence Energy,stock,69756.0,924398.0
+tencent,700.HK,Tencent,stock,28657.0,920092.0
+neuralink-pre-ipo,NEURALINK,Neuralink (Pre-IPO),stock,9079.85,917518.0
 invesco-short-term-treasury-etf,TBLL,Invesco Short Term Treasury ETF,etf,23.51,910645.0
-wendy-s,WEN,Wendy's,stock,91459.0,901272.0
-american-express,AXP,American Express,stock,154159.0,884494.0
-graniteshares-2x-short-sk-hynix-daily-etf,SKDD,GraniteShares 2x Short SK Hynix Daily ETF,etf,595603.0,878114.0
-strive,ASST,Strive,stock,20113.0,868742.0
+strive,ASST,Strive,stock,22434.0,897426.0
+wendy-s,WEN,Wendy's,stock,84223.0,889798.0
+american-express,AXP,American Express,stock,151780.0,876139.0
+fabrinet,FN,Fabrinet,stock,374139.0,870048.0
 ishares-broad-usd-high-yield-corporate-bond-etf,USHY,iShares Broad USD High Yield Corporate Bond ETF,etf,3.97,866087.0
-ishares-msci-japan-etf,EWJ,iShares MSCI Japan ETF,etf,1055370.0,852978.0
-doordash,DASH,DoorDash,stock,14464.15,826315.0
-vanguard-s-p-500-etf,VOO,Vanguard S&P 500 ETF,etf,10567.95,823143.0
-johnson-johnson,JNJ,Johnson & Johnson,stock,15770.79,817965.0
-nio,NIO,NIO,stock,205883.0,798355.0
-pepsico,PEP,PepsiCo,stock,156995.0,770340.0
-roblox,RBLX,Roblox,stock,1006554.0,755540.0
-proshares-short-bitcoin-etf,BITI,ProShares Short Bitcoin ETF,etf,65065.0,735382.0
-exxon-mobil,XOM,Exxon Mobil,stock,323700.0,732887.0
-pfizer,PFE,Pfizer,stock,96854.0,731299.0
-ciena,CIEN,Ciena,stock,153644.0,729104.0
-arteris,AIP,Arteris,stock,24.13,724269.0
-apollo-global-management,APO,Apollo Global Management,stock,6.65,705743.0
-shopify,SHOP,Shopify,stock,218322.0,702591.0
-spotify,SPOT,Spotify,stock,152944.0,687389.0
+lam-research,LRCX,Lam Research,stock,174741.0,841034.0
+ishares-msci-japan-etf,EWJ,iShares MSCI Japan ETF,etf,728969.0,829211.0
+vanguard-s-p-500-etf,VOO,Vanguard S&P 500 ETF,etf,5312.67,822761.0
+nio,NIO,NIO,stock,29204.0,802465.0
+global-x-data-center-digital-infrastructure-etf,DTCR,Global X Data Center & Digital Infrastructure ETF,etf,234400.0,782873.0
+roblox,RBLX,Roblox,stock,683860.0,772132.0
+arteris,AIP,Arteris,stock,25.0,750112.0
+pepsico,PEP,PepsiCo,stock,60205.0,744224.0
+exxon-mobil,XOM,Exxon Mobil,stock,230937.0,723994.0
+shopify,SHOP,Shopify,stock,195549.0,720490.0
+proshares-short-bitcoin-etf,BITI,ProShares Short Bitcoin ETF,etf,1637.96,713485.0
+pfizer,PFE,Pfizer,stock,70735.0,711495.0
+apollo-global-management,APO,Apollo Global Management,stock,6.64,704392.0
 global-x-nasdaq-100-covered-call-etf,QYLD,Global X NASDAQ 100 Covered Call ETF,etf,4.9,683540.0
+spotify,SPOT,Spotify,stock,154825.0,679910.0
 janus-henderson-aaa-clo-etf,JAAA,Janus Henderson AAA CLO ETF,etf,34.38,665537.0
-t-rex-2x-inverse-mstr-daily-target-etf,MSTZ,T-Rex 2X Inverse MSTR Daily Target ETF,etf,2706.53,654451.0
-intuit,INTU,Intuit,stock,146706.0,653291.0
-fabrinet,FN,Fabrinet,stock,190999.0,645360.0
+t-rex-2x-inverse-mstr-daily-target-etf,MSTZ,T-Rex 2X Inverse MSTR Daily Target ETF,etf,232.67,652689.0
+goldman-sachs,GS,Goldman Sachs,stock,30124.0,640471.0
 global-x-s-p-500-covered-call-etf,XYLD,Global X S&P 500 Covered Call ETF,etf,303.17,636507.0
-seagate,STX,Seagate,stock,288359.0,628170.0
-snowflake,SNOW,Snowflake,stock,201656.0,626122.0
-lam-research,LRCX,Lam Research,stock,199460.0,616706.0
+intuit,INTU,Intuit,stock,148763.0,633390.0
+seagate,STX,Seagate,stock,269941.0,619027.0
+snowflake,SNOW,Snowflake,stock,178774.0,614252.0
 vanguard-total-world,VT,Vanguard Total World,etf,13.57,590169.0
-knowledge-atlas-technology,2513.HK,Knowledge Atlas Technology (Zhipu),stock,219795.0,589291.0
-global-x-uranium-etf,URA,Global X Uranium ETF,etf,155497.0,572448.0
-oklo,OKLO,Oklo,stock,261295.0,550267.0
-global-x-data-center-digital-infrastructure-etf,DTCR,Global X Data Center & Digital Infrastructure ETF,etf,123.32,548135.0
-ionq,IONQ,IonQ,stock,165439.0,547233.0
-state-street-energy-select-sector-spdr-fund,XLE,State Street Energy Select Sector SPDR Fund,etf,98.26,531764.0
-bitgo-holdings,BTGO,BitGo Holdings,stock,1568.18,499446.0
-kla,KLAC,KLA,stock,737.47,495497.0
-forward-industries,FWDI,Forward Industries,stock,111660.0,493195.0
-franklin-high-yield-corporate-etf,FLHY,Franklin High Yield Corporate ETF,etf,143.94,491757.0
-nu,NU,Nu,stock,45199.0,480519.0
-ishares-msci-taiwan-etf,EWT,Ishares Msci Taiwan ETF,etf,189553.0,470533.0
-abrdn-physical-palladium-shares-etf,PALL,abrdn Physical Palladium Shares ETF,etf,804.35,456258.0
-galaxy-digital,GLXY,Galaxy Digital,stock,84136.0,456061.0
-direxion-daily-20-year-treasury-bull-3x-etf,TMF,Direxion Daily 20+ Year Treasury Bull 3X ETF,etf,8888.89,450709.0
-penguin-solutions,PENG,Penguin Solutions,stock,124910.0,449908.0
-defi-development-corp,DFDV,DeFi Development Corp.,stock,66604.0,445079.0
-terawulf,WULF,Terawulf,stock,57888.0,444762.0
-intuitive-surgical,ISRG,Intuitive Surgical,stock,158553.0,442185.0
-texas-instruments,TXN,Texas Instruments,stock,151458.0,440001.0
+knowledge-atlas-technology,2513.HK,Knowledge Atlas Technology (Zhipu),stock,22524.0,590025.0
+oklo,OKLO,Oklo,stock,197679.0,572063.0
+global-x-uranium-etf,URA,Global X Uranium ETF,etf,157262.0,556300.0
+ionq,IONQ,IonQ,stock,151383.0,539929.0
+state-street-energy-select-sector-spdr-fund,XLE,State Street Energy Select Sector SPDR Fund,etf,98.28,532430.0
+forward-industries,FWDI,Forward Industries,stock,135798.0,524564.0
+graniteshares-2x-short-sk-hynix-daily-etf,SKDD,GraniteShares 2x Short SK Hynix Daily ETF,etf,590870.0,505262.0
+bitgo-holdings,BTGO,BitGo Holdings,stock,610.21,495132.0
+franklin-high-yield-corporate-etf,FLHY,Franklin High Yield Corporate ETF,etf,144.3,493010.0
+cipher-mining,CIFR,Cipher Mining,stock,108974.0,482786.0
+nu,NU,Nu,stock,5639.0,463265.0
+defi-development-corp,DFDV,DeFi Development Corp.,stock,58683.0,460291.0
+ishares-msci-taiwan-etf,EWT,Ishares Msci Taiwan ETF,etf,82545.0,454036.0
+galaxy-digital,GLXY,Galaxy Digital,stock,11620.16,451997.0
+direxion-daily-20-year-treasury-bull-3x-etf,TMF,Direxion Daily 20+ Year Treasury Bull 3X ETF,etf,4387.5,448547.0
+penguin-solutions,PENG,Penguin Solutions,stock,70801.0,442092.0
+texas-instruments,TXN,Texas Instruments,stock,150652.0,441000.0
+intuitive-surgical,ISRG,Intuitive Surgical,stock,152289.0,440424.0
 franklin-responsibly-sourced-gold-etf,FGDL,Franklin Responsibly Sourced Gold ETF,etf,1.093,434852.0
-figma-ord-shs,FIG,Figma,stock,6394.75,434356.0
-cloudflare,NET,Cloudflare,stock,223094.0,425262.0
+mp-materials,MP,MP Materials,stock,182584.0,427453.0
 franklin-focused-growth-etf,FFOG,Franklin Focused Growth ETF,etf,623.89,422735.0
-ishares-expanded-tech-software-etf,IGV,iShares Expanded Tech-Software ETF,etf,15085.87,419371.0
-hewlett-packard-enterprise,HPE,Hewlett Packard Enterprise,stock,110952.0,414934.0
-newmont,NEM,Newmont,stock,251603.0,414215.0
-mp-materials,MP,MP Materials,stock,232506.0,413842.0
-riot-platforms,RIOT,Riot Platforms,stock,146281.0,409051.0
-polymarket-pre-ipo,POLYMARKET,Polymarket (Pre-IPO),stock,5002.18,408341.0
-ishares-7-10-year-treasury-bond-etf,IEF,iShares 7-10 Year Treasury Bond ETF,etf,26164.0,400603.0
-zoom,ZM,Zoom,stock,82384.0,399368.0
-bank-of-america,BAC,Bank of America,stock,231366.0,395995.0
-d-wave-quantum,QBTS,D-Wave Quantum,stock,182809.0,394996.0
-cipher-mining,CIFR,Cipher Mining,stock,4946.1,392276.0
+polymarket-pre-ipo,POLYMARKET,Polymarket (Pre-IPO),stock,3626.82,418663.0
+cloudflare,NET,Cloudflare,stock,171172.0,412082.0
+hewlett-packard-enterprise,HPE,Hewlett Packard Enterprise,stock,78247.0,407040.0
+ishares-7-10-year-treasury-bond-etf,IEF,iShares 7-10 Year Treasury Bond ETF,etf,14.25,403867.0
+zoom,ZM,Zoom,stock,76695.0,394511.0
 ishares-short-duration-bond-active-etf,NEAR,iShares Short Duration Bond Active ETF,etf,2.42,387978.0
-mongodb,MDB,MongoDB,stock,82790.0,386461.0
-stablecoinx,USDE,Stablecoinx,stock,1127984.0,384997.0
-abbvie,ABBV,AbbVie,stock,41884.0,384753.0
-bending-spoons,BSP,Bending Spoons,stock,102825.0,377069.0
-tencent-holdings,TCEHY,Tencent - ADR,stock,36792.0,374893.0
-ishares-1-3-year-treasury-bond-etf,SHY,iShares 1-3 Year Treasury Bond ETF,etf,2284.38,370298.0
-lululemon,LULU,Lululemon Athletica,stock,24210.0,361937.0
+riot-platforms,RIOT,Riot Platforms,stock,147120.0,387008.0
+d-wave-quantum,QBTS,D-Wave Quantum,stock,173069.0,381710.0
+bending-spoons,BSP,Bending Spoons,stock,53052.0,379712.0
+mongodb,MDB,MongoDB,stock,77792.0,377161.0
+stablecoinx,USDE,Stablecoinx,stock,1061454.0,375621.0
+ishares-1-3-year-treasury-bond-etf,SHY,iShares 1-3 Year Treasury Bond ETF,etf,14.1,374505.0
+ishares-expanded-tech-software-etf,IGV,iShares Expanded Tech-Software ETF,etf,4549.44,372565.0
+tencent-holdings,TCEHY,Tencent - ADR,stock,6987.98,370520.0
+ishares-russell-2000-etf,IWM,iShares Russell 2000 ETF,etf,9527.17,365470.0
 vanguard-real-estate-etf,VNQ,Vanguard Real Estate ETF,etf,5.41,352415.0
-ishares-msci-brazil-etf,EWZ,iShares MSCI Brazil ETF,etf,3751.32,350511.0
-gopro,GPRO,GoPro,stock,90820.0,349612.0
-aehr-test-systems,AEHR,Aehr Test Systems,stock,212619.0,329498.0
-walmart,WMT,Walmart,stock,186880.0,319926.0
-quantum-computing,QUBT,Quantum Computing,stock,198392.0,317531.0
-rivian-automotive,RIVN,Rivian Automotive,stock,198870.0,314488.0
-graniteshares-2x-long-sk-hynix-daily-etf,SKUU,GraniteShares 2x Long SK Hynix Daily ETF,etf,57402.0,289045.0
-draftkings,DKNG,DraftKings,stock,23596.0,284631.0
-lockheed,LMT,Lockheed,stock,82774.0,282902.0
-rockwell-automation,ROK,Rockwell Automation,stock,11082.17,275768.0
-lattice-semiconductor,LSCC,Lattice Semiconductor,stock,2334.88,272655.0
-symbotic,SYM,Symbotic,stock,2538.85,268626.0
-snap,SNAP,Snap,stock,45942.0,267593.0
-sharplink-gaming-inc,SBET,SharpLink Gaming,stock,165523.0,244548.0
-abrdn-physical-platinum-shares-etf,PPLT,abrdn Physical Platinum Shares ETF,etf,625.8,236296.0
-proshares-ultra-crc,CRCA,Proshares Ultra CRC,etf,5432.95,234145.0
-quanta-services,PWR,Quanta Services,stock,3537.63,230025.0
-enphase-energy,ENPH,Enphase Energy,stock,131768.0,221986.0
-bilibili,BILI,Bilibili,stock,30074.0,220735.0
-comcast,CMCSA,Comcast,stock,23469.0,216778.0
-ton,TONX,TON,stock,85.93,214004.0
-schwab-international-equity-etf,SCHF,Schwab International Equity ETF,etf,940.51,209590.0
-sp-funds-s-p-500-sharia-etf,SPUS,SP Funds S&P 500 Sharia ETF,etf,132.4,206504.0
-t-rowe-price-technology-etf,TTEQ,T Rowe Price Technology ETF,etf,181520.0,206482.0
-pop-mart-international,9992.HK,Pop Mart International,stock,27758.0,205177.0
-merck,MRK,Merck,stock,128.68,204434.0
-hut-8,HUT,Hut 8,stock,3650.01,197947.0
-hyperliquid-strategies,PURR,Hyperliquid Strategies,stock,17018.17,191814.0
-invesco-db-commodity-index-tracking-fund,DBC,Invesco DB Commodity Index Tracking Fund,etf,6598.96,189531.0
-vaneck-rare-earth-and-strategic-metals-etf,REMX,VanEck Rare Earth and Strategic Metals ETF,etf,1.86,185275.0
-ups,UPS,UPS,stock,6208.76,182707.0
-redwire,RDW,Redwire,stock,150463.0,181591.0
-ondas-holdings,ONDS,Ondas Holdings,stock,185643.0,173281.0
-danaher,DHR,Danaher,stock,16719.68,171413.0
-applied-digital,APLD,Applied Digital,stock,216791.0,169319.0
-graniteshares-2x-long-coin-daily-etf,CONL,GraniteShares 2x Long COIN Daily ETF,etf,213292.0,166479.0
-rigetti-computing,RGTI,Rigetti Computing,stock,325887.0,163011.0
-li-auto,LI,Li Auto,stock,21728.0,161277.0
-grindr,GRND,Grindr,stock,14295.57,159827.0
-entegris,ENTG,Entegris,stock,27.67,159231.0
-vida-global,VIDA,Vida Global,stock,4279.18,158641.0
-state-street-spdr-portfolio-s-p-500-etf,SPYM,State Street SPDR Portfolio S&P 500 ETF,etf,6591.83,153689.0
-amber,AMBR,Amber,stock,651.82,152703.0
-intuitive-machines,LUNR,Intuitive Machines,stock,162505.0,149578.0
-roundhill-t-rex-2x-long-dram-daily-target-etf,RAM,Roundhill T-REX 2X Long DRAM Daily Target ETF,etf,564085.0,149085.0
-macom-technology-solutions-holdings,MTSI,MACOM Technology Solutions Holdings,stock,712.48,148245.0
-fgi-industries,FGI,FGI Industries,stock,103.21,147536.0
-tower-semiconductor,TSEM,Tower Semiconductor,stock,29354.0,139977.0
-proshares-ultra-qqq,QLD,ProShares Ultra QQQ,etf,60582.0,139655.0
-us-brent-oil-fund,BNO,US Brent Oil Fund,etf,695.63,139152.0
-trip-com-group,TCOM,Trip.com Group,stock,54.87,135685.0
-xiaomi,1810.HK,Xiaomi,stock,166058.0,133664.0
-invesco-qqq-trust-series-1,QQQI,"Invesco QQQ Trust, Series 1",etf,2468.56,131431.0
-philip-morris,PM,Philip Morris,stock,26.23,127523.0
-abrdn-physical-silver-etf,SIVR,abrdn Physical Silver ETF,etf,24.98,125172.0
-webull,BULL,Webull,stock,3578.33,124608.0
-bit-digital,BTBT,Bit Digital,stock,325.67,121211.0
-global-x-silver-miners-etf,SIL,Global X Silver Miners ETF,etf,5.41,120063.0
-astrazeneca,AZN,AstraZeneca,stock,243.94,118440.0
-kraneshares-csi-china-internet-etf,KWEB,KraneShares CSI China Internet ETF,etf,70883.0,114430.0
-nano-nuclear-energy,NNE,Nano Nuclear Energy,stock,103.98,113675.0
-thermo-fisher-scientific,TMO,Thermo Fisher Scientific,stock,534.17,113216.0
-invesco-nasdaq-100-etf,QQQM,Invesco NASDAQ 100 ETF,etf,1658.95,111953.0
-grab-holdings,GRAB,Grab Holdings,stock,94.84,109490.0
-core-scientific,CORZ,Core Scientific,stock,181265.0,106597.0
-ford-motor,F,Ford Motor,stock,12182.33,105482.0
-wolfspeed,WOLF,Wolfspeed,stock,22.62,95085.0
-ishares-msci-india-etf,INDA,iShares MSCI India ETF,etf,7569.39,94922.0
-american-airlines-group,AAL,American Airlines Group,stock,244948.0,93594.0
-joby-aviation,JOBY,Joby Aviation,stock,48867.0,91148.0
-honeywell,HON,Honeywell,stock,37644.0,91003.0
-aurora-innovation,AUR,Aurora Innovation,stock,703.96,90680.0
-on-semiconductor,ON,ON Semiconductor,stock,2773.45,90617.0
-schwab-us-dividend-equity-etf,SCHD,Schwab US Dividend Equity ETF,etf,8953.09,83004.0
-opendoor-technologies,OPEN,Opendoor Technologies,stock,766.59,74245.0
-occidental-petroleum,OXY,Occidental Petroleum,stock,1591.83,73373.0
-krispy-kreme,DNUT,Krispy Kreme,stock,318.8,72133.0
+mara-holdings,MARA,MARA Holdings,stock,196689.0,351760.0
+abbvie,ABBV,AbbVie,stock,8637.99,349674.0
+gopro,GPRO,GoPro,stock,84801.0,345774.0
+lululemon,LULU,Lululemon Athletica,stock,10060.01,342099.0
+ishares-msci-brazil-etf,EWZ,iShares MSCI Brazil ETF,etf,20375.0,338528.0
+aehr-test-systems,AEHR,Aehr Test Systems,stock,153863.0,334902.0
+rivian-automotive,RIVN,Rivian Automotive,stock,216046.0,321263.0
+terawulf,WULF,Terawulf,stock,2321.25,319398.0
+newmont,NEM,Newmont,stock,5202.39,319258.0
+figma-ord-shs,FIG,Figma,stock,3376.87,310454.0
+graniteshares-2x-long-sk-hynix-daily-etf,SKUU,GraniteShares 2x Long SK Hynix Daily ETF,etf,43808.0,302950.0
+lockheed,LMT,Lockheed,stock,43152.0,282057.0
+lattice-semiconductor,LSCC,Lattice Semiconductor,stock,105.1,280615.0
+johnson-johnson,JNJ,Johnson & Johnson,stock,9769.68,270536.0
+draftkings,DKNG,DraftKings,stock,79239.0,268043.0
+rockwell-automation,ROK,Rockwell Automation,stock,100.37,266816.0
+symbotic,SYM,Symbotic,stock,100.48,266098.0
+snap,SNAP,Snap,stock,3549.68,251355.0
+walmart,WMT,Walmart,stock,198612.0,245066.0
+proshares-ultra-crc,CRCA,Proshares Ultra CRC,etf,4013.25,235776.0
+abrdn-physical-palladium-shares-etf,PALL,abrdn Physical Palladium Shares ETF,etf,60582.0,233769.0
+quantum-computing,QUBT,Quantum Computing,stock,10311.79,231452.0
+bank-of-america,BAC,Bank of America,stock,205346.0,231072.0
+domino-s-pizza,DPZ,Domino's Pizza,stock,340992.0,229654.0
+abrdn-physical-platinum-shares-etf,PPLT,abrdn Physical Platinum Shares ETF,etf,1087.9,227193.0
+enphase-energy,ENPH,Enphase Energy,stock,148817.0,219622.0
+ton,TONX,TON,stock,872.48,213993.0
+schwab-international-equity-etf,SCHF,Schwab International Equity ETF,etf,997.93,212215.0
+sharplink-gaming-inc,SBET,SharpLink Gaming,stock,145597.0,207405.0
+sp-funds-s-p-500-sharia-etf,SPUS,SP Funds S&P 500 Sharia ETF,etf,70.27,206254.0
+t-rowe-price-technology-etf,TTEQ,T Rowe Price Technology ETF,etf,44428.0,205404.0
+pop-mart-international,9992.HK,Pop Mart International,stock,20544.0,204353.0
+comcast,CMCSA,Comcast,stock,3710.84,202770.0
+hut-8,HUT,Hut 8,stock,71.46,194633.0
+bilibili,BILI,Bilibili,stock,11251.95,192883.0
+invesco-db-commodity-index-tracking-fund,DBC,Invesco DB Commodity Index Tracking Fund,etf,6606.77,189755.0
+doordash,DASH,DoorDash,stock,47769.0,185724.0
+ups,UPS,UPS,stock,1490.9,181029.0
+applied-digital,APLD,Applied Digital,stock,172000.0,178096.0
+amber,AMBR,Amber,stock,1.15,173346.0
+danaher,DHR,Danaher,stock,3097.29,166587.0
+kla,KLAC,KLA,stock,34.55,165253.0
+grindr,GRND,Grindr,stock,1772.62,158434.0
+redwire,RDW,Redwire,stock,143476.0,157854.0
+macom-technology-solutions-holdings,MTSI,MACOM Technology Solutions Holdings,stock,120.76,153672.0
+intuitive-machines,LUNR,Intuitive Machines,stock,155291.0,152509.0
+state-street-spdr-portfolio-s-p-500-etf,SPYM,State Street SPDR Portfolio S&P 500 ETF,etf,87.93,152401.0
+vida-global,VIDA,Vida Global,stock,2256.3,152274.0
+li-auto,LI,Li Auto,stock,123.7,149020.0
+fgi-industries,FGI,FGI Industries,stock,33.7,147778.0
+tower-semiconductor,TSEM,Tower Semiconductor,stock,5506.83,144189.0
+roundhill-t-rex-2x-long-dram-daily-target-etf,RAM,Roundhill T-REX 2X Long DRAM Daily Target ETF,etf,126975.0,136860.0
+trip-com-group,TCOM,Trip.com Group,stock,7.14,136178.0
+xiaomi,1810.HK,Xiaomi,stock,291896.0,133294.0
+invesco-qqq-trust-series-1,QQQI,"Invesco QQQ Trust, Series 1",etf,144.62,132345.0
+webull,BULL,Webull,stock,1745.21,127612.0
+abrdn-physical-silver-etf,SIVR,abrdn Physical Silver ETF,etf,89.85,127187.0
+proshares-ultra-qqq,QLD,ProShares Ultra QQQ,etf,625.14,126908.0
+global-x-silver-miners-etf,SIL,Global X Silver Miners ETF,etf,5.57,123617.0
+philip-morris,PM,Philip Morris,stock,17.57,123293.0
+astrazeneca,AZN,AstraZeneca,stock,89.04,118447.0
+ondas-holdings,ONDS,Ondas Holdings,stock,181808.0,116045.0
+nano-nuclear-energy,NNE,Nano Nuclear Energy,stock,19.88,115554.0
+invesco-nasdaq-100-etf,QQQM,Invesco NASDAQ 100 ETF,etf,377.71,110437.0
+core-scientific,CORZ,Core Scientific,stock,142350.0,104116.0
+rigetti-computing,RGTI,Rigetti Computing,stock,152500.0,103883.0
+ford-motor,F,Ford Motor,stock,2911.28,98745.0
+aurora-innovation,AUR,Aurora Innovation,stock,34.27,94131.0
+wolfspeed,WOLF,Wolfspeed,stock,6.03,94103.0
+honeywell,HON,Honeywell,stock,7602.33,90142.0
+schwab-us-dividend-equity-etf,SCHD,Schwab US Dividend Equity ETF,etf,98.95,89268.0
+graniteshares-2x-long-coin-daily-etf,CONL,GraniteShares 2x Long COIN Daily ETF,etf,21278.0,73431.0
+occidental-petroleum,OXY,Occidental Petroleum,stock,274.73,72637.0
+conocophillips,COP,ConocoPhillips,stock,181860.0,72516.0
+krispy-kreme,DNUT,Krispy Kreme,stock,991.28,71832.0
+ishares-msci-india-etf,INDA,iShares MSCI India ETF,etf,134.83,70592.0
+joby-aviation,JOBY,Joby Aviation,stock,253.05,69895.0
 grayscale-ethereum-staking-etf,ETHE,Grayscale Ethereum Staking ETF,etf,14445.8,69893.0
-netapp,NTAP,NetApp,stock,26192.0,69165.0
 target,TGT,Target,stock,176.7,69011.0
-us-natural-gas-fund,UNG,US Natural Gas Fund,etf,188191.0,68948.0
-palatin-technologies,PTN,Palatin Technologies,stock,3310.11,67809.0
-datadog,DDOG,Datadog,stock,28571.0,67118.0
-rtx,RTX,RTX,stock,15322.74,64695.0
-sony-group,SONY,Sony Group,stock,540.69,64603.0
-home-depot,HD,Home Depot,stock,22351.0,64094.0
-poet-technologies,POET,POET Technologies,stock,30687.0,64055.0
-1-800-flowers-com,FLWS,1-800-Flowers.Com,stock,2.68,63755.0
-invesco-s-p-500-momentum-etf,SPMO,Invesco S&P 500 Momentum ETF,etf,4783.07,59974.0
-rumble,RUM,Rumble,stock,10845.98,57110.0
-ase-technology,ASX,ASE Technology - ADR,stock,46018.0,56801.0
+us-natural-gas-fund,UNG,US Natural Gas Fund,etf,180909.0,68674.0
+palatin-technologies,PTN,Palatin Technologies,stock,1311.87,66137.0
+datadog,DDOG,Datadog,stock,2140.54,65213.0
+home-depot,HD,Home Depot,stock,8587.54,63145.0
+poet-technologies,POET,POET Technologies,stock,2754.49,59078.0
+invesco-s-p-500-momentum-etf,SPMO,Invesco S&P 500 Momentum ETF,etf,737.16,57745.0
+netapp,NTAP,NetApp,stock,314.69,56617.0
+rumble,RUM,Rumble,stock,1950.35,56503.0
 sp-funds-s-p-global-technology-etf,SPTE,SP Funds S&P Global Technology ETF,etf,11.36,55418.0
-state-street-technology-select-sector-spdr-etf,XLK,State Street Technology Select Sector SPDR ETF,etf,65323.0,54791.0
-amkor-technology,AMKR,Amkor Technology,stock,189612.0,54655.0
-jpmorgan-nasdaq-equity-premium-income-etf,JEPQ,JPMorgan Nasdaq Equity Premium Income ETF,etf,45838.0,54562.0
-caterpillar,CAT,Caterpillar,stock,145618.0,54121.0
-mobileye-global,MBLY,Mobileye Global,stock,423.64,52889.0
-ero-copper,ERO,Ero Copper,stock,1540.09,52486.0
-whitefiber,WYFI,WhiteFiber,stock,532.17,51778.0
-hubbell,HUBB,Hubbell,stock,755.14,51743.0
-vaneck-gold-miners-etf,GDX,VanEck Gold Miners ETF,etf,1786.91,50453.0
-samsung-electronics,005930.KS,Samsung Electronics,stock,995.24,50223.0
-figure-technology-solutions,FIGR,Figure Technology Solutions,stock,9340.34,49809.0
-nuscale-power,SMR,NuScale Power,stock,148356.0,49166.0
-sp-funds-s-p-world-ex-us-etf,SPWO,SP Funds S&P World (ex-US) ETF,etf,157.39,48445.0
-hertz-global-holdings,HTZ,Hertz Global Holdings,stock,7670.28,47969.0
+samsung-electronics,005930.KS,Samsung Electronics,stock,615.18,54943.0
+ero-copper,ERO,Ero Copper,stock,3.41,54194.0
+caterpillar,CAT,Caterpillar,stock,154723.0,54081.0
+mobileye-global,MBLY,Mobileye Global,stock,19.94,53081.0
+hubbell,HUBB,Hubbell,stock,17.13,52726.0
+whitefiber,WYFI,WhiteFiber,stock,454.69,52679.0
+vaneck-gold-miners-etf,GDX,VanEck Gold Miners ETF,etf,298.42,50668.0
+nuscale-power,SMR,NuScale Power,stock,147807.0,49150.0
+figure-technology-solutions,FIGR,Figure Technology Solutions,stock,2012.6,47603.0
+sp-funds-s-p-world-ex-us-etf,SPWO,SP Funds S&P World (ex-US) ETF,etf,103.31,46920.0
+hesai-group,HSAI,Hesai Group,stock,11.3,46397.0
 marathon-petroleum,MPC,Marathon Petroleum,stock,11745.21,45940.0
-hesai-group,HSAI,Hesai Group,stock,568.01,45892.0
-mgm-resorts-international,MGM,MGM Resorts International,stock,154.07,44337.0
-teradyne,TER,Teradyne,stock,164151.0,42952.0
-schwab-us-reit-etf,SCHH,Schwab US REIT ETF,etf,1109.37,42869.0
-talen-energy,TLN,Talen Energy,stock,575.35,42624.0
-bitdeer-technologies,BTDR,Bitdeer Technologies,stock,402.77,42271.0
-oura-pre-ipo,OURA,Oura (Pre-IPO),stock,6.14,42117.0
-nvent-electric,NVT,nVent Electric,stock,616.75,41925.0
-altria,MO,Altria,stock,1201.94,41156.0
-sk-hynix-inc,000660.KS,SK Hynix,stock,22227.0,41141.0
+cheniere-energy,LNG,Cheniere Energy,stock,38581.0,45538.0
+grab-holdings,GRAB,Grab Holdings,stock,5257.42,45465.0
+amkor-technology,AMKR,Amkor Technology,stock,152193.0,44731.0
+teradyne,TER,Teradyne,stock,154801.0,44582.0
+mgm-resorts-international,MGM,MGM Resorts International,stock,69.07,44322.0
+oura-pre-ipo,OURA,Oura (Pre-IPO),stock,3091.25,44000.0
+state-street-technology-select-sector-spdr-etf,XLK,State Street Technology Select Sector SPDR ETF,etf,1906.72,43558.0
+hertz-global-holdings,HTZ,Hertz Global Holdings,stock,2421.33,43361.0
+jpmorgan-nasdaq-equity-premium-income-etf,JEPQ,JPMorgan Nasdaq Equity Premium Income ETF,etf,19.79,42632.0
+sk-hynix-inc,000660.KS,SK Hynix,stock,3832.44,42518.0
+schwab-us-reit-etf,SCHH,Schwab US REIT ETF,etf,933.56,42495.0
+firefly-aerospace,FLY,Firefly Aerospace,stock,5612.04,42236.0
+altria,MO,Altria,stock,1287.15,40865.0
 the-travelers-companies,TRV,The Travelers Companies,stock,10321.35,40814.0
-fiserv,FISV,Fiserv,stock,18014.6,40779.0
-conocophillips,COP,ConocoPhillips,stock,276695.0,40588.0
-southwest-airlines,LUV,Southwest Airlines,stock,20444.0,40310.0
+alphabet-class-c,GOOG,Alphabet Class C,stock,9.5,40073.0
+bitdeer-technologies,BTDR,Bitdeer Technologies,stock,244.06,39949.0
 mks-inc,MKSI,MKS,stock,5221.44,39518.0
-archer-aviation,ACHR,Archer Aviation,stock,178745.0,39278.0
-cheniere-energy,LNG,Cheniere Energy,stock,70540.0,38784.0
-mckesson,MCK,McKesson,stock,105.47,38375.0
-interactive-brokers-group,IBKR,Interactive Brokers Group,stock,11581.75,37289.0
-ouster,OUST,Ouster,stock,208.0,37003.0
-twilio,TWLO,Twilio,stock,4250.21,36820.0
+mckesson,MCK,McKesson,stock,18.54,38244.0
+hyperliquid-strategies,PURR,Hyperliquid Strategies,stock,3289.88,37352.0
 unilever,UL,Unilever,stock,284.87,36772.0
-hp,HPQ,HP,stock,2988.53,36347.0
-sphere-entertainment,SPHR,Sphere Entertainment,stock,4048.34,36042.0
 ishares-3-7-year-treasury-bond-etf,IEI,iShares 3-7 Year Treasury Bond ETF,etf,24.76,35064.0
-globalfoundries,GFS,GlobalFoundries,stock,192859.0,35009.0
-keel-infrastructure,KEEL,Keel Infrastructure,stock,153035.0,33436.0
-us-copper-index-fund,CPER,US Copper Index Fund,etf,22.6,33307.0
-bullish,BLSH,Bullish,stock,4757.62,33240.0
-firefly-aerospace,FLY,Firefly Aerospace,stock,40979.0,32990.0
+first-trust-nasdaq-cybersecurity-etf,CIBR,First Trust NASDAQ Cybersecurity ETF,etf,485.15,34694.0
+hp,HPQ,HP,stock,1139.43,34101.0
+us-copper-index-fund,CPER,US Copper Index Fund,etf,2.67,33819.0
+ouster,OUST,Ouster,stock,616.66,33806.0
+fiserv,FISV,Fiserv,stock,2579.16,33801.0
+sphere-entertainment,SPHR,Sphere Entertainment,stock,1686.24,33092.0
+twilio,TWLO,Twilio,stock,212.71,33062.0
+infosys-limited,INFY,Infosys Limited,stock,2566.06,32959.0
+interactive-brokers-group,IBKR,Interactive Brokers Group,stock,2462.92,32904.0
+keel-infrastructure,KEEL,Keel Infrastructure,stock,145734.0,32821.0
 anheuser-busch-inbev-sa,BUD,Anheuser-Busch Inbev SA,stock,6.71,32623.0
 american-electric-power,AEP,American Electric Power,stock,343.95,32319.0
-freeport-mcmoran,FCX,Freeport-McMoRan,stock,183052.0,32227.0
-red-cat-holdings,RCAT,Red Cat Holdings,stock,897.3,31858.0
-valero-energy,VLO,Valero Energy,stock,131017.0,31259.0
-proshares-ultrapro-s-p500-etf,UPRO,ProShares UltraPro S&P500 ETF,etf,4743.29,30525.0
-northrop-grumman,NOC,Northrop Grumman,stock,127.18,30432.0
-first-trust-nasdaq-cybersecurity-etf,CIBR,First Trust NASDAQ Cybersecurity ETF,etf,33967.0,29933.0
-okta,OKTA,Okta,stock,52630.0,29907.0
+kraneshares-csi-china-internet-etf,KWEB,KraneShares CSI China Internet ETF,etf,2248.2,31579.0
+northrop-grumman,NOC,Northrop Grumman,stock,131.37,31435.0
+proshares-ultrapro-s-p500-etf,UPRO,ProShares UltraPro S&P500 ETF,etf,79.13,30920.0
+southwest-airlines,LUV,Southwest Airlines,stock,43.23,30567.0
+valero-energy,VLO,Valero Energy,stock,32302.0,29983.0
+archer-aviation,ACHR,Archer Aviation,stock,148693.0,29886.0
+red-cat-holdings,RCAT,Red Cat Holdings,stock,85.48,29495.0
 banco-santander-sa,SAN,Banco Santander SA,stock,19.77,29352.0
-carnival-corporation,CCL,Carnival Corporation,stock,15212.18,28743.0
+ase-technology,ASX,ASE Technology - ADR,stock,30.98,29039.0
+amgen,AMGN,Amgen,stock,150839.0,28402.0
 workday,WDAY,Workday,stock,47.9,28150.0
-coupang,CPNG,Coupang,stock,163007.0,27407.0
-infosys-limited,INFY,Infosys Limited,stock,34534.0,26149.0
+on-semiconductor,ON,ON Semiconductor,stock,50.48,27183.0
+bp-plc,BP,BP PLC,stock,45575.0,27016.0
+cognex,CGNX,Cognex,stock,3742.24,26788.0
+uranium-energy,UEC,Uranium Energy,stock,99.59,25970.0
 fidelity-wise-origin-bitcoin-fund,FBTC,Fidelity Wise Origin Bitcoin Fund,etf,9514.71,25772.0
 motorola-solutions,MSI,Motorola Solutions,stock,395.87,25513.0
 duke-energy,DUK,Duke Energy,stock,272.82,25451.0
-amgen,AMGN,Amgen,stock,167033.0,25343.0
 weride,WRD,WeRide,stock,7.12,25324.0
-uranium-energy,UEC,Uranium Energy,stock,905.67,24901.0
-boston-scientific,BSX,Boston Scientific,stock,10.77,24538.0
-lightwave-logic,LWLG,Lightwave Logic,stock,6425.92,24128.0
-sunrun,RUN,Sunrun,stock,184.65,24095.0
-ttm-technologies,TTMI,TTM Technologies,stock,153144.0,23977.0
-united-microelectronics,UMC,United Microelectronics - ADR,stock,8411.77,23752.0
-cameco,CCJ,Cameco,stock,2.59,23065.0
-vertex-pharmaceuticals,VRTX,Vertex Pharmaceuticals,stock,935.14,22471.0
-vanguard-high-dividend-yield-etf,VYM,Vanguard High Dividend Yield ETF,etf,36.95,22248.0
-carvana,CVNA,Carvana,stock,34611.0,22022.0
-morgan-stanley,MS,Morgan Stanley,stock,11042.83,21997.0
-blackrock-inc,BLK,Blackrock,stock,158788.0,21936.0
-infleqtion,INFQ,Infleqtion,stock,3841.47,21705.0
-analog-devices,ADI,Analog Devices,stock,197394.0,21535.0
-agnc-investment-corp,AGNC,AGNC Investment Corp.,stock,79.15,21385.0
-vale-sa,VALE,Vale SA,stock,11692.75,21244.0
+lightwave-logic,LWLG,Lightwave Logic,stock,150.19,25013.0
+tempus-ai,TEM,Tempus AI,stock,25247.0,24805.0
+boston-scientific,BSX,Boston Scientific,stock,10.86,24286.0
+sunrun,RUN,Sunrun,stock,92.32,24095.0
+freeport-mcmoran,FCX,Freeport-McMoRan,stock,156949.0,22405.0
+vanguard-high-dividend-yield-etf,VYM,Vanguard High Dividend Yield ETF,etf,33.39,22124.0
+agnc-investment-corp,AGNC,AGNC Investment Corp.,stock,79.14,21539.0
 sp-funds-s-p-global-reit-sharia-etf,SPRE,SP Funds S&P Global REIT Sharia ETF,etf,10.01,21109.0
-roundhill-photonics-optics-etf,LYTE,Roundhill Photonics & Optics ETF,etf,33048.0,20340.0
-united-states-antimony,UAMY,United States Antimony,stock,489.37,20107.0
-navitas-semiconductor,NVTS,Navitas Semiconductor,stock,61.86,19737.46
+infleqtion,INFQ,Infleqtion,stock,337.87,20821.0
+carnival-corporation,CCL,Carnival Corporation,stock,47.64,20787.0
+united-states-antimony,UAMY,United States Antimony,stock,485.28,19939.16
 alnylam-pharmaceuticals,ALNY,Alnylam Pharmaceuticals,stock,2298.41,19695.35
 vanguard-energy-etf,VDE,Vanguard Energy ETF,etf,77.96,19656.46
-plug-power,PLUG,Plug Power,stock,146308.0,19034.62
-aerovironment,AVAV,AeroVironment,stock,18923.83,18857.29
-monolithic-power-systems,MPWR,Monolithic Power Systems,stock,411.26,18687.28
-echostar,ECHO,EchoStar,stock,6276.71,18226.17
-ishares-biotechnology-etf,IBB,iShares Biotechnology ETF,etf,881.63,18180.14
-himax-technologies,HIMX,Himax Technologies,stock,141.77,18119.68
-vicor,VICR,Vicor,stock,295.15,17423.05
-lennar,LEN,Lennar,stock,11877.15,17385.93
-global-x-robotics-artificial-intelligence-etf,BOTZ,Global X Robotics & Artificial Intelligence ETF,etf,13118.71,16719.71
-sprott-uranium-miners-etf,URNM,Sprott Uranium Miners ETF,etf,870.05,16474.14
-akamai-technologies,AKAM,Akamai Technologies,stock,43258.0,16266.96
-celestica,CLS,Celestica,stock,13660.11,16059.77
+navitas-semiconductor,NVTS,Navitas Semiconductor,stock,14.11,19187.0
+united-microelectronics,UMC,United Microelectronics - ADR,stock,314.65,18966.26
+blackrock-inc,BLK,Blackrock,stock,159548.0,18818.19
+plug-power,PLUG,Plug Power,stock,151782.0,18660.81
+himax-technologies,HIMX,Himax Technologies,stock,6.7,18262.05
+ishares-biotechnology-etf,IBB,iShares Biotechnology ETF,etf,881.61,18245.46
+bullish,BLSH,Bullish,stock,41.52,18026.23
+roundhill-photonics-optics-etf,LYTE,Roundhill Photonics & Optics ETF,etf,1255.31,17437.95
+linde-plc,LIN,Linde plc,stock,1039.74,17016.78
+sprott-uranium-miners-etf,URNM,Sprott Uranium Miners ETF,etf,36.65,16777.69
+hilton-worldwide,HLT,Hilton Worldwide,stock,16105.51,16217.08
+aerovironment,AVAV,AeroVironment,stock,1735.86,15970.09
 vinfast-auto,VFS,VinFast Auto,stock,4418.98,15713.92
 uipath,PATH,UiPath,stock,282.98,15629.26
-direxion-daily-small-cap-bear-3x-shares-etf,TZA,Direxion Daily Small Cap Bear 3X Shares ETF,etf,171.35,15462.27
-regeneron-pharmaceuticals,REGN,Regeneron Pharmaceuticals,stock,156981.0,15391.43
-fortinet,FTNT,Fortinet ,stock,1384.2,15303.31
-utilities-select-sector-spdr-fund,XLU,Utilities Select Sector SPDR Fund,etf,2901.76,15213.69
-ark-innovation-etf,ARKK,ARK Innovation ETF,etf,35492.0,15189.98
-vanguard-information-technology-etf,VGT,Vanguard Information Technology ETF,etf,145.72,14708.56
-first-solar,FSLR,First Solar,stock,55.29,13824.66
-state-street-spdr-dow-jones-industrial-average-etf-trust,DIA,State Street SPDR Dow Jones Industrial Average ETF Trust,etf,1247.45,13721.08
-sp-funds-dow-jones-global-sukuk-etf,SPSK,SP Funds Dow Jones Global Sukuk ETF,etf,22.86,13413.85
+coupang,CPNG,Coupang,stock,149938.0,15554.26
+regeneron-pharmaceuticals,REGN,Regeneron Pharmaceuticals,stock,158919.0,14965.13
+vanguard-information-technology-etf,VGT,Vanguard Information Technology ETF,etf,121.24,14894.68
+fortinet,FTNT,Fortinet ,stock,10.38,14749.11
+merck,MRK,Merck,stock,4.95,14716.79
+rtx,RTX,RTX,stock,2150.85,14489.33
+akamai-technologies,AKAM,Akamai Technologies,stock,3046.82,14433.04
+morgan-stanley,MS,Morgan Stanley,stock,10.5,14212.74
+vicor,VICR,Vicor,stock,4.53,13981.83
+first-solar,FSLR,First Solar,stock,32.85,13889.54
+state-street-spdr-dow-jones-industrial-average-etf-trust,DIA,State Street SPDR Dow Jones Industrial Average ETF Trust,etf,499.67,13664.95
+celestica,CLS,Celestica,stock,129.09,13504.3
+sp-funds-dow-jones-global-sukuk-etf,SPSK,SP Funds Dow Jones Global Sukuk ETF,etf,22.84,13401.55
+echostar,ECHO,EchoStar,stock,2185.76,13284.94
 sprott-nickel-miners-etf,NIKL,Sprott Nickel Miners ETF,etf,14.01,13280.14
-wisdomtree-floating-rate-treasury-fund,USFR,WisdomTree Floating Rate Treasury Fund,etf,121.41,13190.52
-powell-industries,POWL,Powell Industries,stock,181.97,13072.57
-strategy-stride-preferred,STRD,Strategy Stride Preferred,stock,97.82,13014.17
+strategy-stride-preferred,STRD,Strategy Stride Preferred,stock,98.75,13137.46
+powell-industries,POWL,Powell Industries,stock,4.0,12892.44
 sea,SE,Sea,stock,2857.42,12803.05
-netease,NTES,NetEase,stock,34.75,12729.04
-rio-tinto,RIO,Rio Tinto,stock,12547.87,12676.25
-generac-holdings,GNRC,Generac Holdings,stock,20231.0,12327.76
+utilities-select-sector-spdr-fund,XLU,Utilities Select Sector SPDR Fund,etf,494.9,12546.67
 grayscale-bitcoin-trust-etf,GBTC,Grayscale Bitcoin Trust ETF,etf,0.977608,12281.21
-invesco-optimum-yld-dvsfd-cmd-str-no-k-1-etf,PDBC,Invesco Optimum Yld Dvsfd Cmd Str No K-1 ETF,etf,14.97,12234.78
 vanguard-ftse-emerging-markets-etf,VWO,Vanguard FTSE Emerging Markets ETF,etf,152.08,12203.45
+invesco-optimum-yld-dvsfd-cmd-str-no-k-1-etf,PDBC,Invesco Optimum Yld Dvsfd Cmd Str No K-1 ETF,etf,3.63,11956.31
 direxion-daily-avgo-bull-2x-shares,AVL,Direxion Daily AVGO Bull 2X Shares,etf,0.00179888,11724.11
 ishares-us-aerospace-and-defense-etf,ITA,iShares US Aerospace and Defense ETF,etf,398.4,11696.59
-fidelity-total-bond-etf,FBND,Fidelity Total Bond ETF,etf,5.02,11296.57
+fidelity-total-bond-etf,FBND,Fidelity Total Bond ETF,etf,5.0,11283.16
 cheesecake-factory,CAKE,Cheesecake Factory,stock,306.19,11235.33
-novartis-ag,NVS,Novartis AG,stock,11192.64,11182.68
-virgin-galactic,SPCE,Virgin Galactic,stock,29.98,11134.93
-everpure,P,Everpure,stock,1409.91,11122.2
-stmicroelectronics,STM,STMicroelectronics,stock,20688.0,11035.4
+sony-group,SONY,Sony Group,stock,0.00129947,11074.05
+virgin-galactic,SPCE,Virgin Galactic,stock,47.55,10979.9
+direxion-daily-small-cap-bear-3x-shares-etf,TZA,Direxion Daily Small Cap Bear 3X Shares ETF,etf,475.93,10889.77
 rubrik,RBRK,Rubrik,stock,199.14,10877.93
-shell,SHEL,Shell,stock,51.4,10845.71
+everpure,P,Everpure,stock,893.43,10860.28
+shell,SHEL,Shell,stock,51.65,10847.17
 first-trust-global-tactical-commodity-strategy-fund,FTGC,First Trust Global Tactical Commodity Strategy Fund,etf,5.0,10514.59
-tootsie-roll-industries,TR,Tootsie Roll Industries,stock,2330.73,10373.67
-marriott-international,MAR,Marriott International,stock,16124.99,10033.99
+tootsie-roll-industries,TR,Tootsie Roll Industries,stock,86.41,10381.13
+vale-sa,VALE,Vale SA,stock,160.82,10251.78
+synopsys,SNPS,Synopsys,stock,13950.55,10001.13
 brightspring-health-services,BTSG,BrightSpring Health Services,stock,10211.21,9987.22
 invesco-phlx-semiconductor-etf,SOXQ,Invesco PHLX Semiconductor ETF,etf,47.62,9933.87
 becton-dickinson,BDX,Becton Dickinson,stock,7375.41,9901.12
-proshares-ultrapro-short-s-p-500,SPXU,ProShares UltraPro Short S&P 500,etf,12.87,9782.45
+proshares-ultrapro-short-s-p-500,SPXU,ProShares UltraPro Short S&P 500,etf,12.87,9820.14
 fundrise-innovation-fund,VCX,Fundrise Innovation Fund,stock,6513.25,9675.25
+tencent-music-entertainment-group,TME,Tencent Music Entertainment Group,stock,127.53,9628.17
 waterdrop,WDH,Waterdrop,stock,2.25,9236.55
-tencent-music-entertainment-group,TME,Tencent Music Entertainment Group,stock,486.19,9121.39
-comfort-systems-usa,FIX,Comfort Systems USA,stock,370.14,9054.19
-gilead-sciences,GILD,Gilead Sciences,stock,7685.15,8839.12
-synopsys,SNPS,Synopsys,stock,39993.0,8369.76
-bigbear-ai-holdings,BBAI,BigBear.ai Holdings,stock,46.17,8366.13
-sprott-funds-trust-sprott-junior-uranium-miners-etf,URNJ,Sprott Funds Trust Sprott Junior Uranium Miners ETF,etf,9.56,8338.07
-energy-fuels,UUUU,Energy Fuels,stock,7.48,8285.44
-tempus-ai,TEM,Tempus AI,stock,423.75,8232.56
-vanguard-total-international-stock-etf,VXUS,Vanguard Total International Stock ETF,etf,19022.42,8226.9
+stmicroelectronics,STM,STMicroelectronics,stock,401.46,9082.3
+comfort-systems-usa,FIX,Comfort Systems USA,stock,43.66,9005.27
+okta,OKTA,Okta,stock,4695.18,8888.0
+american-airlines-group,AAL,American Airlines Group,stock,147772.0,8748.51
+gilead-sciences,GILD,Gilead Sciences,stock,668.21,8665.33
+energy-fuels,UUUU,Energy Fuels,stock,5.03,8648.0
+bigbear-ai-holdings,BBAI,BigBear.ai Holdings,stock,269.71,8509.81
+sprott-funds-trust-sprott-junior-uranium-miners-etf,URNJ,Sprott Funds Trust Sprott Junior Uranium Miners ETF,etf,1.75,8475.35
+vanguard-total-international-stock-etf,VXUS,Vanguard Total International Stock ETF,etf,19.79,8433.02
+tron,TRON,Tron,stock,1.62,8229.74
 camtek,CAMT,Camtek,stock,5999.49,8094.76
-booking,BKNG,Booking,stock,5443.72,8067.84
+gitlab,GTLB,Gitlab,stock,788.97,7937.71
 sterling-infrastructure,STRL,Sterling Infrastructure,stock,253.05,7918.7
-veeva-systems,VEEV,Veeva Systems,stock,8638.68,7835.72
-clover-health-investments,CLOV,Clover Health Investments,stock,48.03,7805.32
-tron,TRON,Tron,stock,12.21,7757.41
+clover-health-investments,CLOV,Clover Health Investments,stock,36.01,7804.78
 victoria-s-secret,VSXY,Victoria's Secret,stock,78.93,7742.36
+global-x-robotics-artificial-intelligence-etf,BOTZ,Global X Robotics & Artificial Intelligence ETF,etf,29.84,7703.96
 solaredge-technologies,SEDG,SolarEdge Technologies,stock,23.73,7580.67
-sellas-life-sciences-group,SLS,Sellas Life Sciences Group,stock,40.65,7545.5
-kohls,KSS,Kohls,stock,1.63,7500.0
-gitlab,GTLB,Gitlab,stock,1087.12,7464.56
+sellas-life-sciences-group,SLS,Sellas Life Sciences Group,stock,17.14,7536.93
 crispr-therapeutics,CRSP,CRISPR Therapeutics,stock,53.94,7440.52
-playboy,PLBY,Playboy,stock,268.0,7179.84
+kohls,KSS,Kohls,stock,62.74,7240.86
 vanguard-dividend-appreciation-etf,VIG,Vanguard Dividend Appreciation ETF,etf,6.28,7131.63
-maxlinear,MXL,MaxLinear,stock,153762.0,7019.91
+monolithic-power-systems,MPWR,Monolithic Power Systems,stock,4354.92,7038.55
 on-holding-ag,ONON,On Holding AG,stock,28.42,6987.77
 tema-space-innovators-etf,NASA,Tema Space Innovators ETF,etf,137.67,6987.19
-soundhound-ai,SOUN,SoundHound AI,stock,141432.0,6811.06
-franklin-bitcoin-etf,EZBC,Franklin Bitcoin ETF,etf,566.96,6806.97
-jpmorgan-equity-premium-income-etf,JEPI,JPMorgan Equity Premium Income ETF,etf,39.59,6710.62
-proshares-bitcoin-etf,BITO,ProShares Bitcoin ETF,etf,21318.0,6691.47
+playboy,PLBY,Playboy,stock,142.9,6976.77
+soundhound-ai,SOUN,SoundHound AI,stock,151082.0,6835.79
+franklin-bitcoin-etf,EZBC,Franklin Bitcoin ETF,etf,566.17,6797.51
+carvana,CVNA,Carvana,stock,624.65,6699.2
 strategy-strife-preferred,STRF,Strategy Strife Preferred,stock,489.73,6502.71
 unity-software,U,Unity Software,stock,4998.78,6468.38
+jpmorgan-equity-premium-income-etf,JEPI,JPMorgan Equity Premium Income ETF,etf,329.19,6389.0
+vertex-pharmaceuticals,VRTX,Vertex Pharmaceuticals,stock,15.96,6311.91
+globalfoundries,GFS,GlobalFoundries,stock,156774.0,6294.66
 ishares-euro-high-yield-corporate-bond-usd-hedged-etf,EUHY,iShares Euro High Yield Corporate Bond USD Hedged ETF,etf,2.29,5920.49
-e-l-f-beauty,ELF,e.l.f. Beauty,stock,278.34,5879.2
-celsius,CELH,Celsius,stock,10.13,5857.8
-aaon,AAON,AAON,stock,6.98,5857.08
+aaon,AAON,AAON,stock,5.0,5884.39
+e-l-f-beauty,ELF,e.l.f. Beauty,stock,44.59,5878.79
+celsius,CELH,Celsius,stock,10.13,5858.32
 zebra-technologies,ZBRA,Zebra Technologies,stock,653.41,5826.73
-bp-plc,BP,BP PLC,stock,104012.0,5762.59
-ishares-s-p-small-cap-600-value-etf,IJS,iShares S&P Small-Cap 600 Value ETF,etf,3.3,5756.17
+ishares-s-p-small-cap-600-value-etf,IJS,iShares S&P Small-Cap 600 Value ETF,etf,1.65,5787.93
+2x-ether-etf,ETHU,2x Ether ETF,etf,7.4,5710.17
 humana,HUM,Humana,stock,149.85,5699.52
-2x-ether-etf,ETHU,2x Ether ETF,etf,31.18,5697.11
 stellantis-n-v,STLA,Stellantis N.V.,stock,18.04,5639.48
-direxion-daily-ftse-china-bull-3x-etf,YINN,Direxion Daily FTSE China Bull 3X ETF,etf,6312.97,5572.45
-sitime,SITM,SiTime,stock,65001.0,5482.26
+lennar,LEN,Lennar,stock,233.69,5629.56
+direxion-daily-ftse-china-bull-3x-etf,YINN,Direxion Daily FTSE China Bull 3X ETF,etf,532.31,5575.25
 forgent-power-solutions,FPS,Forgent Power Solutions,stock,13.75,5442.29
 dow,DOW,Dow,stock,672.1,5391.68
 huntington-ingalls-industries,HII,Huntington Ingalls Industries,stock,48.16,5293.16
-graniteshares-etf-trust-graniteshares-2x-short-nvda-daily-etf,NVD,GraniteShares ETF Trust GraniteShares 2x Short NVDA Daily ETF,etf,18537.42,5278.61
-proshares-short-qqq,PSQ,ProShares Short QQQ,etf,466.96,5229.55
-abcellera-biologics,ABCL,Abcellera Biologics,stock,40.19,5200.27
+proshares-short-qqq,PSQ,ProShares Short QQQ,etf,19.74,5232.84
 ark-21-bitcoin-etf,ARKB,ARK 21 Bitcoin ETF,etf,0.992017,5178.53
 listed-funds-trust-wahed-ftse-usa-shariah-etf,HLAL,Listed Funds Trust Wahed FTSE USA Shariah ETF,etf,86.15,5115.28
 denison-mines,DNN,Denison Mines,stock,48.87,5077.82
 cohu,COHU,Cohu,stock,6.13,5043.11
+illumina,ILMN,Illumina,stock,1800.8,5011.71
+analog-devices,ADI,Analog Devices,stock,150947.0,4991.11
+abcellera-biologics,ABCL,Abcellera Biologics,stock,20.27,4940.68
 vaneck-steel-etf,SLX,VanEck Steel ETF,etf,9.9,4927.0
-2x-bitcoin-strategy-etf,BITX,2x Bitcoin Strategy ETF,etf,1153.82,4827.13
-roundhill-magnificent-seven-etf,MAGS,Roundhill Magnificent Seven ETF,etf,5.53,4769.32
+ttm-technologies,TTMI,TTM Technologies,stock,149462.0,4886.57
+2x-bitcoin-strategy-etf,BITX,2x Bitcoin Strategy ETF,etf,1.47,4825.67
+roundhill-magnificent-seven-etf,MAGS,Roundhill Magnificent Seven ETF,etf,5.53,4773.72
 spdr-s-p-biotech-etf,XBI,SPDR S&P Biotech ETF,etf,14.84,4718.04
 the-cigna,CI,The Cigna,stock,199.77,4633.8
 global-x-msci-argentina-etf,ARGT,Global X MSCI Argentina ETF,etf,15.69,4628.04
-permian-resources,PR,Permian Resources,stock,12.18,4588.75
+permian-resources,PR,Permian Resources,stock,11.86,4606.55
 devon-energy,DVN,Devon Energy,stock,46.54,4563.56
-viasat,VSAT,Viasat ,stock,503.23,4535.25
+viasat,VSAT,Viasat ,stock,9.59,4563.32
 venture-global-lng-inc,VG,Venture Global LNG Inc,stock,4440.62,4483.79
-nasdaq-inc,NDAQ,Nasdaq Inc.,stock,13.68,4463.34
 the-trade-desk,TTD,The Trade Desk,stock,7.82,4452.34
 amplify-cwp-enhanced-dividend-income-etf,DIVO,Amplify CWP Enhanced Dividend Income ETF,etf,80.12,4425.22
+nasdaq-inc,NDAQ,Nasdaq Inc.,stock,5.86,4414.18
 l3harris-technologies,LHX,L3Harris Technologies,stock,12.36,4321.92
-destiny-tech100,DXYZ,Destiny Tech100,stock,1054.2,4321.32
 homwet-aerospace,HWM,Howmet Aerospace,stock,544.15,4313.2
 yieldmax-mstr-option-income-strategy-etf,MSTY,YieldMax MSTR Option Income Strategy ETF,etf,1.52,4220.19
 global-x-defense-tech-etf,SHLD,Global X Defense Tech ETF,etf,205.7,4178.0
-zoetis,ZTS,Zoetis,stock,41.21,4089.78
+zscaler,ZS,Zscaler,stock,56.83,4126.08
 charles-schwab,SCHW,Charles Schwab,stock,24.64,4027.61
 vishay-intertechnology,VSH,Vishay Intertechnology,stock,14.33,4025.82
-zscaler,ZS,Zscaler,stock,370.16,4003.83
-at-t,T,AT&T,stock,3.76,3971.32
+zoetis,ZTS,Zoetis,stock,20.47,4021.78
+at-t,T,AT&T,stock,1.82,3978.12
 capital-one,COF,Capital One,stock,12.98,3959.63
-global-x-blockchain-etf,BKCH,Global X Blockchain ETF,etf,1044.52,3954.76
 lennox-international,LII,Lennox International,stock,1980.47,3895.1
-fold-holdings,FLD,Fold Holdings,stock,142.75,3855.01
+global-x-blockchain-etf,BKCH,Global X Blockchain ETF,etf,7.36,3871.84
+netcapital,NCPL,Netcapital,stock,290.72,3846.04
+planet-labs,PL,Planet Labs,stock,152998.0,3841.02
+veeva-systems,VEEV,Veeva Systems,stock,1342.6,3793.57
+block,XYZ,Block,stock,266.92,3757.82
+ark-innovation-etf,ARKK,ARK Innovation ETF,etf,3116.99,3748.23
 silicon-motion-technology,SIMO,Silicon Motion Technology,stock,2.1,3726.23
-breakwave-tanker-shipping-etf,BWET,Breakwave Tanker Shipping ETF,etf,686.21,3670.56
 twenty-one-capital,XXI,Twenty One Capital,stock,1.98,3622.51
-block,XYZ,Block,stock,4.98,3599.92
 vaneck-bitcoin-etf,HODL,VanEck Bitcoin ETF,etf,2.1,3599.55
-planet-labs,PL,Planet Labs,stock,160217.0,3584.21
-american-bitcoin,ABTC,American Bitcoin,stock,269.48,3483.2
-first-majestic-silver,AG,First Majestic Silver,stock,144366.0,3474.85
+booking,BKNG,Booking,stock,280.59,3583.63
+american-bitcoin,ABTC,American Bitcoin,stock,57.64,3568.75
+first-majestic-silver,AG,First Majestic Silver,stock,153603.0,3550.84
+fold-holdings,FLD,Fold Holdings,stock,127.89,3533.17
 ishares-high-yield-corporate-bond-bw-strat-etf,HYGW,iShares High Yield Corporate Bond BW Strat ETF,etf,1.37,3472.35
 vaneck-oil-services-etf,OIH,VanEck Oil Services ETF,etf,0.956638,3440.06
 hive-digital-technologies,HIVE,HIVE Digital Technologies,stock,4.29,3419.63
 parker-hannifin,PH,Parker-Hannifin,stock,1.47,3390.46
-netcapital,NCPL,Netcapital,stock,1339.6,3374.54
+destiny-tech100,DXYZ,Destiny Tech100,stock,48.14,3360.04
 advanced-energy-industries,AEIS,Advanced Energy Industries,stock,363.65,3310.41
+digitalOcean-holdings,DOCN,DigitalOcean Holdings,stock,31.08,3277.62
 kratos-defense-and-security-solutions,KTOS,Kratos Defense and Security Solutions,stock,18.52,3250.62
-digitalOcean-holdings,DOCN,DigitalOcean Holdings,stock,26.59,3241.83
+sap,SAP,SAP,stock,109.27,3235.96
 strategy-pp-fixed,STRK,Strategy PP Fixed,stock,2.14,3224.06
 warner-bros-discovery,WBD,Warner Bros. Discovery,stock,10.81,3176.52
+thermo-fisher-scientific,TMO,Thermo Fisher Scientific,stock,90.95,3158.63
 bwx-technologies,BWXT,BWX Technologies,stock,648.27,3084.52
-sap,SAP,SAP,stock,106.71,3053.49
-verizon,VZ,Verizon,stock,12.41,3039.62
+nxp-semiconductors,NXPI,NXP Semiconductors,stock,254.3,3063.44
+verizon,VZ,Verizon,stock,4.29,3048.05
+quanta-services,PWR,Quanta Services,stock,388.29,3005.36
 t-mobile-us,TMUS,T-Mobile US,stock,16.83,2975.8
-t1-energy,TE,T1 Energy,stock,213.83,2920.88
-southern-copper,SCCO,Southern Copper,stock,2.2,2917.82
-navan,NAVN,Navan,stock,12.38,2862.02
+southern-copper,SCCO,Southern Copper,stock,2.21,2946.04
+t1-energy,TE,T1 Energy,stock,57.44,2920.89
+breakwave-tanker-shipping-etf,BWET,Breakwave Tanker Shipping ETF,etf,53.69,2869.23
+proshares-bitcoin-etf,BITO,ProShares Bitcoin ETF,etf,51.96,2864.68
+navan,NAVN,Navan,stock,12.09,2862.08
 defiance-ai-power-infrastructure-etf,AIPO,Defiance AI & Power Infrastructure ETF,etf,224.39,2839.2
 direxion-daily-small-cap-bull-3x-etf,TNA,Direxion Daily Small Cap Bull 3x ETF,etf,18819.02,2821.28
-nxp-semiconductors,NXPI,NXP Semiconductors,stock,3493.33,2811.66
 albemarle,ALB,Albemarle,stock,1.14,2801.94
-aptiv-plc,APTV,Aptiv PLC,stock,258.02,2801.12
+vanguard-value-etf,VTV,Vanguard Value ETF,etf,299.82,2777.51
 innodata,INOD,Innodata,stock,268.44,2750.71
-rambus,RMBS,Rambus,stock,119.22,2733.04
 veon,VEON,VEON,stock,52.85,2728.41
 pimco-0-5-year-high-yield-corporate-bond-index-etf,HYS,PIMCO 0-5 Year High Yield Corporate Bond Index ETF,etf,1.042,2725.2
 ceva,CEVA,CEVA,stock,103.41,2724.6
-arqit-quantum,ARQQ,Arqit Quantum,stock,41.47,2696.75
 global-x-us-infrastructure-development-etf,PAVE,Global X US Infrastructure Development ETF,etf,3002.57,2681.0
 pentair-plc,PNR,Pentair plc,stock,1018.2,2678.85
-ypf-sociedad-anonima,YPF,YPF Sociedad Anónima,stock,2254.52,2642.67
 fair-isaac,FICO,Fair Isaac,stock,39.81,2611.97
-ambarella,AMBA,Ambarella,stock,19.0,2565.66
-eqt,EQT,EQT,stock,2227.37,2535.37
+arqit-quantum,ARQQ,Arqit Quantum,stock,30.37,2592.51
 emerson-electric,EMR,Emerson Electric,stock,26.56,2527.22
-cognex,CGNX,Cognex,stock,69434.0,2522.25
-vanguard-value-etf,VTV,Vanguard Value ETF,etf,299.81,2481.91
-citigroup,C,Citigroup,stock,1153.73,2453.35
-ishares-trust-ishares-core-high-dividend,HDV,Ishares Trust Ishares Core High Dividend,etf,49.46,2447.81
+aptiv-plc,APTV,Aptiv PLC,stock,258.06,2522.1
+ishares-trust-ishares-core-high-dividend,HDV,Ishares Trust Ishares Core High Dividend,etf,49.49,2484.93
 procure-etf-trust-ii-procure-space-etf,UFO,Procure ETF Trust II Procure Space ETF,etf,1.53,2433.3
 invesco-exchange-traded-fund-trust-invesco-water-resources-etf,PHO,Invesco Exchange-Traded Fund Trust Invesco Water Resources ETF,etf,54.84,2371.11
 adecoagro,AGRO,Adecoagro,stock,34.4,2359.67
-cleanspark,CLSK,CleanSpark,stock,0.0,2243.07
-amphenol,APH,Amphenol,stock,79.18,2234.9
-health-care-select-sector-spdr-fund,XLV,Health Care Select Sector SPDR Fund,etf,79.51,2185.65
+ambarella,AMBA,Ambarella,stock,24.82,2260.4
+cleanspark,CLSK,CleanSpark,stock,0.0,2184.43
 one-stop-systems,OSS,One Stop Systems,stock,7812.36,2175.18
 cognizant-technology-solutions,CTSH,Cognizant Technology Solutions,stock,39.98,2157.05
+health-care-select-sector-spdr-fund,XLV,Health Care Select Sector SPDR Fund,etf,39.74,2136.03
+flex,FLEX,Flex,stock,854.56,2134.95
 b2gold,BTG,B2Gold,stock,15.72,2132.77
 cme-group,CME,CME Group,stock,2375.19,2130.91
-formfactor,FORM,FormFactor,stock,143.4,2128.85
+rambus,RMBS,Rambus,stock,52.86,2128.59
 teucrium-wheat-fund,WEAT,Teucrium Wheat Fund,etf,1.47,2100.07
 beigene-ltd,ONC,BeOne Medicines AG (Beigene) - ADR,stock,998.41,2008.32
-nextera-energy,NEE,NextEra Energy,stock,28.17,2007.67
-jersey-mike-s-subs,JMKE,Jersey Mike's Subs,stock,1753.52,1965.35
-leverage-shares-2x-short-spacex-daily-etf,SSPC,Leverage Shares 2X Short SpaceX Daily ETF,etf,19857.66,1962.71
-ishares-aaa-clo-active-etf,CLOA,iShares AAA CLO Active ETF,etf,9.75,1941.16
-copart,CPRT,Copart,stock,60.37,1940.4
-waste-management,WM,Waste Management,stock,20.22,1921.76
-fuelcell-energy,FCEL,FuelCell Energy,stock,151414.0,1906.57
-realty-income,O,Realty Income,stock,98.67,1853.24
-capricor-therapeutics,CAPR,Capricor Therapeutics,stock,7503.78,1840.99
-oscar-health,OSCR,Oscar Health,stock,5193.88,1778.48
+netease,NTES,NetEase,stock,4.65,2007.73
+nextera-energy,NEE,NextEra Energy,stock,28.16,1986.1
+waste-management,WM,Waste Management,stock,20.22,1938.45
+copart,CPRT,Copart,stock,30.22,1938.32
+ishares-aaa-clo-active-etf,CLOA,iShares AAA CLO Active ETF,etf,9.74,1938.06
+leverage-shares-2x-short-spacex-daily-etf,SSPC,Leverage Shares 2X Short SpaceX Daily ETF,etf,6568.47,1904.28
+ypf-sociedad-anonima,YPF,YPF Sociedad Anónima,stock,349.06,1852.79
+realty-income,O,Realty Income,stock,98.67,1841.93
+capricor-therapeutics,CAPR,Capricor Therapeutics,stock,17.59,1829.3
+fuelcell-energy,FCEL,FuelCell Energy,stock,152041.0,1826.92
+maxlinear,MXL,MaxLinear,stock,146152.0,1788.72
 bitwise-bitcoin-etf,BITB,Bitwise Bitcoin ETF,etf,943.48,1764.0
 peloton-interactive,PTON,Peloton Interactive,stock,69.16,1750.74
 union-pacific-corporation,UNP,Union Pacific Corporation,stock,101.3,1708.91
 kinder-morgan,KMI,Kinder Morgan,stock,999.62,1612.8
-quantumscape,QS,Quantumscape,stock,5.02,1588.03
+quantumscape,QS,Quantumscape,stock,4.99,1579.32
 axon-enterprise,AXON,Axon Enterprise,stock,197.68,1573.38
 abrdn-physical-precious-metals-basket-shares-etf,GLTR,abrdn Physical Precious Metals Basket Shares ETF,etf,1.095,1558.1
 revolution-medicines,RVMD,Revolution Medicines,stock,52.96,1552.82
-gemini-space-station,GEMI,Gemini Space Station,stock,49.72,1505.92
+opendoor-technologies,OPEN,Opendoor Technologies,stock,3.47,1543.33
+citigroup,C,Citigroup,stock,744.0,1493.02
+sitime,SITM,SiTime,stock,291.26,1492.71
 clorox,CLX,Clorox,stock,143.41,1487.88
 vishay-precision-group,VPG,Vishay Precision Group,stock,57.97,1476.15
 elbit-systems-ltd,ESLT,Elbit Systems Ltd,stock,1496.31,1453.99
-halliburton,HAL,Halliburton,stock,28.23,1432.15
+halliburton,HAL,Halliburton,stock,27.94,1417.48
 pershing-square-holdings-ltd,PS,"Pershing Square Holdings, Ltd.",stock,1539.06,1409.78
-medtronic,MDT,Medtronic,stock,7550.17,1393.68
+bit-digital,BTBT,Bit Digital,stock,7.72,1408.89
 vici-properties,VICI,VICI Properties,stock,99.44,1393.05
 global-x-space-tech-etf,ORBX,Global X Space Tech ETF,etf,4.76,1387.95
 dexcom,DXCM,DexCom,stock,99.71,1379.05
 garmin-ltd,GRMN,Garmin Ltd.,stock,247.65,1349.73
-enlivex-therapeutics,ENLV,Enlivex Therapeutics,stock,30.3,1301.81
+medtronic,MDT,Medtronic,stock,185.89,1324.39
 hdfc-bank,HDB,HDFC Bank,stock,59.45,1296.86
 main-street-capital,MAIN,Main Street Capital,stock,24.58,1289.03
+deckers-outdoor,DECK,Deckers Outdoor,stock,539.58,1251.21
 the-toronto-dominion-bank,TD,The Toronto-Dominion Bank,stock,28.69,1235.65
-ark-space-defense-innovation-etf,ARKX,ARK Space & Defense Innovation ETF,etf,3.31,1203.98
+delta-air-lines,DAL,Delta Air Lines,stock,84.09,1216.51
+ark-space-defense-innovation-etf,ARKX,ARK Space & Defense Innovation ETF,etf,27.13,1213.63
 prologis-inc,PLD,Prologis,stock,82.91,1194.74
-ipath-series-b-s-p-500-vix-short-term-futures-etn,VXX,iPath Series B S&P 500 VIX Short-Term Futures ETN,etf,6.02,1194.39
 diageo-plc,DEO,Diageo plc,stock,1168.37,1186.66
-xpeng,XPEV,Xpeng,stock,90.94,1138.81
-monster,MNST,Monster,stock,1154.87,1126.81
+enlivex-therapeutics,ENLV,Enlivex Therapeutics,stock,51.25,1181.96
+ipath-series-b-s-p-500-vix-short-term-futures-etn,VXX,iPath Series B S&P 500 VIX Short-Term Futures ETN,etf,1.17,1161.97
+deere,DE,Deere,stock,6.09,1145.7
+xpeng,XPEV,Xpeng,stock,90.99,1139.43
 lightpath-technologies,LPTH,LightPath Technologies,stock,146.69,1123.06
 prospect-capital,PSEC,Prospect Capital,stock,61.39,1114.12
 fifth-third-bancorp,FITB,Fifth Third Bancorp,stock,9.95,1080.33
-atlassian,TEAM,Atlassian,stock,4555.69,1079.28
+amphenol,APH,Amphenol,stock,1.46,1074.7
 taskus,TASK,TaskUs,stock,13.63,1063.21
 ishares-msci-eafe-value-etf,EFV,iShares MSCI EAFE Value ETF,etf,1.63,1059.69
 invesco-galaxy-bitcoin-etf,BTCO,Invesco Galaxy Bitcoin ETF,etf,4.97,1059.32
+atlassian,TEAM,Atlassian,stock,243.88,1053.98
+us-brent-oil-fund,BNO,US Brent Oil Fund,etf,0.0,1041.97
+annaly-capital-management,NLY,Annaly Capital Management.,stock,1.49,1030.78
+direxion-daily-ftse-china-bear-3x-etf,YANG,Direxion Daily FTSE China Bear 3X ETF,etf,10.91,1020.43
 amprius-technologies,AMPX,Amprius Technologies,stock,60.35,1015.88
-direxion-daily-ftse-china-bear-3x-etf,YANG,Direxion Daily FTSE China Bear 3X ETF,etf,10.91,1009.42
-annaly-capital-management,NLY,Annaly Capital Management.,stock,17.34,1005.85
 fidelity-national-information-services,FIS,Fidelity National Information Services,stock,45.39,1000.58
+marriott-international,MAR,Marriott International,stock,8506.55,994.62
+gemini-space-station,GEMI,Gemini Space Station,stock,1.21,984.19
 lpl-financial,LPLA,LPL Financial,stock,200.4,978.49
 xanadu-quantum,XNDU,Xanadu Quantum,stock,48.87,970.28
+pan-american-silver-corp,PAAS,Pan American Silver Corp.,stock,88.07,965.45
 southern,SO,Southern,stock,9.84,953.78
-pg-e,PCG,PG&E,stock,579.34,930.84
 invesco-solar-etf,TAN,Invesco Solar ETF,etf,98.98,915.99
-pan-american-silver-corp,PAAS,Pan American Silver Corp.,stock,88.06,867.49
 monday-com,MNDY,monday.com,stock,76.32,839.18
 natera,NTRA,Natera,stock,49.93,829.04
 centene,CNC,Centene,stock,321.92,826.79
-deere,DE,Deere,stock,4484.51,798.71
 kyivstar-group,KYIV,Kyivstar Group,stock,12.47,790.88
-digi-power-x,DGXX,Digi Power X,stock,40.3,789.73
 ishares-msci-chile-etf,ECH,iShares MSCI Chile ETF,etf,57.95,787.58
+tsakos-energy-navigation,TEN,Tsakos Energy Navigation,stock,3.91,780.41
 kimberly-clark,KMB,Kimberly-Clark,stock,11.88,778.67
-ark-autonomous-technology-robotics-etf,ARKQ,ARK Autonomous Technology & Robotics ETF,etf,0.0,766.99
-tsakos-energy-navigation,TEN,Tsakos Energy Navigation,stock,11.37,757.4
+ark-autonomous-technology-robotics-etf,ARKQ,ARK Autonomous Technology & Robotics ETF,etf,0.0,773.69
+digi-power-x,DGXX,Digi Power X,stock,1.9,766.5
+oscar-health,OSCR,Oscar Health,stock,3010.14,765.5
+monster,MNST,Monster,stock,342.51,752.25
+talen-energy,TLN,Talen Energy,stock,70.96,749.28
 jabil,JBL,Jabil,stock,7.38,745.16
-deckers-outdoor,DECK,Deckers Outdoor,stock,1595.7,744.49
+rocket,RKT,Rocket,stock,23.38,732.09
 direxion-daily-s-p-biotech-bull-3x-shares-etf,LABU,Direxion Daily S&P Biotech Bull 3x Shares ETF,etf,90.86,729.11
 cvs-health,CVS,CVS Health,stock,337.13,728.93
-rocket,RKT,Rocket,stock,23.39,728.02
+nakamoto,NAKA,Nakamoto,stock,22.2,724.55
+novartis-ag,NVS,Novartis AG,stock,668.6,721.31
 anglogold-ashanti,AU,AngloGold Ashanti,stock,199.71,714.44
 microchip-technology,MCHP,Microchip Technology,stock,3.67,710.98
 keysight-technologies,KEYS,Keysight Technologies,stock,9.63,709.77
@@ -710,44 +704,44 @@ extreme-networks,EXTR,Extreme Networks,stock,24.56,708.34
 te-connectivity,TEL,TE Connectivity,stock,1216.02,706.43
 atkore,ATKR,Atkore,stock,30.16,692.62
 ferrari,RACE,Ferrari,stock,11.14,690.79
-nakamoto,NAKA,Nakamoto,stock,16.16,656.92
+exodus-movement,EXOD,Exodus Movement,stock,9.32,657.58
+vaneck-rare-earth-and-strategic-metals-etf,REMX,VanEck Rare Earth and Strategic Metals ETF,etf,4.0,654.23
+franklin-ftse-south-korea-etf,FLKR,Franklin FTSE South Korea ETF,etf,0.0,652.86
 agnico-eagle,AEM,Agnico Eagle,stock,195.09,650.67
-franklin-ftse-south-korea-etf,FLKR,Franklin FTSE South Korea ETF,etf,0.0,650.05
 direxion-daily-s-p-biotech-bear-3x-shares-etf,LABD,Direxion Daily S&P Biotech Bear 3x Shares ETF,etf,99.08,636.73
-exodus-movement,EXOD,Exodus Movement,stock,30.58,619.32
 fox-corporation-class-a,FOXA,Fox Corporation (Class A),stock,70.46,615.34
 stryker,SYK,Stryker,stock,10.05,614.93
-illumina,ILMN,Illumina,stock,2643.57,614.11
 global-x-lithium-battery-tech-etf,LIT,Global X Lithium & Battery Tech ETF,etf,119.53,607.6
 kaspi-kz-jsc,KSPI,Kaspi.kz JSC,stock,99.07,601.78
 ishares-securitized-income-active-etf,SECU,iShares Securitized Income Active ETF,etf,336.78,587.76
-spdr-bridgewater-all-weather-etf,ALLW,SPDR Bridgewater All Weather ETF,etf,0.0,580.54
+spdr-bridgewater-all-weather-etf,ALLW,SPDR Bridgewater All Weather ETF,etf,0.0,584.18
 harmonic,HLIT,Harmonic,stock,1.077,571.05
 moody-s,MCO,Moody's,stock,20.23,563.94
 f5,FFIV,F5,stock,549.02,558.57
+global-x-artificial-intelligence-technology-etf,AIQ,Global X Artificial Intelligence & Technology ETF,etf,0.0,550.25
 kraneshares-wahed-alternative-income-index-etf,KWIN,KraneShares Wahed Alternative Income Index ETF,etf,275.49,547.98
-global-x-artificial-intelligence-technology-etf,AIQ,Global X Artificial Intelligence & Technology ETF,etf,0.0,545.94
-onto-innovation,ONTO,Onto Innovation,stock,6.6,538.89
+onto-innovation,ONTO,Onto Innovation,stock,6.56,542.08
 ab-ultra-short-income-etf,YEAR,AB Ultra Short Income ETF,etf,18.53,536.13
+franklin-us-treasury-bond-etf,FLGV,Franklin US Treasury Bond ETF,etf,107.79,531.75
 ichor-holdings,ICHR,Ichor Holdings,stock,95.9,530.99
-franklin-us-treasury-bond-etf,FLGV,Franklin US Treasury Bond ETF,etf,858.19,530.01
+williams,WMB,Williams,stock,265.02,529.97
 cummins,CMI,Cummins,stock,99.61,528.17
 ishares-high-yield-active-etf,BRHY,iShares High Yield Active ETF,etf,9.75,517.05
 gen-digital,GEN,Gen Digital,stock,514.24,511.37
-direxion-shares-etf-trust-direxion-daily-tsla-bull-2x-etf,TSLL,Direxion Shares ETF Trust Direxion Daily TSLA Bull 2X ETF,etf,21.0,506.97
-bakkt,BKKT,Bakkt,stock,3.74,502.52
+bakkt,BKKT,Bakkt,stock,3.6,505.04
+direxion-shares-etf-trust-direxion-daily-tsla-bull-2x-etf,TSLL,Direxion Shares ETF Trust Direxion Daily TSLA Bull 2X ETF,etf,21.7,502.08
 ascendis-pharma-a-s,ASND,Ascendis Pharma A/S,stock,498.58,496.54
 fomento-economico-mexicano-femsa,FMX,Fomento Económico Mexicano (FEMSA),stock,488.72,494.79
 nutrien,NTR,Nutrien,stock,233.41,486.01
-ebay,EBAY,eBay,stock,5492.83,480.44
-verisign,VRSN,VeriSign,stock,5.92,475.25
+general-dynamics,GD,General Dynamics,stock,107.87,477.01
 midcap-financial-investment,MFIC,MidCap Financial Investment,stock,11.31,475.19
 westlake,WLK,Westlake,stock,0.982564,473.82
-general-dynamics,GD,General Dynamics,stock,107.02,473.24
 kanzhun,BZ,Kanzhun,stock,278.43,472.42
+ishares-us-technology-etf,IYW,iShares US Technology ETF,etf,4.29,467.81
 gold-fields-limited,GFI,Gold Fields Limited,stock,353.23,466.74
-ishares-us-technology-etf,IYW,iShares US Technology ETF,etf,861.87,462.86
 axcelis-technologies,ACLS,Axcelis Technologies,stock,2.41,460.43
+generac-holdings,GNRC,Generac Holdings,stock,5747.51,452.35
+verisign,VRSN,VeriSign,stock,69.88,438.1
 guardant-health,GH,Guardant Health,stock,431.99,433.22
 ishares-global-government-bond-usd-hedged-active-etf,GGOV,iShares Global Government Bond USD Hedged Active ETF,etf,34.88,421.94
 progressive,PGR,Progressive,stock,99.88,415.79
@@ -755,14 +749,15 @@ novavax,NVAX,Novavax,stock,236.17,414.12
 alpha-and-omega-semiconductor,AOSL,Alpha and Omega Semiconductor,stock,0.895307,406.62
 firstenergy,FE,FirstEnergy,stock,404.6,404.98
 royalty-pharma,RPRX,Royalty Pharma,stock,394.64,400.63
-tidal-trust-ii-defiance-oil-enhanced-options-income-etf,USOY,Tidal Trust II Defiance Oil Enhanced Options Income ETF,etf,1.99,396.87
+tidal-trust-ii-defiance-oil-enhanced-options-income-etf,USOY,Tidal Trust II Defiance Oil Enhanced Options Income ETF,etf,1.98,395.87
 okeanis-eco-tankers,ECO,Okeanis Eco Tankers,stock,4.72,395.65
 cadence-design-systems,CDNS,Cadence Design Systems,stock,1049.69,391.75
+realloys,ALOY,REalloys,stock,3.18,389.51
 truist-financial,TFC,Truist Financial,stock,98.26,384.39
-realloys,ALOY,REalloys,stock,7.96,383.39
-vaneck-digital-transformation-etf,DAPP,VanEck Digital Transformation ETF,etf,1.47,382.84
 blacksky-technology,BKSY,BlackSky Technology,stock,10.92,382.49
+vaneck-digital-transformation-etf,DAPP,VanEck Digital Transformation ETF,etf,1.46,381.28
 vaneck-clo-etf,CLOI,VanEck CLO ETF,etf,3.01,380.71
+jersey-mike-s-subs,JMKE,Jersey Mike's Subs,stock,1385.89,378.37
 trane-technologies,TT,Trane Technologies,stock,0.986673,377.34
 fidelity-solana-fund,FSOL,Fidelity Solana Fund,etf,17.82,376.92
 wesco-international,WCC,WESCO International,stock,11.29,374.46
@@ -772,9 +767,12 @@ burlington-stores,BURL,Burlington Stores,stock,269.72,366.17
 ubiquiti-inc,UI,Ubiquiti Inc,stock,349.08,360.83
 waters,WAT,Waters,stock,15.82,358.88
 cbre,CBRE,CBRE,stock,358.5,348.83
+pg-e,PCG,PG&E,stock,562.78,346.08
+darden-restaurants,DRI,Darden Restaurants,stock,91.64,335.73
 coinshares-bitcoin-etf-common-of-beneficial-interest,BRRR,Coinshares Bitcoin ETF Common of Beneficial Interest,etf,7.77,326.63
 teledyne-technologies,TDY,Teledyne Technologies,stock,133.87,322.78
 ambev-s-a,ABEV,Ambev S.A.,stock,296.95,319.42
+quest-diagnostics,DGX,Quest Diagnostics,stock,26.83,317.57
 opera,OPRA,Opera,stock,18.13,312.03
 woodward,WWD,Woodward,stock,308.79,310.24
 ishares-global-clean-energy-etf,ICLN,iShares Global Clean Energy ETF,etf,120.17,306.67
@@ -783,108 +781,107 @@ the-kraft-heinz,KHC,The Kraft Heinz,stock,305.49,302.41
 metlife,MET,MetLife,stock,303.06,301.72
 msci,MSCI,MSCI,stock,1994.1,299.51
 tema-photonics-optical-etf,LAZR,Tema Photonics & Optical ETF,etf,400.71,298.45
-morgan-stanley-direct-lending-fund,MSDL,Morgan Stanley Direct Lending Fund,stock,1.19,296.08
-quest-diagnostics,DGX,Quest Diagnostics,stock,203.58,293.78
-best-buy,BBY,Best Buy,stock,111.8,290.56
+morgan-stanley-direct-lending-fund,MSDL,Morgan Stanley Direct Lending Fund,stock,1.18,294.11
 nova,NVMI,Nova,stock,1.065,281.3
-williams,WMB,Williams,stock,9.34,274.9
+valkyrie-etf-trust-ii-coin-bitcoin-mining-etf,WGMI,Valkyrie ETF Trust II Coin Bitcoin Mining ETF,etf,24.16,269.81
 nordic-american-tankers,NAT,Nordic American Tankers,stock,6.96,267.43
 skyworks-solutions,SWKS,Skyworks Solutions,stock,0.971617,265.78
 wisdomtree-bitcoin-fund,BTCW,WisdomTree Bitcoin Fund,etf,2.31,263.52
+yum-brands,YUM,Yum! Brands,stock,18.44,263.31
+scorpio-tankers,STNG,Scorpio Tankers,stock,4.84,258.87
 ishares-defense-industrials-active-etf,IDEF,iShares Defense Industrials Active ETF,etf,47.1,257.56
-nucor,NUE,Nucor,stock,1868.6,253.67
-yum-brands,YUM,Yum! Brands,stock,215.62,250.62
-iridium-communications,IRDM,Iridium Communications,stock,3.32,250.61
+iridium-communications,IRDM,Iridium Communications,stock,3.35,256.64
+nucor,NUE,Nucor,stock,9.28,256.25
+digital-realty-trust,DLR,Digital Realty Trust,stock,29.1,250.53
+mastec,MTZ,MasTec,stock,199.87,248.85
 biontech-se,BNTX,BioNTech SE,stock,193.61,248.57
-digital-realty-trust,DLR,Digital Realty Trust,stock,29.11,248.18
-darden-restaurants,DRI,Darden Restaurants,stock,122.73,247.79
-mastec,MTZ,MasTec,stock,199.88,246.19
 leonardo-drs,DRS,Leonardo DRS,stock,18.14,246.09
 hormel-foods-corporation,HRL,Hormel Foods Corporation,stock,11.56,244.4
-scorpio-tankers,STNG,Scorpio Tankers,stock,14.44,243.12
 cleveland-cliffs,CLF,Cleveland-Cliffs,stock,24.05,242.61
-valkyrie-etf-trust-ii-coin-bitcoin-mining-etf,WGMI,Valkyrie ETF Trust II Coin Bitcoin Mining ETF,etf,26.69,241.02
 kinross-gold,KGC,Kinross Gold,stock,20.43,238.8
 kopin,KOPN,Kopin,stock,3.69,238.71
 canadian-solar,CSIQ,Canadian Solar,stock,49.41,237.7
+blackstone-secured-lending-fund,BXSL,Blackstone Secured Lending Fund,stock,21.84,236.46
 pt-telkom-indonesia-persero-tbk,TLK,PT Telkom Indonesia (Persero) Tbk,stock,236.45,236.42
 ppl,PPL,PPL,stock,33.02,234.28
 teekay-tankers,TNK,Teekay Tankers,stock,1.024,233.6
+nvent-electric,NVT,nVent Electric,stock,76.37,233.38
 international-seaways,INSW,International Seaways,stock,2.7,232.14
+emcor,EME,EMCOR,stock,10.14,229.48
 duolingo,DUOL,Duolingo,stock,988.9,229.27
-emcor,EME,EMCOR,stock,10.14,229.17
 intercontinental-exchange,ICE,Intercontinental Exchange,stock,10.99,226.87
 ishares-j-p-morgan-em-local-currency-bond-etf,LEMB,iShares J.P. Morgan EM Local Currency Bond ETF,etf,20.37,223.07
 qxo,QXO,QXO,stock,223.86,218.7
-blackstone-secured-lending-fund,BXSL,Blackstone Secured Lending Fund,stock,4.96,217.07
 klarna-group-plc,KLAR,Klarna Group PLC,stock,44.45,213.39
+performance-food,PFGC,Performance Food,stock,26.81,211.79
 ishares-floating-rate-loan-active-etf,BRLN,iShares Floating Rate Loan Active ETF,etf,20.39,208.04
-flex,FLEX,Flex,stock,5319.55,203.72
+cameco,CCJ,Cameco,stock,0.0,202.38
 the-hartford-insurance,HIG,The Hartford Insurance,stock,200.8,199.83
 assurant,AIZ,Assurant,stock,202.89,198.4
 bancolombia-s-a,CIB,BanColombia S.A.,stock,13.72,197.17
-xylem,XYL,Xylem,stock,91.77,189.06
+udr,UDR,UDR,stock,13.97,190.3
+xylem,XYL,Xylem,stock,91.75,188.91
 automatic-data-processing,ADP,Automatic Data Processing,stock,291.83,186.84
 nlight,LASR,nLIGHT,stock,13.65,184.95
-performance-food,PFGC,Performance Food,stock,26.8,184.4
+liberty-media,FWONK,Liberty Media,stock,18.67,184.71
 worthington-steel,WS,Worthington Steel,stock,0.952085,182.47
 steel-dynamics,STLD,Steel Dynamics,stock,18.17,179.77
 modine-manufacturing,MOD,Modine Manufacturing,stock,1221.71,179.48
+rentokil-initial-plc,RTO,Rentokil Initial plc,stock,46.66,179.32
 lincoln-electric,LECO,Lincoln Electric,stock,14.94,179.3
-udr,UDR,UDR,stock,13.97,178.11
 primoris-services,PRIM,Primoris Services,stock,2.7,177.82
-liberty-media,FWONK,Liberty Media,stock,87.11,167.68
+labcorp-holdings,LH,Labcorp Holdings,stock,21.63,177.04
 archer-daniels-midland,ADM,Archer-Daniels-Midland,stock,2034.71,167.66
 oceaneering-international,OII,Oceaneering International,stock,0.969214,166.2
-edison-international,EIX,Edison International,stock,10.07,164.78
+sun-communities,SUI,Sun Communities,stock,64.06,165.63
 casey-s-general-stores,CASY,Casey's General Stores,stock,14.92,163.88
+defiance-quantum-etf,QTUM,Defiance Quantum ETF,etf,0.0,163.82
 sempra,SRE,Sempra,stock,209.92,163.56
-defiance-quantum-etf,QTUM,Defiance Quantum ETF,etf,0.0,161.96
+edison-international,EIX,Edison International,stock,10.08,161.95
 regal-rexnord,RRX,Regal Rexnord,stock,157.83,160.33
 latam-airlines-group-s-a,LTM,LATAM Airlines Group S.A.,stock,161.3,159.89
 general-mills,GIS,General Mills,stock,163.33,159.04
+ulta-beauty,ULTA,Ulta Beauty,stock,13.26,158.81
 enbridge,ENB,Enbridge,stock,301.16,158.34
-labcorp-holdings,LH,Labcorp Holdings,stock,2039.34,156.24
-twist-bioscience,TWST,Twist Bioscience,stock,157610.0,155.91
-investment-managers-series-trust-ii-tradr-2x-short-tsla-daily-etf,TSLQ,Investment Managers Series Trust II Tradr 2X Short TSLA Daily ETF,etf,18.53,152.36
-ulta-beauty,ULTA,Ulta Beauty,stock,13.26,147.94
+twist-bioscience,TWST,Twist Bioscience,stock,160685.0,152.97
 dollar-general,DG,Dollar General,stock,94.78,140.42
-coca-cola-consolidated,COKE,Coca-Cola Consolidated,stock,401.75,137.1
-hilton-worldwide,HLT,Hilton Worldwide,stock,15030.47,136.16
+equity-lifestyle-properties,ELS,Equity Lifestyle Properties,stock,26.69,137.33
+investment-managers-series-trust-ii-tradr-2x-short-tsla-daily-etf,TSLQ,Investment Managers Series Trust II Tradr 2X Short TSLA Daily ETF,etf,9.87,136.9
 nvr,NVR,NVR,stock,21.19,135.67
+coca-cola-consolidated,COKE,Coca-Cola Consolidated,stock,150.96,134.75
 ametek,AME,AMETEK,stock,10672.97,133.44
-rentokil-initial-plc,RTO,Rentokil Initial plc,stock,90.36,132.96
 american-water-works,AWK,American Water Works,stock,131.7,132.91
 myr-group,MYRG,MYR Group,stock,13.28,132.59
 british-american-tobacco,BTI,British American Tobacco,stock,14.84,130.9
+rio-tinto,RIO,Rio Tinto,stock,5137.17,129.59
 acm-research,ACMR,ACM Research,stock,1.035,129.49
 power-integrations,POWI,Power Integrations,stock,17.06,127.29
 cenovus-energy-inc,CVE,Cenovus Energy Inc.,stock,99.9,125.55
-royal-caribbean,RCL,Royal Caribbean,stock,79.71,124.82
 wisdomtree-us-quality-dividend-growth-fund,DGRW,WisdomTree US Quality Dividend Growth Fund,etf,10.87,124.69
+royal-caribbean,RCL,Royal Caribbean,stock,39.84,123.79
 franklin-u-s-equity-index,USPX,Franklin U.S. Equity Index,etf,20.12,122.84
 ares-capital,ARCC,Ares Capital,stock,123.94,122.3
+methode-electronics,MEI,Methode Electronics,stock,5.09,121.7
 goldman-sachs-bdc,GSBD,Goldman Sachs BDC,stock,4.95,121.01
 proshares-short-s-p500,SH,ProShares Short S&P500,etf,24.94,120.65
 pinterest,PINS,Pinterest,stock,47.71,119.04
 leidos,LDOS,Leidos,stock,137.07,115.12
 ecolab,ECL,Ecolab,stock,20.39,113.65
-methode-electronics,MEI,Methode Electronics,stock,1146.51,112.69
 phillips-66,PSX,Phillips 66,stock,50.11,112.67
 autozone,AZO,AutoZone,stock,237.07,111.95
 logitech-international-s-a,LOGI,Logitech International S.A.,stock,109.39,111.41
-equity-lifestyle-properties,ELS,Equity Lifestyle Properties,stock,51.29,110.72
 general-motors,GM,General Motors,stock,0.00798902,109.29
 zimmer-biomet,ZBH,Zimmer Biomet,stock,20.05,108.0
-franklin-us-core-bond-etf,FLCB,Franklin US Core Bond ETF,etf,4.99,105.17
+franklin-us-core-bond-etf,FLCB,Franklin US Core Bond ETF,etf,4.98,104.99
 yum-china-holdings,YUMC,Yum China Holdings,stock,25.76,102.3
 ultra-clean-holdings,UCTT,Ultra Clean Holdings,stock,1.057,101.67
-sun-communities,SUI,Sun Communities,stock,89.28,101.08
 aegon-ltd,AEG,Aegon Ltd.,stock,103.82,101.05
 nextpower,NXT,Nextpower,stock,9.99,100.9
 rpm-international,RPM,RPM International,stock,98.94,99.28
 ati,ATI,ATI,stock,98.89,98.0
 james-hardie-industries-plc,JHX,James Hardie Industries plc,stock,73.96,96.99
+formfactor,FORM,FormFactor,stock,0.0,93.96
+best-buy,BBY,Best Buy,stock,213.17,93.2
 solventum-corporation,SOLV,Solventum Corporation,stock,85.93,91.51
 plus-korea-defense-industry-index-etf,KDEF,PLUS Korea Defense Industry Index ETF,etf,11.34,90.15
 telus-corporation,TU,TELUS Corporation,stock,89.03,88.16
@@ -895,13 +892,12 @@ woori-financial-group-inc,WF,Woori Financial Group Inc.,stock,78.87,79.45
 autodesk,ADSK,Autodesk,stock,721.39,76.29
 hca-healthcare,HCA,HCA Healthcare,stock,716.11,73.19
 dick-s-sporting-goods,DKS,Dick's Sporting Goods,stock,73.95,73.11
-brown-brown,BRO,Brown & Brown,stock,71.58,72.35
+brown-brown,BRO,Brown & Brown,stock,71.58,72.43
 neurocrine-biosciences,NBIX,Neurocrine Biosciences,stock,37.0,69.88
 wisdomtree,WT,WisdomTree,stock,145.51,69.01
 graco,GGG,Graco,stock,69.3,68.59
 exelixis,EXEL,Exelixis,stock,110.39,63.95
 marqeta,MQ,Marqeta,stock,4.88,62.91
-teva-pharmaceutical-industries-ltd,TEVA,Teva Pharmaceutical Industries Ltd.,stock,37.19,60.6
 bunge,BG,Bunge,stock,45.21,60.53
 bristol-myers-squibb,BMY,Bristol-Myers Squibb,stock,47.77,60.43
 brookfield-renewable-corporation,BEPC,Brookfield Renewable Corporation,stock,60.07,59.75
@@ -913,20 +909,21 @@ texas-pacific-land,TPL,Texas Pacific Land,stock,53.12,53.17
 ishares-systematic-bond-etf,SYSB,iShares Systematic Bond ETF,etf,187.32,52.53
 brookfield-asset-management,BAM,Brookfield Asset Management,stock,49.47,50.19
 regency-centers,REG,Regency Centers,stock,50.3,49.98
+proshares-ultrashort-20-year-treasury,TBT,ProShares UltraShort 20+ Year Treasury,etf,0.0,49.39
 etoro-group,ETOR,eToro Group,stock,1.66,49.02
-proshares-ultrashort-20-year-treasury,TBT,ProShares UltraShort 20+ Year Treasury,etf,0.0,48.7
 glaxosmithkline,GSK,GlaxoSmithKline,stock,1647.82,48.65
 companhia-de-saneamento-basico-do-estado-de-sao-paulo-sabesp,SBS,Companhia de Saneamento Básico do Estado de São Paulo (Sabesp),stock,43.88,46.59
 erock,EROC,ERock,stock,42.18,46.13
 jbs-s-a,JBS,JBS S.A.,stock,44.94,45.88
-biomarin-pharmaceutical-inc,BMRN,BioMarin Pharmaceutical Inc.,stock,22.2,42.38
+biomarin-pharmaceutical-inc,BMRN,BioMarin Pharmaceutical Inc.,stock,22.06,42.13
 banco-santander-brasil-s-a,BSBR,Banco Santander (Brasil) S.A.,stock,37.16,38.74
 davita-inc,DVA,DaVita Inc.,stock,38.5,38.36
+coeur-mining,CDE,Coeur Mining,stock,0.00899613,36.41
 yieldmax-universe-fund-of-option-income-etfs,YMAX,YieldMax Universe Fund of Option Income ETFs,etf,9.98,36.14
 cboe-global-markets,CBOE,Cboe Global Markets,stock,5.16,36.04
-coeur-mining,CDE,Coeur Mining,stock,858.88,35.94
 relx-plc,RELX,RELX PLC,stock,34.45,34.14
-alpha-architect-1-3-month-box-etf,BOXX,Alpha Architect 1-3 Month Box ETF,etf,85.03,32.2
+amer-sports,AS,Amer Sports,stock,20.38,33.46
+alpha-architect-1-3-month-box-etf,BOXX,Alpha Architect 1-3 Month Box ETF,etf,42.51,32.19
 chubb-ltd,CB,Chubb Ltd,stock,0.0149846,31.79
 fedex,FDX,FedEx,stock,30.64,31.2
 paychex,PAYX,Paychex,stock,201.86,30.97
@@ -936,11 +933,9 @@ welltower,WELL,Welltower,stock,10.76,29.33
 dte-energy,DTE,DTE Energy,stock,0.00849179,29.13
 apa,APA,APA,stock,745.19,28.48
 barings-bdc,BBDC,Barings BDC,stock,4.97,28.01
-delta-air-lines,DAL,Delta Air Lines,stock,0.00779523,27.35
+tjx-companies,TJX,TJX Companies,stock,551.57,27.6
 new-mountain-finance,NMFC,New Mountain Finance,stock,1.97,27.31
-tjx-companies,TJX,TJX Companies,stock,9472.72,27.08
 lowe-s,LOW,Lowe's,stock,13.97,27.0
-amer-sports,AS,Amer Sports,stock,10.0,26.89
 guidewire-software,GWRE,Guidewire Software,stock,131.01,26.18
 air-products-and-chemicals,APD,Air Products and Chemicals,stock,12.43,26.15
 carlyle-secured-lending,CGBD,Carlyle Secured Lending,stock,9.98,26.07
@@ -948,7 +943,9 @@ bain-capital-specialty-finance,BCSF,Bain Capital Specialty Finance,stock,1.99,25
 telefonica-brasil-s-a,VIV,Telefonica Brasil S.A.,stock,24.57,24.36
 nomura-holdings,NMR,Nomura Holdings,stock,42.96,23.93
 ul-solutions-inc,ULS,UL Solutions Inc.,stock,24.02,23.81
+ecopetrol-sa,EC,Ecopetrol SA,stock,22.79,23.2
 keurig-dr-pepper,KDP,Keurig Dr Pepper,stock,62.66,23.05
+teva-pharmaceutical-industries-ltd,TEVA,Teva Pharmaceutical Industries Ltd.,stock,37.19,22.53
 aci-worldwide,ACIW,ACI Worldwide,stock,1.03,21.33
 capital-southwest,CSWC,Capital Southwest,stock,2.09,21.29
 cemex-s-a-b-de-c-v,CX,"Cemex, S.A.B. de C.V.",stock,20.87,20.99
@@ -961,13 +958,16 @@ amentum-holdings,AMTM,Amentum Holdings,stock,225.67,20.03
 the-hershey,HSY,The Hershey,stock,10.38,19.92
 wise-plc,WSE,Wise plc,stock,19.29,19.82
 vulcan-materials,VMC,Vulcan Materials,stock,51.77,19.79
+eqt,EQT,EQT,stock,946.03,19.75
 liquidia,LQDA,Liquidia,stock,3591.74,18.04
 teck-resources-limited,TECK,Teck Resources Limited,stock,17.24,17.11
 c-h-robinson-worldwide,CHRW,C.H. Robinson Worldwide,stock,0.00339719,16.62
 simon-property,SPG,Simon Property,stock,201.66,14.88
 w-r-berkley,WRB,W.R. Berkley,stock,14.97,14.28
+entegris,ENTG,Entegris,stock,2.12,14.22
 colgate-palmolive,CL,Colgate-Palmolive,stock,10.15,13.1
 centerpoint-energy,CNP,CenterPoint Energy,stock,12.76,12.73
+graniteshares-etf-trust-graniteshares-2x-short-nvda-daily-etf,NVD,GraniteShares ETF Trust GraniteShares 2x Short NVDA Daily ETF,etf,0.0,12.71
 3m,MMM,3M,stock,40.32,12.34
 charter-communications,CHTR,Charter Communications,stock,45.79,10.94
 brookfield-infrastructure-partners-l-p,BIP,Brookfield Infrastructure Partners L.P.,stock,10.43,10.78
@@ -981,6 +981,7 @@ evercore,EVR,Evercore,stock,10.01,9.93
 markel,MKL,Markel,stock,9.66,9.89
 cantor-equity-partners-i,CEPO,Cantor Equity Partners I,stock,1.5,9.89
 suncor-energy,SU,Suncor Energy,stock,9.51,9.36
+lamar-advertising,LAMR,Lamar Advertising,stock,9.97,9.2
 kkr,KKR,KKR,stock,0.623722,9.0
 ross-stores,ROST,Ross Stores,stock,272.06,8.78
 boyd-gaming,BYD,Boyd Gaming,stock,2.98,7.82
@@ -992,13 +993,13 @@ reliance,RS,Reliance,stock,7907.54,4.71
 corebridge-financial,CRBG,Corebridge Financial,stock,196.78,4.64
 eog-resources,EOG,EOG Resources,stock,0.00349836,4.53
 ralph-lauren,RL,Ralph Lauren,stock,99.01,4.43
-t-rex-2x-inverse-tesla-daily-target-etf,TSLZ,T-Rex 2x Inverse Tesla Daily Target ETF,etf,0.0,3.91
+t-rex-2x-inverse-tesla-daily-target-etf,TSLZ,T-Rex 2x Inverse Tesla Daily Target ETF,etf,0.0,3.8
 allstate,ALL,Allstate,stock,14.79,3.28
 crh-plc,CRH,CRH PLC,stock,21.72,2.55
 martin-marietta-materials,MLM,Martin Marietta Materials,stock,5018.1,2.54
 elevance-health,ELV,Elevance Health,stock,94.4,2.32
 texas-roadhouse,TXRH,Texas Roadhouse,stock,3981.54,2.05
-chaince-digital-holdings-inc-adr,CD,Chaince Digital Holdings Inc - ADR,stock,0.0,1.96
+chaince-digital-holdings-inc-adr,CD,Chaince Digital Holdings Inc - ADR,stock,0.0,1.9
 toast,TOST,Toast,stock,290.54,1.8
 slb,SLB,SLB,stock,0.00379479,1.72
 insmed,INSM,Insmed,stock,15.78,1.68
@@ -1012,7 +1013,7 @@ affirm-holdings,AFRM,Affirm Holdings,stock,0.00509357,0.70311
 docusign,DOCU,DocuSign,stock,29.57,0.697975
 tyson-foods,TSN,Tyson Foods,stock,31.75,0.673455
 fastenal,FAST,Fastenal,stock,172.1,0.566219
-purecycle-technologies,PCT,Purecycle Technologies,stock,0.0,0.445797
+purecycle-technologies,PCT,Purecycle Technologies,stock,0.0,0.434568
 constellation-brands,STZ,Constellation Brands,stock,174.03,0.431667
 exelon,EXC,Exelon,stock,53.25,0.37589
 westinghouse-air-brake-technologies,WAB,Westinghouse Air Brake Technologies,stock,670.66,0.285423
@@ -1028,7 +1029,7 @@ las-vegas-sands,LVS,Las Vegas Sands,stock,1086.33,0.089867
 idexx-laboratories,IDXX,IDEXX Laboratories,stock,40.25,0.079415
 rollins,ROL,Rollins,stock,66.82,0.076358
 tapestry,TPR,Tapestry,stock,128.31,0.063887
-sysco,SYY,Sysco,stock,156.48,0.05255
+sysco,SYY,Sysco,stock,156.48,0.05257
 wheaton-precious-metals,WPM,Wheaton Precious Metals,stock,30.53,0.03405895
 fresenius-medical-care-ag,FMS,Fresenius Medical Care AG,stock,0.00129959,0.0289881
 carpenter-technology,CRS,Carpenter Technology,stock,231.91,0.02896216
@@ -1044,7 +1045,6 @@ ally-financial,ALLY,Ally Financial,stock,1379.09,0.00111868
 ke-holdings-inc,BEKE,KE Holdings Inc.,stock,181.84,0.00034319
 weyerhaeuser,WY,Weyerhaeuser,stock,20.84,9.947e-05
 mccormick,MKC,McCormick,stock,9.992e-05,9.526e-05
-lamar-advertising,LAMR,Lamar Advertising,stock,9.97,1.24e-06
 international-flavors-fragrances,IFF,International Flavors & Fragrances,stock,146.89,7.87445e-07
 global-payments,GPN,Global Payments,stock,97.51,7.43139e-07
 align-technology,ALGN,Align Technology,stock,56.5,7.31248e-07
@@ -1055,42 +1055,43 @@ fidelity-national-financial,FNF,Fidelity National Financial,stock,67.68,3.42829e
 toll-brothers,TOL,Toll Brothers,stock,87.25,2.86805e-07
 h-world-group-limited-huazhu,HTHT,H World Group Limited (Huazhu),stock,10.94,2.14229e-07
 textron,TXT,Textron,stock,16.76,1.64149e-07
-td-synnex,SNX,TD Synnex,stock,116973.0,0.0
-ishares-high-yield-systematic-bond-etf,HYDB,iShares High Yield Systematic Bond ETF,etf,1.88,0.0
-indie-semiconductor,INDI,indie Semiconductor,stock,0.0,0.0
-immunitybio,IBRX,Immunitybio ,stock,0.0,0.0
-groupon-inc-common-stock,GRPN,Groupon Inc Common Stock,stock,0.0,0.0
-tradr-2x-short-spacex-daily-etf,SPCG,Tradr 2X Short SpaceX Daily ETF,etf,0.0,0.0
-t-rowe-price,TROW,T. Rowe Price,stock,144866.0,0.0
-kb-financial-group-inc,KB,KB Financial Group Inc.,stock,1983.42,0.0
-itt,ITT,ITT,stock,24.73,0.0
-serve-robotics,SERV,Serve Robotics,stock,0.0,0.0
-roundhill-meme-stock-etf,MEME,Roundhill Meme Stock ETF,etf,0.0,0.0
-state-street-spdr-s-p-oil-gas-exploration-production-etf,XOP,State Street SPDR S&P Oil & Gas Exploration & Production ETF,etf,15.27,0.0
 proshares-ultrashort-s-p500,SDS,ProShares UltraShort S&P500,etf,0.0,0.0
+state-street-spdr-s-p-oil-gas-exploration-production-etf,XOP,State Street SPDR S&P Oil & Gas Exploration & Production ETF,etf,78.01,0.0
+recursion-pharmaceuticals,RXRX,Recursion Pharmaceuticals,stock,0.0,0.0
+roundhill-meme-stock-etf,MEME,Roundhill Meme Stock ETF,etf,0.0,0.0
+serve-robotics,SERV,Serve Robotics,stock,0.0,0.0
+mixue,2097.HK,Mixue,stock,194.98,0.0
+newegg-commerce,NEGG,Newegg Commerce,stock,0.0,0.0
+madrigal-pharmaceuticals,MDGL,Madrigal Pharmaceuticals,stock,3730.38,0.0
+lucid-group,LCID,Lucid Group,stock,0.0,0.0
+korea-electric-power-corporation-kepco,KEP,Korea Electric Power Corporation (KEPCO),stock,26.88,0.0
+groupon-inc-common-stock,GRPN,Groupon Inc Common Stock,stock,0.0,0.0
+graniteshares-2x-short-coin-daily-etf,CONI,GraniteShares 2x Short COIN Daily ETF,etf,0.0,0.0
+ishares-high-yield-systematic-bond-etf,HYDB,iShares High Yield Systematic Bond ETF,etf,1.88,0.0
+genedx-holdings,WGS,GeneDx Holdings,stock,0.0,0.0
+indie-semiconductor,INDI,indie Semiconductor,stock,0.0,0.0
 public-service-enterprise,PEG,Public Service Enterprise,stock,33.4,0.0
 rackspace-technology,RXT,Rackspace Technology,stock,0.0,0.0
 ramaco-resources-class-a,METC,Ramaco Resources Class A,stock,0.0,0.0
-recursion-pharmaceuticals,RXRX,Recursion Pharmaceuticals,stock,0.0,0.0
-petco-health-and-wellness-company,WOOF,Petco Health and Wellness Company,stock,0.0,0.0
 propetro-holding,PUMP,Propetro Holding,stock,0.0,0.0
+petco-health-and-wellness-company,WOOF,Petco Health and Wellness Company,stock,0.0,0.0
 oruka-therapeutics,ORKA,Oruka Therapeutics,stock,0.0,0.0
-korea-electric-power-corporation-kepco,KEP,Korea Electric Power Corporation (KEPCO),stock,26.88,0.0
-lucid-group,LCID,Lucid Group,stock,0.0,0.0
-madrigal-pharmaceuticals,MDGL,Madrigal Pharmaceuticals,stock,3730.38,0.0
-mixue,2097.HK,Mixue,stock,194.98,0.0
-newegg-commerce,NEGG,Newegg Commerce,stock,0.0,0.0
-diamondback-energy,FANG,Diamondback Energy,stock,99.94,0.0
-defiance-daily-target-2x-long-mrna-etf,MRNX,Defiance Daily Target 2X Long MRNA ETF,etf,0.0,0.0
-crown-holdings,CCK,Crown Holdings,stock,898.64,0.0
-c3-ai,AI,C3.ai,stock,0.0,0.0
-ecopetrol-sa,EC,Ecopetrol SA,stock,22.79,0.0
-franklin-us-equity-bitcoin-drip-index-etf,FBEQ,Franklin US Equity Bitcoin Drip Index ETF,etf,19.85,0.0
-genedx-holdings,WGS,GeneDx Holdings,stock,0.0,0.0
-graniteshares-2x-short-coin-daily-etf,CONI,GraniteShares 2x Short COIN Daily ETF,etf,0.0,0.0
-better-home-finance-holding-co,BETR,Better Home & Finance Holding Co,stock,0.0,0.0
-transunion,TRU,TransUnion,stock,62.28,0.0
+t-rowe-price,TROW,T. Rowe Price,stock,144866.0,0.0
 viper-energy,VNOM,Viper Energy,stock,22.43,0.0
+transunion,TRU,TransUnion,stock,62.28,0.0
+itt,ITT,ITT,stock,24.73,0.0
+kb-financial-group-inc,KB,KB Financial Group Inc.,stock,1983.42,0.0
+td-synnex,SNX,TD Synnex,stock,116973.0,0.0
+tradr-2x-short-spacex-daily-etf,SPCG,Tradr 2X Short SpaceX Daily ETF,etf,0.0,0.0
+immunitybio,IBRX,Immunitybio ,stock,0.0,0.0
+1-800-flowers-com,FLWS,1-800-Flowers.Com,stock,0.0,0.0
+crown-holdings,CCK,Crown Holdings,stock,898.64,0.0
+defiance-daily-target-2x-long-mrna-etf,MRNX,Defiance Daily Target 2X Long MRNA ETF,etf,0.0,0.0
+better-home-finance-holding-co,BETR,Better Home & Finance Holding Co,stock,0.0,0.0
+c3-ai,AI,C3.ai,stock,0.0,0.0
+ebay,EBAY,eBay,stock,0.0,0.0
+diamondback-energy,FANG,Diamondback Energy,stock,99.94,0.0
+franklin-us-equity-bitcoin-drip-index-etf,FBEQ,Franklin US Equity Bitcoin Drip Index ETF,etf,19.85,0.0
 waton-financial-ltd,WTF,Waton Financial Ltd,stock,0.0,0.0
 willis-towers-watson-plc,WTW,Willis Towers Watson plc,stock,70.69,0.0
 world-acceptance,WRLD,World Acceptance,stock,0.0,0.0

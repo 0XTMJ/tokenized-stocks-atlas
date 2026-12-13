@@ -192,7 +192,43 @@ def solana_block(w, d, rwas, stocks, issuers, sol, sol_dep, all_dep, hold_ser, v
         "holders_30d_change": out.get("holders_30d_change"),
         "n_quote_pools": int(len(sol.get("quote_pools", []))),
     }
+    # Solana's rank among chains on each measure, so prose like "more than any other chain" follows the data.
+    if len(all_dep):
+        g = all_dep.groupby("network")[["holders", "volume_h24", "reserve_usd"]].sum()
+        for col, key in (("holders", "holders_rank"), ("volume_h24", "volume_rank"), ("reserve_usd", "liquidity_rank")):
+            r = g[col].rank(ascending=False, method="min")
+            out["kpis"][key] = int(r.get("solana")) if "solana" in r.index and g.loc["solana", col] > 0 else None
     return out
+
+
+
+def wallet_concentration(w, d, cg_positions=None) -> dict | None:
+    """Latest wallet-concentration scan (collector task 'wallets': aggregates only) plus its daily history."""
+    wc = d.wallet_conc
+    if not len(wc):
+        return None
+    latest = dict(wc.payload.iloc[0])
+    hist = []
+    for ts, p in zip(wc.ts, wc.payload):
+        ls, lv = p.get("at_least_stocks") or {}, p.get("at_least_value") or {}
+        hist.append({"d": (p.get("as_of") or str(ts))[:10], "wallets": p.get("wallets"), "stocks_2plus": ls.get("2"),
+                     "stocks_5plus": ls.get("5"), "usd_500": lv.get("500"), "usd_1k": lv.get("1000"),
+                     "usd_10k": lv.get("10000")})
+    # one row per day (latest scan of the day), oldest first
+    latest["history"] = sorted({h["d"]: h for h in reversed(hist)}.values(), key=lambda h: h["d"])
+    latest["cg_positions"] = cg_positions
+    rows = [{"measure": "wallets holding any Solana stock token", "value": latest.get("wallets")},
+            {"measure": "positions (wallet x token) in this scan", "value": latest.get("positions")},
+            {"measure": "CoinGecko holder positions, same mints", "value": cg_positions}]
+    rows += [{"measure": f"wallets holding {k}+ different stocks", "value": v} for k, v in (latest.get("at_least_stocks") or {}).items()]
+    rows += [{"measure": f"wallets worth >= ${int(float(k)):,}", "value": v} for k, v in (latest.get("at_least_value") or {}).items()]
+    rows += [{"measure": f"wallets worth {b['label']}", "value": b["wallets"]} for b in latest.get("value_bands") or []]
+    rows += [{"measure": f"excluded {k} owners", "value": v.get("owners")} for k, v in (latest.get("excluded") or {}).items()]
+    latest["csv"] = w.csv("solana_wallet_concentration", pd.DataFrame(rows))
+    if latest["history"]:
+        latest["csv_history"] = w.csv("solana_wallets_daily", pd.DataFrame(latest["history"]))
+    w.json("wallets", latest)
+    return latest
 
 
 def build(out_dir: pathlib.Path) -> dict:
@@ -415,6 +451,14 @@ def build(out_dir: pathlib.Path) -> dict:
 
     # ---------------------------------------------------------------- Solana block (the site leads with this)
     sblock = solana_block(w, d, rwas, stocks, issuers, sol, sol_dep, all_dep, hold_ser, venues, offh, kpis)
+    wc = wallet_concentration(w, d, (sblock.get("kpis") or {}).get("holder_positions"))
+    if wc:
+        sk = sblock.setdefault("kpis", {})
+        sk["wallets"] = wc["wallets"]
+        sk["wallets_2plus"] = wc["at_least_stocks"].get("2")
+        sk["wallets_5plus"] = wc["at_least_stocks"].get("5")
+        sk["wallets_1k"] = wc["at_least_value"].get("1000")
+        sk["wallets_as_of"] = wc["as_of"]
     w.json("solana", sblock)
 
     # ---------------------------------------------------------------- forecasts

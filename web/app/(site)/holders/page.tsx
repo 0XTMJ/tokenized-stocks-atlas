@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { HBarChart, TimeSeries } from "@/components/charts";
 import { ChainLabel, DistributionBar, Figure, LeadFigure, PageHeader, Pending, Section, Solscan, Stat, StatRow, TableWrap } from "@/components/ui";
-import { asOf, getChains, getHolders, getSolana, getStocks } from "@/lib/data";
-import { fmtCount, fmtInt, fmtPct, fmtUsd, num } from "@/lib/format";
+import WalletsSection from "@/components/WalletsSection";
+import { asOf, getChains, getHolders, getSolana, getStocks, getWallets } from "@/lib/data";
+import { fmtCount, fmtInt, fmtPct, fmtUsd, num, signedPct } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
@@ -24,6 +25,7 @@ export default function HoldersPage() {
   const { rows: chains, csv: chainsCsv } = getChains();
   const stocks = new Map(getStocks().rows.map((r) => [r.rwa_id, r]));
   const as = asOf();
+  const wallets = getWallets();
   const top = S.top_tokens ?? [];
   const ex = (h as Record<string, unknown>).exclusions as { n_mints?: number; median_top10?: number; median_top10_owner?: number; median_excluded?: number } | undefined;
   const perMint = (((h as Record<string, unknown>).per_mint_ex ?? []) as { mint: string; symbol?: string; issuer?: string; top10_pct?: number; excluded_pct?: number; top10_owner_pct?: number }[]).filter((r) => r && r.mint);
@@ -49,18 +51,32 @@ export default function HoldersPage() {
       <PageHeader
         kicker="01 · Holders on Solana"
         title="Who holds tokenized stocks on Solana"
-        lead="A holder position is one wallet holding one token. CoinGecko counts holders per token, so a wallet with five stock tokens counts five times; unique wallets are not available from the API."
+        lead={
+          wallets
+            ? `CoinGecko counts holders per token, so a wallet with five stock tokens is five holder positions. Reading every token account from the chain, we count the wallets themselves.`
+            : "A holder position is one wallet holding one token. CoinGecko counts holders per token, so a wallet with five stock tokens counts five times."
+        }
       />
 
       <div className="mb-14 grid gap-10 border-t border-ink pt-8 md:grid-cols-[1fr_1.4fr] md:gap-16">
-        <LeadFigure value={fmtCount(k.holder_positions)} label={`holder positions across ${fmtInt(S.tokens_with_holders)} Solana stock tokens, ${fmtPct(k.holder_share)} of all chains`} />
+        {wallets ? (
+          <LeadFigure
+            value={fmtCount(wallets.wallets)}
+            label={`unique wallets hold Solana stock tokens, counted from the chain on ${String(wallets.as_of ?? "").slice(0, 10)}. CoinGecko counts ${fmtCount(k.holder_positions)} holder positions on the same tokens (pools and custodians included), ${fmtPct(k.holder_share)} of all chains.`}
+          />
+        ) : (
+          <LeadFigure value={fmtCount(k.holder_positions)} label={`holder positions across ${fmtInt(S.tokens_with_holders)} Solana stock tokens, ${fmtPct(k.holder_share)} of all chains`} />
+        )}
         <StatRow className="content-start">
-          <Stat label="Change, 30 days" value={S.holders_30d_change != null ? `+${fmtPct(S.holders_30d_change)}` : "n/a"} solana />
-          <Stat label="Change, 90 days" value={S.holders_90d_change != null ? `+${fmtPct(S.holders_90d_change)}` : "n/a"} />
+          {wallets && <Stat label="Holder positions" value={fmtCount(k.holder_positions)} sub={`across ${fmtInt(S.tokens_with_holders)} tokens (CoinGecko)`} />}
+          <Stat label="Positions, change 30 days" value={signedPct(S.holders_30d_change)} solana />
+          <Stat label="Positions, change 90 days" value={signedPct(S.holders_90d_change)} />
           <Stat label="Tokens with 1,000+ holders" value={fmtInt(S.tokens_over_1k_holders)} />
           <Stat label="Held in the top 10 tokens" value={fmtPct(S.holders_top10_tokens_share)} sub="of all Solana holder positions" />
         </StatRow>
       </div>
+
+      {wallets && <WalletsSection w={wallets} showLead={false} />}
 
       <Section title="Growth" lead="Daily holder positions summed over every Solana stock token, from CoinGecko's holder history per mint. Steps are tokens entering the sum when their history starts.">
         <div className="grid gap-12 lg:grid-cols-2">

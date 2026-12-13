@@ -126,3 +126,40 @@ export function shortAddr(a: unknown): string {
 export function tickUsd(v: number): string {
   return fmtUsd(v, { digits: 1 });
 }
+
+const FRACTIONS: [number, string][] = [
+  [2, "half"],
+  [3, "a third"],
+  [4, "a quarter"],
+  [5, "a fifth"],
+  [6, "a sixth"],
+  [7, "a seventh"],
+  [8, "an eighth"],
+  [9, "a ninth"],
+  [10, "a tenth"],
+];
+
+/** A share in words that follows the data: 0.142 -> "a seventh", 0.12 -> "about an eighth"; else a percentage. */
+export function fracWords(v: unknown): string {
+  const x = num(v);
+  if (x === null || x <= 0) return "n/a";
+  for (const [n, word] of FRACTIONS) {
+    const rel = Math.abs(x - 1 / n) * n;
+    if (rel <= 0.015) return word;
+    if (rel <= 0.07) return `about ${word}`;
+  }
+  return fmtPct(x);
+}
+
+export function ordinalWord(n: unknown): string {
+  const k = num(n);
+  if (k === null) return "";
+  return ["", "first", "second", "third", "fourth", "fifth"][k] ?? `${k}th`;
+}
+
+/** A share change with its sign: 0.22 -> "+22%", -0.05 -> "−5%". */
+export function signedPct(v: unknown): string {
+  const x = num(v);
+  if (x === null) return "n/a";
+  return `${x >= 0 ? "+" : "−"}${fmtPct(Math.abs(x))}`;
+}

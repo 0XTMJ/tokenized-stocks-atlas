@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pandas as pd
 
-from .fmt import num, ok, pct, times, usd
+from .fmt import frac_words, num, ok, ordinal, pct, times, usd
 from .reference import DEX_NAMES
 from .reference_external import company_caps
 
@@ -78,15 +78,19 @@ def build_cards(c: dict, w) -> list[dict]:
         cards.append(_card("crypto-overbuys", "Which stocks does crypto over-buy?", None, None, None, None, status="pending",
                            detail="Needs company market caps (external source)."))
 
-    # 3. Most holders, a fifth of the volume ------------------------------------------------------------------------
+    # 3. Holders vs volume (title follows the data) ------------------------------------------------------------------------
     sb = c.get("solana_block") or {}
     k = sb.get("kpis") or {}
     if len(chains) and chains.holders.sum() > 0 and ok(k.get("holder_share")):
         ch = chains[chains.holders > 0].head(6)
+        hr = k.get("holders_rank")
+        lead = "The most holders" if hr == 1 else f"The {ordinal(hr)}-most holders" if hr else "Holders"
+        where = "more than any other chain" if hr == 1 else (f"the {ordinal(hr)}-largest share of any chain" if hr else "")
         cards.append(_card(
-            "holders-vs-volume", "Most of the holders, a fifth of the volume",
+            "holders-vs-volume", f"{lead}, {frac_words(k['dex_volume_share'])} of the volume",
             f"Solana carries {pct(k['holder_share'])} of tokenized-stock holder positions across "
-            f"{int(chains.holders.gt(0).sum())} chains, more than any other chain, but only {pct(k['dex_volume_share'])} of "
+            f"the {int(chains.holders.gt(0).sum())} chains with holder data{', ' + where if where else ''}, but "
+            f"{'only ' if (k.get('dex_volume_share') or 0) < (k.get('holder_share') or 0) else ''}{pct(k['dex_volume_share'])} of "
             f"onchain DEX volume and {pct(k['dex_liquidity_share'])} of DEX liquidity.",
             {"type": "bar_pair", "x": "network_name", "series": [["holders_share", "Share of holder positions"],
                                                                  ["dex_volume_share", "Share of DEX volume (24 h)"]],

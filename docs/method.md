@@ -27,6 +27,9 @@ This is an atlas of tokenized stocks **on Solana**: who holds them, where and wh
 | AMM coverage per issuer | Share of an issuer's Solana tokens with any pool, and with a pool of $10k or more, counting any pool that touches the token | same pools |
 | Stock-quoted pools | Solana pools whose quote token is a tokenized stock and whose base is neither a stock token nor a stablecoin or major (SOL, USDC and the like). Mostly launchpad memecoins | same pools |
 | Holder positions on Solana, and Solana's share over time | Daily holder history per Solana mint, carried forward between observations and summed; share = Solana ÷ all chains on the same basis | `holders_chart` |
+| Wallets (Solana) | Unique wallets holding more than zero of at least one Solana stock token, from the chain itself: every token account of every Solana stock mint, grouped by owner. Pools, programs, issuer keys and custodians are left out (see below). Counted daily | Helius `getProgramAccountsV2` |
+| Stocks held per wallet | Different underlying stocks in a wallet; two issuers' tokens for the same stock count as one | same |
+| Wallet value | Σ token units × the issuer's scaled-UI multiplier × CoinGecko token price, over the wallet's priced stock tokens | same + CoinGecko prices |
 | Over-owned onchain | Tokenized market cap ÷ the company's market cap, in basis points (1 bp = 0.01%) | CoinGecko + Nasdaq.com quote summary (external, dated) |
 
 ## Holder concentration after exclusions
@@ -39,6 +42,21 @@ Raw "top-10 share" counts pools, issuer treasuries and exchanges as if they were
 
 We publish the full exclusion list (address, reason, how many tokens) as a CSV, and show the top-10 share both before and after. Rule 3 is a heuristic: it can exclude a genuine large investor who holds many names, which would make concentration look lower than it is.
 
+## Wallet concentration on Solana
+
+CoinGecko counts holders per token, so it cannot say how many wallets hold several stocks. Once a day the collector lists every token account of every Solana stock mint, under both the SPL Token and Token-2022 programs, through Helius `getProgramAccountsV2` in pages of 10,000 (about 1,600 calls and five minutes for 2.3M accounts). It reads only each account's owner and amount, and groups the accounts by owner in memory. Amounts use each mint's decimals and its current scaled-UI multiplier, and are valued at the CoinGecko token prices the site already has. It uses no CoinGecko calls.
+
+Three kinds of owner are left out of the wallet counts, and each is shown with its owner count and value:
+
+1. **Pools and programs.** An owner key that is not a point on the ed25519 curve is a program-derived address, so no one holds a private key for it. These are AMM pool vaults, launchpad bonding curves (many memecoins are quoted in a stock token), lending and bridge programs. Each run looks up 1,000 of them at random to see which program owns them. Some turn out to be system-owned or bare addresses that could be smart-contract wallets, which belong to people, so the wallet count is a floor.
+2. **Issuer keys.** The mint, freeze, permanent-delegate, multiplier, pause and metadata authorities named in each mint account. Issuers keep unsold inventory in these, which can be billions of dollars at token prices.
+3. **Custodians and labelled pools.** The holder-exclusion list described above (CoinGecko-labelled pools, and addresses in the top 40 holders of five or more stock tokens), published in `csv/holder_exclusions.csv`.
+
+- **A wallet is not a person.** One exchange wallet can hold for many people, and one person can use several wallets.
+- **Only totals are stored.** Counts, value bands, concentration shares and the distributions the Wallet page compares against are saved, one row a day for the growth series. No wallet address is logged, stored or published, and the program sample keeps only counts by program.
+- Positions in this scan run lower than CoinGecko's holder positions for the same tokens, mainly because CoinGecko counts pools, programs, issuers and custodians as holders too.
+- For one token we tested, our holder count matched CoinGecko's to within three (9,524 vs 9,521).
+
 ## Why we don't split market cap by chain
 
 A token's supply on each chain looks like an easy way to split value by chain, but it is wrong in practice. Issuers mint inventory before they sell it: one token had about 15 million units minted on Solana against about 0.2 million circulating. Some bridged deployments also report the maximum integer as supply. So we measure chains by holder positions, DEX volume and DEX liquidity, which are clean per chain.
@@ -49,7 +67,7 @@ A token's supply on each chain looks like an easy way to split value by chain, b
 - **Liquidity history** exists only from our own pool snapshots (every 6 hours since 11 Dec 2026). CoinGecko has no reserve history.
 - **Asset history** (`/rwas/{id}/market_chart`) starts on 1 Jul 2025. Without it we sum issuer tokens' `/coins/{id}/market_chart` (365 days), which misses tokens CoinGecko has no price history for; the coverage count is shown with the chart.
 - **Order books have no liquidity figure.** CoinGecko lists Manifest order-book markets among a token's pools, with their volume but no reserve, so tokens traded only there (many Ondo tokens on Solana) show no liquidity here. The "AMM gap" measures pool liquidity, not every way to trade.
-- **Unique wallets are not available.** CoinGecko reports holders per token, so the site counts holder positions; one wallet holding several stock tokens is counted once per token.
+- **Unique wallets are Solana only.** Other chains have holder counts per token from CoinGecko, so a wallet holding several tokens counts once per token there. Listing every holder of an EVM token would need a paid indexer.
 - **Outlier pool-days:** a single pool's day above 100× that pool's median daily volume (and over $1M) is excluded from venue and off-hours figures and listed, with the count and total, in `csv/ohlcv_outliers.csv`. One example is SPCX/USDC on ZeroFi on 2 Nov 2026, reported at $893M against a $2.3M median. It may be a real event, but we cannot verify it and it would dominate every total.
 - **Pools per token** are the first page CoinGecko returns (its top pools); very small pools can be missed.
 - **Holder counts** depend on CoinGecko's indexer and may lag by hours.

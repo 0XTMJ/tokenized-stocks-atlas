@@ -422,6 +422,14 @@ export interface WalletMint {
 // ---------------------------------------------------------------- loaders
 
 export interface SolanaKpis {
+  holders_rank?: Num;
+  volume_rank?: Num;
+  liquidity_rank?: Num;
+  wallets?: Num;
+  wallets_2plus?: Num;
+  wallets_5plus?: Num;
+  wallets_1k?: Num;
+  wallets_as_of?: Str;
   holder_positions?: Num;
   holder_share?: Num;
   dex_volume_share?: Num;
@@ -508,6 +516,45 @@ export interface Solana {
   holders_90d_change?: Num;
   holder_share_series?: { d: string; share?: Num }[] | null;
   weekly_volume?: { d: string; volume?: Num }[] | null;
+}
+
+/** Wallet concentration on Solana (collector task "wallets"): aggregates only, no addresses. */
+type Band = { label: string; lo: number; hi: number | null; wallets: Num; value: Num };
+export interface Wallets {
+  as_of?: Str;
+  source?: Str;
+  mints_total?: Num;
+  mints_scanned?: Num;
+  mints_failed?: Num;
+  mints_priced?: Num;
+  stocks_scanned?: Num;
+  token_accounts?: Num;
+  wallets?: Num;
+  positions?: Num;
+  positions_unpriced?: Num;
+  unpriced_position_share?: Num;
+  cg_positions?: Num;
+  excluded?: Record<"program" | "issuer" | "custodian", { owners: Num; value: Num; positions: Num }>;
+  program_sample?: { n: Num; groups: Record<string, Num>; programs: { program: string; label: string; share: Num }[] };
+  at_least_stocks?: Record<string, Num>;
+  at_least_value?: Record<string, Num>;
+  by_stocks?: Band[];
+  by_tokens?: Record<string, Num>;
+  value_bands?: Band[];
+  by_issuers?: Record<string, Num>;
+  cross?: Record<string, { n: Num; "2": Num; "5": Num }>;
+  value?: { total?: Num; top10_wallets?: Num; top100_wallets?: Num; top1pct?: Num; top10pct?: Num; median?: Num; mean?: Num };
+  mean_stocks?: Num;
+  cdf_value?: { usd: number; below: Num }[];
+  cdf_stocks?: { stocks: number; below: Num }[];
+  history?: { d: string; wallets?: Num; stocks_2plus?: Num; stocks_5plus?: Num; usd_500?: Num; usd_1k?: Num; usd_10k?: Num }[];
+  csv?: Str;
+  csv_history?: Str;
+}
+
+export function getWallets(): Wallets | null {
+  const w = readJson<Wallets>("wallets.json");
+  return w && w.wallets ? w : null;
 }
 
 export function getSolana(): Solana {

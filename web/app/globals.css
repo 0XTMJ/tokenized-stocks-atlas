@@ -83,229 +83,47 @@
   }
   h1,
   h2,
-  h3,
-  h4 {
+  h3 {
     font-weight: 400;
-  }
-  /* Plex Sans is loaded at 400, 500 and 600 only: bold is 500, never a faked 700. */
-  strong,
-  b {
-    font-weight: 500;
-  }
-  /* Code, addresses and mints: Plex Mono 13, fixed px, never em-scaled. */
-  code,
-  kbd,
-  samp,
-  pre {
-    font-family: var(--font-mono);
-    font-size: 13px;
-    font-variant-numeric: tabular-nums;
-    letter-spacing: 0;
-  }
-  .font-mono {
-    font-variant-numeric: tabular-nums;
-    letter-spacing: 0;
-  }
-  input,
-  select,
-  textarea,
-  button {
-    font-size: 14px;
   }
 }
 
 @layer components {
-  /* ---------------------------------------------------------------- type scale (plans/type-spec.md)
-   * The only sizes on the site. Desk and Atlas share these values so the two read as one system.
-   * Phone steps (under 640px) only where the spec gives one. */
-  .display-hero,
-  .display-number,
-  .display-number-hero,
-  .h1,
-  .h2,
-  .h3,
-  .lead,
-  .standfirst {
-    font-family: var(--font-display);
-    font-weight: 400;
-    font-optical-sizing: auto;
-  }
-  .display-hero {
-    font-size: 68px;
-    line-height: 1.04;
-    letter-spacing: -0.02em;
-    text-wrap: balance;
-  }
-  .display-number,
-  .display-number-hero {
-    font-size: 64px;
-    line-height: 1;
-    letter-spacing: -0.02em;
-    font-variant-numeric: lining-nums tabular-nums;
-    white-space: nowrap;
-  }
-  .display-number-hero {
-    font-size: 88px;
-  }
-  .h1 {
-    font-size: 52px;
-    line-height: 1.08;
-    letter-spacing: -0.02em;
-    text-wrap: balance;
-  }
-  .h2 {
-    font-size: 28px;
-    line-height: 1.2;
-    letter-spacing: -0.01em;
-    text-wrap: balance;
-  }
-  .h3 {
-    font-size: 20px;
-    line-height: 1.3;
-    letter-spacing: -0.01em;
-    text-wrap: balance;
-  }
-  .lead {
-    font-size: 22px;
-    line-height: 1.35;
-    letter-spacing: -0.01em;
-    text-wrap: balance;
-  }
-  /* Roman, not italic: italic is only for a one-line phrase. */
-  .standfirst {
-    font-style: normal;
-    font-size: 20px;
-    line-height: 1.45;
-    color: var(--ink-2);
-    max-width: 60ch;
-    text-wrap: pretty;
-  }
-  .body {
-    font-family: var(--font-sans);
-    font-size: 16px;
-    line-height: 1.6;
-    text-wrap: pretty;
-  }
-  .ui {
-    font-family: var(--font-sans);
-    font-size: 14px;
-    line-height: 1.45;
-  }
-  .caption {
-    font-family: var(--font-sans);
-    font-size: 12px;
-    line-height: 1.5;
-    color: var(--ink-3);
-  }
-  .kicker {
-    font-family: var(--font-sans);
-    font-size: 12px;
-    line-height: 1.5;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--ink-3);
-  }
-  /* The section number beside a kicker: Plex Mono 500 12, no tracking. */
-  .kicker .num {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0;
-    font-variant-numeric: tabular-nums;
-    color: var(--solana);
-  }
-  .th {
-    font-family: var(--font-sans);
-    font-size: 12px;
-    line-height: 1.3;
-    font-weight: 500;
-    color: var(--ink-2);
-  }
-  .num,
-  .code {
-    font-family: var(--font-mono);
-    font-size: 13px;
-    font-variant-numeric: tabular-nums;
-    letter-spacing: 0;
-  }
-  .num-13 {
-    font-size: 13px;
-  }
-  .num-stat {
-    font-family: var(--font-mono);
-    font-size: 22px;
-    line-height: 1.2;
-    font-variant-numeric: tabular-nums;
-    letter-spacing: 0;
-    white-space: nowrap;
-  }
-  .chart-num {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-variant-numeric: tabular-nums;
-    letter-spacing: 0;
-  }
-  .chart-label {
-    font-family: var(--font-sans);
-    font-size: 12px;
-  }
-  /* A word that belongs to a figure ("of 78", "rows") or stands in for one ("n/a"): Sans 12, ink-3. */
-  .unit {
-    font-family: var(--font-sans);
-    font-size: 12px;
-    letter-spacing: 0;
-    color: var(--ink-3);
-  }
-  .ticker {
-    font-family: var(--font-sans);
-    font-size: 14px;
-    font-weight: 500;
-    letter-spacing: 0;
-  }
-  /* The wordmark lockup (inside [data-wordmark]): the one place weight 600 and 15px are allowed. */
-  .wordmark-name {
-    font-family: var(--font-sans);
-    font-size: 15px;
-    font-weight: 600;
-    letter-spacing: -0.03em;
-    line-height: 1;
-  }
-  .wordmark-product {
-    font-family: var(--font-display);
-    font-size: 19px;
-    font-weight: 400;
-    letter-spacing: -0.01em;
-    line-height: 1;
-    font-optical-sizing: auto;
-  }
-  /* Phone steps below 768px, the same breakpoint as the Desk. */
-  @media (max-width: 767px) {
-    .display-hero,
-    .display-number,
-    .display-number-hero {
-      font-size: 44px;
-    }
-    .h1 {
-      font-size: 36px;
-    }
-    .h2 {
-      font-size: 24px;
-    }
-  }
-
-  /* family-only helpers kept for markup that sets its own size from the scale above */
+  /* ---------------------------------------------------------------- type roles */
   .display {
     font-family: var(--font-display);
     font-weight: 400;
     font-optical-sizing: auto;
-    letter-spacing: -0.01em;
-    line-height: 1.2;
+    letter-spacing: -0.015em;
+    line-height: 1.05;
   }
   .figure {
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
     letter-spacing: 0;
+  }
+  .kicker {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-3);
+  }
+  .kicker .num {
+    color: var(--solana);
+  }
+  .standfirst {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.25rem;
+    line-height: 1.45;
+    color: var(--ink-2);
+  }
+  .caption {
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: var(--ink-3);
   }
   .prose-col {
     max-width: 68ch;
@@ -345,15 +163,13 @@
   .data-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 14px;
-    line-height: 1.45;
+    font-size: 0.875rem;
   }
   .data-table th {
     font-family: var(--font-sans);
-    font-size: 12px;
-    line-height: 1.3;
+    font-size: 0.75rem;
     font-weight: 500;
-    color: var(--ink-2);
+    color: var(--ink-3);
     text-align: left;
     padding: 8px 12px 8px 0;
     border-bottom: 1px solid var(--ink);
@@ -365,7 +181,6 @@
     vertical-align: bottom;
   }
   .data-table td {
-    height: 40px;
     padding: 8px 12px 8px 0;
     border-bottom: 1px solid var(--rule);
     white-space: nowrap;
@@ -379,22 +194,15 @@
     text-align: right;
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
-    letter-spacing: 0;
-    font-size: 13px;
+    font-size: 0.8125rem;
   }
   .data-table th.num {
     font-family: var(--font-sans);
-    font-size: 12px;
+    font-size: 0.75rem;
   }
   .data-table .mono {
     font-family: var(--font-mono);
-    font-variant-numeric: tabular-nums;
-    font-size: 13px;
-  }
-  /* A word inside a figure cell ("n/a", "no route") is text, not a figure. */
-  .data-table .num .unit {
-    font-family: var(--font-sans);
-    font-size: 12px;
+    font-size: 0.8125rem;
   }
   .data-table tbody tr:hover td {
     background: var(--wash);
@@ -429,54 +237,30 @@
   }
   .prose-method h1 {
     font-family: var(--font-display);
-    font-size: 52px;
-    line-height: 1.08;
-    letter-spacing: -0.02em;
-    text-wrap: balance;
-    margin: 0 0 20px;
+    font-size: 2.5rem;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    margin: 0 0 1.25rem;
   }
   .prose-method h2 {
     font-family: var(--font-display);
-    font-size: 28px;
+    font-size: 1.6rem;
     line-height: 1.2;
-    letter-spacing: -0.01em;
-    text-wrap: balance;
-    margin: 44px 0 12px;
-    padding-top: 20px;
+    margin: 2.75rem 0 0.75rem;
+    padding-top: 1.25rem;
     border-top: 1px solid var(--rule);
   }
-  .prose-method h3,
-  .prose-method h4 {
-    font-family: var(--font-display);
-    font-size: 20px;
-    line-height: 1.3;
-    letter-spacing: -0.01em;
-    font-weight: 400;
-    text-wrap: balance;
-    margin: 28px 0 8px;
+  .prose-method h3 {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 1.75rem 0 0.5rem;
   }
   .prose-method p,
   .prose-method li {
-    font-size: 16px;
-    line-height: 1.6;
+    font-size: 1rem;
+    line-height: 1.65;
     color: var(--ink);
-    text-wrap: pretty;
-  }
-  .prose-method strong,
-  .prose-method b {
-    font-weight: 500;
-  }
-  .prose-method strong code,
-  .prose-method b code {
-    font-weight: 400;
-  }
-  @media (max-width: 767px) {
-    .prose-method h1 {
-      font-size: 36px;
-    }
-    .prose-method h2 {
-      font-size: 24px;
-    }
   }
   .prose-method p {
     margin: 0 0 1rem;
@@ -508,8 +292,7 @@
     background: var(--wash);
     padding: 1px 4px;
     border-radius: 2px;
-    font-size: 13px;
-    font-variant-numeric: tabular-nums;
+    font-size: 0.85em;
     overflow-wrap: anywhere;
   }
   .prose-method pre {
@@ -518,7 +301,7 @@
     border-radius: 2px;
     overflow-x: auto;
     margin-bottom: 1rem;
-    font-size: 13px;
+    font-size: 0.8125rem;
   }
   .prose-method pre code {
     background: none;
@@ -527,17 +310,15 @@
   .prose-method table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 14px;
-    line-height: 1.45;
+    font-size: 0.875rem;
     margin: 0.5rem 0 1.5rem;
     display: block;
     overflow-x: auto;
   }
   .prose-method th {
-    font-size: 12px;
-    line-height: 1.3;
+    font-size: 0.75rem;
     font-weight: 500;
-    color: var(--ink-2);
+    color: var(--ink-3);
     text-align: left;
     padding: 6px 14px 6px 0;
     border-bottom: 1px solid var(--ink);
@@ -546,8 +327,7 @@
     padding: 7px 14px 7px 0;
     border-bottom: 1px solid var(--rule);
     vertical-align: top;
-    font-size: 14px;
-    line-height: 1.45;
+    line-height: 1.5;
   }
   .prose-method blockquote {
     border-left: 2px solid var(--solana);
@@ -555,34 +335,16 @@
     color: var(--ink-2);
     font-family: var(--font-display);
     font-style: italic;
-    font-size: 20px;
-    line-height: 1.4;
+    font-size: 1.1rem;
   }
 }
 
 /* ---------------------------------------------------------------- Recharts: the shared chart theme's CSS half */
-/* Every number in a chart is chart-num (Plex Mono 11, tabular); category labels and axis titles are chart-label
-   (Plex Sans 12). CSS beats SVG presentation attributes, so no chart can fall back to Sans numbers. */
 .recharts-text,
 .recharts-cartesian-axis-tick-value {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0;
-  fill: var(--ink-3);
-}
- /* Recharts measures tick text in this hidden span: give it the tick font so widths match. */
-#recharts_measurement_span {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-variant-numeric: tabular-nums;
-}
-.recharts-label,
-.recharts-text.recharts-label,
-.chart-cat {
   font-family: var(--font-sans);
-  font-size: 12px;
-  font-variant-numeric: normal;
+  font-size: 11px;
+  fill: var(--ink-3);
 }
 .recharts-cartesian-grid line {
   stroke: var(--rule);

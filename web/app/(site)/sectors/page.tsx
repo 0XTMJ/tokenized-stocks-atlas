@@ -4,7 +4,6 @@ import { HBarPair } from "@/components/charts";
 import { Figure, LeadFigure, PageHeader, Pending, Section, Stat, StatRow, TableWrap } from "@/components/ui";
 import { asOf, getCards, getSectors, type Row, type SectorGroup } from "@/lib/data";
 import { fmtInt, fmtShare as fmtPct, fmtUsd, fmtX, num } from "@/lib/format";
-import { na } from "@/components/word";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
@@ -31,7 +30,7 @@ function find(rows: SectorGroup[] | undefined, group: string): SectorGroup | und
 /** Held relative to value: 1.6x = 1.6 times the holder share its market-cap share would suggest. */
 function Ratio({ v }: { v: unknown }) {
   const n = num(v);
-  if (n === null) return <span className="unit">n/a</span>;
+  if (n === null) return <span className="text-ink-3">n/a</span>;
   return <span className={n >= 1.15 ? "text-solana" : n <= 0.85 ? "text-ink-3" : "text-ink"}>{fmtX(n)}</span>;
 }
 
@@ -66,23 +65,23 @@ function GroupTable({ rows, top, first, solana = true }: { rows: SectorGroup[]; 
           {rows.map((r) => (
             <tr key={r.group}>
               <td className="whitespace-nowrap">{r.group}</td>
-              <td className="num">{na(fmtInt(r.underlyings))}</td>
-              <td className="num">{na(fmtInt(r.tokens))}</td>
-              <td className="num">{na(fmtUsd(r.market_cap))}</td>
-              <td className="num text-ink-2">{na(fmtPct(r.market_cap_share))}</td>
-              <td className="num">{na(fmtUsd(r.volume))}</td>
-              <td className="num text-ink-2">{na(fmtPct(r.volume_share))}</td>
-              <td className="num">{na(fmtInt(r.holders_all))}</td>
-              <td className="num text-ink-2">{na(fmtPct(r.holders_all_share))}</td>
+              <td className="num">{fmtInt(r.underlyings)}</td>
+              <td className="num">{fmtInt(r.tokens)}</td>
+              <td className="num">{fmtUsd(r.market_cap)}</td>
+              <td className="num text-ink-2">{fmtPct(r.market_cap_share)}</td>
+              <td className="num">{fmtUsd(r.volume)}</td>
+              <td className="num text-ink-2">{fmtPct(r.volume_share)}</td>
+              <td className="num">{fmtInt(r.holders_all)}</td>
+              <td className="num text-ink-2">{fmtPct(r.holders_all_share)}</td>
               <td className="num">
                 <Ratio v={r.held_vs_mcap} />
               </td>
               {solana && (
                 <>
-                  <td className="num text-solana">{na(fmtInt(r.holders_solana))}</td>
-                  <td className="num text-ink-2">{na(fmtPct(r.holders_solana_share))}</td>
-                  <td className="num">{na(fmtUsd(r.dex_volume_solana))}</td>
-                  <td className="num">{na(fmtUsd(r.dex_liquidity_solana))}</td>
+                  <td className="num text-solana">{fmtInt(r.holders_solana)}</td>
+                  <td className="num text-ink-2">{fmtPct(r.holders_solana_share)}</td>
+                  <td className="num">{fmtUsd(r.dex_volume_solana)}</td>
+                  <td className="num">{fmtUsd(r.dex_liquidity_solana)}</td>
                 </>
               )}
               <td className="whitespace-nowrap text-ink-2">{names(top, r.group) || "–"}</td>
@@ -325,10 +324,10 @@ export default function SectorsPage() {
                   {countries.map((r) => (
                     <tr key={r.group}>
                       <td className="whitespace-nowrap">{r.group}</td>
-                      <td className="num">{na(fmtInt(r.underlyings))}</td>
-                      <td className="num">{na(fmtInt(r.holders_all))}</td>
-                      <td className="num text-solana">{na(fmtInt(r.holders_solana))}</td>
-                      <td className="num">{na(fmtUsd(r.market_cap))}</td>
+                      <td className="num">{fmtInt(r.underlyings)}</td>
+                      <td className="num">{fmtInt(r.holders_all)}</td>
+                      <td className="num text-solana">{fmtInt(r.holders_solana)}</td>
+                      <td className="num">{fmtUsd(r.market_cap)}</td>
                       <td className="whitespace-nowrap text-ink-2">{names(S.top_by_country, r.group) || "–"}</td>
                     </tr>
                   ))}
@@ -381,10 +380,10 @@ export default function SectorsPage() {
                     return (
                       <tr key={r.group}>
                         <td className="whitespace-nowrap">{r.group}</td>
-                        <td className="num">{na(fmtInt(g.any))}</td>
-                        <td className="num text-solana">{na(fmtPct((num(g.any) ?? 0) / wN))}</td>
-                        <td className="num">{na(fmtInt(g.only))}</td>
-                        <td className="num text-ink-2">{na(fmtPct(big ? (num(g.any_1k) ?? 0) / big : null))}</td>
+                        <td className="num">{fmtInt(g.any)}</td>
+                        <td className="num text-solana">{fmtPct((num(g.any) ?? 0) / wN)}</td>
+                        <td className="num">{fmtInt(g.only)}</td>
+                        <td className="num text-ink-2">{fmtPct(big ? (num(g.any_1k) ?? 0) / big : null)}</td>
                       </tr>
                     );
                   })}
@@ -399,7 +398,7 @@ export default function SectorsPage() {
       </Section>
 
       <Section title="The most-held underlyings and their labels" lead={`All ${fmtInt(cov.rwas)} stocks and ETFs are classified (${fmtInt(cov.unclassified)} unclassified): ${fmtInt(cov.by_source?.["Nasdaq industry"])} from Nasdaq.com's industry labels mapped to GICS-style sectors, ${fmtInt(cov.by_source?.["hand-checked"])} hand-checked (every ETF, pre-IPO and foreign listing, crypto-linked companies and GICS corrections). How: `}>
-        <p className="body -mt-4 mb-6">
+        <p className="-mt-4 mb-6 text-[0.95rem]">
           <Link className="link" href="/method#sectors-fund-types-and-listings" prefetch={false}>
             Method → sectors, fund types and listings
           </Link>
@@ -422,16 +421,16 @@ export default function SectorsPage() {
               <tbody>
                 {(S.most_held ?? []).map((r) => (
                   <tr key={String(r.rwa_id)}>
-                    <td className="ticker whitespace-nowrap">{String(r.symbol ?? "")}</td>
+                    <td className="whitespace-nowrap font-medium">{String(r.symbol ?? "")}</td>
                     <td className="max-w-[14rem] truncate" title={String(r.name ?? "")}>
                       {String(r.name ?? "")}
                     </td>
                     <td className="whitespace-nowrap">{String(r.sector ?? "")}</td>
                     <td className="whitespace-nowrap text-ink-2">{String(r.fund_type ?? "")}</td>
                     <td className="whitespace-nowrap text-ink-2">{String(r.listing_group ?? "")}</td>
-                    <td className="num">{na(fmtInt(r.holders_all))}</td>
-                    <td className="num text-solana">{na(fmtInt(r.holders_solana))}</td>
-                    <td className="num">{na(fmtUsd(r.market_cap))}</td>
+                    <td className="num">{fmtInt(r.holders_all)}</td>
+                    <td className="num text-solana">{fmtInt(r.holders_solana)}</td>
+                    <td className="num">{fmtUsd(r.market_cap)}</td>
                   </tr>
                 ))}
               </tbody>

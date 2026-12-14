@@ -24,20 +24,18 @@ export default async function Embed({ params }: Props) {
   return (
     <div className="min-h-screen bg-paper px-4 py-4 text-ink sm:px-5">
       <div className="flex items-baseline justify-between gap-3 border-b border-ink pb-2">
-        <a href={`/card/${card.id}`} target="_blank" rel="noopener" className="caption min-w-0 truncate text-ink-2 hover:text-solana">
-          <span data-wordmark>
-            <span className="font-semibold tracking-[-0.03em] text-ink">BasisPoint</span> <span className="display text-[14px] text-ink">Atlas</span>
-          </span>
+        <a href={`/card/${card.id}`} target="_blank" rel="noopener" className="min-w-0 truncate text-[0.75rem] text-ink-2 hover:text-solana">
+          <span className="font-semibold text-ink">BasisPoint</span> <span className="display text-[0.875rem] text-ink">Atlas</span>
           <span className="mx-1.5 text-rule-strong">·</span>Tokenized stocks on Solana
         </a>
-        {tone === "context" && <span className="caption shrink-0">context</span>}
+        {tone === "context" && <span className="shrink-0 text-[0.75rem] text-ink-3">context</span>}
       </div>
       <div className="kicker mt-3">{card.title}</div>
       {pending ? (
-        <p className="ui mt-2 text-ink-2">{card.detail || "Pending: data is still being collected."}</p>
+        <p className="mt-2 text-[0.875rem] text-ink-2">{card.detail || "Pending: data is still being collected."}</p>
       ) : (
         <>
-          <p className="lead mt-1.5 text-ink">{card.sentence}</p>
+          <p className="display mt-1.5 text-[1.25rem] leading-[1.3] text-ink sm:text-[1.375rem]">{card.sentence}</p>
           <div className="mt-4">
             <CardChart chart={card.chart as CardChartSpec | null} tone={tone} />
           </div>

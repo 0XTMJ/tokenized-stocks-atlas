@@ -20,13 +20,13 @@ export default function Heatmap({ cells }: { cells: { dow?: unknown; hour?: unkn
       <div className="grid w-full min-w-[560px] gap-[2px]" style={{ gridTemplateColumns: "36px repeat(24, minmax(18px, 1fr))" }}>
         <div />
         {Array.from({ length: 24 }, (_, h) => (
-          <div key={h} className="chart-num text-center text-ink-3">
+          <div key={h} className="text-center text-[11px] text-ink-3">
             {h % 3 === 0 ? h : ""}
           </div>
         ))}
         {DAYS.map((day, d) => (
           <div key={day} className="contents">
-            <div className="chart-label pr-1 text-right leading-[22px] text-ink-3">{day}</div>
+            <div className="pr-1 text-right text-[11px] leading-[18px] text-ink-3">{day}</div>
             {Array.from({ length: 24 }, (_, h) => {
               const c = grid.get(`${d}-${h}`);
               const t = max && c ? Math.sqrt(c.v / max) : 0;
@@ -46,7 +46,7 @@ export default function Heatmap({ cells }: { cells: { dow?: unknown; hour?: unkn
           </div>
         ))}
       </div>
-      <div className="chart-label mt-3 flex flex-wrap items-center gap-4 text-ink-3">
+      <div className="mt-3 flex flex-wrap items-center gap-4 text-[12px] text-ink-3">
         <span className="flex items-center gap-1">
           <span className="inline-block h-3 w-3" style={{ outline: "1.5px solid var(--ink)", outlineOffset: -1.5 }} /> NYSE regular session
         </span>

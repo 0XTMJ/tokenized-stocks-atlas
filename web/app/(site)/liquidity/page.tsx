@@ -6,7 +6,6 @@ import { ExtLink, Figure, LeadFigure, PageHeader, Pending, Section, Stat, StatRo
 import { asOf, dataUrl, getCards, getLiquidity, getPremiumSessions, getSolana, getTradeCosts, type Row } from "@/lib/data";
 import { dexName } from "@/lib/dex";
 import { fmtInt, fmtPct, fmtUsd, fmtX, num } from "@/lib/format";
-import { na } from "@/components/word";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
@@ -37,10 +36,10 @@ function seriesKeys(rows: Row[], xKey: string) {
 /** Round-trip cost cell: 0.12%, or "no route" when the mint was quoted but Jupiter found none at that size. */
 function CostCell({ v, quoted = true }: { v: unknown; quoted?: boolean }) {
   const n = num(v);
-  if (n === null) return <td className="num text-ink-3">{na(quoted ? "no route" : "n/a")}</td>;
+  if (n === null) return <td className="num text-ink-3">{quoted ? "no route" : "n/a"}</td>;
   // a quote can return a hair more than it took (rounding, a stale pool): show it as 0.00% unless it is material
   const txt = n > -0.00005 && n < 0.00005 ? "0.00%" : fmtPct(n, 2);
-  return <td className={`num ${n > 0.05 ? "text-ink-2" : ""}`}>{na(txt)}</td>;
+  return <td className={`num ${n > 0.05 ? "text-ink-2" : ""}`}>{txt}</td>;
 }
 
 /** +0.12% / −0.04% */
@@ -163,11 +162,11 @@ export default function TradingPage() {
                   {byDex.map((d) => (
                     <tr key={d.dex ?? ""}>
                       <td>{d.dex_name ?? d.dex}</td>
-                      <td className="num">{na(fmtInt(d.pools))}</td>
-                      <td className="num">{na(fmtInt(d.mints))}</td>
-                      <td className="num">{num(d.liquidity) ? fmtUsd(d.liquidity) : <span className="unit">n/a</span>}</td>
-                      <td className="num">{na(fmtUsd(d.volume_h24))}</td>
-                      <td className="num">{num(d.liquidity) ? fmtX((num(d.volume_h24) ?? 0) / (num(d.liquidity) as number)) : <span className="unit">n/a</span>}</td>
+                      <td className="num">{fmtInt(d.pools)}</td>
+                      <td className="num">{fmtInt(d.mints)}</td>
+                      <td className="num">{num(d.liquidity) ? fmtUsd(d.liquidity) : <span className="text-ink-3">n/a</span>}</td>
+                      <td className="num">{fmtUsd(d.volume_h24)}</td>
+                      <td className="num">{num(d.liquidity) ? fmtX((num(d.volume_h24) ?? 0) / (num(d.liquidity) as number)) : <span className="text-ink-3">n/a</span>}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -207,7 +206,7 @@ export default function TradingPage() {
                         <td>{String(r.issuer)}</td>
                         {BUCKETS.map((b) => (
                           <td key={b} className={`num ${num(r[b]) ? "" : "text-ink-3"}`}>
-                            {na(fmtInt(r[b]))}
+                            {fmtInt(r[b])}
                           </td>
                         ))}
                       </tr>
@@ -253,11 +252,11 @@ export default function TradingPage() {
                     {cov.map((c) => (
                       <tr key={c.issuer ?? ""}>
                         <td>{c.issuer}</td>
-                        <td className="num">{na(fmtInt(c.mints))}</td>
-                        <td className="num">{na(fmtInt(c.with_any_pool))}</td>
-                        <td className="num">{na(fmtInt(c.with_10k_pool))}</td>
-                        <td className="num">{na(fmtPct(num(c.mints) ? (num(c.with_10k_pool) ?? 0) / (num(c.mints) as number) : null))}</td>
-                        <td className="num">{na(fmtUsd(c.liquidity))}</td>
+                        <td className="num">{fmtInt(c.mints)}</td>
+                        <td className="num">{fmtInt(c.with_any_pool)}</td>
+                        <td className="num">{fmtInt(c.with_10k_pool)}</td>
+                        <td className="num">{fmtPct(num(c.mints) ? (num(c.with_10k_pool) ?? 0) / (num(c.mints) as number) : null)}</td>
+                        <td className="num">{fmtUsd(c.liquidity)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -320,11 +319,11 @@ export default function TradingPage() {
                         <td className="max-w-[12rem] truncate" title={r.issuer}>
                           {r.issuer}
                         </td>
-                        <td className="num">{na(fmtInt(r.quoted))}</td>
+                        <td className="num">{fmtInt(r.quoted)}</td>
                         <CostCell v={r.holder_median_100} />
                         <CostCell v={r.holder_median_1000} />
                         <CostCell v={r.holder_median_10000} />
-                        <td className="num text-ink-2">{na(fmtPct(num(r.routed_10000) !== null ? 1 - (num(r.routed_10000) as number) : null))}</td>
+                        <td className="num text-ink-2">{fmtPct(num(r.routed_10000) !== null ? 1 - (num(r.routed_10000) as number) : null)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -368,8 +367,8 @@ export default function TradingPage() {
                         <td className="max-w-[10rem] truncate" title={r.issuer ?? ""}>
                           {r.issuer}
                         </td>
-                        <td className="num">{na(fmtInt(r.holders))}</td>
-                        <td className="num text-ink-2">{na(num(r.best_pool) !== null ? fmtUsd(r.best_pool) : "none")}</td>
+                        <td className="num">{fmtInt(r.holders)}</td>
+                        <td className="num text-ink-2">{num(r.best_pool) !== null ? fmtUsd(r.best_pool) : "none"}</td>
                         <CostCell v={r.cost_100} />
                         <CostCell v={r.cost_1000} />
                         <CostCell v={r.cost_10000} />
@@ -407,7 +406,7 @@ export default function TradingPage() {
         {num(off.closed_share) !== null ? (
           <div className="grid gap-12 lg:grid-cols-[1fr_2.2fr]">
             <Figure title="Volume against hours" source="CoinGecko onchain pool OHLCV (hourly); NYSE calendar" asOf={off.window_end ?? as} csv={L.csv_offhours}>
-              <div className="ui space-y-4">
+              <div className="space-y-4 text-[0.875rem]">
                 {(
                   [
                     ["Volume while the NYSE is closed", off.closed_share, "var(--solana)"],
@@ -419,7 +418,7 @@ export default function TradingPage() {
                   <div key={l}>
                     <div className="flex justify-between gap-3">
                       <span className="text-ink-2">{l}</span>
-                      <span className="num">{fmtPct(v)}</span>
+                      <span className="figure">{fmtPct(v)}</span>
                     </div>
                     <div className="mt-1.5 h-2 bg-wash">
                       <div className="h-full" style={{ width: `${Math.min(100, (num(v) ?? 0) * 100)}%`, background: c }} />
@@ -432,8 +431,8 @@ export default function TradingPage() {
                       {buckets.map(([b, v]) => (
                         <tr key={b}>
                           <td className="text-ink-2">{b}</td>
-                          <td className="num">{na(fmtUsd(v))}</td>
-                          <td className="num">{na(fmtPct(bucketTot ? (num(v) ?? 0) / bucketTot : null))}</td>
+                          <td className="num">{fmtUsd(v)}</td>
+                          <td className="num">{fmtPct(bucketTot ? (num(v) ?? 0) / bucketTot : null)}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -501,8 +500,8 @@ export default function TradingPage() {
                           const c = premCell(iss, x);
                           return (
                             <td key={x} className="num">
-                              {c ? fmtPct(c.abs_median, 2) : <span className="unit">n/a</span>}
-                              {c && <div className="text-[12px] leading-tight text-ink-3">{fmtSigned(c.median)}</div>}
+                              {c ? fmtPct(c.abs_median, 2) : <span className="text-ink-3">n/a</span>}
+                              {c && <div className="text-[0.6875rem] leading-tight text-ink-3">{fmtSigned(c.median)}</div>}
                             </td>
                           );
                         })}
@@ -590,8 +589,8 @@ export default function TradingPage() {
                         <td>{p.pool_address ? <ExtLink href={`https://www.geckoterminal.com/solana/pools/${p.pool_address}`}>{p.name || p.pool_address}</ExtLink> : p.name}</td>
                         <td>{p.quote ?? "n/a"}</td>
                         <td>{dexName(p.dex)}</td>
-                        <td className="num">{na(fmtUsd(p.reserve_usd))}</td>
-                        <td className="num">{na(fmtUsd(p.volume_h24))}</td>
+                        <td className="num">{fmtUsd(p.reserve_usd)}</td>
+                        <td className="num">{fmtUsd(p.volume_h24)}</td>
                       </tr>
                     ))}
                 </tbody>
@@ -624,9 +623,9 @@ export default function TradingPage() {
                       <td>{p.pool_address ? <ExtLink href={`https://www.geckoterminal.com/solana/pools/${p.pool_address}`}>{p.name || p.pool_address}</ExtLink> : p.name}</td>
                       <td>{dexName(p.dex)}</td>
                       <td>{p.issuer ?? "n/a"}</td>
-                      <td className="num">{na(fmtUsd(p.reserve_usd))}</td>
-                      <td className="num">{na(fmtUsd(p.volume_h24))}</td>
-                      <td className="num">{na(fmtInt(p.tx_h24))}</td>
+                      <td className="num">{fmtUsd(p.reserve_usd)}</td>
+                      <td className="num">{fmtUsd(p.volume_h24)}</td>
+                      <td className="num">{fmtInt(p.tx_h24)}</td>
                     </tr>
                   ))}
                 </tbody>

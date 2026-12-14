@@ -69,24 +69,20 @@ export function inferFmt(key: string | undefined): Fmt {
 
 // ------------------------------------------------------------------ theme pieces
 
-// The chart theme (plans/type-spec.md): every number is chart-num (Plex Mono 11, tabular); category labels,
-// legends and axis titles are chart-label (Plex Sans 12; 500 for a highlighted label). globals.css repeats the
-// font rules for Recharts' own text so a chart can't fall back to Sans numbers.
-const NUM_STYLE = { fontVariantNumeric: "tabular-nums", letterSpacing: 0 } as const;
-const tick = { fontSize: 11, fill: INK_3, fontFamily: FONT_MONO, style: NUM_STYLE } as const;
+const tick = { fontSize: 11, fill: INK_3, fontFamily: FONT_SANS } as const;
 const axisProps = { stroke: RULE, tickLine: false, axisLine: false, tick } as const;
 const grid = { stroke: RULE, strokeWidth: 1 } as const;
 const cursorFill = { fill: "rgba(22,24,29,0.04)" };
 
 function TipBox({ title, items }: { title?: string; items: { name: string; value: string; color?: string }[] }) {
   return (
-    <div className="chart-label border border-rule bg-surface px-3 py-2 leading-snug" style={{ fontFamily: FONT_SANS }}>
+    <div className="border border-rule bg-surface px-3 py-2 text-[12px] leading-snug" style={{ fontFamily: FONT_SANS }}>
       {title && <div className="mb-1 font-medium text-ink">{title}</div>}
       {items.map((it) => (
         <div key={it.name} className="flex items-center gap-2">
           {it.color && <span className="inline-block h-[3px] w-3" style={{ background: it.color }} />}
           <span className="text-ink-2">{it.name}</span>
-          <span className="chart-num ml-auto pl-4 text-ink" style={{ fontFamily: FONT_MONO, ...NUM_STYLE }}>
+          <span className="ml-auto pl-4 text-ink" style={{ fontFamily: FONT_MONO, fontVariantNumeric: "tabular-nums" }}>
             {it.value}
           </span>
         </div>
@@ -118,7 +114,7 @@ function makeTip(fmt: Fmt | ((key: string) => Fmt), labelFmt?: (l: unknown) => s
 /** Direct key above a chart (replaces Recharts' default legend). */
 export function Key({ items }: { items: { label: string; color: string; dash?: boolean; area?: boolean }[] }) {
   return (
-    <div className="chart-label mb-3 flex flex-wrap gap-x-5 gap-y-1 text-ink-2">
+    <div className="mb-3 flex flex-wrap gap-x-5 gap-y-1 text-[12px] text-ink-2">
       {items.map((it) => (
         <span key={it.label} className="flex items-center gap-1.5">
           {it.area ? (
@@ -137,7 +133,7 @@ export function Key({ items }: { items: { label: string; color: string; dash?: b
 }
 
 function Empty({ msg = "No data yet." }: { msg?: string }) {
-  return <div className="ui flex h-32 items-center border-y border-rule text-ink-3">{msg}</div>;
+  return <div className="flex h-32 items-center border-y border-rule text-[0.8125rem] text-ink-3">{msg}</div>;
 }
 
 function catTick(maxLen = 16) {
@@ -146,7 +142,7 @@ function catTick(maxLen = 16) {
     const sol = isSolana(raw);
     const s = raw.length > maxLen ? raw.slice(0, maxLen - 1) + "…" : raw;
     return (
-      <text className="chart-cat" x={Number(x)} y={Number(y)} dy={4} textAnchor="end" fontSize={12} fontFamily={FONT_SANS} fill={sol ? SOLANA : INK_2} fontWeight={sol ? 500 : 400}>
+      <text x={Number(x)} y={Number(y)} dy={4} textAnchor="end" fontSize={12} fontFamily={FONT_SANS} fill={sol ? SOLANA : INK_2} fontWeight={sol ? 600 : 400}>
         {s}
       </text>
     );
@@ -158,7 +154,7 @@ function valueLabel(f: Fmt) {
     const x = Number(props.x ?? 0) + Number(props.width ?? 0) + 6;
     const y = Number(props.y ?? 0) + Number(props.height ?? 0) / 2;
     return (
-      <text className="chart-num" x={x} y={y} dy={4} fontSize={11} fontFamily={FONT_MONO} fill={INK} style={NUM_STYLE}>
+      <text x={x} y={y} dy={4} fontSize={11} fontFamily={FONT_MONO} fill={INK} style={{ fontVariantNumeric: "tabular-nums" }}>
         {fmtBy(f, props.value)}
       </text>
     );
@@ -352,7 +348,7 @@ export function Lorenz({ data, x, y, tone = "context" }: { data: Record<string, 
               domain={[0, 1]}
               {...axisProps}
               tickFormatter={(v) => fmtPct(v)}
-              label={{ value: "Share of tokens, most traded first", position: "insideBottom", offset: -12, fontSize: 12, fill: INK_3, fontFamily: FONT_SANS }}
+              label={{ value: "Share of tokens, most traded first", position: "insideBottom", offset: -12, fontSize: 11, fill: INK_3, fontFamily: FONT_SANS }}
             />
             <YAxis type="number" domain={[0, 1]} {...axisProps} width={40} tickFormatter={(v) => fmtPct(v)} />
             <Tooltip

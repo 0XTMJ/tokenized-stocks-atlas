@@ -4,7 +4,6 @@ import { HBarChart, HBarPair, TimeSeries } from "@/components/charts";
 import { Figure, LeadFigure, PageHeader, Pending, Section, Stat, StatRow, TableWrap } from "@/components/ui";
 import { asOf, getCards, getIssuerControls, getIssuerGap, getIssuers, getSolana, type IssuerControlRow, type Row } from "@/lib/data";
 import { fmtCount, fmtInt, fmtNum, fmtPct, fmtUsd, num } from "@/lib/format";
-import { na } from "@/components/word";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
@@ -29,9 +28,9 @@ function PowerCell({ r, p, kind }: { r: IssuerControlRow; p: keyof IssuerControl
   if (v === null) return <td className="text-ink-3">n/a</td>;
   return (
     <td className={v > 0 ? "" : "text-ink-3"}>
-      {v >= 0.9995 ? "Yes" : v <= 0.0005 ? "No" : <span className="num">{fmtPct(v)}</span>}
+      {v >= 0.9995 ? "Yes" : v <= 0.0005 ? "No" : fmtPct(v)}
       {v > 0 && k && (
-        <div className="caption leading-tight" title={keys != null ? `${fmtInt(keys)} distinct key${keys === 1 ? "" : "s"} across its mints` : undefined}>
+        <div className="text-[0.6875rem] leading-tight text-ink-3" title={keys != null ? `${fmtInt(keys)} distinct key${keys === 1 ? "" : "s"} across its mints` : undefined}>
           {k.toLowerCase()}
           {keys != null && keys > 1 ? ` · ${fmtInt(keys)} keys` : ""}
         </div>
@@ -146,15 +145,15 @@ export default function IssuersPage() {
                 {sol.map((r) => (
                   <tr key={r.issuer_name ?? ""}>
                     <td>{r.issuer_name}</td>
-                    <td className="num">{na(fmtInt(r.n_solana))}</td>
-                    <td className="num">{na(fmtInt(r.holders_solana))}</td>
-                    <td className="num text-ink-2">{na(fmtPct(r.holders_share))}</td>
-                    <td className="num">{na(fmtUsd(r.dex_volume_solana))}</td>
-                    <td className="num text-ink-2">{na(fmtPct(r.dex_volume_share))}</td>
-                    <td className="num">{na(fmtUsd(r.dex_liquidity_solana))}</td>
-                    <td className="num text-ink-2">{na(fmtPct(r.dex_liquidity_share))}</td>
-                    <td className="num">{na(fmtInt(r.with_any_pool))}</td>
-                    <td className="num">{na(fmtInt(r.with_10k_pool))}</td>
+                    <td className="num">{fmtInt(r.n_solana)}</td>
+                    <td className="num">{fmtInt(r.holders_solana)}</td>
+                    <td className="num text-ink-2">{fmtPct(r.holders_share)}</td>
+                    <td className="num">{fmtUsd(r.dex_volume_solana)}</td>
+                    <td className="num text-ink-2">{fmtPct(r.dex_volume_share)}</td>
+                    <td className="num">{fmtUsd(r.dex_liquidity_solana)}</td>
+                    <td className="num text-ink-2">{fmtPct(r.dex_liquidity_share)}</td>
+                    <td className="num">{fmtInt(r.with_any_pool)}</td>
+                    <td className="num">{fmtInt(r.with_10k_pool)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -213,18 +212,18 @@ export default function IssuersPage() {
                         <td className="max-w-[12rem] truncate" title={r.issuer}>
                           {r.issuer}
                         </td>
-                        <td className="num">{na(fmtInt(r.mints))}</td>
-                        <td className="num">{na(fmtInt(r.holders))}</td>
+                        <td className="num">{fmtInt(r.mints)}</td>
+                        <td className="num">{fmtInt(r.holders)}</td>
                         <PowerCell r={r} p="permanent_delegate" kind />
                         <PowerCell r={r} p="freeze" kind />
                         <PowerCell r={r} p="pause" kind />
                         <PowerCell r={r} p="mint" kind />
                         <td className={(num(r.transfer_fee) ?? 0) > 0 ? "" : "text-ink-3"}>
                           {(num(r.transfer_fee) ?? 0) > 0
-                            ? <span className="num">{`${num(r.fee_bps_min) === num(r.fee_bps_max) ? "" : `${(num(r.fee_bps_min)! / 100).toString()}–`}${(num(r.fee_bps_max)! / 100).toString()}%${(num(r.transfer_fee) ?? 0) < 0.9995 ? ` (${fmtPct(r.transfer_fee)})` : ""}`}</span>
+                            ? `${num(r.fee_bps_min) === num(r.fee_bps_max) ? "" : `${(num(r.fee_bps_min)! / 100).toString()}–`}${(num(r.fee_bps_max)! / 100).toString()}%${(num(r.transfer_fee) ?? 0) < 0.9995 ? ` (${fmtPct(r.transfer_fee)})` : ""}`
                             : "No"}
                         </td>
-                        <td className={(num(r.default_frozen) ?? 0) > 0 ? "" : "text-ink-3"}>{(num(r.default_frozen) ?? 0) >= 0.9995 ? "Yes" : (num(r.default_frozen) ?? 0) > 0 ? <span className="num">{fmtPct(r.default_frozen)}</span> : "No"}</td>
+                        <td className={(num(r.default_frozen) ?? 0) > 0 ? "" : "text-ink-3"}>{(num(r.default_frozen) ?? 0) >= 0.9995 ? "Yes" : (num(r.default_frozen) ?? 0) > 0 ? fmtPct(r.default_frozen) : "No"}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -281,11 +280,11 @@ export default function IssuersPage() {
                         <td className="max-w-[14rem] truncate" title={r.issuer_name ?? ""}>
                           {r.issuer_name}
                         </td>
-                        <td className="num">{na(fmtInt(r.stocks))}</td>
-                        <td className="num">{na(fmtSignedPct(r.median_dev))}</td>
-                        <td className="num text-ink-2">{na(fmtPct(r.mean_abs_dev, 2))}</td>
-                        <td className="num">{na(fmtInt(r.cheapest))}</td>
-                        <td className="num">{na(fmtInt(r.dearest))}</td>
+                        <td className="num">{fmtInt(r.stocks)}</td>
+                        <td className="num">{fmtSignedPct(r.median_dev)}</td>
+                        <td className="num text-ink-2">{fmtPct(r.mean_abs_dev, 2)}</td>
+                        <td className="num">{fmtInt(r.cheapest)}</td>
+                        <td className="num">{fmtInt(r.dearest)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -349,13 +348,13 @@ export default function IssuersPage() {
                       <td className="max-w-[16rem] truncate" title={r.issuer_name ?? ""}>
                         {r.issuer_name ?? r.issuer_id}
                       </td>
-                      <td className="num">{na(fmtInt(r.n_tokens))}</td>
-                      <td className="num">{na(fmtUsd(r.market_cap))}</td>
-                      <td className="num text-ink-2">{na(fmtPct(r.mcap_share))}</td>
-                      <td className="num">{na(fmtUsd(r.volume))}</td>
-                      <td className="num">{na(fmtCount(r.n_chains))}</td>
-                      <td className="num">{na(fmtInt(r.holders))}</td>
-                      <td className={`num ${(num(r.n_solana) ?? 0) > 0 ? "text-solana" : "text-ink-3"}`}>{na(fmtInt(r.n_solana))}</td>
+                      <td className="num">{fmtInt(r.n_tokens)}</td>
+                      <td className="num">{fmtUsd(r.market_cap)}</td>
+                      <td className="num text-ink-2">{fmtPct(r.mcap_share)}</td>
+                      <td className="num">{fmtUsd(r.volume)}</td>
+                      <td className="num">{fmtCount(r.n_chains)}</td>
+                      <td className="num">{fmtInt(r.holders)}</td>
+                      <td className={`num ${(num(r.n_solana) ?? 0) > 0 ? "text-solana" : "text-ink-3"}`}>{fmtInt(r.n_solana)}</td>
                     </tr>
                   ))}
                 </tbody>

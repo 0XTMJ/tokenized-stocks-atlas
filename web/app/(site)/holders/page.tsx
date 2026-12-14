@@ -5,7 +5,6 @@ import { ChainLabel, DistributionBar, Figure, LeadFigure, PageHeader, Pending, S
 import WalletsSection from "@/components/WalletsSection";
 import { asOf, getChains, getHolders, getSolana, getStocks, getWallets } from "@/lib/data";
 import { fmtCount, fmtInt, fmtPct, fmtUsd, num, signedPct } from "@/lib/format";
-import { na } from "@/components/word";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
@@ -122,11 +121,11 @@ export default function HoldersPage() {
                         <td>
                           {st?.has_detail ? (
                             <Link href={`/stocks/${t.rwa_id}`} prefetch={false} className="hover:text-solana">
-                              <span className="ticker">{t.token_symbol ?? t.symbol}</span> <span className="text-ink-3">{st?.name}</span>
+                              <span className="font-medium">{t.token_symbol ?? t.symbol}</span> <span className="text-ink-3">{st?.name}</span>
                             </Link>
                           ) : (
                             <>
-                              <span className="ticker">{t.token_symbol ?? t.symbol}</span> <span className="text-ink-3">{st?.name}</span>
+                              <span className="font-medium">{t.token_symbol ?? t.symbol}</span> <span className="text-ink-3">{st?.name}</span>
                             </>
                           )}
                         </td>
@@ -134,10 +133,10 @@ export default function HoldersPage() {
                         <td>
                           <Solscan mint={t.address} />
                         </td>
-                        <td className="num">{na(fmtInt(t.holders))}</td>
-                        <td className="num">{na(fmtPct(pct01(t.top10_pct)))}</td>
-                        <td className="num">{na(fmtUsd(t.volume_h24))}</td>
-                        <td className="num">{na(fmtUsd(t.reserve_usd))}</td>
+                        <td className="num">{fmtInt(t.holders)}</td>
+                        <td className="num">{fmtPct(pct01(t.top10_pct))}</td>
+                        <td className="num">{fmtUsd(t.volume_h24)}</td>
+                        <td className="num">{fmtUsd(t.reserve_usd)}</td>
                       </tr>
                     );
                   })}
@@ -179,11 +178,11 @@ export default function HoldersPage() {
                   <tbody>
                     {perMintTop.map((r) => (
                       <tr key={r.mint}>
-                        <td className="ticker">{r.symbol}</td>
+                        <td className="font-medium">{r.symbol}</td>
                         <td>{r.issuer}</td>
-                        <td className="num text-ink-3">{na(fmtPct(pct01(r.top10_pct)))}</td>
-                        <td className="num text-ink-3">{na(fmtPct(pct01(r.excluded_pct)))}</td>
-                        <td className="num">{na(fmtPct(pct01(r.top10_owner_pct)))}</td>
+                        <td className="num text-ink-3">{fmtPct(pct01(r.top10_pct))}</td>
+                        <td className="num text-ink-3">{fmtPct(pct01(r.excluded_pct))}</td>
+                        <td className="num">{fmtPct(pct01(r.top10_owner_pct))}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -204,12 +203,12 @@ export default function HoldersPage() {
                     {exList.map((r) => (
                       <tr key={r.address}>
                         <td>
-                          <a className="underline decoration-rule-strong underline-offset-2 hover:text-solana" href={`https://solscan.io/account/${r.address}`} target="_blank" rel="noopener noreferrer">
-                            <code className="code">{`${r.address.slice(0, 4)}…${r.address.slice(-4)}`}</code>
+                          <a className="figure text-[0.8125rem] underline decoration-rule-strong underline-offset-2 hover:text-solana" href={`https://solscan.io/account/${r.address}`} target="_blank" rel="noopener noreferrer">
+                            {r.address.slice(0, 4)}…{r.address.slice(-4)}
                           </a>
                         </td>
                         <td className="text-ink-2">{(r.reason ?? "").replace("CoinGecko label: 1", "CoinGecko label")}</td>
-                        <td className="num">{na(fmtInt(r.tokens))}</td>
+                        <td className="num">{fmtInt(r.tokens)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -267,7 +266,7 @@ export default function HoldersPage() {
                         <td>
                           <ChainLabel network={t.network} name={t.network_name} />
                         </td>
-                        <td className="num">{na(fmtInt(t.holders))}</td>
+                        <td className="num">{fmtInt(t.holders)}</td>
                         <td>
                           <DistributionBar
                             solana={t.network === "solana"}

@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { fmtChange, fmtCount, fmtPct, fmtUsd, fmtX } from "@/lib/format";
-import { na } from "@/components/word";
 
 export type SlimStock = {
   id: string;
@@ -101,9 +100,9 @@ export default function StocksTable({ rows }: { rows: SlimStock[] }) {
           }}
           placeholder="Search name or symbol"
           aria-label="Search stocks"
-          className="h-9 w-full border-0 border-b border-ink-3 bg-transparent px-0 text-[14px] outline-none placeholder:text-ink-3 focus:border-solana sm:w-64"
+          className="h-9 w-full border-0 border-b border-ink-3 bg-transparent px-0 text-[0.9375rem] outline-none placeholder:text-ink-3 focus:border-solana sm:w-64"
         />
-        <div className="ui flex flex-wrap gap-x-5 gap-y-2" role="group" aria-label="Filters">
+        <div className="flex flex-wrap gap-x-5 gap-y-2 text-[0.875rem]" role="group" aria-label="Filters">
           <button
             type="button"
             onClick={() => {
@@ -133,11 +132,11 @@ export default function StocksTable({ rows }: { rows: SlimStock[] }) {
               aria-pressed={type === v}
               className={`border-b-2 pb-1 ${type === v ? "border-ink text-ink" : "border-transparent text-ink-2 hover:text-ink"}`}
             >
-              {l} <span className="figure text-[12px] text-ink-3">{counts[v]}</span>
+              {l} <span className="figure text-[0.75rem] text-ink-3">{counts[v]}</span>
             </button>
           ))}
         </div>
-        <span className="ml-auto text-ink-3"><span className="num">{filtered.length}</span> <span className="unit">rows</span></span>
+        <span className="figure ml-auto text-[0.8125rem] text-ink-3">{filtered.length} rows</span>
       </div>
       <div className="pin-first overflow-x-auto">
         <table className="data-table">
@@ -162,7 +161,7 @@ export default function StocksTable({ rows }: { rows: SlimStock[] }) {
               <tr key={r.id}>
                 <td className="max-w-[300px]">
                   <div className="flex items-baseline gap-3">
-                    <span className="ticker w-16 shrink-0 text-ink-2">{r.symbol}</span>
+                    <span className="figure w-16 shrink-0 text-[0.8125rem] text-ink-3">{r.symbol}</span>
                     {r.detail ? (
                       <Link href={`/stocks/${r.id}`} prefetch={false} className="truncate text-ink hover:text-solana hover:underline" title={r.name}>
                         {r.name}
@@ -172,24 +171,24 @@ export default function StocksTable({ rows }: { rows: SlimStock[] }) {
                         {r.name}
                       </span>
                     )}
-                    {r.preIpo && <span className="caption">pre-IPO</span>}
-                    {r.type === "etf" && <span className="caption">ETF</span>}
+                    {r.preIpo && <span className="text-[0.75rem] text-ink-3">pre-IPO</span>}
+                    {r.type === "etf" && <span className="text-[0.75rem] text-ink-3">ETF</span>}
                   </div>
                 </td>
                 <td className="num">{r.solTokens ? fmtCount(r.solTokens) : <span className="text-ink-3">0</span>}</td>
-                <td className="num">{na(fmtCount(r.solHoldersN))}</td>
-                <td className="num text-ink-2">{na(fmtPct(r.solHolders))}</td>
-                <td className="num">{na(fmtUsd(r.solVol))}</td>
-                <td className="num">{na(fmtUsd(r.solLiq))}</td>
+                <td className="num">{fmtCount(r.solHoldersN)}</td>
+                <td className="num text-ink-2">{fmtPct(r.solHolders)}</td>
+                <td className="num">{fmtUsd(r.solVol)}</td>
+                <td className="num">{fmtUsd(r.solLiq)}</td>
                 <td className="num border-l border-rule pl-3 text-ink-2">
                   {fmtUsd(r.mcap)}
                   {r.chg != null && (
-                    <span className={`ml-1.5 text-[12px] ${r.chg > 0 ? "text-positive" : r.chg < 0 ? "text-negative" : "text-ink-3"}`}>{fmtChange(r.chg)}</span>
+                    <span className={`ml-1.5 text-[0.6875rem] ${r.chg > 0 ? "text-positive" : r.chg < 0 ? "text-negative" : "text-ink-3"}`}>{fmtChange(r.chg)}</span>
                   )}
                 </td>
-                <td className="num text-ink-2">{na(fmtCount(r.issuers))}</td>
-                <td className="num text-ink-2">{na(fmtCount(r.chains))}</td>
-                <td className="num text-ink-2">{na(fmtX(r.perpX))}</td>
+                <td className="num text-ink-2">{fmtCount(r.issuers)}</td>
+                <td className="num text-ink-2">{fmtCount(r.chains)}</td>
+                <td className="num text-ink-2">{fmtX(r.perpX)}</td>
               </tr>
             ))}
             {filtered.length === 0 && (
@@ -203,7 +202,7 @@ export default function StocksTable({ rows }: { rows: SlimStock[] }) {
         </table>
       </div>
       {filtered.length > limit && (
-        <button type="button" onClick={() => setLimit((l) => l + 200)} className="ui mt-4 text-ink underline decoration-rule-strong underline-offset-4 hover:text-solana">
+        <button type="button" onClick={() => setLimit((l) => l + 200)} className="mt-4 text-[0.875rem] text-ink underline decoration-rule-strong underline-offset-4 hover:text-solana">
           Show more ({filtered.length - limit} left)
         </button>
       )}

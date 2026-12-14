@@ -47,7 +47,7 @@ export default async function NotePage({ params }: Props) {
   const claims = sections.reduce((a, s) => a + (s.sentences?.length ?? 0), 0);
   return (
     <article className="max-w-[46rem]">
-      <Link href="/notes" prefetch={false} className="ui text-ink-2 hover:text-solana">
+      <Link href="/notes" prefetch={false} className="text-[0.8125rem] text-ink-2 hover:text-solana">
         ← All notes
       </Link>
 
@@ -56,8 +56,8 @@ export default async function NotePage({ params }: Props) {
           Weekly note <span className="mx-2 text-rule-strong">·</span>
           <span className="figure num">{n.week}</span>
         </div>
-        <h1 className="h1 text-ink">{n.title || n.week}</h1>
-        {n.summary && <p className="standfirst mt-5">{n.summary}</p>}
+        <h1 className="display text-[2.5rem] text-ink [text-wrap:balance] sm:text-[3.25rem]">{n.title || n.week}</h1>
+        {n.summary && <p className="standfirst prose-col mt-5">{n.summary}</p>}
         <p className="caption mt-5">
           Generated <span className="figure">{fmtDateTime(n.generated_at)}</span> from the weekly snapshot
           <span className="mx-1.5">·</span>
@@ -67,16 +67,16 @@ export default async function NotePage({ params }: Props) {
 
       {sections.map((sec, i) => (
         <section key={i} className="rule-top pb-6 pt-6 sm:pt-8">
-          <h2 className="h2 text-ink">{sec.heading}</h2>
+          <h2 className="display text-[1.5rem] text-ink sm:text-[1.75rem]">{sec.heading}</h2>
           <div className="prose-col mt-4 space-y-5">
             {(sec.sentences ?? []).map((s, j) => (
               <div key={j}>
-                <p className="body text-ink">{s.text}</p>
+                <p className="text-[1rem] leading-[1.65] text-ink">{s.text}</p>
                 {(s.source || s.link) && (
                   <p className="caption mt-1">
                     {s.source && (
                       <>
-                        Source: <code className="code text-[12px]">{s.source}</code>
+                        Source: <span className="figure">{s.source}</span>
                       </>
                     )}
                     {s.source && s.link && <span className="mx-1.5">·</span>}
@@ -95,8 +95,8 @@ export default async function NotePage({ params }: Props) {
 
       {polished && (
         <section className="rule-top pb-6 pt-6 sm:pt-8">
-          <h2 className="h2 text-ink">Edited version</h2>
-          <p className="body prose-col mt-4 whitespace-pre-line text-ink">{polished}</p>
+          <h2 className="display text-[1.5rem] text-ink sm:text-[1.75rem]">Edited version</h2>
+          <p className="prose-col mt-4 whitespace-pre-line text-[1rem] leading-[1.65] text-ink">{polished}</p>
         </section>
       )}
 
@@ -104,12 +104,12 @@ export default async function NotePage({ params }: Props) {
         <section className="rule-top pb-6 pt-6 sm:pt-8">
           <div className="flex items-baseline justify-between gap-4">
             <h2 className="kicker">Thread draft for X</h2>
-            <CopyButton label="Copy thread" text={thread.join("\n\n")} className="ui text-ink-2" />
+            <CopyButton label="Copy thread" text={thread.join("\n\n")} className="text-[0.8125rem] text-ink-2" />
           </div>
           <ol className="prose-col mt-3">
             {thread.map((t, i) => (
-              <li key={i} className="grid grid-cols-[2.25rem_minmax(0,1fr)] border-b border-rule ui py-2.5 text-ink-2 last:border-b-0">
-                <span className="num text-ink-3">{i + 1}/</span>
+              <li key={i} className="grid grid-cols-[2.25rem_minmax(0,1fr)] border-b border-rule py-2.5 text-[0.875rem] leading-relaxed text-ink-2 last:border-b-0">
+                <span className="figure text-[0.8125rem] text-ink-3">{i + 1}/</span>
                 <span className="min-w-0 break-words">{t}</span>
               </li>
             ))}
@@ -119,20 +119,20 @@ export default async function NotePage({ params }: Props) {
 
       <section className="rule-top pt-5">
         <details className="group">
-          <summary className="ui cursor-pointer list-none text-ink-2 hover:text-ink [&::-webkit-details-marker]:hidden">
+          <summary className="cursor-pointer list-none text-[0.8125rem] text-ink-2 hover:text-ink [&::-webkit-details-marker]:hidden">
             <span className="kicker mr-2">Verification</span>
             {dropped.length === 0 ? `All ${claims} claims passed their checks.` : `${dropped.length} claim${dropped.length === 1 ? "" : "s"} dropped by verification.`}
             <span className="ml-2 text-ink-3 group-open:hidden">Show</span>
             <span className="ml-2 hidden text-ink-3 group-open:inline">Hide</span>
           </summary>
           {dropped.length > 0 ? (
-            <ul className="caption prose-col mt-3 list-disc space-y-1 pl-5 text-ink-2">
+            <ul className="prose-col mt-3 list-disc space-y-1 pl-5 text-[0.8125rem] leading-relaxed text-ink-2">
               {dropped.map((d, i) => (
                 <li key={i}>{describe(d)}</li>
               ))}
             </ul>
           ) : (
-            <p className="caption prose-col mt-2 text-ink-2">
+            <p className="prose-col mt-2 text-[0.8125rem] leading-relaxed text-ink-2">
               Every templated claim passed its check this week. A claim that fails is removed from the note and listed here.
             </p>
           )}

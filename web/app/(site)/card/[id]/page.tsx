@@ -32,7 +32,7 @@ export default async function CardPage({ params }: Props) {
   const ordered = [...others.filter((c) => c.scope !== "context"), ...others.filter((c) => c.scope === "context")];
   return (
     <div>
-      <Link href="/" prefetch={false} className="ui text-ink-2 hover:text-solana">
+      <Link href="/" prefetch={false} className="text-[0.8125rem] text-ink-2 hover:text-solana">
         ← All findings
       </Link>
       <div className="mt-6 max-w-[52rem] border-t border-ink pt-6">
@@ -44,11 +44,11 @@ export default async function CardPage({ params }: Props) {
           <ul className="border-b border-rule">
             {ordered.map((c) => (
               <li key={c.id} className="rule-top grid gap-1 py-4 sm:grid-cols-[14rem_1fr] sm:gap-6">
-                <Link href={`/card/${c.id}`} prefetch={false} className="ui font-medium text-ink hover:text-solana">
+                <Link href={`/card/${c.id}`} prefetch={false} className="text-[0.875rem] font-medium text-ink hover:text-solana">
                   {c.title}
                   {c.scope === "context" && <span className="ml-1.5 font-normal text-ink-3">· context</span>} →
                 </Link>
-                <p className="h3 text-ink-2">{c.sentence}</p>
+                <p className="display text-[1.125rem] leading-snug text-ink-2">{c.sentence}</p>
               </li>
             ))}
           </ul>

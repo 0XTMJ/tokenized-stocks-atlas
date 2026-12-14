@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { BacktestChart, ForecastChart, fmtBy, type Fmt, type ForecastPoint } from "./charts";
 import { fmtDate, fmtNum, fmtPct } from "@/lib/format";
-import { na } from "@/components/word";
 
 type Pt = { d: string; y?: number | null };
 type Model = {
@@ -80,7 +79,7 @@ export default function ForecastView({ s }: { s: SeriesProps }) {
 
   return (
     <div>
-      <div className="ui mb-5 flex flex-wrap items-baseline gap-x-6 gap-y-2" role="group" aria-label="Model">
+      <div className="mb-5 flex flex-wrap items-baseline gap-x-6 gap-y-2 text-[0.875rem]" role="group" aria-label="Model">
         <span className="kicker">Model</span>
         {names.map((n) => (
           <button
@@ -91,14 +90,15 @@ export default function ForecastView({ s }: { s: SeriesProps }) {
             className={`border-b-2 pb-1 ${m === n ? "border-solana text-ink" : "border-transparent text-ink-2 hover:text-ink"}`}
           >
             {LABEL[n] ?? n}
-            {s.preferred === n && names.length > 1 && <span className="caption ml-1.5">(better backtest)</span>}
+            {s.preferred === n && names.length > 1 && <span className="ml-1.5 text-[0.75rem] text-ink-3">(better backtest)</span>}
           </button>
         ))}
       </div>
       <ForecastChart points={points} fmt={f} tone={tone} />
       {end && (
-        <p className="lead mt-5 max-w-[46ch] text-ink">
-          By {fmtDate(end.d)}, between {fmtBy(f, end.p10)} and {fmtBy(f, end.p90)} in four cases out of five; the median path ends at {fmtBy(f, end.p50)}.
+        <p className="display mt-5 max-w-[46ch] text-[1.25rem] leading-snug text-ink">
+          By {fmtDate(end.d)}, between <span className="figure text-[1.1rem]">{fmtBy(f, end.p10)}</span> and <span className="figure text-[1.1rem]">{fmtBy(f, end.p90)}</span> in four cases out of five; the median path ends at{" "}
+          <span className="figure text-[1.1rem]">{fmtBy(f, end.p50)}</span>.
         </p>
       )}
       <p className="caption mt-2 max-w-[80ch]">
@@ -111,62 +111,62 @@ export default function ForecastView({ s }: { s: SeriesProps }) {
 
       <div className="mt-10 grid gap-12 lg:grid-cols-[1.4fr_1fr]">
         <div>
-          <h4 className="h3 mb-3 text-ink">Backtest: the last {bt?.weeks ?? 8} weeks, held out</h4>
+          <h4 className="display mb-3 text-[1.15rem] text-ink">Backtest: the last {bt?.weeks ?? 8} weeks, held out</h4>
           {bt?.points?.length ? (
             <>
               <BacktestChart points={bt.points} fmt={f} tone={tone} />
-              <p className="ui mt-3 text-ink-2">
+              <p className="mt-3 text-[0.875rem] leading-relaxed text-ink-2">
                 Fitted on data up to {fmtDate(bt.fit_end)}, then forecast the next {bt.weeks ?? bt.points.length} weeks without seeing them. The median path was off by{" "}
-                <span className="num text-ink">{fmtPct(bt.mape, 1)}</span> on average (MAPE){bt.bias != null && <>, biased {Number(bt.bias) >= 0 ? "high" : "low"} by {fmtPct(Math.abs(Number(bt.bias)), 1)}</>}. The 80%
-                band contained <span className="num text-ink">{fmtPct(bt.coverage_80)}</span> of the actual weeks
+                <span className="figure text-ink">{fmtPct(bt.mape, 1)}</span> on average (MAPE){bt.bias != null && <>, biased {Number(bt.bias) >= 0 ? "high" : "low"} by {fmtPct(Math.abs(Number(bt.bias)), 1)}</>}. The 80%
+                band contained <span className="figure text-ink">{fmtPct(bt.coverage_80)}</span> of the actual weeks
                 {bt.coverage_80 != null && (Number(bt.coverage_80) < 0.6 ? " (too narrow: treat the band as optimistic)" : Number(bt.coverage_80) > 0.95 ? " (wide: honest but loose)" : "")}.
               </p>
             </>
           ) : (
-            <p className="ui text-ink-3">Backtest not available for this model.</p>
+            <p className="text-[0.875rem] text-ink-3">Backtest not available for this model.</p>
           )}
         </div>
         <div>
-          <h4 className="h3 mb-3 text-ink">Parameters</h4>
+          <h4 className="display mb-3 text-[1.15rem] text-ink">Parameters</h4>
           <table className="data-table">
             <tbody>
               {(model.param_names ?? []).map((pn, i) => (
                 <tr key={pn}>
                   <td className="text-ink-2">{pn}</td>
-                  <td className="num">{na(pn.startsWith("m ") ? fmtBy(f, model.params?.[i]) : fmtNum(model.params?.[i], 4))}</td>
+                  <td className="num">{pn.startsWith("m ") ? fmtBy(f, model.params?.[i]) : fmtNum(model.params?.[i], 4)}</td>
                 </tr>
               ))}
               {model.saturation != null && (
                 <tr>
                   <td className="text-ink-2">Saturation level</td>
-                  <td className="num">{na(fmtBy(f, model.saturation))}</td>
+                  <td className="num">{fmtBy(f, model.saturation)}</td>
                 </tr>
               )}
               {model.share_of_saturation_now != null && (
                 <tr>
                   <td className="text-ink-2">Share of saturation reached</td>
-                  <td className="num">{na(fmtPct(model.share_of_saturation_now))}</td>
+                  <td className="num">{fmtPct(model.share_of_saturation_now)}</td>
                 </tr>
               )}
               {model.peak_adoption_week && (
                 <tr>
                   <td className="text-ink-2">Peak adoption week</td>
-                  <td className="num">{na(model.peak_adoption_week)}</td>
+                  <td className="num">{model.peak_adoption_week}</td>
                 </tr>
               )}
               {model.weekly_growth != null && (
                 <tr>
                   <td className="text-ink-2">Weekly growth</td>
-                  <td className="num">{na(fmtPct(model.weekly_growth, 1))}</td>
+                  <td className="num">{fmtPct(model.weekly_growth, 1)}</td>
                 </tr>
               )}
               <tr>
                 <td className="text-ink-2">In-sample MAPE</td>
-                <td className="num">{na(fmtPct(model.in_sample_mape, 1))}</td>
+                <td className="num">{fmtPct(model.in_sample_mape, 1)}</td>
               </tr>
               <tr>
                 <td className="text-ink-2">Weeks of history</td>
-                <td className="num">{na(s.n_weeks ?? s.history.length)}</td>
+                <td className="num">{s.n_weeks ?? s.history.length}</td>
               </tr>
             </tbody>
           </table>

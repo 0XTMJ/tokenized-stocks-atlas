@@ -6,7 +6,6 @@ import { ChainLabel, ExtLink, Figure, PageHeader, Pending, Section, ShareBars, S
 import { asOf, dataFileExists, getStockDetail, getStocks, type Deployment, type Token } from "@/lib/data";
 import { dexName } from "@/lib/dex";
 import { fmtChange, fmtCount, fmtInt, fmtPct, fmtPrice, fmtUsd, fmtX, num } from "@/lib/format";
-import { na } from "@/components/word";
 
 export const dynamic = "force-dynamic";
 
@@ -37,7 +36,7 @@ function PriceCell({ t }: { t?: Token }) {
       : null;
   return (
     <td className={`num ${flag ? "text-ink-3" : ""}`} title={flag ?? undefined}>
-      {na(fmtPrice(t?.price))}
+      {fmtPrice(t?.price)}
       {flag && <span>{t?.price_outlier ? " ≠" : " ◦"}</span>}
       {perToken && (
         <span className="text-ink-3" title={`CoinGecko quotes ${fmtPrice(t?.price_quoted)} per token; one token is ${num(t?.price_multiplier)?.toPrecision(4)} shares`}>
@@ -85,7 +84,7 @@ function TradeCell({ t }: { t?: Token }) {
   const title = t?.trade_quoted ? `Round trip: $100 ${f(t?.trade_cost_100)} · $1,000 ${f(t?.trade_cost_1000)} · $10,000 ${f(t?.trade_cost_10000)}` : "Not in the quote sample";
   return (
     <td className={`num ${c === null ? "text-ink-3" : ""}`} title={title}>
-      {na(c !== null ? (Math.abs(c) < 0.00005 ? "0.00%" : fmtPct(c, 2)) : t?.trade_quoted ? "no route" : "n/a")}
+      {c !== null ? (Math.abs(c) < 0.00005 ? "0.00%" : fmtPct(c, 2)) : t?.trade_quoted ? "no route" : "n/a"}
     </td>
   );
 }
@@ -162,7 +161,7 @@ export default async function StockPage({ params }: Props) {
 
   return (
     <div>
-      <Link href="/stocks" prefetch={false} className="ui text-ink-2 hover:text-solana">
+      <Link href="/stocks" prefetch={false} className="text-[0.875rem] text-ink-2 hover:text-solana">
         ← Stocks
       </Link>
       <div className="mt-6">
@@ -173,7 +172,7 @@ export default async function StockPage({ params }: Props) {
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={s.image} alt="" width={20} height={20} className="h-5 w-5 rounded-full" />
               )}
-              <span>{s.symbol}</span>
+              <span className="figure">{s.symbol}</span>
               <span>· {s.asset_type === "etf" ? "ETF" : s.pre_ipo ? "Pre-IPO" : "Stock"}</span>
             </span>
           }
@@ -236,10 +235,10 @@ export default async function StockPage({ params }: Props) {
                             <td>
                               <Solscan mint={d.address} />
                             </td>
-                            <td className="num">{na(fmtInt(d.holders))}</td>
-                            <td className="num">{na(fmtPct(pct01(d.top10_pct)))}</td>
-                            <td className="num">{na(fmtUsd(d.volume_h24))}</td>
-                            <td className="num">{na(fmtUsd(d.reserve_usd))}</td>
+                            <td className="num">{fmtInt(d.holders)}</td>
+                            <td className="num">{fmtPct(pct01(d.top10_pct))}</td>
+                            <td className="num">{fmtUsd(d.volume_h24)}</td>
+                            <td className="num">{fmtUsd(d.reserve_usd)}</td>
                             <PriceCell t={t} />
                             <TradeCell t={t} />
                             <PowersCell t={t} />
@@ -280,9 +279,9 @@ export default async function StockPage({ params }: Props) {
                             <td>{p.pool_address ? <ExtLink href={`https://www.geckoterminal.com/solana/pools/${p.pool_address}`}>{p.name || p.pool_address}</ExtLink> : p.name}</td>
                             <td>{dexName(p.dex)}</td>
                             <td>{p.issuer ?? "n/a"}</td>
-                            <td className="num">{num(p.reserve_usd) ? fmtUsd(p.reserve_usd) : <span className="unit">n/a</span>}</td>
-                            <td className="num">{na(fmtUsd(p.volume_h24))}</td>
-                            <td className="num">{na(fmtInt(p.tx_h24))}</td>
+                            <td className="num">{num(p.reserve_usd) ? fmtUsd(p.reserve_usd) : <span className="text-ink-3">n/a</span>}</td>
+                            <td className="num">{fmtUsd(p.volume_h24)}</td>
+                            <td className="num">{fmtInt(p.tx_h24)}</td>
                           </tr>
                         ))}
                       </tbody>
@@ -330,20 +329,14 @@ export default async function StockPage({ params }: Props) {
                         {p.onchain ? <span className="text-ink-3"> · onchain</span> : null}
                       </td>
                       <td className="text-ink-2">{p.symbol}</td>
-                      <td className="num">{na(fmtPrice(p.last))}</td>
-                      <td className="num">{na(fmtSigned(p.premium))}</td>
+                      <td className="num">{fmtPrice(p.last)}</td>
+                      <td className="num">{fmtSigned(p.premium)}</td>
                       <td className="num text-ink-2">
-                        {na(num(p.funding) === null ? "n/a" : fmtSigned(p.funding, 3))}
-                        {num(p.funding_apr) !== null ? (
-                          <>
-                            {" "}({fmtSigned(p.funding_apr, 1)} <span className="unit">a year</span>)
-                          </>
-                        ) : (
-                          ""
-                        )}
+                        {num(p.funding) === null ? "n/a" : fmtSigned(p.funding, 3)}
+                        {num(p.funding_apr) !== null ? ` (${fmtSigned(p.funding_apr, 1)} a year)` : ""}
                       </td>
-                      <td className="num">{na(fmtUsd(p.oi))}</td>
-                      <td className="num">{na(fmtUsd(p.volume))}</td>
+                      <td className="num">{fmtUsd(p.oi)}</td>
+                      <td className="num">{fmtUsd(p.volume)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -373,10 +366,10 @@ export default async function StockPage({ params }: Props) {
                       <td>
                         <ChainLabel network={k} name={v.name} />
                       </td>
-                      <td className="num">{na(fmtInt(v.n))}</td>
-                      <td className="num">{v.holders ? fmtInt(v.holders) : <span className="unit">n/a</span>}</td>
-                      <td className="num">{v.vol ? fmtUsd(v.vol) : <span className="unit">n/a</span>}</td>
-                      <td className="num">{v.liq ? fmtUsd(v.liq) : <span className="unit">n/a</span>}</td>
+                      <td className="num">{fmtInt(v.n)}</td>
+                      <td className="num">{v.holders ? fmtInt(v.holders) : <span className="text-ink-3">n/a</span>}</td>
+                      <td className="num">{v.vol ? fmtUsd(v.vol) : <span className="text-ink-3">n/a</span>}</td>
+                      <td className="num">{v.liq ? fmtUsd(v.liq) : <span className="text-ink-3">n/a</span>}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -442,10 +435,10 @@ export default async function StockPage({ params }: Props) {
                         className={`num ${t.price_counted ? "" : "text-ink-3"}`}
                         title={t.price_counted ? undefined : "Not counted in the gap: under $10k traded in 24 h, a stale price, or no price"}
                       >
-                        {na(fmtDev(t.price_vs_median))}
+                        {fmtDev(t.price_vs_median)}
                       </td>
-                      <td className="num">{na(fmtUsd(t.market_cap))}</td>
-                      <td className="num">{na(fmtUsd(t.volume))}</td>
+                      <td className="num">{fmtUsd(t.market_cap)}</td>
+                      <td className="num">{fmtUsd(t.volume)}</td>
                       <td>{t.solana_mint ? <Solscan mint={t.solana_mint} /> : <span className="text-ink-3">none</span>}</td>
                     </tr>
                   ))}

@@ -104,7 +104,7 @@ export default function SectorsPage() {
   if (!sec.length) {
     return (
       <div>
-        <PageHeader kicker="Sectors" title="What holders hold" />
+        <PageHeader kicker="02 · Sectors" title="What holders hold" />
         <Pending>No sector data in this snapshot yet.</Pending>
       </div>
     );
@@ -156,7 +156,7 @@ export default function SectorsPage() {
   return (
     <div>
       <PageHeader
-        kicker="Sectors"
+        kicker="02 · Sectors"
         title="Do holders mostly hold tech?"
         lead={`${verdict} Tech broadly, the Information Technology sector plus Communication Services (Alphabet, Meta, Netflix, Take-Two), has ${fmtPct(
           t.broad_holders,

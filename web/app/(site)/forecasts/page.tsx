@@ -42,7 +42,7 @@ export default function ForecastsPage() {
   return (
     <div>
       <PageHeader
-        kicker="06 · Forecasts"
+        kicker="08 · Forecasts"
         title="Where Solana's tokenized stocks are heading"
         lead="Two simple models fitted to weekly data: a Bass curve, for adoption that saturates, and a log-linear trend, for steady compounding. Each is tested on the last eight weeks it never saw, and every forecast is a range, not a number."
       />

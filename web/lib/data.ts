@@ -554,6 +554,7 @@ export interface Solana {
   holders_90d_change?: Num;
   holder_share_series?: { d: string; share?: Num }[] | null;
   weekly_volume?: { d: string; volume?: Num }[] | null;
+  venue_windows?: Record<string, { from?: Str; to?: Str; days?: Num; rows?: { dex?: Str; dex_name?: Str; volume?: Num; volume_share?: Num }[] }> | null;
 }
 
 /** Wallet concentration on Solana (collector task "wallets"): aggregates only, no addresses. */

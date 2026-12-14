@@ -24,3 +24,25 @@ export function dexName(id: unknown): string {
   const s = String(id ?? "");
   return DEX_NAMES[s] ?? s;
 }
+
+/** How each Solana venue makes a market. AMM: liquidity providers' pools priced by a curve (constant-product,
+ *  concentrated liquidity, bins). Prop AMM: one market maker's vault quoting from its own price feed.
+ *  Order book: an onchain central limit order book. */
+export type VenueType = "AMM" | "Prop AMM" | "Onchain order book";
+export const VENUE_TYPES: VenueType[] = ["AMM", "Prop AMM", "Onchain order book"];
+const VENUE_TYPE: Record<string, VenueType> = {
+  zerofi: "Prop AMM",
+  humidifi: "Prop AMM",
+  hadron: "Prop AMM",
+  solfi: "Prop AMM",
+  "tessera-v": "Prop AMM",
+  goonfi: "Prop AMM",
+  obric: "Prop AMM",
+  manifest: "Onchain order book",
+  phoenix: "Onchain order book",
+  openbook: "Onchain order book",
+  "openbook-v2": "Onchain order book",
+};
+export function venueType(id: unknown): VenueType {
+  return VENUE_TYPE[String(id ?? "")] ?? "AMM";
+}

@@ -113,6 +113,24 @@ def solana_block(w, d, rwas, stocks, issuers, sol, sol_dep, all_dep, hold_ser, v
         out["n_pools"] = int(pools.pool_address.nunique())
         out["n_pools_10k"] = int((sp.reserve_usd >= 1e4).sum())
         out["n_stock_pair_pools"] = int(len(sp))
+        # venue shares over longer windows: daily pool OHLCV (top pools by volume), complete UTC days only
+        vd = M.venue_daily(d, sp, M.ohlcv_outliers(d))
+        if len(vd):
+            vd = vd[vd.d < pd.Timestamp(dt.date.today())]
+            last = vd.d.max() if len(vd) else None
+            win = {}
+            for key, n in (("48h", 2), ("7d", 7), ("30d", 30)):
+                if last is None:
+                    break
+                lo = last - pd.Timedelta(days=n - 1)
+                g = vd[vd.d >= lo].groupby("dex").v_usd.sum()
+                g = g[g > 0].sort_values(ascending=False)
+                if not g.sum():
+                    continue
+                win[key] = {"from": lo.date().isoformat(), "to": last.date().isoformat(), "days": n,
+                            "rows": [{"dex": k, "dex_name": DEX_NAMES.get(k, k), "volume": float(v),
+                                      "volume_share": float(v / g.sum())} for k, v in g.items()]}
+            out["venue_windows"] = win
     # per-mint depth: best stock-pair pool liquidity, bucketed
     best = pools[pools.kind == "stock pair"].groupby("mint").reserve_usd.max() if len(pools) else pd.Series(dtype=float)
     m = pd.DataFrame({"mint": sorted(mints)})

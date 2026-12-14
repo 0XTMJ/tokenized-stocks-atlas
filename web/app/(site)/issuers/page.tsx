@@ -71,7 +71,7 @@ export default function IssuersPage() {
   return (
     <div>
       <PageHeader
-        kicker="04 · Issuers on Solana"
+        kicker="05 · Issuers on Solana"
         title="Who issues tokenized stocks on Solana"
         lead={`${fmtInt(sol.length)} issuers have Solana stock tokens. Each wraps the same underlying shares in its own token, so the same stock can trade as several unrelated tokens.`}
       />

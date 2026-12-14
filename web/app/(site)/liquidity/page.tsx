@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { HBarChart, HBarPair, TimeSeries } from "@/components/charts";
 import Heatmap from "@/components/Heatmap";
+import VenueShare from "@/components/VenueShare";
 import { ExtLink, Figure, LeadFigure, PageHeader, Pending, Section, Stat, StatRow, TableWrap } from "@/components/ui";
 import { asOf, dataUrl, getCards, getLiquidity, getPremiumSessions, getSolana, getTradeCosts, type Row } from "@/lib/data";
 import { dexName } from "@/lib/dex";
 import { fmtInt, fmtPct, fmtUsd, fmtX, num } from "@/lib/format";
+import { VENUE_SOURCE, liquidityShares, venuePeriods } from "@/lib/venuePeriods";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
@@ -97,7 +99,7 @@ export default function TradingPage() {
   return (
     <div>
       <PageHeader
-        kicker="02 · Trading on Solana"
+        kicker="03 · Trading on Solana"
         title="Where and when tokenized stocks trade on Solana"
         lead={`From the pools CoinGecko indexes for ${fmtInt(S.n_mints)} Solana stock tokens, and hourly candles for the ${fmtInt(off.pools)} busiest of them.`}
       />
@@ -130,20 +132,14 @@ export default function TradingPage() {
         }
       >
         <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr]">
-          <Figure title="Share of volume and of liquidity" source="CoinGecko onchain pools per Solana mint" asOf={as} csv={S.csv_by_dex_stock_pairs}>
-            {byDex.length ? (
-              <HBarPair
-                data={byDex.slice(0, 8) as Row[]}
-                x="dex_name"
-                series={[
-                  ["volume_share", "Share of 24 h volume"],
-                  ["liquidity_share", "Share of liquidity"],
-                ]}
-                fmt="pct"
-              />
-            ) : (
-              <Pending>No pools yet.</Pending>
-            )}
+          <Figure
+            title="Share of volume and of liquidity"
+            sub="Volume over the period you pick; liquidity is pool reserves now. Prop AMMs quote from one market maker's own price feed; order books match bids and asks onchain and report no reserves."
+            source={VENUE_SOURCE}
+            asOf={as}
+            csv={S.csv_by_dex_stock_pairs}
+          >
+            {byDex.length ? <VenueShare periods={venuePeriods(S)} compare={{ label: "Share of liquidity now", shares: liquidityShares(S) }} /> : <Pending>No pools yet.</Pending>}
           </Figure>
           <Figure source="CoinGecko onchain pools per Solana mint" asOf={as} csv={S.csv_by_dex_stock_pairs}>
             <TableWrap>

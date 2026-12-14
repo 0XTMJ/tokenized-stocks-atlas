@@ -155,9 +155,14 @@ export default function TradingPage() {
     { router: "Direct", fills: 3, usd: null },
     { router: "Other RFQ", fills: 1, usd: null },
   ];
+  // Ranked by dollars when the live tags carry them (many tiny fills would otherwise dominate); the sample has fill counts only
   const rSrc = rfqRouters.length ? rfqRouters.map((r) => ({ router: r.router ?? "?", fills: num(r.fills) ?? 0, usd: num(r.usd) })) : sample;
-  const rTot = rSrc.reduce((a, r) => a + r.fills, 0);
-  const routerRows = rSrc.map((r) => ({ ...r, share: rTot ? r.fills / rTot : null, color: ROUTER_COLORS[r.router] ?? "#8A8F98" }));
+  const byUsd = rSrc.some((r) => (r.usd ?? 0) > 0);
+  const rVal = (r: { fills: number; usd: number | null }) => (byUsd ? r.usd ?? 0 : r.fills);
+  const rTot = rSrc.reduce((a, r) => a + rVal(r), 0);
+  const routerRows = rSrc
+    .map((r) => ({ ...r, share: rTot ? rVal(r) / rTot : null, avg: r.usd !== null && r.fills ? r.usd / r.fills : null, color: ROUTER_COLORS[r.router] ?? "#8A8F98" }))
+    .sort((a, b) => rVal(b) - rVal(a));
   const topPoolChart = tp.slice(0, 12).map((p) => ({ label: `${p.name ?? "?"} · ${dexName(p.dex).split(" ")[0]}`, volume_h24: num(p.volume_h24), color: venueColor(p.dex) }));
   const quoteByStock = Object.values(
     qp.reduce<Record<string, { quote: string; volume_h24: number; pools: number }>>((acc, p) => {
@@ -311,8 +316,8 @@ export default function TradingPage() {
             title="Who routed the fills: Jupiter Z or Titan"
             sub={
               rfqRouters.length && os.routers_from
-                ? `Ondo fills since ${String(os.routers_from).slice(0, 16).replace("T", " ")} UTC (${fmtInt(os.routers_hours)} hours).`
-                : "A sample of 67 fills on 14 Dec 2026, 02:26 to 09:12 UTC; the live split starts with the next collection run."
+                ? `Dollars filled since ${String(os.routers_from).slice(0, 16).replace("T", " ")} UTC (${fmtInt(os.routers_hours)} hours), ranked by value; fill counts alongside.`
+                : "A sample of 67 fills on 14 Dec 2026, 02:26 to 09:12 UTC, by number of fills; the live split by dollars starts with the next collection run."
             }
             source="Solana RPC: Ondo mint program transactions; router from the Jupiter Z order engine (61DF…) or Titan's co-signing key and fee wallet"
             coingecko={false}
@@ -320,15 +325,25 @@ export default function TradingPage() {
             csv={O.csv_routers ?? undefined}
           >
             <div className="grid gap-10 lg:grid-cols-[1fr_1fr]">
-              <HBarChart data={routerRows as Row[]} x="router" y="fills" fmt="int" colorKey="color" maxLabel={14} />
+              <HBarChart data={routerRows as Row[]} x="router" y={byUsd ? "usd" : "fills"} fmt={byUsd ? "usd" : "int"} colorKey="color" maxLabel={14} />
               <TableWrap>
                 <table className="data-table">
                   <thead>
                     <tr>
                       <th>Router</th>
-                      <th className="num">Fills</th>
-                      <th className="num">Share</th>
-                      {rfqRouters.length > 0 && <th className="num">USD</th>}
+                      {byUsd ? (
+                        <>
+                          <th className="num">USD</th>
+                          <th className="num">Share of USD</th>
+                          <th className="num">Fills</th>
+                          <th className="num">Avg fill</th>
+                        </>
+                      ) : (
+                        <>
+                          <th className="num">Fills</th>
+                          <th className="num">Share</th>
+                        </>
+                      )}
                     </tr>
                   </thead>
                   <tbody>
@@ -338,9 +353,19 @@ export default function TradingPage() {
                           <span className="mr-2 inline-block h-2.5 w-2.5 align-[1px]" style={{ background: r.color }} />
                           {r.router}
                         </td>
-                        <td className="num">{fmtInt(r.fills)}</td>
-                        <td className="num">{fmtPct(r.share)}</td>
-                        {rfqRouters.length > 0 && <td className="num">{fmtUsd(r.usd)}</td>}
+                        {byUsd ? (
+                          <>
+                            <td className="num">{fmtUsd(r.usd)}</td>
+                            <td className="num">{fmtPct(r.share)}</td>
+                            <td className="num">{fmtInt(r.fills)}</td>
+                            <td className="num">{fmtUsd(r.avg)}</td>
+                          </>
+                        ) : (
+                          <>
+                            <td className="num">{fmtInt(r.fills)}</td>
+                            <td className="num">{fmtPct(r.share)}</td>
+                          </>
+                        )}
                       </tr>
                     ))}
                   </tbody>

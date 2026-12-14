@@ -57,7 +57,7 @@ Every figure below is on the site. The site updates hourly and the wallet scan d
 
 | Page | What it answers |
 | --- | --- |
-| `/` | Solana headline numbers (click any for its charts) and eight numbered chapters: holders, issuers, the top five by volume, liquidity and holders, sectors, where, when, Solana-native behaviour, and Solana in context |
+| `/` | Solana headline numbers (click any for its charts) and a numbered chapter for each part of the site: holders, issuers, the top five by volume, liquidity and holders, sectors, where, when, Solana-native behaviour, DeFi, perps, Solana in context, the latest newsletter, wallet lookup and method |
 | `/holders` | Unique wallets on Solana (stocks held, value bands, concentration, daily history), holder positions and Solana's share over time, the most-held tokens (with Solscan links), concentration before and after excluding pools and custodians; other chains as context |
 | `/liquidity` | Trading on Solana: venues, depth per token and issuer, AMM coverage, what a $100 / $1k / $10k round trip costs per issuer and token (Jupiter quotes), the hour-of-week heatmap, how far tokens drift from the stock price in each NYSE session, daily volume by venue, stock-quoted pools, the largest pools |
 | `/issuers` | Issuers on Solana by tokens, holders, volume and liquidity; what each issuer can do to holders (freeze, move or burn, pause, transfer fees, and who holds the keys); how far apart issuers price the same stock, which issuer is usually cheapest, and the gap over time; all issuers on all chains as context |

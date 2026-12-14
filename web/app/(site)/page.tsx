@@ -6,7 +6,8 @@ import { DrillArea, DrillButton } from "@/components/HeroDrill";
 import VenueShare from "@/components/VenueShare";
 import { CardChart, HBarChart, HBarPair, TimeSeries, type CardChartSpec } from "@/components/charts";
 import { Chapter, Figure, Pending, ShareBars, Stat, StatRow, TableWrap } from "@/components/ui";
-import { asOf, getCards, getChains, getLiquidity, getNote, getNoteWeeks, getOverview, getSectors, getSolana, getStocks, getWallets, type Card } from "@/lib/data";
+import { asOf, getCards, getChains, getLiquidity, getMeta, getNote, getNoteWeeks, getPerpFunding, getPerps, getSectors, getSolana, getStocks, getWallets, type Card } from "@/lib/data";
+import { PROTOCOL_NAMES, getDefi } from "@/lib/defi";
 import { leaderScopes } from "@/lib/leaders";
 import { VENUE_SOURCE, venuePeriods } from "@/lib/venuePeriods";
 import { fmtCount, fmtInt, fmtPct, fmtUsd, fmtX, fracWords, num, ordinalWord, signedPct } from "@/lib/format";
@@ -17,10 +18,19 @@ function Lead({ card }: { card?: Card }) {
   return card?.sentence ? <>{card.sentence}</> : null;
 }
 
+const DEFI_SOURCE =
+  "Kamino API /kamino-market/{market}/reserves/metrics; Jupiter Lend API /lend/v1/borrow/vaults and /earn/tokens; Loopscale API /markets/stats";
+
+/** 4.21%: two decimals below 10%, one above. */
+function apy(v: unknown): string {
+  const n = num(v);
+  if (n === null) return "n/a";
+  return `${(n * 100).toFixed(Math.abs(n) < 0.1 ? 2 : 1)}%`;
+}
+
 export default function Home() {
   const S = getSolana();
   const k = S.kpis ?? {};
-  const ov = getOverview().kpis ?? {};
   const cards = getCards();
   const card = (id: string) => cards.find((c) => c.id === id && c.status !== "pending" && c.sentence);
   const as = asOf();
@@ -28,7 +38,7 @@ export default function Home() {
   const tech = getSectors().tech ?? {};
   const weeks = getNoteWeeks();
   const note = weeks[0] ? getNote(weeks[0]) : null;
-  const usedIds = new Set(["sector-mix", "etfs-vs-stocks", "solana-holder-growth", "solana-venues", "amm-gap", "weekend-market", "solana-issuers", "stocks-as-quote", "holders-vs-volume", "perps-eat-spot"]);
+  const usedIds = new Set(["sector-mix", "etfs-vs-stocks", "solana-holder-growth", "solana-venues", "amm-gap", "weekend-market", "solana-issuers", "stocks-as-quote", "holders-vs-volume", "perps-eat-spot", "perp-basis"]);
   const moreContext = cards.filter((c) => c.scope === "context" && !usedIds.has(c.id) && c.sentence);
   const depth = (S.depth ?? []).map((r) => ({ bucket: r.bucket, mints: num(r.mints) }));
   const issuers = (S.issuers ?? []).filter((r) => (num(r.n_solana) ?? 0) > 0);
@@ -85,6 +95,20 @@ export default function Home() {
       : [];
   const walletHist = (W?.history ?? []).filter((r) => num(r.wallets) !== null);
   const venuePeriodsList = venuePeriods(S);
+  // DeFi, perps, context and method chapters
+  const D = getDefi();
+  const defi = D.summary;
+  const defiAsOf = defi?.as_of ? `${defi.as_of.slice(0, 16).replace("T", " ")} UTC` : null;
+  const defiProtos = (D.protocols ?? []).map((r) => ({ ...r, label: r.name ?? PROTOCOL_NAMES[r.protocol] })) as Record<string, unknown>[];
+  const pf = getPerpFunding().summary;
+  const perpRatio = getPerps().ratio;
+  const meta = getMeta();
+  const nChains = ch.rows.length;
+  const liqLead = k.liquidity_rank === 1 ? " and the deepest DEX liquidity" : "";
+  const contextHeadline =
+    k.holders_rank === 1
+      ? `Tokenized stocks live on ${fmtInt(nChains)} chains. Solana has the most holders${liqLead}, and ranks ${ordinalWord(k.volume_rank)} on trading.`
+      : `Tokenized stocks live on ${fmtInt(nChains)} chains. Solana ranks ${ordinalWord(k.holders_rank)} on holders and ${ordinalWord(k.volume_rank)} on trading.`;
   const sectorCard = card("sector-mix");
   const etfCard = card("etfs-vs-stocks");
   const panels = {
@@ -437,9 +461,6 @@ export default function Home() {
             <HBarChart data={depth as Record<string, unknown>[]} x="bucket" y="mints" fmt="int" maxLabel={16} />
           </Figure>
         </div>
-        {card("amm-gap") && (
-          <p className="display mt-10 max-w-[44ch] border-l-2 border-solana pl-5 text-[1.375rem] leading-snug text-ink">{card("amm-gap")!.sentence}</p>
-        )}
       </Chapter>
 
       {/* ------------------------------------------------------------ 06 when */}
@@ -486,18 +507,71 @@ export default function Home() {
         )}
       </Chapter>
 
-      {/* ------------------------------------------------------------ 07 context */}
-      <Chapter n="08" kicker="Solana in context" toc="Context" headline={`Across every chain, perps on the same stocks trade ${fmtX(ov.perp_spot_ratio)} their tokenized spot volume.`} more={{ href: "/chains", label: "Solana vs." }}>
-        <div className="grid gap-14 lg:grid-cols-2">
-          {card("holders-vs-volume") && <CardView card={card("holders-vs-volume")!} asOf={as} />}
-          {card("perps-eat-spot") && (
-            <div>
-              <CardView card={card("perps-eat-spot")!} asOf={as} />
-              <Link href="/perps" prefetch={false} className="mt-3 inline-block text-[0.875rem] text-ink-2 hover:text-solana">
-                Perps →
-              </Link>
-            </div>
+      {/* ------------------------------------------------------------ 08 defi */}
+      <Chapter
+        n="08"
+        kicker="Solana DeFi"
+        toc="DeFi"
+        headline={defi ? `${fmtUsd(defi.supplied_usd)} of tokenized stocks are deposited in Solana lending.` : "Tokenized stocks in Solana lending"}
+        lead={
+          defi
+            ? `${fmtUsd(defi.borrowed_against_usd)} is borrowed against them, at ${apy(defi.borrow_apy)} a year on average, across Kamino, Jupiter Lend and Loopscale.`
+            : undefined
+        }
+        more={{ href: "/defi", label: "DeFi" }}
+      >
+        {defi && defiProtos.length > 0 ? (
+          <Figure title="Deposited and borrowed against, by protocol" source={DEFI_SOURCE} asOf={defiAsOf} csv={D.csv_markets} coingecko={false}>
+            <HBarPair
+              data={defiProtos}
+              x="label"
+              fmt="usd"
+              series={[
+                ["supplied_usd", "Stocks deposited"],
+                ["borrowed_against_usd", "Borrowed against them"],
+              ]}
+            />
+          </Figure>
+        ) : (
+          <Pending>The DeFi collector reads Kamino, Jupiter Lend and Loopscale every six hours.</Pending>
+        )}
+      </Chapter>
+
+      {/* ------------------------------------------------------------ 09 perps */}
+      <Chapter
+        n="09"
+        kicker="Perps"
+        toc="Perps"
+        headline={num(perpRatio) !== null ? `Across every chain, perps on the same stocks trade ${fmtX(perpRatio)} their tokenized spot volume.` : "Perps on the same stocks"}
+        lead={
+          pf
+            ? `${fmtPct(pf.onchain_oi_share)} of stock-perp open interest sits on onchain venues. Solana's perp venues (${(pf.solana_venues ?? []).join(", ")}) list ${fmtInt(pf.solana_tickers)} stock perps with ${fmtUsd(pf.solana_oi)} of open interest.`
+            : undefined
+        }
+        more={{ href: "/perps", label: "Perps" }}
+      >
+        <div className="grid gap-14 lg:grid-cols-[1.2fr_1fr]">
+          {card("perps-eat-spot") ? <CardView card={card("perps-eat-spot")!} asOf={as} /> : <Pending>No perp data in this snapshot yet.</Pending>}
+          {pf && (
+            <StatRow className="content-start sm:!grid-cols-2">
+              <Stat label="Stock-perp open interest" value={fmtUsd(pf.oi)} sub={`${fmtX(pf.oi_over_tokenized_mcap)} the tokenized market cap`} />
+              <Stat label="Venues listing stock perps" value={fmtInt(pf.venues)} sub={`${fmtInt(pf.onchain_venues)} onchain`} />
+              <Stat solana label="Solana perp venues' open interest" value={fmtUsd(pf.solana_oi)} />
+              <Stat label="Solana spot against the perp" value={fmtPct(pf.spot_vs_perp_abs_median)} sub="median gap, either side" />
+            </StatRow>
           )}
+        </div>
+      </Chapter>
+
+      {/* ------------------------------------------------------------ 10 context */}
+      <Chapter n="10" kicker="Solana in context" toc="Context" headline={contextHeadline} lead={card("holders-vs-volume")?.sentence ?? undefined} more={{ href: "/chains", label: "Solana vs." }}>
+        <div className="grid gap-12 lg:grid-cols-2">
+          <Figure title="Share of tokenized-stock holders, by chain" source="CoinGecko onchain token info per deployment" asOf={as} csv={ch.csv}>
+            <ShareBars rows={chainShare("holders_share")} />
+          </Figure>
+          <Figure title="Share of DEX liquidity in tokenized stocks, by chain" sub={k.liquidity_rank ? `Solana ranks ${ordinalWord(k.liquidity_rank)} on liquidity.` : undefined} source="CoinGecko onchain token info per deployment" asOf={as} csv={ch.csv}>
+            <ShareBars rows={chainShare("dex_liquidity_share")} />
+          </Figure>
         </div>
         {moreContext.length > 0 && (
           <div className="mt-14">
@@ -516,9 +590,8 @@ export default function Home() {
         )}
       </Chapter>
 
-      {/* ------------------------------------------------------------ note */}
-      <section className="mt-6 border-t border-ink pt-8">
-        <div className="kicker mb-3">Newsletter · {note?.week ?? "pending"}</div>
+      {/* ------------------------------------------------------------ 11 newsletter */}
+      <Chapter n="11" kicker={`Newsletter${note?.week ? ` · ${note.week}` : ""}`} toc="Newsletter" more={{ href: "/notes", label: "All newsletters" }}>
         {note ? (
           <div className="grid gap-4 md:grid-cols-[1fr_auto] md:items-end">
             <div>
@@ -532,7 +605,39 @@ export default function Home() {
         ) : (
           <Pending>The first newsletter is generated after the next ETL run.</Pending>
         )}
-      </section>
+      </Chapter>
+
+      {/* ------------------------------------------------------------ 12 wallet */}
+      <Chapter
+        n="12"
+        kicker="Your wallet"
+        toc="Wallet"
+        headline="Where does your wallet sit?"
+        lead={`Paste a Solana address or connect Phantom (public key only) to see your tokenized stocks, what they are worth, and where you rank${
+          k.wallets ? ` among the ${fmtCount(k.wallets)} Solana wallets that hold them` : ""
+        }, by value and by stocks held.`}
+        more={{ href: "/wallet", label: "Wallet" }}
+      >
+        <Link
+          href="/wallet"
+          prefetch={false}
+          className="inline-block border border-ink px-5 py-2.5 text-[0.9375rem] text-ink hover:border-solana hover:text-solana"
+        >
+          Look up a wallet →
+        </Link>
+      </Chapter>
+
+      {/* ------------------------------------------------------------ 13 method */}
+      <Chapter
+        n="13"
+        kicker="Method"
+        toc="Method"
+        headline="Every number names its source."
+        lead={`Built on the CoinGecko API: ${fmtInt(meta.rwas_stock_etf)} tokenized stocks and ETFs, ${fmtInt(meta.issuer_tokens)} issuer tokens, ${fmtInt(
+          meta.solana_mints,
+        )} Solana mints and ${fmtInt(meta.solana_pools)} Solana pools, with wallets read from the chain and quotes from Jupiter. Definitions, coverage gaps and live collector status are on the method page.`}
+        more={{ href: "/method", label: "Method" }}
+      />
     </div>
   );
 }

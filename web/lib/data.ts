@@ -486,6 +486,12 @@ export interface SolanaKpis {
   weekend_hours_share?: Num;
   holders_30d_change?: Num;
   n_quote_pools?: Num;
+  /** Jupiter's own 24 h volume over every Solana stock mint, and its ratio to CoinGecko's pool volume. */
+  jup_volume_24h?: Num;
+  jup_volume_ratio?: Num;
+  /** Ondo's request-for-quote fills (mint + redeem), last 24 h and the average weekday. */
+  ondo_rfq_24h?: Num;
+  ondo_rfq_weekday_avg?: Num;
 }
 
 export interface SolanaDex {
@@ -513,6 +519,42 @@ export interface SolanaIssuer {
   holders_share?: Num;
   dex_volume_share?: Num;
   dex_liquidity_share?: Num;
+  jup_volume_solana?: Num;
+  jup_volume_share?: Num;
+  rfq_volume_24h?: Num;
+  rfq_volume_weekday_avg?: Num;
+  archer_markets?: Num;
+}
+
+/** Jupiter's own 24 h volume against CoinGecko's pool volume (collector task jup_stats). */
+export interface SolanaJupiter {
+  summary?: { as_of?: Str; jup_volume?: Num; cg_volume?: Num; ratio?: Num; mints?: Num; traded?: Num };
+  issuers?: { issuer?: Str; mints?: Num; cg_volume?: Num; jup_volume?: Num; jup_trades?: Num; traded?: Num; ratio?: Num; jup_share?: Num }[];
+  csv?: Str;
+  csv_issuers?: Str;
+}
+
+/** Ondo's request-for-quote fills on Solana (collector task ondo_flow): mint = buy, redeem = sell. */
+export interface OndoFlow {
+  summary?: {
+    from?: Str; as_of?: Str; usd_24h?: Num; fills_24h?: Num; buy_24h?: Num; sell_24h?: Num; days_7d?: Num; usd_7d?: Num;
+    usd_7d_daily?: Num; usd_weekday_avg?: Num; weekdays?: Num; tokens_7d?: Num; fills_7d?: Num; median_fill_7d?: Num;
+  };
+  daily?: { d: string; buy?: Num; sell?: Num; usd?: Num; fills?: Num }[];
+  tokens?: { mint?: Str; symbol?: Str; rwa_id?: Str; fills?: Num; usd?: Num }[];
+  csv?: Str;
+  csv_tokens?: Str;
+}
+
+/** Archer's order-book markets on stock tokens (collector task archer). */
+export interface ArcherBlock {
+  summary?: {
+    as_of?: Str; markets_total?: Num; stock_markets?: Num; stock_tokens?: Num; volume_24h_all?: Num; volume_7d_all?: Num;
+    trades_24h_all?: Num; per_market_volume?: boolean; stock_volume_24h?: Num;
+  };
+  issuers?: { issuer?: Str; markets?: Num; tokens?: Num; volume_24h?: Num }[];
+  markets?: { market?: Str; base_mint?: Str; issuer?: Str; symbol?: Str; rwa_id?: Str; volume_24h?: Num; liquidity?: Num }[];
+  csv?: Str;
 }
 
 export interface SolanaTopToken {
@@ -554,6 +596,9 @@ export interface Solana {
   holders_90d_change?: Num;
   holder_share_series?: { d: string; share?: Num }[] | null;
   weekly_volume?: { d: string; volume?: Num }[] | null;
+  jupiter?: SolanaJupiter | null;
+  ondo_flow?: OndoFlow | null;
+  archer?: ArcherBlock | null;
   venue_windows?: Record<string, { from?: Str; to?: Str; days?: Num; rows?: { dex?: Str; dex_name?: Str; volume?: Num; volume_share?: Num }[] }> | null;
 }
 

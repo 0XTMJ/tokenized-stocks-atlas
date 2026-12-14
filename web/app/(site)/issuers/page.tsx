@@ -47,6 +47,10 @@ export default function IssuersPage() {
   const sol = (S.issuers ?? []).filter((r) => (num(r.n_solana) ?? 0) > 0);
   const chartRows = sol.filter((r) => (num(r.holders_share) ?? 0) > 0.005 || (num(r.dex_volume_share) ?? 0) > 0.005);
   const lead = sol[0];
+  const hasJup = sol.some((r) => num(r.jup_volume_solana) !== null);
+  const hasRfq = sol.some((r) => num(r.rfq_volume_24h) !== null);
+  const hasArcher = sol.some((r) => (num(r.archer_markets) ?? 0) > 0);
+  const ondo = sol.find((r) => (r.issuer_name ?? "").startsWith("Ondo"));
   const sorted = [...rows].sort((a, b) => (num(b.market_cap) ?? 0) - (num(a.market_cap) ?? 0) || (num(b.n_tokens) ?? 0) - (num(a.n_tokens) ?? 0));
   const totalTokens = rows.reduce((a, r) => a + (num(r.n_tokens) ?? 0), 0);
   const G = getIssuerGap();
@@ -136,6 +140,9 @@ export default function IssuersPage() {
                   <th className="num">Share</th>
                   <th className="num">Any pool</th>
                   <th className="num">$10k+ pool</th>
+                  {hasJup && <th className="num">Jupiter 24 h</th>}
+                  {hasRfq && <th className="num">RFQ fills 24 h</th>}
+                  {hasArcher && <th className="num">Archer markets</th>}
                 </tr>
               </thead>
               <tbody>
@@ -151,12 +158,31 @@ export default function IssuersPage() {
                     <td className="num text-ink-2">{fmtPct(r.dex_liquidity_share)}</td>
                     <td className="num">{fmtInt(r.with_any_pool)}</td>
                     <td className="num">{fmtInt(r.with_10k_pool)}</td>
+                    {hasJup && <td className="num">{fmtUsd(r.jup_volume_solana)}</td>}
+                    {hasRfq && <td className={`num ${num(r.rfq_volume_24h) !== null ? "" : "text-ink-3"}`}>{num(r.rfq_volume_24h) !== null ? fmtUsd(r.rfq_volume_24h) : "n/a"}</td>}
+                    {hasArcher && <td className={`num ${num(r.archer_markets) ? "" : "text-ink-3"}`}>{fmtInt(r.archer_markets)}</td>}
                   </tr>
                 ))}
               </tbody>
             </table>
           </TableWrap>
         </Figure>
+        {(hasJup || hasRfq) && (
+          <p className="caption mt-4 max-w-[70ch]">
+            DEX volume is CoinGecko&apos;s pool volume. Jupiter 24 h is Jupiter&apos;s own count for the same tokens, which also sees prop AMMs and order books such as Archer.
+            {hasRfq && (
+              <>
+                {" "}
+                Ondo&apos;s tokens trade mostly outside both: Ondo mints a token when a buyer is filled through Jupiter Z and burns it when a seller is, so its RFQ fills
+                {num(ondo?.rfq_volume_weekday_avg) !== null ? ` (about ${fmtUsd(ondo?.rfq_volume_weekday_avg)} on an average weekday)` : ""} are counted from its mint program instead.{" "}
+                <Link className="link" href="/liquidity#missed" prefetch={false}>
+                  Trading → what CoinGecko&apos;s pools miss
+                </Link>
+                .
+              </>
+            )}
+          </p>
+        )}
         <p className="caption mt-4">
           Pool depth per issuer, bucket by bucket: <Link className="link" href="/liquidity#depth" prefetch={false}>Trading → depth</Link>.
         </p>

@@ -156,14 +156,29 @@ export function Pending({ children, title = "Not available" }: { children: React
 }
 
 /** Source line under every chart and table: source, CoinGecko attribution, as-of, CSV. */
-export function SourceFooter({ source, asOf, csv, extra }: { source?: string | null; asOf?: string | null; csv?: string | null; extra?: React.ReactNode }) {
+/** coingecko={false} drops the CoinGecko link, for the few figures built only from other sources (Solana RPC, Archer). */
+export function SourceFooter({
+  source,
+  asOf,
+  csv,
+  extra,
+  coingecko = true,
+}: {
+  source?: string | null;
+  asOf?: string | null;
+  csv?: string | null;
+  extra?: React.ReactNode;
+  coingecko?: boolean;
+}) {
   const href = dataUrl(csv);
   return (
     <div className="caption mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-1">
       {source && <span className="min-w-0 break-words">Source: {source}.</span>}
-      <a className="underline decoration-rule-strong underline-offset-2 hover:text-ink" href={COINGECKO_API} target="_blank" rel="noopener noreferrer">
-        Data: CoinGecko API
-      </a>
+      {coingecko && (
+        <a className="underline decoration-rule-strong underline-offset-2 hover:text-ink" href={COINGECKO_API} target="_blank" rel="noopener noreferrer">
+          Data: CoinGecko API
+        </a>
+      )}
       {asOf && <span>· {asOf}</span>}
       {href && (
         <>
@@ -188,6 +203,7 @@ export function Figure({
   csv,
   className = "",
   extra,
+  coingecko = true,
 }: {
   title?: React.ReactNode;
   sub?: React.ReactNode;
@@ -197,13 +213,14 @@ export function Figure({
   csv?: string | null;
   className?: string;
   extra?: React.ReactNode;
+  coingecko?: boolean;
 }) {
   return (
     <figure className={`min-w-0 ${className}`}>
       {title && <h3 className="display text-[1.2rem] leading-snug text-ink">{title}</h3>}
       {sub && <p className="mt-1 text-[0.8125rem] leading-relaxed text-ink-2">{sub}</p>}
       <div className={title || sub ? "mt-4" : ""}>{children}</div>
-      <SourceFooter source={source} asOf={asOf} csv={csv} extra={extra} />
+      <SourceFooter source={source} asOf={asOf} csv={csv} extra={extra} coingecko={coingecko} />
     </figure>
   );
 }

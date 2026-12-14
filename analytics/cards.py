@@ -121,18 +121,26 @@ def build_cards(c: dict, w) -> list[dict]:
 
     # 4b. Where they trade on Solana ------------------------------------------------------------------------------------
     by = sb.get("by_dex_stock_pairs")
+    wk_all = (sb.get("venue_windows") or {}).get("week_all")
+    if wk_all and wk_all.get("days", 0) >= 3:
+        # a week's average over every pool beats one rolling 24 h (a Sunday snapshot misses weekday venues)
+        by = pd.DataFrame(wk_all["rows"])
+        span = f"average daily volume over {wk_all['days']} days ({wk_all['from']} to {wk_all['to']})"
+    else:
+        span = "24 h volume"
     if by is not None and len(by):
         top3 = by.head(3)
         cards.append(_card(
             "solana-venues", "Where they trade on Solana",
-            f"Three venues carry {pct(top3.volume_share.sum())} of 24 h volume in Solana stock-token pools: "
+            f"Three venues carry {pct(top3.volume_share.sum())} of {span} in Solana stock-token pools: "
             + ", ".join(f"{r.dex_name} {pct(r.volume_share)}" for r in top3.itertuples())
             + f". {sb.get('n_stock_pair_pools', 0):,} pools trade a stock token; {sb.get('n_pools_10k', 0):,} of them hold $10k or more.",
-            {"type": "bar", "x": "dex_name", "y": "volume_share", "ylabel": "Share of 24 h volume",
+            {"type": "bar", "x": "dex_name", "y": "volume_share", "ylabel": "Share of volume",
              "data": by.head(8)[["dex_name", "volume_share"]]},
             sb.get("csv_by_dex_stock_pairs"), "CoinGecko onchain pools per Solana mint (stock token as base)",
             caveat="Pools where the stock token is the base asset (against USDC, SOL and the like). Manifest order books are "
-                   "listed with no reserve figure, so they show volume but no liquidity."))
+                   "listed with no reserve figure, so they show volume but no liquidity. Archer's order book and Ondo's "
+                   "request-for-quote fills are not CoinGecko pools and are not in these shares."))
 
     # 4c. Holder growth on Solana ---------------------------------------------------------------------------------------
     hs = sb.get("holder_series") or []
@@ -394,8 +402,14 @@ def trade_cost_cards(c: dict, w) -> list[dict]:
     sentence += "."
     big = iw[iw.quoted >= 5]
     dead = big[big.holder_median_100.isna()].issuer.tolist() if "holder_median_100" in big else []
-    if dead:
-        sentence += (f" For the typical {' and '.join(dead)} token Jupiter finds no route at all, even for $100.")
+    rfq = [x for x in dead if x.startswith("Ondo")]
+    plain = [x for x in dead if not x.startswith("Ondo")]
+    if plain:
+        sentence += (f" For the typical {' and '.join(plain)} token Jupiter's router finds no route at all, even for $100.")
+    if rfq:
+        sentence += (f" {' and '.join(rfq)} tokens show no route here because they fill by request for quote (Jupiter Z, "
+                     f"Ondo minting on demand), which the router's quotes leave out; they trade in Jupiter's app during "
+                     f"US market hours.")
     if s.get("no_10k_pool_under_1pct"):
         sentence += (f" {s['no_10k_pool_under_1pct']:,} of the {s['no_10k_pool']:,} sampled tokens with no $10k pool still "
                      f"round-trip $1,000 for 1% or less, through order books and prop AMMs that pool reserves miss.")

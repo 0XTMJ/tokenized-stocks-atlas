@@ -69,6 +69,13 @@ Q = {
     # Jupiter per-share price vs the issuer's underlying stock price, every meta run (hourly) for traded mints
     "meta_hist": """select mint, ts, usd_price, stock_price, liquidity, stock_source from token_meta
                     where ts > now() - interval '45 days' and usd_price > 0 and stock_price > 0 and liquidity >= 10000""",
+    # flows CoinGecko's pools miss (collector/flows.py)
+    "jup_stats": """select ts, payload from raw_payloads where kind = 'jupiter_token_stats' order by ts desc limit 1""",
+    "ondo_flow": """select ts, payload from raw_payloads where kind = 'ondo_flow' and ts > now() - interval '60 days' order by ts""",
+    "archer": """select ts, payload from raw_payloads where kind = 'archer_markets' order by ts desc limit 1""",
+    # each pool's 24 h volume per UTC day (the day's highest 12-hourly snapshot), last 8 days: venue shares over every pool
+    "pool_days": """select pool_address, date_trunc('day', ts)::date as d, max(volume_h24) as volume_h24 from pool_snap
+                     where ts > now() - interval '8 days' group by 1, 2""",
     "perps_latest": """select ts, payload from raw_payloads where kind = 'perp_tickers' order by ts desc limit 1""",
     # every perp sweep, aggregated per stock in SQL (the raw payloads are large): OI and OI-weighted premium/funding
     "perps_runs": """select p.ts, t->>'rwa_id' as rwa_id, count(*) as venues, sum((t->>'oi')::float) as oi,

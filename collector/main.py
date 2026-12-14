@@ -11,6 +11,9 @@ Tasks (snapshots into Postgres):
   controls    daily    each Solana stock mint's issuer powers (freeze, permanent delegate, pause, fees, ...)
   quotes      daily    Jupiter round-trip quotes at $100 / $1k / $10k for the most-held Solana stock mints
   perps       12 h     perp tickers on tokenized-stock underlyings (price, index, funding, OI) on the top 100 venues
+  jup_stats   6 h      Jupiter's own 24 h volume per Solana stock mint (venues CoinGecko's pools miss)
+  ondo_flow   6 h      Ondo's request-for-quote fills on Solana: every mint/redeem of its mint program, hourly per token
+  archer      daily    Archer order-book markets on stock tokens (from the chain) and its public volume totals
   + collector/sources.py: networks, token_markets, chain_tokens, holder_snaps, pool_ohlcv, token_history
 
 Run: python -m collector.main            (needs DATABASE_URL)
@@ -41,6 +44,7 @@ def make_http() -> Http:
     http = Http(os.getenv("HTTP_USER_AGENT", "tokenized-stocks-atlas/0.1 (hackathon research collector)"))
     http.limit("jupiter", float(os.getenv("JUP_RPS", "0.5")))
     http.limit("jupiter_quote", float(os.getenv("JUP_QUOTE_RPS", "0.8")))
+    http.limit("archer", 0.5)
     return http
 
 
@@ -289,6 +293,43 @@ async def task_perps(pool, cg: CoinGecko) -> tuple[int, dict]:
     return len(res["tickers"]), {"tickers": len(res["tickers"]), "exchanges": res["exchanges"], "failed": res["failed"]}
 
 
+# ------------------------------------------------------------------------------------------------- flows CoinGecko misses
+async def task_jup_stats(pool, http: Http) -> tuple[int, dict]:
+    """Jupiter's 24 h buy/sell volume per Solana stock mint (raw_payloads kind jupiter_token_stats)."""
+    from . import flows as FL
+    res = await FL.jupiter_stats(http, sorted({m for m, _ in await solana_mints(pool)}))
+    await _save(pool, "jupiter_token_stats", "solana", res)
+    return len(res["tokens"]), {"tokens": len(res["tokens"]), "failed": res["failed"]}
+
+
+async def task_ondo_flow(pool, http: Http) -> tuple[int, dict]:
+    """Ondo's RFQ mint/redeem fills since the last run (raw_payloads kind ondo_flow; hourly totals, no addresses)."""
+    from . import flows as FL
+    from .wallets import Rpc
+    async with pool.connection() as conn:
+        cur = await conn.execute("""select distinct solana_mint from rwa_tokens
+                                    where solana_mint is not null and issuer_name ilike 'ondo%'""")
+        ondo = {r[0] for r in await cur.fetchall()}
+        cur = await conn.execute("""select payload->>'newest_sig' from raw_payloads where kind = 'ondo_flow'
+                                    and payload->>'newest_sig' is not null order by ts desc limit 1""")
+        row = await cur.fetchone()
+    if not ondo:
+        return 0, {"skipped": "no Ondo mints yet"}
+    res = await FL.ondo_flow(Rpc(http), ondo, row[0] if row else None)
+    await _save(pool, "ondo_flow", "solana", res)
+    return res["fills"], {k: res[k] for k in ("transactions", "fills", "fills_no_usd", "failed", "complete", "seconds")}
+
+
+async def task_archer(pool, http: Http) -> tuple[int, dict]:
+    """Archer's stock-token markets and volume totals (raw_payloads kind archer_markets)."""
+    from . import flows as FL
+    from .wallets import Rpc
+    res = await FL.archer(http, Rpc(http), {m for m, _ in await solana_mints(pool)})
+    await _save(pool, "archer_markets", "solana", res)
+    return len(res["stock_markets"]), {"markets": res["markets_total"], "stock_markets": len(res["stock_markets"]),
+                                       "per_market_volume": res["per_market_volume"]}
+
+
 # ------------------------------------------------------------------------------------------------- publish
 async def task_publish() -> tuple[int, dict]:
     """Rebuild the site's JSON/CSV (analytics.build) into OUT_DIR; runs in a thread (pandas is CPU-bound)."""
@@ -341,6 +382,9 @@ async def main() -> None:
         every(pool, "controls", 24 * 3600, lambda: task_controls(pool, http), initial_delay_s=240),
         every(pool, "quotes", 24 * 3600, lambda: task_quotes(pool, http), initial_delay_s=480),
         every(pool, "perps", 12 * 3600, lambda: task_perps(pool, cg), initial_delay_s=360),
+        every(pool, "jup_stats", 6 * 3600, lambda: task_jup_stats(pool, http), initial_delay_s=420),
+        every(pool, "ondo_flow", 6 * 3600, lambda: task_ondo_flow(pool, http), initial_delay_s=540),
+        every(pool, "archer", 24 * 3600, lambda: task_archer(pool, http), initial_delay_s=660),
         every(pool, "publish", 3600, task_publish, initial_delay_s=120),
         every(pool, "usage", 6 * 3600, lambda: task_usage(cg), initial_delay_s=60),
     )
@@ -363,6 +407,9 @@ async def run_once(name: str) -> None:
         "controls": lambda: task_controls(pool, http),
         "quotes": lambda: task_quotes(pool, http),
         "perps": lambda: task_perps(pool, cg),
+        "jup_stats": lambda: task_jup_stats(pool, http),
+        "ondo_flow": lambda: task_ondo_flow(pool, http),
+        "archer": lambda: task_archer(pool, http),
     }
     print(name, await tasks[name]())
     await pool.close()

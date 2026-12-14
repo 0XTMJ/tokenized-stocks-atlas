@@ -92,6 +92,14 @@ export default function TradingPage() {
   const costCard = cards.find((c) => c.id === "cost-to-trade");
   const tsz = (usd: number) => ts?.by_size?.[String(usd)] ?? {};
   const costIssuers = (T.issuers ?? []).filter((r) => (num(r.quoted) ?? 0) >= 5);
+  const J = S.jupiter ?? null;
+  const js = J?.summary ?? {};
+  const jIss = (J?.issuers ?? []).filter((r) => (num(r.jup_volume) ?? 0) > 0 || (num(r.cg_volume) ?? 0) > 0);
+  const O = S.ondo_flow ?? null;
+  const os = O?.summary ?? {};
+  const oDaily = (O?.daily ?? []) as Row[];
+  const A = S.archer ?? null;
+  const asum = A?.summary ?? {};
   const costChart = [...costIssuers]
     .filter((r) => num(r.holder_median_1000) !== null)
     .sort((a, b) => (num(a.holder_median_1000) ?? 0) - (num(b.holder_median_1000) ?? 0)) as Row[];
@@ -104,7 +112,14 @@ export default function TradingPage() {
         lead={`From the pools CoinGecko indexes for ${fmtInt(S.n_mints)} Solana stock tokens, and hourly candles for the ${fmtInt(off.pools)} busiest of them.`}
       />
 
-      <HeroBlock cols={4} lead={<LeadFigure value={fmtUsd(k.dex_volume_24h)} label="Solana DEX volume in tokenized stocks over 24 hours, summed per token" />}>
+      <HeroBlock cols={4} lead={<LeadFigure
+            value={fmtUsd(k.dex_volume_24h)}
+            label={
+              num(k.jup_volume_24h) !== null
+                ? `Solana DEX volume in tokenized stocks over 24 hours, summed per token in CoinGecko's pools. Jupiter, which also sees prop AMMs and order books, counts ${fmtUsd(k.jup_volume_24h)}.`
+                : "Solana DEX volume in tokenized stocks over 24 hours, summed per token"
+            }
+          />}>
           <Stat label="DEX liquidity" value={fmtUsd(k.dex_liquidity)} />
           <Stat label="Pools trading a stock token" value={fmtInt(S.n_stock_pair_pools)} sub={`${fmtInt(S.n_pools_10k)} with $10k or more`} />
           <Stat label="Tokens with a $10k pool" value={fmtInt(S.n_mints_10k)} sub={`of ${fmtInt(S.n_mints)}`} solana />
@@ -124,7 +139,8 @@ export default function TradingPage() {
                 Manifest lists {fmtInt(manifest.pools)} order-book markets with {fmtUsd(manifest.volume_h24)} of volume; CoinGecko gives order books no reserve figure, so they
                 show no liquidity here.
               </>
-            )}
+            )}{" "}
+            Shares lead with a week&apos;s average over every pool, because one 24 h snapshot taken at a weekend misses the venues that trade on weekdays.
           </>
         }
       >
@@ -166,6 +182,159 @@ export default function TradingPage() {
               </table>
             </TableWrap>
           </Figure>
+        </div>
+      </Section>
+
+
+      <Section
+        id="missed"
+        title="Trading that CoinGecko's pools miss"
+        lead={
+          <>
+            CoinGecko adds up the pools it indexes.
+            {num(js.ratio) !== null && (
+              <>
+                {" "}
+                Jupiter&apos;s own count of trades in the same {fmtInt(js.mints)} tokens is {fmtX(js.ratio)} that: {fmtUsd(js.jup_volume)} against {fmtUsd(js.cg_volume)} over 24 hours.
+                The difference is prop AMMs and order books that CoinGecko&apos;s pool data leaves out.
+              </>
+            )}{" "}
+            Two markets sit outside any pool: Ondo&apos;s tokens fill by request for quote, and Archer runs an order book CoinGecko does not index.
+          </>
+        }
+      >
+        <div className="grid gap-14">
+          {jIss.length > 0 && (
+            <Figure
+              title="CoinGecko's pools against Jupiter's count, 24 hours, by issuer"
+              sub="Same tokens, same rolling 24 hours (snapshots a few hours apart). Jupiter counts trades on venues it routes through, including prop AMMs and order books; it is a second measure of the same market, not an addition to it. Ondo's request-for-quote fills appear in neither and are counted below."
+              source="Jupiter Tokens API v2 (stats24h); CoinGecko onchain tokens/multi per Solana mint"
+              asOf={js.as_of ? String(js.as_of).slice(0, 10) : as}
+              csv={J?.csv_issuers}
+            >
+              <TableWrap>
+                <table className="data-table">
+                  <thead>
+                    <tr>
+                      <th>Issuer</th>
+                      <th className="num">Solana tokens</th>
+                      <th className="num">Traded on Jupiter</th>
+                      <th className="num">CoinGecko pools</th>
+                      <th className="num">Jupiter</th>
+                      <th className="num">Jupiter ÷ CoinGecko</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {jIss.map((r) => (
+                      <tr key={r.issuer ?? ""}>
+                        <td>{r.issuer}</td>
+                        <td className="num">{fmtInt(r.mints)}</td>
+                        <td className="num">{fmtInt(r.traded)}</td>
+                        <td className="num">{fmtUsd(r.cg_volume)}</td>
+                        <td className="num">{fmtUsd(r.jup_volume)}</td>
+                        <td className="num">{num(r.ratio) !== null ? fmtX(r.ratio) : <span className="text-ink-3">n/a</span>}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </TableWrap>
+            </Figure>
+          )}
+
+          {O && (
+            <div className="grid gap-12 lg:grid-cols-[1fr_1.3fr]">
+              <Figure
+                title="Ondo: filled on request, not in pools"
+                sub="Ondo's Solana tokens trade through Jupiter Z: a buyer's order is filled by Ondo minting the token (MintWithUsdc) and a seller's by Ondo burning it (RedeemForUsdc). No pool is involved, so CoinGecko's pools and Jupiter's router quotes show next to nothing for Ondo. Counted here from every transaction of Ondo's mint program; the dollar figure is the USDC or USDT leg."
+                source="Solana RPC: every transaction of Ondo's mint program (XzTT4XB8…ondogm)"
+                coingecko={false}
+                asOf={os.as_of ? String(os.as_of).slice(0, 10) : as}
+                csv={O.csv_tokens ?? undefined}
+              >
+                <StatRow className="mb-8">
+                  <Stat label="Fills, last 24 h" value={fmtUsd(os.usd_24h)} sub={`${fmtInt(os.fills_24h)} fills · ${fmtUsd(os.buy_24h)} bought, ${fmtUsd(os.sell_24h)} sold`} solana />
+                  <Stat
+                    label="Average weekday"
+                    value={num(os.usd_weekday_avg) !== null ? fmtUsd(os.usd_weekday_avg) : "n/a"}
+                    sub={num(os.weekdays) ? `over ${fmtInt(os.weekdays)} whole weekdays` : "after the first whole weekday"}
+                  />
+                  <Stat label="Average fill, 7 days" value={fmtUsd(os.median_fill_7d)} sub={`${fmtInt(os.fills_7d)} fills in ${fmtInt(os.tokens_7d)} tokens`} />
+                </StatRow>
+                {(O.tokens ?? []).length > 0 && (
+                  <TableWrap>
+                    <table className="data-table">
+                      <thead>
+                        <tr>
+                          <th>Ondo token, last 7 days</th>
+                          <th className="num">Fills</th>
+                          <th className="num">USD</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {(O.tokens ?? []).slice(0, 10).map((r) => (
+                          <tr key={r.mint ?? ""}>
+                            <td>{r.rwa_id ? <Link href={`/stocks/${r.rwa_id}`}>{r.symbol ?? r.rwa_id}</Link> : (r.symbol ?? r.mint)}</td>
+                            <td className="num">{fmtInt(r.fills)}</td>
+                            <td className="num">{fmtUsd(r.usd)}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </TableWrap>
+                )}
+              </Figure>
+              <Figure
+                title="Ondo's Solana fills by day"
+                sub={`Bought (minted) and sold (redeemed), whole UTC days, since our collector started reading Ondo's mint program${os.from ? ` (${String(os.from).slice(0, 10)})` : ""}. Most fills come during US market hours.`}
+                source="Solana RPC: Ondo mint program transactions"
+                coingecko={false}
+                asOf={os.as_of ? String(os.as_of).slice(0, 10) : as}
+                csv={O.csv ?? undefined}
+              >
+                {oDaily.length > 1 ? (
+                  <TimeSeries data={oDaily} series={[{ key: "buy", name: "Bought (minted)" }, { key: "sell", name: "Sold (redeemed)" }]} stacked />
+                ) : (
+                  <Pending>The daily series fills in as the collector reads Ondo&apos;s mint program every 6 hours.</Pending>
+                )}
+              </Figure>
+            </div>
+          )}
+
+          {A && (
+            <Figure
+              title="Archer: an onchain order book CoinGecko does not index"
+              sub={`Archer lists ${fmtInt(asum.stock_markets)} markets on ${fmtInt(asum.stock_tokens)} stock tokens, out of ${fmtInt(asum.markets_total)} markets in all, read from the chain. Its protocol volume over every market (crypto included) was ${fmtUsd(asum.volume_24h_all)} in 24 hours and ${fmtUsd(asum.volume_7d_all)} in 7 days, so its stock volume is at most that. ${
+                asum.per_market_volume ? "Per-market volume is from Archer's market stats." : "Archer publishes volume per market only to API-key holders, so the stock share is not split out here."
+              } Jupiter's count above includes Archer trades it routes.`}
+              source="Solana RPC getProgramAccounts (Archer program, market accounts); Archer /v1/stats/dimensions"
+                coingecko={false}
+              asOf={asum.as_of ? String(asum.as_of).slice(0, 10) : as}
+              csv={A.csv ?? undefined}
+            >
+              <TableWrap>
+                <table className="data-table">
+                  <thead>
+                    <tr>
+                      <th>Issuer</th>
+                      <th className="num">Archer markets</th>
+                      <th className="num">Tokens</th>
+                      {asum.per_market_volume && <th className="num">Volume 24 h</th>}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {(A.issuers ?? []).map((r) => (
+                      <tr key={r.issuer ?? ""}>
+                        <td>{r.issuer}</td>
+                        <td className="num">{fmtInt(r.markets)}</td>
+                        <td className="num">{fmtInt(r.tokens)}</td>
+                        {asum.per_market_volume && <td className="num">{fmtUsd(r.volume_24h)}</td>}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </TableWrap>
+            </Figure>
+          )}
         </div>
       </Section>
 
@@ -280,7 +449,7 @@ export default function TradingPage() {
           <div className="grid gap-12 lg:grid-cols-[1fr_1.6fr]">
             <Figure
               title="$1,000 round-trip cost of the typical holder's token, by issuer"
-              sub="Buy $1,000 of the token with USDC, sell the tokens straight back: the share lost. Median over each issuer's quoted tokens, weighted by holders. Issuers with five or more tokens quoted; an issuer whose typical token has no route is left off."
+              sub="Buy $1,000 of the token with USDC, sell the tokens straight back: the share lost. Median over each issuer's quoted tokens, weighted by holders. Issuers with five or more tokens quoted; an issuer whose typical token has no route is left off (Ondo fills by request for quote, which these quotes leave out)."
               source="Jupiter swap quotes, USDC to token and back"
               asOf={as}
               csv={T.csv_issuers}
@@ -289,7 +458,7 @@ export default function TradingPage() {
             </Figure>
             <Figure
               title="By issuer and size"
-              sub="Round-trip cost of each issuer's typical holder's token (median weighted by holders); the plain median over tokens is in the CSV. “No route at $10k” is the share of quoted tokens Jupiter could not route at $10,000 (or that already cost over 25% at a smaller size)."
+              sub="Round-trip cost of each issuer's typical holder's token (median weighted by holders); the plain median over tokens is in the CSV. “No route at $10k” is the share of quoted tokens Jupiter could not route at $10,000 (or that already cost over 25% at a smaller size). Jupiter's router quotes leave out request-for-quote liquidity, so Ondo tokens, which fill that way during US market hours, show no route here even though they trade."
               source="Jupiter swap quotes"
               asOf={as}
               csv={T.csv_issuers}

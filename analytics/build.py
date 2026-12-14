@@ -16,6 +16,7 @@ import tempfile
 import numpy as np
 import pandas as pd
 
+from . import flows as FL
 from . import forecast as F
 from . import metrics as M
 from . import sectors as SEC
@@ -131,6 +132,9 @@ def solana_block(w, d, rwas, stocks, issuers, sol, sol_dep, all_dep, hold_ser, v
                             "rows": [{"dex": k, "dex_name": DEX_NAMES.get(k, k), "volume": float(v),
                                       "volume_share": float(v / g.sum())} for k, v in g.items()]}
             out["venue_windows"] = win
+        wk_all = FL.venue_week(d, sp, dt.datetime.now(dt.timezone.utc))
+        if wk_all:
+            out.setdefault("venue_windows", {})["week_all"] = wk_all
     # per-mint depth: best stock-pair pool liquidity, bucketed
     best = pools[pools.kind == "stock pair"].groupby("mint").reserve_usd.max() if len(pools) else pd.Series(dtype=float)
     m = pd.DataFrame({"mint": sorted(mints)})
@@ -581,6 +585,40 @@ def build(out_dir: pathlib.Path) -> dict:
 
     # ---------------------------------------------------------------- Solana block (the site leads with this)
     sblock = solana_block(w, d, rwas, stocks, issuers, sol, sol_dep, all_dep, hold_ser, venues, offh, kpis)
+    # trading CoinGecko's pools miss: Jupiter's own volume, Ondo's RFQ fills, Archer's order book (analytics/flows.py)
+    rtok = d.tokens[d.tokens.rwa_id.isin(rwas.rwa_id)]
+    jf = FL.jupiter(d, rtok, sol_dep)
+    of = FL.ondo(d, rtok, now)
+    af = FL.archer(d, rtok)
+    sk = sblock.setdefault("kpis", {})
+    if jf["summary"]:
+        sblock["jupiter"] = {"summary": jf["summary"], "issuers": jf["issuers"],
+                             "csv": w.csv("solana_volume_jupiter_vs_coingecko", jf["mints"]),
+                             "csv_issuers": w.csv("solana_volume_jupiter_by_issuer", jf["issuers"])}
+        sk["jup_volume_24h"] = jf["summary"]["jup_volume"]
+        sk["jup_volume_ratio"] = jf["summary"]["ratio"]
+    if of["summary"]:
+        sblock["ondo_flow"] = {"summary": of["summary"], "daily": of["daily"], "tokens": of["tokens"].head(25),
+                               "csv": w.csv("ondo_rfq_daily", of["daily"]) if len(of["daily"]) else None,
+                               "csv_tokens": w.csv("ondo_rfq_tokens_7d", of["tokens"]) if len(of["tokens"]) else None}
+        sk["ondo_rfq_24h"] = of["summary"].get("usd_24h")
+        sk["ondo_rfq_weekday_avg"] = of["summary"].get("usd_weekday_avg")
+    if af["summary"]:
+        sblock["archer"] = {"summary": af["summary"], "issuers": af["issuers"],
+                            "markets": af["markets"].drop(columns=["quote_mint"], errors="ignore"),
+                            "csv": w.csv("archer_stock_markets", af["markets"]) if len(af["markets"]) else None}
+    si = sblock.get("issuers")
+    if si is not None and len(si):
+        ji = jf["issuers"].set_index("issuer") if len(jf["issuers"]) else pd.DataFrame()
+        si["jup_volume_solana"] = si.issuer_name.map(ji.jup_volume) if len(ji) else np.nan
+        si["jup_volume_share"] = si.jup_volume_solana / si.jup_volume_solana.sum() if si.jup_volume_solana.sum() else np.nan
+        si["rfq_volume_24h"] = np.where(si.issuer_name.str.startswith("Ondo"), of["summary"].get("usd_24h") if of["summary"] else np.nan, np.nan)
+        si["rfq_volume_weekday_avg"] = np.where(si.issuer_name.str.startswith("Ondo"),
+                                                of["summary"].get("usd_weekday_avg") if of["summary"] else np.nan, np.nan)
+        ai = af["issuers"].set_index("issuer") if len(af["issuers"]) else pd.DataFrame()
+        si["archer_markets"] = si.issuer_name.map(ai.markets).fillna(0).astype(int) if len(ai) else 0
+        sblock["issuers"] = si
+        sblock["csv_issuers"] = w.csv("solana_issuers", si)
     wc = wallet_concentration(w, d, (sblock.get("kpis") or {}).get("holder_positions"))
     if wc:
         sk = sblock.setdefault("kpis", {})

@@ -31,7 +31,7 @@ import pathlib
 
 from common.coingecko import CoinGecko
 from common.db import insert_many, j, migrate, open_pool
-from common.extra_tokens import extra_tokens
+from common.extra_tokens import CG_ADDRESSES, LIVE_TOKEN_ROWS, extra_tokens
 from common.http import Http
 from common.jupiter_meta import token_meta
 from common.runner import every
@@ -107,29 +107,54 @@ async def task_rwa_daily(pool, cg: CoinGecko) -> tuple[int, dict]:
                 await cur.execute("insert into rwa_detail_snap (snap_date, rwa_id, raw) values (%s,%s,%s) on conflict do nothing",
                                   (d, m["id"], j(det)))
                 if toks:
+                    # CoinGecko's row wins over a hand-mapped one with the same id on the same day
                     await cur.executemany("""insert into rwa_tokens (snap_date, rwa_id, token_id, token_symbol, issuer_id,
-                                             issuer_name, platforms, solana_mint, perps) values (%s,%s,%s,%s,%s,%s,%s,%s,%s)
-                                             on conflict (snap_date, token_id) do nothing""", toks)
+                                             issuer_name, platforms, solana_mint, perps, source)
+                                             values (%s,%s,%s,%s,%s,%s,%s,%s,%s,'coingecko')
+                                             on conflict (snap_date, token_id) do update set rwa_id = excluded.rwa_id,
+                                               token_symbol = excluded.token_symbol, issuer_id = excluded.issuer_id,
+                                               issuer_name = excluded.issuer_name, platforms = excluded.platforms,
+                                               solana_mint = excluded.solana_mint, perps = excluded.perps, source = 'coingecko'
+                                             where rwa_tokens.source <> 'coingecko'""", toks)
         n_tok += len(toks)
-    # issuer tokens CoinGecko's /rwas detail misses (reference/extra_tokens.csv), for RWAs it lists
-    ids = {m["id"] for m in markets}
-    extra = [(d, r["rwa_id"], r["token_id"], r["token_symbol"].upper(), r["issuer_id"], r["issuer_name"],
-              j({r["network"]: r["address"]}), r["address"] if r["network"] == "solana" else None, None)
-             for r in extra_tokens() if r["rwa_id"] in ids]
+    extra, listed = await upsert_extra_tokens(pool, d, {m["id"] for m in markets})
+    return len(markets), {"markets": len(markets), "details_fetched": len(todo), "tokens": n_tok, "extra_tokens": extra,
+                          "extra_now_listed": listed, "cg_tier": cg.tier}
+
+
+async def upsert_extra_tokens(pool, d: dt.date, rwa_ids: set[str]) -> tuple[int, list[str]]:
+    """Issuer tokens CoinGecko's /rwas detail misses (reference/extra_tokens.csv), for RWAs it lists. Skipped once
+    CoinGecko lists the address (under any token) or the token id itself: its own row is then used instead."""
+    async with pool.connection() as conn:
+        cg_addr = {r[0] for r in await (await conn.execute(CG_ADDRESSES)).fetchall()}
+        cg_ids = {r[0] for r in await (await conn.execute(
+            "select distinct token_id from rwa_tokens where source = 'coingecko'")).fetchall()}
+    extra, listed = [], []
+    for r in extra_tokens():
+        if r["rwa_id"] not in rwa_ids:
+            continue
+        if r["address"].lower() in cg_addr or r["token_id"] in cg_ids:
+            listed.append(r["token_id"])
+            continue
+        extra.append((d, r["rwa_id"], r["token_id"], r["token_symbol"].upper(), r["issuer_id"], r["issuer_name"],
+                      j({r["network"]: r["address"]}), r["address"] if r["network"] == "solana" else None, None))
+    if listed:
+        log.info("CoinGecko now lists %s: using its rows; these can be removed from reference/extra_tokens.csv", listed)
     if extra:
         async with pool.connection() as conn:
             async with conn.cursor() as cur:
                 await cur.executemany("""insert into rwa_tokens (snap_date, rwa_id, token_id, token_symbol, issuer_id,
-                                         issuer_name, platforms, solana_mint, perps) values (%s,%s,%s,%s,%s,%s,%s,%s,%s)
+                                         issuer_name, platforms, solana_mint, perps, source)
+                                         values (%s,%s,%s,%s,%s,%s,%s,%s,%s,'manual')
                                          on conflict (snap_date, token_id) do nothing""", extra)
-    return len(markets), {"markets": len(markets), "details_fetched": len(todo), "tokens": n_tok, "extra_tokens": len(extra),
-                          "cg_tier": cg.tier}
+    return len(extra), listed
 
 
 async def solana_mints(pool) -> list[tuple[str, str]]:
     async with pool.connection() as conn:
-        cur = await conn.execute("""select distinct on (solana_mint) solana_mint, rwa_id from rwa_tokens
-                                    where solana_mint is not null order by solana_mint, snap_date desc""")
+        cur = await conn.execute(f"""select distinct on (solana_mint) solana_mint, rwa_id from {LIVE_TOKEN_ROWS} t
+                                    where solana_mint is not null
+                                    order by solana_mint, (source = 'coingecko') desc, snap_date desc""")
         return [(r[0], r[1]) for r in await cur.fetchall()]
 
 

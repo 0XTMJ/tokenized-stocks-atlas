@@ -16,8 +16,6 @@ import tempfile
 import numpy as np
 import pandas as pd
 
-from common.extra_tokens import extra_token_ids
-
 from . import defi as DEFI
 from . import flows as FL
 from . import forecast as F
@@ -25,7 +23,7 @@ from . import metrics as M
 from . import sectors as SEC
 from .reference import DEX_NAMES
 from .cards import build_cards
-from .load import load
+from .load import load, manual_token_ids
 from .note import build_note
 
 log = logging.getLogger("analytics.build")
@@ -432,7 +430,7 @@ def build(out_dir: pathlib.Path) -> dict:
         col = f"cost_{usd}"
         tok[f"trade_{col}"] = tok.solana_mint.map(tcm[col]) if len(tcm) and col in tcm.columns else None
     tok["trade_quoted"] = tok.solana_mint.isin(set(tcm.index)) if len(tcm) else False
-    tok["coingecko_listed"] = ~tok.token_id.isin(extra_token_ids())  # False: mapped by hand (reference/extra_tokens.csv)
+    tok["coingecko_listed"] = ~tok.token_id.isin(manual_token_ids(d))  # False: mapped by hand (reference/extra_tokens.csv)
     pools = sol.get("pools", pd.DataFrame())
     hist_tok = d.token_history
     for r in rwas[rwas.has_detail].itertuples():

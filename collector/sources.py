@@ -15,7 +15,7 @@ import logging
 
 from common.coingecko import CoinGecko
 from common.db import insert_many, j
-from common.extra_tokens import extra_token_ids
+from common.extra_tokens import LIVE_TOKEN_ROWS
 
 log = logging.getLogger("collector.sources")
 
@@ -49,11 +49,20 @@ async def _exec_many(pool, sql: str, rows: list[tuple]) -> int:
     return len(rows)
 
 
-LATEST_TOKENS = """
-  with t as (select distinct on (token_id) token_id, rwa_id, platforms from rwa_tokens order by token_id, snap_date desc),
-       m as (select distinct on (token_id) token_id, market_cap from token_market_snap order by token_id, ts desc)
-  select t.token_id, t.rwa_id, t.platforms, coalesce(m.market_cap, 0) from t left join m using (token_id)
-  order by coalesce(m.market_cap, 0) desc"""
+# Hand-mapped tokens (no /coins/markets row) get their market cap from the onchain token data, so holder-history and
+# top-holder thresholds treat them like any other token.
+LATEST_TOKENS = f"""
+  with t as (select distinct on (token_id) token_id, rwa_id, platforms, source from {LIVE_TOKEN_ROWS} x
+             order by token_id, snap_date desc),
+       m as (select distinct on (token_id) token_id, market_cap from token_market_snap order by token_id, ts desc),
+       c as (select token_id, sum(supply * price) as mcap from (
+               select distinct on (network, address) token_id, supply, price from chain_token_snap
+               where ts > now() - interval '3 days' and token_id in (select token_id from t where source = 'manual')
+               order by network, address, ts desc) x group by token_id)
+  select t.token_id, t.rwa_id, t.platforms,
+         coalesce(m.market_cap, case when t.source = 'manual' then c.mcap end, 0) as mcap
+  from t left join m using (token_id) left join c using (token_id)
+  order by 4 desc"""
 
 
 # ------------------------------------------------------------------------------------------------- networks
@@ -90,8 +99,8 @@ async def deployments(pool) -> list[tuple[str, str, str, str, float]]:
 
 # ------------------------------------------------------------------------------------------------- token markets
 async def task_token_markets(pool, cg: CoinGecko) -> tuple[int, dict]:
-    extra = extra_token_ids()  # no /coins id: their market data comes from the onchain token data instead
-    ids = [r[0] for r in await _rows(pool, "select distinct token_id from rwa_tokens") if r[0] not in extra]
+    # CoinGecko's own token ids only: a hand-mapped token has no /coins id until CoinGecko lists it
+    ids = [r[0] for r in await _rows(pool, "select token_id from rwa_tokens group by token_id having bool_or(source = 'coingecko')")]
     n = 0
     for i in range(0, len(ids), 200):
         try:

@@ -32,6 +32,8 @@ def jupiter(d, tok: pd.DataFrame, sol_dep: pd.DataFrame) -> dict:
     gv = sol_dep.drop_duplicates("address").set_index("address").volume_h24 if len(sol_dep) else pd.Series(dtype=float)
     m["cg_volume"] = m.mint.map(gv).fillna(0.0)
     m["extra"] = (m.jup_volume - m.cg_volume).clip(lower=0)
+    # compare only mints the last Jupiter run covered: a mint added since then would count CoinGecko volume only
+    m = m[m.mint.isin(set(js))] if js else m
     iss = (m.groupby("issuer").agg(mints=("mint", "count"), cg_volume=("cg_volume", "sum"), jup_volume=("jup_volume", "sum"),
                                    jup_trades=("jup_trades", "sum"),
                                    traded=("jup_volume", lambda s: int((s > 0).sum()))).reset_index())

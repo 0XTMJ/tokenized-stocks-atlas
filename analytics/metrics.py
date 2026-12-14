@@ -11,8 +11,7 @@ import math
 import numpy as np
 import pandas as pd
 
-from common.extra_tokens import extra_token_ids
-
+from .load import manual_token_ids
 from .reference import NYSE_HOLIDAYS, NYSE_EARLY_CLOSE, PRE_IPO, STABLE_OR_MAJOR_SOLANA
 
 TYPES = ("stock", "etf")
@@ -88,7 +87,7 @@ def rwa_table(d, dep: pd.DataFrame) -> pd.DataFrame:
         columns={"market_cap": "tok_mcap", "volume": "tok_vol"}), on="token_id", how="left")
     g = tok.groupby("rwa_id")
     # CoinGecko's per-RWA market cap and volume leave out tokens it does not list (reference/extra_tokens.csv): add them
-    ex = tok[tok.token_id.isin(extra_token_ids())].groupby("rwa_id")
+    ex = tok[tok.token_id.isin(manual_token_ids(d))].groupby("rwa_id")
     for col, src in (("market_cap", "tok_mcap"), ("volume", "tok_vol")):
         add = m.rwa_id.map(ex[src].sum(min_count=1)) if len(ex) else pd.Series(np.nan, index=m.index)
         m[col] = pd.to_numeric(m[col], errors="coerce").add(add, fill_value=0).where(m[col].notna() | add.notna())

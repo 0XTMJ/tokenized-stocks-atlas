@@ -7,7 +7,7 @@ from dataclasses import dataclass, field
 import pandas as pd
 import psycopg
 
-from common.extra_tokens import extra_token_ids
+from common.extra_tokens import LIVE_TOKEN_ROWS, extra_token_ids
 
 Q = {
     # latest markets snapshot (all RWAs)
@@ -25,10 +25,11 @@ Q = {
                             (raw->'perps_market_data'->>'open_interest_24h')::float as perp_oi,
                             (raw->'tokenized_market_data'->>'total_volume')::float as spot_volume
                      from rwa_detail_snap""",
-    "tokens": """select distinct on (token_id) token_id, rwa_id, token_symbol, issuer_id, issuer_name, platforms,
+    # CoinGecko's tokens plus current hand-mapped ones it does not list (common.extra_tokens.LIVE_TOKEN_ROWS)
+    "tokens": f"""select distinct on (token_id) token_id, rwa_id, token_symbol, issuer_id, issuer_name, platforms,
                         solana_mint, (perps->>'volume_24h')::float as perp_volume,
-                        (perps->>'open_interest_24h')::float as perp_oi
-                 from rwa_tokens order by token_id, snap_date desc""",
+                        (perps->>'open_interest_24h')::float as perp_oi, source
+                 from {LIVE_TOKEN_ROWS} t order by token_id, snap_date desc""",
     "token_mkt": """select distinct on (token_id) token_id, price, market_cap, fdv, volume, circ_supply, total_supply, ts,
                            raw->>'name' as name, raw->>'last_updated' as last_updated
                     from token_market_snap order by token_id, ts desc""",
@@ -128,14 +129,25 @@ def load(dsn: str | None = None) -> Data:
         f = out.frames[name]
         if len(f):
             f["d"] = pd.to_datetime(f["d"])
+    tok = out.frames.get("tokens", pd.DataFrame())
+    if len(tok):
+        # a hand-mapped token counts only while it is in reference/extra_tokens.csv (deleting the row switches it off)
+        manual = tok.source.eq("manual") if "source" in tok else pd.Series(False, index=tok.index)
+        out.frames["tokens"] = tok[~manual | tok.token_id.isin(extra_token_ids())].reset_index(drop=True)
     _extra_token_markets(out)
     return out
+
+
+def manual_token_ids(d: Data) -> set[str]:
+    """Hand-mapped tokens still in use (CoinGecko does not list them): their market data is derived, and they are marked."""
+    tok = d.frames.get("tokens", pd.DataFrame())
+    return set(tok.token_id[tok.source.eq("manual")]) if len(tok) and "source" in tok else set()
 
 
 def _extra_token_markets(out: Data) -> None:
     """Tokens from reference/extra_tokens.csv have no /coins/markets row: derive one from their onchain token data
     (price, supply x price as market cap, 24 h DEX volume), so issuer shares and price gaps count them."""
-    ids = extra_token_ids()
+    ids = manual_token_ids(out)
     ch, tm = out.frames.get("chain", pd.DataFrame()), out.frames.get("token_mkt", pd.DataFrame())
     if not ids or not len(ch):
         return

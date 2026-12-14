@@ -15,18 +15,17 @@ const INK_3 = "#8A8F98";
 const RULE = "#E4E0D8";
 const SOLANA = "#7A2EFF";
 
-// Satori reads TTF/OTF/WOFF but not WOFF2, so static WOFF copies of Newsreader and IBM Plex Sans (OFL, from
-// @fontsource) live in web/assets/og and ship in the image. Falls back to next/og's default font if missing.
+// Satori reads TTF/OTF/WOFF but not WOFF2, so static WOFF copies of Newsreader 400/500/600 (OFL; 500 and 600 are
+// instances of the @fontsource variable file) live in web/assets/og and ship in the image. Falls back to next/og's default font if missing.
 const FONT_DIR = path.join(process.cwd(), "assets", "og");
 
 type OgFont = { name: string; data: Buffer; weight: 400 | 500 | 600; style: "normal" };
 
 async function loadFonts(): Promise<OgFont[]> {
   const want: [string, 400 | 500 | 600, string][] = [
-    ["Plex", 400, "ibm-plex-sans-latin-400-normal.woff"],
-    ["Plex", 500, "ibm-plex-sans-latin-500-normal.woff"],
-    ["Plex", 600, "ibm-plex-sans-latin-600-normal.woff"],
     ["Newsreader", 400, "newsreader-latin-400-normal.woff"],
+    ["Newsreader", 500, "newsreader-latin-500-normal.woff"],
+    ["Newsreader", 600, "newsreader-latin-600-normal.woff"],
   ];
   const out: OgFont[] = [];
   for (const [name, weight, file] of want) {
@@ -52,8 +51,8 @@ export default async function Image({ params }: { params: Promise<{ id: string }
   const title = card?.title || "Tokenized stocks on Solana";
   const sentence = card?.sentence || card?.detail || "Who holds tokenized stocks on Solana, where and when they trade, and which issuers lead.";
   const fonts = await loadFonts();
-  const family = fonts.some((f) => f.name === "Plex") ? "Plex" : undefined;
-  const serif = fonts.some((f) => f.name === "Newsreader") ? "Newsreader" : family;
+  const family = fonts.length ? "Newsreader" : undefined;
+  const serif = family;
   return new ImageResponse(
     (
       <div

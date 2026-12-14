@@ -161,7 +161,7 @@ export default function StocksTable({ rows }: { rows: SlimStock[] }) {
               <tr key={r.id}>
                 <td className="max-w-[300px]">
                   <div className="flex items-baseline gap-3">
-                    <span className="figure w-16 shrink-0 text-[0.8125rem] text-ink-3">{r.symbol}</span>
+                    <span className="figure min-w-16 shrink-0 text-[0.8125rem] text-ink-3">{r.symbol}</span>
                     {r.detail ? (
                       <Link href={`/stocks/${r.id}`} prefetch={false} className="truncate text-ink hover:text-solana hover:underline" title={r.name}>
                         {r.name}

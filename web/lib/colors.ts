@@ -15,9 +15,10 @@ export const PAPER = "#FAF8F4";
 export const OTHER = GREY_3;
 export const OTHER_KEY = "Other";
 
-export const FONT_SANS = "var(--font-plex-sans), 'IBM Plex Sans', system-ui, sans-serif";
-export const FONT_MONO = "var(--font-plex-mono), 'IBM Plex Mono', ui-monospace, monospace";
+// Every piece of text is Newsreader; the three names stay so call sites keep saying what role the text plays.
 export const FONT_DISPLAY = "var(--font-newsreader), Newsreader, Georgia, serif";
+export const FONT_SANS = FONT_DISPLAY;
+export const FONT_MONO = FONT_DISPLAY;
 
 /** Categories inside Solana (issuers, DEXes): purple, green, then two greys; the rest fold into Other. */
 export const WITHIN = [SOLANA, GREEN, GREY_2, GREY];

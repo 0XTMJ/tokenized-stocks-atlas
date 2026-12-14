@@ -50,8 +50,9 @@
   --color-card: var(--surface);
   --color-border: var(--rule);
   --font-display: var(--font-newsreader), "Iowan Old Style", Georgia, serif;
-  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* One family everywhere: the sans and mono roles also point at Newsreader. */
+  --font-sans: var(--font-newsreader), "Iowan Old Style", Georgia, serif;
+  --font-mono: var(--font-newsreader), "Iowan Old Style", Georgia, serif;
   --radius-sm: 2px;
   --radius-md: 3px;
   --radius-lg: 4px;
@@ -68,6 +69,7 @@
   }
   body {
     font-family: var(--font-sans);
+    font-optical-sizing: auto;
     font-size: 1rem;
     line-height: 1.6;
     overflow-x: hidden;
@@ -86,6 +88,15 @@
   h3 {
     font-weight: 400;
   }
+  /* Figures that stand in columns or get compared line up without a monospace. */
+  td,
+  th,
+  svg text,
+  [data-stat],
+  [data-figure],
+  .font-mono {
+    font-variant-numeric: lining-nums tabular-nums;
+  }
 }
 
 @layer components {
@@ -99,7 +110,7 @@
   }
   .figure {
     font-family: var(--font-mono);
-    font-variant-numeric: tabular-nums;
+    font-variant-numeric: lining-nums tabular-nums;
     letter-spacing: 0;
   }
   .kicker {
@@ -193,7 +204,7 @@
   .data-table .num {
     text-align: right;
     font-family: var(--font-mono);
-    font-variant-numeric: tabular-nums;
+    font-variant-numeric: lining-nums tabular-nums;
     font-size: 0.8125rem;
   }
   .data-table th.num {
@@ -343,6 +354,7 @@
 .recharts-text,
 .recharts-cartesian-axis-tick-value {
   font-family: var(--font-sans);
+  font-variant-numeric: lining-nums tabular-nums;
   font-size: 11px;
   fill: var(--ink-3);
 }

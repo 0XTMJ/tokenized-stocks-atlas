@@ -11,7 +11,7 @@
 - **Forecasts:** Solana holder positions and DEX volume, with prediction ranges and an open 8-week backtest.
 - **Context:** Solana against the other 20 chains, and perps against tokenized spot.
 
-Every chart has a CSV, a source line and CoinGecko attribution; every sentence in the weekly note is generated from data and machine-checked.
+Every chart names its source, with CoinGecko attribution; every sentence in the weekly note is generated from data and machine-checked.
 
 Built for the CoinGecko API × Superteam **Long Tail** hackathon (Analytics, Data & Media track), 1–15 Dec 2026.
 
@@ -33,7 +33,7 @@ Built for the CoinGecko API × Superteam **Long Tail** hackathon (Analytics, Dat
 
 ## What the data says (snapshot of 13 Dec 2026)
 
-Every figure below is on the site with its CSV. The site updates hourly and the wallet scan daily, so live numbers will differ; 13 Dec was a Sunday, when DEX volume is low.
+Every figure below is on the site. The site updates hourly and the wallet scan daily, so live numbers will differ; 13 Dec was a Sunday, when DEX volume is low.
 
 - **855,000 wallets, and most hold almost nothing.** Read from the chain, **855,302** wallets hold at least one Solana stock token, after leaving out pools, programs, issuer keys and custodians. **298,091** hold two or more different stocks and **71,801** hold five or more. Only **11,654** are worth $500 or more, **7,975** $1,000 or more and **1,971** $10,000 or more. The median wallet holds $0.27, 70% hold under $1, and the top 1% of wallets hold 96% of the value.
 - **Bigger wallets hold more stocks.** 35% of all wallets hold two or more stocks; among wallets worth $1,000 or more, 55% do.

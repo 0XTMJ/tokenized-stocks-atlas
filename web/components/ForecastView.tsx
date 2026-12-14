@@ -101,13 +101,6 @@ export default function ForecastView({ s }: { s: SeriesProps }) {
           <span className="figure text-[1.1rem]">{fmtBy(f, end.p50)}</span>.
         </p>
       )}
-      <p className="caption mt-2 max-w-[80ch]">
-        No single-number targets. The range is the 10th to 90th percentile of a block bootstrap
-        {model.calibration?.factor != null && Number(model.calibration.factor) > 1 ? (
-          <>, widened {fmtNum(model.calibration.factor, 2)}× so that 80% of the backtest weeks fall inside (calibrated on those same weeks, so not an independent test)</>
-        ) : null}
-        .
-      </p>
 
       <div className="mt-10 grid gap-12 lg:grid-cols-[1.4fr_1fr]">
         <div>
@@ -116,10 +109,7 @@ export default function ForecastView({ s }: { s: SeriesProps }) {
             <>
               <BacktestChart points={bt.points} fmt={f} tone={tone} />
               <p className="mt-3 text-[0.875rem] leading-relaxed text-ink-2">
-                Fitted on data up to {fmtDate(bt.fit_end)}, then forecast the next {bt.weeks ?? bt.points.length} weeks without seeing them. The median path was off by{" "}
-                <span className="figure text-ink">{fmtPct(bt.mape, 1)}</span> on average (MAPE){bt.bias != null && <>, biased {Number(bt.bias) >= 0 ? "high" : "low"} by {fmtPct(Math.abs(Number(bt.bias)), 1)}</>}. The 80%
-                band contained <span className="figure text-ink">{fmtPct(bt.coverage_80)}</span> of the actual weeks
-                {bt.coverage_80 != null && (Number(bt.coverage_80) < 0.6 ? " (too narrow: treat the band as optimistic)" : Number(bt.coverage_80) > 0.95 ? " (wide: honest but loose)" : "")}.
+                Off by <span className="figure text-ink">{fmtPct(bt.mape, 1)}</span> on average; the 80% band held <span className="figure text-ink">{fmtPct(bt.coverage_80)}</span> of the weeks.
               </p>
             </>
           ) : (

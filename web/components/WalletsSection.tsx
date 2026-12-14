@@ -2,7 +2,7 @@ import { TimeSeries } from "@/components/charts";
 import WalletDistribution, { type WalletDistData } from "@/components/WalletDistribution";
 import { Figure, LeadFigure, Section, Stat, StatRow, TableWrap } from "@/components/ui";
 import type { Wallets } from "@/lib/data";
-import { fmtCount, fmtInt, fmtNum, fmtPct, fmtUsd, num } from "@/lib/format";
+import { fmtCount, fmtInt, fmtPct, fmtUsd, num } from "@/lib/format";
 
 /** A share with enough digits that small ones don't read as 0%. */
 function pctFine(x: number | null): string {
@@ -58,11 +58,7 @@ export default function WalletsSection({ w, showLead = true }: { w: Wallets; sho
   const date = (w.as_of ?? "").slice(0, 10);
   const totalValue = num(v.total);
   const source = "Every token account of every Solana stock mint (Helius getProgramAccountsV2), grouped by owner; prices from CoinGecko";
-  const perWallet = num(w.cg_positions) && num(n) ? (num(w.cg_positions) as number) / (num(n) as number) : null;
   const hist = (w.history ?? []).filter((h) => num(h.wallets) !== null);
-  const ps = w.program_sample;
-  const maybeShare = ps ? (num(ps.groups.maybe_wallet) ?? 0) + (num(ps.groups.smart_wallet) ?? 0) : 0;
-  const maybe = maybeShare && num(w.excluded?.program?.owners) ? Math.round(maybeShare * (num(w.excluded?.program?.owners) as number)) : 0;
   const crossRows: [string, string][] = [
     ["0", "Every wallet"],
     ["500", "Worth $500+"],
@@ -75,17 +71,13 @@ export default function WalletsSection({ w, showLead = true }: { w: Wallets; sho
       toc="Wallets and holdings"
       kicker="Wallets, not positions"
       title="How many wallets, and how much each holds"
-      lead="We read every token account of every Solana stock mint from the chain and group them by the wallet that owns them, so a wallet holding five stocks counts once. Pools, programs, issuer keys and known custodians are left out. Only totals are kept, never wallet addresses."
+      lead="Each wallet counts once, however many stocks it holds. Pools, programs, issuer keys and custodians are left out."
     >
       <div className={`mb-12 grid gap-10 md:gap-16 ${showLead ? "md:grid-cols-[1fr_1.4fr]" : ""}`}>
         {showLead && (
         <LeadFigure
           value={fmtCount(n)}
-          label={
-            perWallet
-              ? `unique wallets hold Solana stock tokens. CoinGecko counts ${fmtCount(w.cg_positions)} holder positions on the same tokens, about ${fmtNum(perWallet, 1)} per wallet.`
-              : "unique wallets hold Solana stock tokens."
-          }
+          label="unique wallets hold Solana stock tokens"
         />
         )}
         <StatRow className={showLead ? "content-start" : "content-start lg:!grid-cols-6"}>
@@ -100,7 +92,6 @@ export default function WalletsSection({ w, showLead = true }: { w: Wallets; sho
 
       <Figure
         title="How wallets are distributed"
-        sub="Group wallets by the value of their Solana stock tokens or by how many different stocks they hold, then regroup, rescale or set wallet counts against the value each group holds. Hover a bar for the numbers."
         source={source}
         asOf={date}
         csv={w.csv}
@@ -132,9 +123,6 @@ export default function WalletsSection({ w, showLead = true }: { w: Wallets; sho
               </tbody>
             </table>
           </TableWrap>
-          <p className="caption mt-3">
-            The 10 largest wallets hold {fmtPct(v.top10_wallets)} of the value in wallets, the 100 largest {fmtPct(v.top100_wallets)}, the top 1% {fmtPct(v.top1pct)}. Value in wallets: {fmtUsd(v.total)}.
-          </p>
         </Figure>
         <Figure title="Bigger wallets hold more stocks" source={source} asOf={date} csv={w.csv}>
           <TableWrap>
@@ -191,16 +179,8 @@ export default function WalletsSection({ w, showLead = true }: { w: Wallets; sho
               </tbody>
             </table>
           </TableWrap>
-          {ps && num(ps.n) ? (
-            <p className="caption mt-3">
-              Who the program owners are, from a sample of {fmtInt(ps.n)} looked up on this scan: {fmtPct((num(ps.groups.launchpad) ?? 0) + (num(ps.groups.pool) ?? 0))} launchpad bonding curves and
-              pools, {fmtPct((num(ps.groups.maybe_wallet) ?? 0) + (num(ps.groups.smart_wallet) ?? 0))} system-owned or bare addresses that may be smart-contract wallets, {fmtPct(ps.groups.other_program)} other
-              programs. Smart wallets belong to people, so the wallet count is a floor
-              {maybe ? `: if all of those were wallets, there would be up to about ${fmtCount((num(n) ?? 0) + maybe)}` : ""}.
-            </p>
-          ) : null}
         </Figure>
-        <Figure title="Wallets over time" sub="One scan a day; the series starts with the first scan." source={source} asOf={date} csv={w.csv_history}>
+        <Figure title="Wallets over time" source={source} asOf={date} csv={w.csv_history}>
           {hist.length > 1 ? (
             <TimeSeries
               data={hist as unknown as Record<string, unknown>[]}
@@ -217,13 +197,6 @@ export default function WalletsSection({ w, showLead = true }: { w: Wallets; sho
           )}
         </Figure>
       </div>
-
-      <p className="caption mt-8 max-w-[72ch]">
-        A wallet is not a person: one exchange wallet can hold for many people, and one person can use several wallets. Values use CoinGecko token prices
-        ({fmtInt(w.mints_priced)} of {fmtInt(w.mints_total)} mints have one); {pctFine(num(w.unpriced_position_share))} of positions are in unpriced tokens, which count toward stocks held but add no value.
-        Scanned {fmtInt(w.mints_scanned)} mints and {fmtCount(w.token_accounts)} non-empty token accounts
-        {num(w.mints_failed) ? `; ${fmtInt(w.mints_failed)} mints could not be read this run` : ""}. Snapshot {date}, refreshed daily.
-      </p>
     </Section>
   );
 }

@@ -4,7 +4,7 @@ import { HBarChart, HBarPair, TimeSeries } from "@/components/charts";
 import Heatmap from "@/components/Heatmap";
 import VenueShare from "@/components/VenueShare";
 import { ExtLink, Figure, LeadFigure, PageHeader, Pending, Section, HeroBlock, Stat, StatRow, TableWrap } from "@/components/ui";
-import { asOf, dataUrl, getCards, getLiquidity, getPremiumSessions, getSolana, getTradeCosts, type Row } from "@/lib/data";
+import { asOf, getCards, getLiquidity, getPremiumSessions, getSolana, getTradeCosts, type Row } from "@/lib/data";
 import { dexName } from "@/lib/dex";
 import { fmtInt, fmtPct, fmtUsd, fmtX, num } from "@/lib/format";
 import { VENUE_SOURCE, liquidityShares, venuePeriods } from "@/lib/venuePeriods";
@@ -79,7 +79,6 @@ export default function TradingPage() {
   const buckets = Object.entries(off.by_bucket ?? {}).filter(([, v]) => num(v) !== null);
   const bucketTot = buckets.reduce((a, [, v]) => a + (num(v) ?? 0), 0);
   const outl = (L as Record<string, unknown>).ohlcv_outliers as { rule?: string; n?: number; excluded_volume?: number; csv?: string } | undefined;
-  const manifest = byDex.find((d) => d.dex === "manifest");
   const PS = getPremiumSessions();
   const pss = PS.summary;
   const premCard = cards.find((c) => c.id === "session-premium");
@@ -116,8 +115,8 @@ export default function TradingPage() {
             value={fmtUsd(k.dex_volume_24h)}
             label={
               num(k.jup_volume_24h) !== null
-                ? `Solana DEX volume in tokenized stocks over 24 hours, summed per token in CoinGecko's pools. Jupiter, which also sees prop AMMs and order books, counts ${fmtUsd(k.jup_volume_24h)}.`
-                : "Solana DEX volume in tokenized stocks over 24 hours, summed per token"
+                ? `Solana DEX volume in tokenized stocks over 24 hours. Jupiter counts ${fmtUsd(k.jup_volume_24h)}.`
+                : "Solana DEX volume in tokenized stocks over 24 hours"
             }
           />}>
           <Stat label="DEX liquidity" value={fmtUsd(k.dex_liquidity)} />
@@ -131,23 +130,15 @@ export default function TradingPage() {
         title="By venue"
         lead={
           <>
-            Pools where a stock token is the base asset (against USDC, SOL and the like): {fmtInt(pairs.pools)} pools, {fmtUsd(pairs.liquidity)} of liquidity and{" "}
-            {fmtUsd(pairs.volume_h24)} of 24 h volume. Concentrated-liquidity venues dominate.
-            {manifest && (
-              <>
-                {" "}
-                Manifest lists {fmtInt(manifest.pools)} order-book markets with {fmtUsd(manifest.volume_h24)} of volume; CoinGecko gives order books no reserve figure, so they
-                show no liquidity here.
-              </>
-            )}{" "}
-            Shares lead with a week&apos;s average over every pool, because one 24 h snapshot taken at a weekend misses the venues that trade on weekdays.
+            {fmtInt(pairs.pools)} pools trading a stock token, with {fmtUsd(pairs.liquidity)} of liquidity and {fmtUsd(pairs.volume_h24)} of 24 h volume.
+            Concentrated-liquidity venues dominate.
           </>
         }
       >
         <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr]">
           <Figure
             title="Share of volume and of liquidity"
-            sub="Volume over the period you pick; liquidity is pool reserves now. Prop AMMs quote from one market maker's own price feed; order books match bids and asks onchain and report no reserves."
+            sub="Volume over the period you pick; liquidity is reserves now."
             source={VENUE_SOURCE}
             asOf={as}
             csv={S.csv_by_dex_stock_pairs}
@@ -191,15 +182,12 @@ export default function TradingPage() {
         title="Trading that CoinGecko's pools miss"
         lead={
           <>
-            CoinGecko adds up the pools it indexes.
             {num(js.ratio) !== null && (
               <>
-                {" "}
-                Jupiter&apos;s own count of trades in the same {fmtInt(js.mints)} tokens is {fmtX(js.ratio)} that: {fmtUsd(js.jup_volume)} against {fmtUsd(js.cg_volume)} over 24 hours.
-                The difference is prop AMMs and order books that CoinGecko&apos;s pool data leaves out.
+                Jupiter counts {fmtX(js.ratio)} the volume CoinGecko&apos;s pools show: {fmtUsd(js.jup_volume)} against {fmtUsd(js.cg_volume)} over 24 hours.{" "}
               </>
-            )}{" "}
-            Two markets sit outside any pool: Ondo&apos;s tokens fill by request for quote, and Archer runs an order book CoinGecko does not index.
+            )}
+            Ondo&apos;s request-for-quote fills and Archer&apos;s order book sit outside any pool.
           </>
         }
       >
@@ -207,7 +195,7 @@ export default function TradingPage() {
           {jIss.length > 0 && (
             <Figure
               title="CoinGecko's pools against Jupiter's count, 24 hours, by issuer"
-              sub="Same tokens, same rolling 24 hours (snapshots a few hours apart). Jupiter counts trades on venues it routes through, including prop AMMs and order books; it is a second measure of the same market, not an addition to it. Ondo's request-for-quote fills appear in neither and are counted below."
+              sub="A second measure of the same market, not an addition to it."
               source="Jupiter Tokens API v2 (stats24h); CoinGecko onchain tokens/multi per Solana mint"
               asOf={js.as_of ? String(js.as_of).slice(0, 10) : as}
               csv={J?.csv_issuers}
@@ -245,20 +233,20 @@ export default function TradingPage() {
             <div className="grid gap-12 lg:grid-cols-[1fr_1.3fr]">
               <Figure
                 title="Ondo: filled on request, not in pools"
-                sub="Ondo's Solana tokens trade through Jupiter Z: a buyer's order is filled by Ondo minting the token (MintWithUsdc) and a seller's by Ondo burning it (RedeemForUsdc). No pool is involved, so CoinGecko's pools and Jupiter's router quotes show next to nothing for Ondo. Counted here from every transaction of Ondo's mint program; the dollar figure is the USDC or USDT leg."
+                sub="Buys mint the token and sells burn it; no pool is involved."
                 source="Solana RPC: every transaction of Ondo's mint program (XzTT4XB8…ondogm)"
                 coingecko={false}
                 asOf={os.as_of ? String(os.as_of).slice(0, 10) : as}
                 csv={O.csv_tokens ?? undefined}
               >
                 <StatRow className="mb-8">
-                  <Stat label="Fills, last 24 h" value={fmtUsd(os.usd_24h)} sub={`${fmtInt(os.fills_24h)} fills · ${fmtUsd(os.buy_24h)} bought, ${fmtUsd(os.sell_24h)} sold`} solana />
+                  <Stat label="Fills, last 24 h" value={fmtUsd(os.usd_24h)} sub={`${fmtInt(os.fills_24h)} fills`} solana />
                   <Stat
                     label="Average weekday"
                     value={num(os.usd_weekday_avg) !== null ? fmtUsd(os.usd_weekday_avg) : "n/a"}
-                    sub={num(os.weekdays) ? `over ${fmtInt(os.weekdays)} whole weekdays` : "after the first whole weekday"}
+                    sub={num(os.weekdays) ? `over ${fmtInt(os.weekdays)} weekdays` : undefined}
                   />
-                  <Stat label="Average fill, 7 days" value={fmtUsd(os.median_fill_7d)} sub={`${fmtInt(os.fills_7d)} fills in ${fmtInt(os.tokens_7d)} tokens`} />
+                  <Stat label="Average fill, 7 days" value={fmtUsd(os.median_fill_7d)} sub={`${fmtInt(os.fills_7d)} fills`} />
                 </StatRow>
                 {(O.tokens ?? []).length > 0 && (
                   <TableWrap>
@@ -285,7 +273,7 @@ export default function TradingPage() {
               </Figure>
               <Figure
                 title="Ondo's Solana fills by day"
-                sub={`Bought (minted) and sold (redeemed), whole UTC days, since our collector started reading Ondo's mint program${os.from ? ` (${String(os.from).slice(0, 10)})` : ""}. Most fills come during US market hours.`}
+                sub="Bought (minted) and sold (redeemed), UTC days."
                 source="Solana RPC: Ondo mint program transactions"
                 coingecko={false}
                 asOf={os.as_of ? String(os.as_of).slice(0, 10) : as}
@@ -294,7 +282,7 @@ export default function TradingPage() {
                 {oDaily.length > 1 ? (
                   <TimeSeries data={oDaily} series={[{ key: "buy", name: "Bought (minted)" }, { key: "sell", name: "Sold (redeemed)" }]} stacked />
                 ) : (
-                  <Pending>The daily series fills in as the collector reads Ondo&apos;s mint program every 6 hours.</Pending>
+                  <Pending>The daily series fills in over the coming days.</Pending>
                 )}
               </Figure>
             </div>
@@ -303,11 +291,9 @@ export default function TradingPage() {
           {A && (
             <Figure
               title="Archer: an onchain order book CoinGecko does not index"
-              sub={`Archer lists ${fmtInt(asum.stock_markets)} markets on ${fmtInt(asum.stock_tokens)} stock tokens, out of ${fmtInt(asum.markets_total)} markets in all, read from the chain. Its protocol volume over every market (crypto included) was ${fmtUsd(asum.volume_24h_all)} in 24 hours and ${fmtUsd(asum.volume_7d_all)} in 7 days, so its stock volume is at most that. ${
-                asum.per_market_volume ? "Per-market volume is from Archer's market stats." : "Archer publishes volume per market only to API-key holders, so the stock share is not split out here."
-              } Jupiter's count above includes Archer trades it routes.`}
+              sub={`${fmtInt(asum.stock_markets)} stock-token markets; all of Archer traded ${fmtUsd(asum.volume_24h_all)} in 24 hours, crypto included.`}
               source="Solana RPC getProgramAccounts (Archer program, market accounts); Archer /v1/stats/dimensions"
-                coingecko={false}
+              coingecko={false}
               asOf={asum.as_of ? String(asum.as_of).slice(0, 10) : as}
               csv={A.csv ?? undefined}
             >
@@ -341,7 +327,7 @@ export default function TradingPage() {
       <Section
         id="depth"
         title="Most tokens have no usable pool"
-        lead={`Each Solana stock token, placed by the liquidity of its deepest stock-pair pool. ${fmtPct(noPool != null ? noPool / (num(S.n_mints) || 1) : null)} have no stock-pair pool at all; ${fmtInt(S.n_mints_10k)} of ${fmtInt(S.n_mints)} have one with $10k or more.`}
+        lead={`${fmtPct(noPool != null ? noPool / (num(S.n_mints) || 1) : null)} of Solana stock tokens have no pool at all; ${fmtInt(S.n_mints_10k)} of ${fmtInt(S.n_mints)} have one with $10k or more.`}
       >
         <div className="grid gap-12">
           <Figure className="max-w-[640px]" title="Solana stock tokens by deepest pool" source="CoinGecko onchain pools per Solana mint" asOf={as} csv={S.csv_depth}>
@@ -382,7 +368,6 @@ export default function TradingPage() {
 
       <Section id="coverage" title="Listed, but where is the liquidity?" lead={gapCard?.sentence ?? undefined}>
         <Figure
-          sub="Coverage counts any pool touching the token, including pools quoted in it. Tokens that trade mainly on an order book or the issuer's own venue look illiquid here: low coverage means no indexed AMM liquidity, not necessarily no market."
           source="CoinGecko onchain pools per Solana mint"
           asOf={as}
           csv={L.csv_coverage}
@@ -441,7 +426,7 @@ export default function TradingPage() {
                 solana={usd === 1000}
                 label={`$${usd.toLocaleString("en-US")} round trip, typical holder's token`}
                 value={fmtPct(tsz(usd).holder_median, 2)}
-                sub={`median token ${num(tsz(usd).median) !== null ? fmtPct(tsz(usd).median, 2) : "no route"} · ${fmtPct(tsz(usd).under_1pct)} cost 1% or less`}
+                sub={`median token ${num(tsz(usd).median) !== null ? fmtPct(tsz(usd).median, 2) : "no route"}`}
               />
             ))}
             <Stat label="No route at $10,000" value={fmtPct(num(tsz(10000).routed) !== null ? 1 - (num(tsz(10000).routed) as number) : null)} sub={`of ${fmtInt(ts.mints)} tokens quoted`} />
@@ -449,7 +434,7 @@ export default function TradingPage() {
           <div className="grid gap-12 lg:grid-cols-[1fr_1.6fr]">
             <Figure
               title="$1,000 round-trip cost of the typical holder's token, by issuer"
-              sub="Buy $1,000 of the token with USDC, sell the tokens straight back: the share lost. Median over each issuer's quoted tokens, weighted by holders. Issuers with five or more tokens quoted; an issuer whose typical token has no route is left off (Ondo fills by request for quote, which these quotes leave out)."
+              sub="Buy with USDC and sell straight back: the share lost. Ondo fills by request for quote, so routers find no route."
               source="Jupiter swap quotes, USDC to token and back"
               asOf={as}
               csv={T.csv_issuers}
@@ -458,7 +443,7 @@ export default function TradingPage() {
             </Figure>
             <Figure
               title="By issuer and size"
-              sub="Round-trip cost of each issuer's typical holder's token (median weighted by holders); the plain median over tokens is in the CSV. “No route at $10k” is the share of quoted tokens Jupiter could not route at $10,000 (or that already cost over 25% at a smaller size). Jupiter's router quotes leave out request-for-quote liquidity, so Ondo tokens, which fill that way during US market hours, show no route here even though they trade."
+              sub="Round-trip cost of each issuer's typical holder's token."
               source="Jupiter swap quotes"
               asOf={as}
               csv={T.csv_issuers}
@@ -496,7 +481,6 @@ export default function TradingPage() {
           <div className="mt-12 grid gap-12 lg:grid-cols-[1.6fr_1fr]">
             <Figure
               title="The most-held tokens"
-              sub="Round-trip cost at each size, and the deepest indexed pool touching the token. A token can be cheap to trade with no deep pool when Jupiter routes it through an order book or a prop AMM."
               source="Jupiter swap quotes; pools from CoinGecko onchain"
               asOf={as}
               csv={T.csv}
@@ -542,7 +526,7 @@ export default function TradingPage() {
             </Figure>
             <Figure
               title="Venues in $1,000 buy routes"
-              sub="How many quoted tokens' $1,000 buy route touches each venue (a route can split across several)."
+              sub="Quoted tokens whose route touches each venue."
               source="Jupiter swap quotes (route plan labels)"
               asOf={as}
               csv={T.csv_venues}
@@ -550,20 +534,13 @@ export default function TradingPage() {
               <HBarChart data={(T.venues ?? []) as Row[]} x="venue" y="mints" fmt="int" maxLabel={16} />
             </Figure>
           </div>
-          <p className="caption mt-4">
-            Quotes from Jupiter&rsquo;s router for {fmtInt(ts.mints)} Solana stock tokens (every token with {fmtInt(ts.min_holders)}+ holders and each
-            issuer&rsquo;s {fmtInt(ts.per_issuer)} most-held; {fmtPct(ts.holders_pct)} of holdings), taken {String(ts.as_of ?? "").slice(0, 16).replace("T", " ")} UTC. Cost
-            includes pool fees and price impact on both legs, not network or front-end fees. Typical holder&rsquo;s token: the median weighted by
-            holders. Per token: the round-trip column on each <Link className="link" href="/stocks" prefetch={false}>stock page</Link>; definitions on{" "}
-            <Link className="link" href="/method#cost-to-trade" prefetch={false}>Method</Link>.
-          </p>
         </Section>
       )}
 
       <Section
         id="when"
         title="When they trade"
-        lead="If onchain trading were spread evenly over the week, the share of volume traded while the NYSE is closed would match the share of hours it is closed. It is lower, but most dollars still trade outside the session."
+        lead="Most dollars trade while the NYSE is closed, though less than the share of hours it is closed."
       >
         {num(off.closed_share) !== null ? (
           <div className="grid gap-12 lg:grid-cols-[1fr_2.2fr]">
@@ -600,9 +577,6 @@ export default function TradingPage() {
                     </tbody>
                   </table>
                 )}
-                <p className="caption">
-                  {off.window_start} to {off.window_end}; {fmtInt(off.pools)} pools; {fmtUsd(off.total_volume)} of volume.
-                </p>
               </div>
             </Figure>
             <Figure title="Volume by hour of the week, US Eastern time" sub="Outlined cells are the NYSE regular session." source="CoinGecko onchain pool OHLCV (hourly)" asOf={off.window_end ?? as} csv={L.csv_offhours}>
@@ -618,15 +592,14 @@ export default function TradingPage() {
       {pss && sesRows.length > 0 && (
         <Section id="premium" title="Off-hours, the token sets the price" lead={premCard?.sentence ?? undefined}>
           <StatRow className="mb-10">
-            <Stat label="Distance from the stock, regular hours" value={fmtPct(pss.regular_abs, 2)} sub="median over token-hours" />
-            <Stat solana label="Distance from the stock, weekends" value={fmtPct(pss.weekend_abs, 2)} sub={num(pss.weekend_x_regular) !== null ? `${fmtX(pss.weekend_x_regular)} regular hours; signed median ${fmtSigned(pss.weekend_median)}` : "no weekend hours yet"} />
-            <Stat label="Right now" value={fmtSigned(pss.latest_median)} sub={`${pss.latest_session ?? ""} · median distance ${fmtPct(pss.latest_abs, 2)}`} />
-            <Stat label="Token-hours measured" value={fmtInt(pss.obs)} sub={`${fmtInt(pss.tokens)} tokens over ${fmtInt(pss.hours)} hours`} />
+            <Stat label="Distance from the stock, regular hours" value={fmtPct(pss.regular_abs, 2)} />
+            <Stat solana label="Distance from the stock, weekends" value={fmtPct(pss.weekend_abs, 2)} sub={num(pss.weekend_x_regular) !== null ? `${fmtX(pss.weekend_x_regular)} regular hours` : undefined} />
+            <Stat label="Right now" value={fmtSigned(pss.latest_median)} sub={pss.latest_session ?? undefined} />
+            <Stat label="Token-hours measured" value={fmtInt(pss.obs)} sub={`${fmtInt(pss.tokens)} tokens`} />
           </StatRow>
           <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr]">
             <Figure
               title="Median distance from the stock price, by NYSE session"
-              sub="Token price per share against the issuer's stock price, every hour, for Solana stock tokens with $10k+ of Jupiter liquidity."
               source="Jupiter Price API v3, hourly"
               asOf={as}
               csv={PS.csv}
@@ -635,7 +608,7 @@ export default function TradingPage() {
             </Figure>
             <Figure
               title="By issuer and session"
-              sub="Median distance from the stock price; the signed median (above or below) underneath. Sessions in US Eastern time: pre-market 4:00–9:30, after-hours to 20:00, overnight 20:00–4:00 between trading days, weekend Friday 20:00 to Sunday 20:00 and holidays."
+              sub="Median distance; signed median underneath."
               source="Jupiter Price API v3, hourly"
               asOf={as}
               csv={PS.csv_issuers}
@@ -684,16 +657,10 @@ export default function TradingPage() {
               />
             </Figure>
           )}
-          <p className="caption mt-4">
-            The stock price is the issuer&rsquo;s own feed as Jupiter shows it. It follows pre-market, after-hours and overnight trading and stops moving
-            from Friday night to Sunday night, so weekend figures are measured against Friday&rsquo;s last price: what the token market thinks happened
-            since. Pre-IPO tokens are left out, and any token-hour more than 25% from the stock is treated as a broken price. Hourly since{" "}
-            {String(pss.from ?? "").slice(0, 10)}. Definitions on <Link className="link" href="/method#premium-to-the-stock-by-nyse-session" prefetch={false}>Method</Link>.
-          </p>
         </Section>
       )}
 
-      <Section title="Daily volume by venue" lead="Daily volume in the 150 Solana stock-token pools with the most 24 h volume today, by venue. Picking today's busiest pools understates the past: pools that have since died are missing.">
+      <Section title="Daily volume by venue" lead="The 150 busiest Solana stock-token pools today, by venue.">
         <Figure
           source="CoinGecko onchain pool OHLCV (daily)"
           asOf={as}
@@ -701,10 +668,7 @@ export default function TradingPage() {
           extra={
             outl?.n ? (
               <span>
-                {fmtInt(outl.n)} outlier pool-days excluded ({fmtUsd(outl.excluded_volume)}):{" "}
-                <a className="underline decoration-rule-strong underline-offset-2" href={dataUrl(outl.csv) ?? "#"} download>
-                  list
-                </a>
+                {fmtInt(outl.n)} outlier pool-days excluded ({fmtUsd(outl.excluded_volume)})
               </span>
             ) : undefined
           }
@@ -713,7 +677,7 @@ export default function TradingPage() {
         </Figure>
       </Section>
 
-      <Section title="Liquidity over time" lead="Total pool liquidity by venue from our own snapshots of CoinGecko pool reserves. CoinGecko has no reserve history, so this starts when our collector did.">
+      <Section title="Liquidity over time" lead="Total pool liquidity by venue, from our own snapshots.">
         <Figure source="Our snapshots of CoinGecko onchain pool reserve_in_usd" asOf={as} csv={L.csv_liquidity_history}>
           {lh.length > 1 ? <TimeSeries data={lh} xKey="t" series={seriesKeys(lh, "t")} stacked /> : <Pending>{lh.length === 1 ? "One snapshot so far; the chart fills in as the collector runs." : "No snapshots yet."}</Pending>}
         </Figure>
@@ -725,8 +689,7 @@ export default function TradingPage() {
         title="Stocks as quote currency"
         lead={
           <>
-            {quoteCard?.sentence} This is how Solana&apos;s launchpads use tokenized stocks: as the money
-            a new token is priced in. <Link className="link" href="/card/stocks-as-quote" prefetch={false}>The story card</Link>.
+            {quoteCard?.sentence} <Link className="link" href="/card/stocks-as-quote" prefetch={false}>The story card</Link>.
           </>
         }
       >

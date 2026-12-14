@@ -31,7 +31,6 @@ export default function StocksPage() {
     solLiq: num(r.dex_liquidity_solana),
   }));
   const onSol = slim.filter((s) => (s.solTokens ?? 0) > 0).length;
-  const withDetail = slim.filter((s) => s.detail).length;
   return (
     <div>
       <PageHeader
@@ -39,8 +38,7 @@ export default function StocksPage() {
         title="Every stock with a Solana token"
         lead={
           <>
-            {onSol.toLocaleString()} of the {slim.length.toLocaleString()} tokenized stocks and ETFs CoinGecko tracks have at least one Solana token. Sorted by Solana holders;
-            switch to all chains to see the rest. {withDetail.toLocaleString()} names link to a full profile.
+            {onSol.toLocaleString()} of {slim.length.toLocaleString()} tokenized stocks and ETFs have a Solana token.
           </>
         }
       />

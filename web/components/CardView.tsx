@@ -48,6 +48,7 @@ export default function CardView({
         </>
       )}
       <SourceFooter
+        full
         source={card.source}
         asOf={asOf}
         csv={card.csv}

@@ -32,7 +32,6 @@ export default function Home() {
   const F = getForecasts();
   const solFc = (F.series ?? []).filter((s) => s.scope === "solana" && s.status === "ok");
   const holdFc = solFc.find((s) => /holder/i.test(s.name ?? ""));
-  const volFc = solFc.find((s) => /volume/i.test(s.name ?? ""));
   const weeks = getNoteWeeks();
   const note = weeks[0] ? getNote(weeks[0]) : null;
   const usedIds = new Set(["sector-mix", "etfs-vs-stocks", "solana-holder-growth", "solana-venues", "amm-gap", "weekend-market", "solana-issuers", "stocks-as-quote", "holders-vs-volume", "perps-eat-spot"]);
@@ -49,12 +48,10 @@ export default function Home() {
         : "Issuers on Solana";
   const hb = holdFc ? holdFc.models?.[holdFc.preferred ?? ""]?.backtest : null;
   const hEnd = holdFc ? holdFc.models?.[holdFc.preferred ?? ""]?.forecast?.slice(-1)[0] : null;
-  const vb = volFc ? volFc.models?.[volFc.preferred ?? ""]?.backtest : null;
 
   // ---------------------------------------------------------------- hero drill-down panels
   const openHours = num(k.offhours_hours_share) !== null ? 1 - (num(k.offhours_hours_share) as number) : null;
   const openVol = num(k.offhours_share) !== null ? 1 - (num(k.offhours_share) as number) : null;
-  const perHourX = openHours && openVol && openHours < 1 ? openVol / openHours / ((1 - openVol) / (1 - openHours)) : null;
   const ch = getChains();
   const W = getWallets();
   const chainShare = (key: "holders_share" | "dex_volume_share" | "dex_liquidity_share") => {
@@ -92,7 +89,6 @@ export default function Home() {
         <div className="grid gap-12 lg:grid-cols-2">
           <Figure
             title="Share of tokenized-stock holders, by chain"
-            sub="Holders summed token by token across every issuer's tokens on each chain."
             source="CoinGecko onchain token info per deployment"
             asOf={as}
             csv={ch.csv}
@@ -101,7 +97,6 @@ export default function Home() {
           </Figure>
           <Figure
             title="Solana's share of holders over time"
-            sub="Daily, summed from CoinGecko's per-token holder history. That history does not cover every token, so it can sit a few points away from the snapshot figure."
             source="CoinGecko onchain holders_chart, every chain"
             asOf={as}
           >
@@ -117,7 +112,7 @@ export default function Home() {
           <Figure title="Share of onchain DEX volume, 24 h, by chain" sub={`Solana ranks ${ordinalWord(k.volume_rank)} on volume.`} source="CoinGecko onchain token info per deployment" asOf={as} csv={ch.csv}>
             <ShareBars rows={chainShare("dex_volume_share")} />
           </Figure>
-          <Figure title="Share of holders against share of volume" sub="The chains with the most holders are not the ones with the most trading." source="CoinGecko onchain token info per deployment" asOf={as} csv={ch.csv}>
+          <Figure title="Share of holders against share of volume" source="CoinGecko onchain token info per deployment" asOf={as} csv={ch.csv}>
             <HBarPair data={pairChains as Record<string, unknown>[]} x="chain" series={[["holders_share", "Share of holders"], ["dex_volume_share", "Share of DEX volume"]]} fmt="pct" />
           </Figure>
         </div>
@@ -134,7 +129,6 @@ export default function Home() {
           ) : (
             <Figure
               title="Holder positions on Solana, daily"
-              sub={`The daily count of unique wallets started on ${walletHist[0]?.d ?? "the latest scan"}, so the longer trend uses holder positions (one wallet holding one token): ${signedPct(k.holders_30d_change)} in 30 days.`}
               source="CoinGecko onchain holders_chart per Solana mint"
               asOf={as}
               csv={card("solana-holder-growth")?.csv}
@@ -160,7 +154,7 @@ export default function Home() {
       title: `Solana DEX volume in stock tokens: ${fmtUsd(k.dex_volume_24h)} in the last 24 hours`,
       body: (
         <div className="grid gap-12 lg:grid-cols-[1.5fr_1fr]">
-          <Figure title="Solana DEX volume in stock tokens, by week" sub="Complete weeks, summed from daily pool volume." source="CoinGecko onchain pool OHLCV (daily), Solana stock-token pools" asOf={as} csv={liq.csv_venue_daily}>
+          <Figure title="Solana DEX volume in stock tokens, by week" sub="Complete weeks." source="CoinGecko onchain pool OHLCV (daily), Solana stock-token pools" asOf={as} csv={liq.csv_venue_daily}>
             <TimeSeries data={(S.weekly_volume ?? []) as Record<string, unknown>[]} series={[{ key: "volume", name: "Weekly volume" }]} fmt="usd" height={240} months />
           </Figure>
           <Figure title="Share of volume by venue" source={VENUE_SOURCE} asOf={as} csv={S.csv_by_dex_stock_pairs}>
@@ -173,7 +167,7 @@ export default function Home() {
       title: `${fmtInt(k.stocks_with_token)} of ${fmtInt(k.n_stocks)} tokenized stocks have a Solana token`,
       body: (
         <div className="grid gap-12 lg:grid-cols-2">
-          <Figure title="Solana tokens, by issuer" sub={`${fmtInt(k.n_mints)} Solana tokens in all; one stock can have several issuers' tokens.`} source="CoinGecko /rwas/{id} tokens" asOf={as} csv={S.csv_issuers}>
+          <Figure title="Solana tokens, by issuer" source="CoinGecko /rwas/{id} tokens" asOf={as} csv={S.csv_issuers}>
             <ShareBars
               allSolana
               rows={[...issuers].sort((a, b) => (num(b.n_solana) ?? 0) - (num(a.n_solana) ?? 0)).map((r) => ({ label: r.issuer_name ?? "", value: num(r.n_solana), display: fmtInt(r.n_solana) }))}
@@ -189,7 +183,7 @@ export default function Home() {
       title: `${fmtInt(k.pools_10k)} Solana pools hold $10k or more`,
       body: (
         <div className="grid gap-12 lg:grid-cols-2">
-          <Figure title="Solana stock tokens by the liquidity of their deepest pool" sub={`${fmtInt(S.n_mints_10k)} of ${fmtInt(S.n_mints)} tokens have a pool with $10k or more.`} source="CoinGecko onchain pools per Solana mint" asOf={as} csv={S.csv_depth}>
+          <Figure title="Solana stock tokens by the liquidity of their deepest pool" source="CoinGecko onchain pools per Solana mint" asOf={as} csv={S.csv_depth}>
             <HBarChart data={depth as Record<string, unknown>[]} x="bucket" y="mints" fmt="int" maxLabel={16} />
           </Figure>
           <Figure title="Tokens with a $10k pool, by issuer" source="CoinGecko onchain pools per Solana mint" asOf={as} csv={liq.csv_coverage}>
@@ -211,18 +205,13 @@ export default function Home() {
         <div className="grid gap-12 lg:grid-cols-[1fr_1fr]">
           <Figure
             title="Share of volume against share of the week's hours"
-            sub={
-              perHourX
-                ? `An hour with the NYSE open sees about ${fmtX(perHourX)} the volume of an hour with it closed. Closed hours still carry most of the dollars because there are so many more of them.`
-                : undefined
-            }
             source={`CoinGecko onchain pool OHLCV (hourly), top ${fmtInt(liq.offhours?.pools)} Solana pools by volume, ${liq.offhours?.window_start ?? ""} to ${liq.offhours?.window_end ?? ""}; NYSE calendar`}
             asOf={as}
             csv={liq.csv_offhours}
           >
             <HBarPair data={sessionRows} x="session" series={[["volume", "Share of volume"], ["hours", "Share of hours"]]} fmt="pct" />
           </Figure>
-          <Figure title="Volume by hour of the week, US Eastern time" sub="Outlined cells are the NYSE regular session." source="CoinGecko onchain pool OHLCV (hourly)" asOf={as} csv={liq.csv_offhours}>
+          <Figure title="Volume by hour of the week, US Eastern time" sub="Outlined: NYSE regular session." source="CoinGecko onchain pool OHLCV (hourly)" asOf={as} csv={liq.csv_offhours}>
             <Heatmap cells={liq.offhours_profile ?? []} />
           </Figure>
         </div>
@@ -259,17 +248,11 @@ export default function Home() {
                 , but carries {(num(k.dex_volume_share) ?? 0) < (num(k.holder_share) ?? 0) ? "only " : ""}
                 {fracWords(k.dex_volume_share)} of the onchain trading.
               </p>
-              <p className="caption mt-3 max-w-[60ch]">
-                Shares across {fmtInt(ov.n_chains)} chains. Holders are counted token by token, as CoinGecko reports them, so a wallet holding five tokens counts five
-                times ({fmtCount(k.holder_positions)} &ldquo;holder positions&rdquo; on Solana)
-                {k.wallets ? `; counted once each from the chain, ${fmtCount(k.wallets)} unique Solana wallets hold them` : ""}. {fmtPct(k.dex_liquidity_share)} of DEX
-                liquidity sits on Solana.
-              </p>
             </div>
             <StatRow className="content-start sm:!grid-cols-2">
               <DrillButton id="wallets">
                 {k.wallets ? (
-                  <Stat label="Wallets holding Solana stock tokens" value={fmtCount(k.wallets)} sub={`${fmtCount(k.holder_positions)} holder positions, ${signedPct(k.holders_30d_change)} in 30 days`} solana />
+                  <Stat label="Wallets holding Solana stock tokens" value={fmtCount(k.wallets)} solana />
                 ) : (
                   <Stat label="Holder positions on Solana" value={fmtCount(k.holder_positions)} sub={k.holders_30d_change != null ? `${signedPct(k.holders_30d_change)} in 30 days` : undefined} solana />
                 )}
@@ -278,20 +261,15 @@ export default function Home() {
                 <Stat label="Solana DEX volume, 24 h" value={fmtUsd(k.dex_volume_24h)} sub={`DEX liquidity ${fmtUsd(k.dex_liquidity)}`} />
               </DrillButton>
               <DrillButton id="stocks">
-                <Stat label="Stocks with a Solana token" value={fmtInt(k.stocks_with_token)} sub={`of ${fmtInt(k.n_stocks)} tokenized stocks; ${fmtInt(k.n_mints)} Solana tokens`} />
+                <Stat label="Stocks with a Solana token" value={fmtInt(k.stocks_with_token)} sub={`of ${fmtInt(k.n_stocks)} tokenized stocks`} />
               </DrillButton>
               <DrillButton id="pools">
-                <Stat label="Pools with $10k+ liquidity" value={fmtInt(k.pools_10k)} sub={`${fmtInt(k.mints_10k)} of ${fmtInt(k.n_mints)} tokens have one`} />
+                <Stat label="Pools with $10k+ liquidity" value={fmtInt(k.pools_10k)} />
               </DrillButton>
               <DrillButton id="offhours">
                 <Stat
                   label="Volume traded while the NYSE is closed"
                   value={fmtPct(k.offhours_share)}
-                  sub={
-                    openHours != null && openVol != null
-                      ? `The NYSE is open only ${fmtPct(openHours)} of the week, yet those hours carry ${fmtPct(openVol)} of volume`
-                      : undefined
-                  }
                 />
               </DrillButton>
             </StatRow>
@@ -304,7 +282,7 @@ export default function Home() {
         n="01"
         kicker="Who holds them"
         headline={k.wallets ? `${fmtInt(k.wallets)} wallets hold tokenized stocks on Solana.` : k.holders_30d_change != null ? `Holder positions on Solana ${(num(k.holders_30d_change) ?? 0) >= 0 ? "rose" : "fell"} ${fmtPct(Math.abs(num(k.holders_30d_change) ?? 0))} in thirty days.` : "Who holds them"}
-        lead={`${fmtCount(k.holder_positions)} holder positions across ${fmtInt(S.tokens_with_holders)} Solana stock tokens. ${fmtInt(S.tokens_over_1k_holders)} tokens have more than a thousand holders, and the ten most-held take ${fmtPct(S.holders_top10_tokens_share)} of all positions.${k.wallets ? ` Of the wallets, ${fmtCount(k.wallets_2plus)} hold two or more different stocks and ${fmtCount(k.wallets_1k)} hold $1,000 or more.` : ""}`}
+        lead={k.wallets ? `${fmtCount(k.wallets_2plus)} hold two or more different stocks; ${fmtCount(k.wallets_1k)} hold $1,000 or more.` : `${fmtInt(S.tokens_over_1k_holders)} tokens have more than a thousand holders.`}
         more={{ href: "/holders", label: "Holders" }}
       >
         <div className="grid gap-12 lg:grid-cols-[1.5fr_1fr]">
@@ -341,12 +319,12 @@ export default function Home() {
         {sectorCard || etfCard ? (
           <div className="grid gap-12 lg:grid-cols-2">
             {sectorCard && (
-              <Figure title="Holders against value, by sector" sub="Single stocks; pre-IPO and crypto-linked companies as their own groups." source={sectorCard.source} asOf={as} csv={sectorCard.csv}>
+              <Figure title="Holders against value, by sector" source={sectorCard.source} asOf={as} csv={sectorCard.csv}>
                 <CardChart chart={sectorCard.chart as CardChartSpec} />
               </Figure>
             )}
             {etfCard && (
-              <Figure title={etfCard.title ?? "ETFs against single stocks"} sub={etfCard.sentence ?? undefined} source={etfCard.source} asOf={as} csv={etfCard.csv}>
+              <Figure title={etfCard.title ?? "ETFs against single stocks"} source={etfCard.source} asOf={as} csv={etfCard.csv}>
                 <CardChart chart={etfCard.chart as CardChartSpec} />
               </Figure>
             )}
@@ -367,7 +345,6 @@ export default function Home() {
         <div className="grid gap-12 lg:grid-cols-2">
           <Figure
             title="Share of volume by venue"
-            sub="Pools where the stock token is the base asset (against USDC, SOL and the like). Prop AMMs quote from one market maker's own price feed; order books match bids and asks onchain."
             source={VENUE_SOURCE}
             asOf={as}
             csv={S.csv_by_dex_stock_pairs}
@@ -376,7 +353,7 @@ export default function Home() {
           </Figure>
           <Figure
             title="Most Solana stock tokens have no usable pool"
-            sub={`Solana tokens by the liquidity of their deepest pool. ${fmtInt(S.n_mints_10k)} of ${fmtInt(S.n_mints)} have a pool with $10k or more.`}
+            sub="Tokens by the liquidity of their deepest pool."
             source="CoinGecko onchain pools per Solana mint"
             asOf={as}
             csv={S.csv_depth}
@@ -396,9 +373,7 @@ export default function Home() {
         headline={k.offhours_share != null ? `${fmtPct(k.offhours_share)} of Solana stock-token volume trades while the NYSE is closed.` : "When they trade"}
         lead={
           liq.offhours
-            ? `The NYSE is open for only ${fmtPct(openHours)} of the week's hours, yet those hours carry ${fmtPct(openVol)} of the volume${perHourX ? `: an open hour sees about ${fmtX(perHourX)} the trading of a closed one` : ""}. Most dollars still change hands while it is shut, because most hours are shut hours. Weekends took ${fmtPct(
-                k.weekend_share,
-              )} of volume in ${fmtPct(k.weekend_hours_share)} of the time (${liq.offhours.window_start} to ${liq.offhours.window_end}).`
+            ? `The NYSE is open ${fmtPct(openHours)} of the week, yet those hours carry ${fmtPct(openVol)} of the volume.`
             : undefined
         }
         more={{ href: "/liquidity#when", label: "Hour by hour" }}
@@ -406,7 +381,7 @@ export default function Home() {
         {liq.offhours_profile?.length ? (
           <Figure
             title="Volume by hour of the week, US Eastern time"
-            sub="Outlined cells are the NYSE regular session."
+            sub="Outlined: NYSE regular session."
             source={`CoinGecko onchain pool OHLCV (hourly), top ${fmtInt(liq.offhours?.pools)} Solana pools by volume; NYSE calendar`}
             asOf={as}
             csv={liq.csv_offhours}
@@ -498,9 +473,6 @@ export default function Home() {
             </ul>
           </div>
         )}
-        <p className="caption mt-6">
-          All chains, for scale: tokenized stocks worth {fmtUsd(ov.stock_mcap)} across {fmtInt(ov.n_chains)} chains and {fmtInt(ov.n_issuers)} issuers.
-        </p>
       </Chapter>
 
       {/* ------------------------------------------------------------ 08 forecasts */}
@@ -514,16 +486,7 @@ export default function Home() {
         }
         lead={
           hb ? (
-            <>
-              A Bass adoption curve fitted to weekly holder positions. Tested on the last {hb.weeks ?? 8} weeks it never saw, its median path was off by {fmtPct(hb.mape, 1)}
-              {vb ? (
-                <>
-                  . Weekly DEX volume is far noisier: the same test missed by {fmtPct(vb.mape, 0)}, so its range is wide and shown only as a trend.
-                </>
-              ) : (
-                "."
-              )}
-            </>
+            <>Tested on the last {hb.weeks ?? 8} weeks it never saw, the median path was off by {fmtPct(hb.mape, 1)}.</>
           ) : undefined
         }
         more={{ href: "/forecasts", label: "Forecasts and backtests" }}

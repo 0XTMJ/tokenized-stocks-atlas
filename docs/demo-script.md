@@ -12,7 +12,7 @@ Record at 1440×900 on https://atlas.basispoint.xyz, browser zoom 100%. The figu
 | 1:55–2:10 | `/forecasts` | "Forecasts are ranges, never a single number. The holder curve missed by about 7% on eight weeks it never saw; DEX volume missed by 76%, and we show that instead of hiding it." |
 | 2:10–2:25 | `/notes` (latest week) | "The weekly note is written by code: every number filled from data, every claim re-checked, and failed claims dropped and listed. It leads with Solana." |
 | 2:25–2:45 | `/wallet` | "Paste any Solana wallet, read-only: what it holds at a guarded price per share, where it ranks in each token, and its percentile among all 855,000 wallets." |
-| 2:45–3:00 | `/chains#perps` | "Other chains and perps are context. Perps on 611 of these stocks hold $14.7 billion of open interest, four times the tokens themselves; Solana spot sits within a median 0.35% of the perp. Every chart has a CSV and its source. Data: CoinGecko API." |
+| 2:45–3:00 | `/chains#perps` | "Other chains and perps are context. Perps on 611 of these stocks hold $14.7 billion of open interest, four times the tokens themselves; Solana spot sits within a median 0.35% of the perp. Every chart names its source. Data: CoinGecko API." |
 
 ## Backup lines (if a section is slow to load or there's time)
 

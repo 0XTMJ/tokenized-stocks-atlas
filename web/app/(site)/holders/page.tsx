@@ -102,7 +102,7 @@ export default function HoldersPage() {
           <Figure title="Wallets by number of different stocks held" source="Solana token accounts via Helius" asOf={as} csv={wallets.csv}>
             <ShareBars allSolana rows={(wallets.by_stocks ?? []).map((b) => ({ label: `${b.label} ${b.label === "1" ? "stock" : "stocks"}`, value: num(b.wallets), display: fmtCount(b.wallets) }))} />
           </Figure>
-          <Figure title="Wallets by value held" sub="Most wallets hold a few dollars; a few hundred hold most of the value." source="Solana token accounts via Helius; CoinGecko prices" asOf={as} csv={wallets.csv}>
+          <Figure title="Wallets by value held" source="Solana token accounts via Helius; CoinGecko prices" asOf={as} csv={wallets.csv}>
             <ShareBars allSolana rows={(wallets.value_bands ?? []).map((b) => ({ label: b.label ?? "", value: num(b.wallets), display: fmtCount(b.wallets) }))} />
           </Figure>
         </div>
@@ -114,7 +114,7 @@ export default function HoldersPage() {
       title: `${fmtCount(k.holder_positions)} holder positions on Solana`,
       body: (
         <div className="grid gap-12 lg:grid-cols-2">
-          <Figure title="Holder positions on Solana, daily" sub="One wallet holding one token is one position." source={positionsSrc} asOf={as} csv={h.csv_series}>
+          <Figure title="Holder positions on Solana, daily" sub="One wallet in one token is one position." source={positionsSrc} asOf={as} csv={h.csv_series}>
             <TimeSeries data={hs as unknown as Record<string, unknown>[]} series={[{ key: "holders", name: "Holder positions" }]} fmt="int" height={240} months />
           </Figure>
           <Figure title="Holder positions by chain" source="CoinGecko onchain token info (holders)" asOf={as} csv={chainsCsv}>
@@ -136,7 +136,7 @@ export default function HoldersPage() {
           <Figure title="Holder positions, last 30 days" source={positionsSrc} asOf={as} csv={h.csv_series}>
             <TimeSeries data={lastN(30)} series={[{ key: "holders", name: "Holder positions" }]} fmt="int" height={240} zero={false} />
           </Figure>
-          <Figure title="Positions added each week" sub="Net change over each of the last 8 weeks, by the day each week ends." source={positionsSrc} asOf={as}>
+          <Figure title="Positions added each week" sub="Net change, last 8 weeks." source={positionsSrc} asOf={as}>
             <HBarChart data={step(7, 8)} x="period" y="change" fmt="int" maxLabel={10} />
           </Figure>
         </div>
@@ -146,10 +146,10 @@ export default function HoldersPage() {
       title: `Holder positions ${signedPct(S.holders_90d_change)} in 90 days`,
       body: (
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr]">
-          <Figure title="Holder positions, last 90 days" sub="Steps are tokens entering the sum when their history starts, as well as real growth." source={positionsSrc} asOf={as} csv={h.csv_series}>
+          <Figure title="Holder positions, last 90 days" source={positionsSrc} asOf={as} csv={h.csv_series}>
             <TimeSeries data={lastN(90)} series={[{ key: "holders", name: "Holder positions" }]} fmt="int" height={240} zero={false} />
           </Figure>
-          <Figure title="Positions added every 30 days" sub="Net change over each of the last six 30-day blocks, by the day each ends." source={positionsSrc} asOf={as}>
+          <Figure title="Positions added every 30 days" sub="Net change, last six 30-day blocks." source={positionsSrc} asOf={as}>
             <HBarChart data={step(30, 6)} x="period" y="change" fmt="int" maxLabel={10} />
           </Figure>
         </div>
@@ -159,7 +159,7 @@ export default function HoldersPage() {
       title: `${fmtInt(S.tokens_over_1k_holders)} Solana stock tokens have more than 1,000 holders`,
       body: (
         <div className="grid gap-12 lg:grid-cols-2">
-          <Figure title="Solana stock tokens by number of holders" sub={`All ${fmtInt(mintHolders.length)} Solana stock tokens.`} source="CoinGecko onchain token info per Solana mint" asOf={as}>
+          <Figure title="Solana stock tokens by number of holders" source="CoinGecko onchain token info per Solana mint" asOf={as}>
             <HBarChart data={holderBands} x="band" y="tokens" fmt="int" maxLabel={14} />
           </Figure>
           <Figure title="Tokens with 1,000+ holders, by issuer" source="CoinGecko onchain token info per Solana mint" asOf={as}>
@@ -183,7 +183,7 @@ export default function HoldersPage() {
               }))}
             />
           </Figure>
-          <Figure title="How much the most-held tokens take together" sub={`Share of all positions held in the N most-held of ${fmtInt(mintHolders.length)} tokens.`} source="CoinGecko onchain token info per Solana mint" asOf={as}>
+          <Figure title="How much the most-held tokens take together" source="CoinGecko onchain token info per Solana mint" asOf={as}>
             <HBarChart data={topN} x="n" y="share" fmt="pct" maxLabel={10} />
           </Figure>
         </div>
@@ -196,7 +196,7 @@ export default function HoldersPage() {
       <PageHeader
         kicker="01 · Holders on Solana"
         title="Who holds tokenized stocks on Solana"
-        lead="How many people really hold tokenized stocks on Solana, how much each holds, and how fast that is growing. We count wallets straight from the chain, leaving out pools, programs and custodians, then follow holder positions over time and how concentrated each token is once that plumbing is taken out."
+        lead="How many wallets hold tokenized stocks on Solana, how much they hold, and how fast that is growing."
       />
 
       <DrillArea panels={panels}>
@@ -206,7 +206,7 @@ export default function HoldersPage() {
               {wallets ? (
                 <LeadFigure
                   value={fmtCount(wallets.wallets)}
-                  label={`unique wallets hold Solana stock tokens, counted from the chain on ${dayMon(String(wallets.as_of ?? ""))} ${String(wallets.as_of ?? "").slice(0, 4)}. Each wallet counts once, however many stocks it holds.`}
+                  label="unique wallets hold Solana stock tokens"
                 />
               ) : (
                 <LeadFigure value={fmtCount(k.holder_positions)} label={`holder positions across ${fmtInt(S.tokens_with_holders)} Solana stock tokens, ${fmtPct(k.holder_share)} of all chains`} />
@@ -215,29 +215,29 @@ export default function HoldersPage() {
           }
         >
           {wallets && (
-            <DrillButton id="positions">
-              <Stat label="Holder positions" value={fmtCount(k.holder_positions)} sub={`one wallet in one token; ${fmtInt(S.tokens_with_holders)} tokens (CoinGecko)`} />
+            <DrillButton id="wallets">
+              <Stat label="Wallets worth $100 or more" value={fmtCount(wallets.at_least_value?.["100"])} solana />
             </DrillButton>
           )}
           <DrillButton id="positions">
-            <Stat label="Solana's share, all chains" value={fmtPct(k.holder_share)} sub="of tokenized-stock holder positions" solana />
+            <Stat label="Solana's share of holders, all chains" value={fmtPct(k.holder_share)} />
           </DrillButton>
           <DrillButton id="d30">
-            <Stat label="Positions, change 30 days" value={signedPct(S.holders_30d_change)} solana />
+            <Stat label="Holders, change 30 days" value={signedPct(S.holders_30d_change)} solana />
           </DrillButton>
           <DrillButton id="d90">
-            <Stat label="Positions, change 90 days" value={signedPct(S.holders_90d_change)} />
+            <Stat label="Holders, change 90 days" value={signedPct(S.holders_90d_change)} />
           </DrillButton>
           <DrillButton id="over1k">
             <Stat label="Tokens with 1,000+ holders" value={fmtInt(S.tokens_over_1k_holders)} />
           </DrillButton>
           <DrillButton id="top10">
-            <Stat label="Held in the top 10 tokens" value={fmtPct(S.holders_top10_tokens_share)} sub="of all Solana holder positions" />
+            <Stat label="Holders in the 10 most-held tokens" value={fmtPct(S.holders_top10_tokens_share)} />
           </DrillButton>
         </HeroBlock>
       </DrillArea>
 
-      <Section id="growth" toc="Growth in holder positions" title="How holder positions have grown" lead="Daily holder positions summed over every Solana stock token, from CoinGecko's holder history per mint. Steps are tokens entering the sum when their history starts.">
+      <Section id="growth" toc="Growth in holder positions" title="How holder positions have grown" lead="Holders summed over every Solana stock token, so a wallet in five tokens counts five times.">
         <div className="grid gap-12 lg:grid-cols-2">
           <Figure title="Holder positions on Solana" source="CoinGecko onchain holders_chart per Solana mint" asOf={as} csv={h.csv_series}>
             {(S.holder_series ?? []).length > 1 ? (
@@ -258,7 +258,7 @@ export default function HoldersPage() {
 
       {wallets && <WalletsSection w={wallets} showLead={false} />}
 
-      <Section id="most-held" toc="Most-held tokens" title="The most-held Solana stock tokens" lead="Ranked by holders. Mints link to Solscan; names link to the stock's page.">
+      <Section id="most-held" toc="Most-held tokens" title="The most-held Solana stock tokens">
         <Figure source="CoinGecko onchain token info and tokens/multi" asOf={as} csv={S.csv_top_tokens}>
           {top.length ? (
             <TableWrap maxHeight={680}>
@@ -317,16 +317,15 @@ export default function HoldersPage() {
         lead={
           ex ? (
             <>
-              Taken at face value, the ten largest holders of the median Solana stock token hold {fmtPct(pct01(ex.median_top10))} of it. Most of that is AMM pools, issuer
-              and custody wallets: removing addresses CoinGecko labels as pools, our own pool list, and any address in the top 40 of five or more tokens leaves the ten largest
-              owners with a median {fmtPct(pct01(ex.median_top10_owner))} ({fmtInt(ex.n_mints)} mints with top-holder data).
+              The ten largest holders of the median token hold {fmtPct(pct01(ex.median_top10))} of it, mostly pools and custodians. Without them, the ten largest owners
+              hold {fmtPct(pct01(ex.median_top10_owner))}.
             </>
           ) : undefined
         }
       >
         {perMintTop.length ? (
           <div className="grid gap-12 lg:grid-cols-[1.6fr_1fr]">
-            <Figure title="Top-10 share before and after exclusions" sub="The 20 most-held tokens with top-holder data." source="CoinGecko onchain top_holders per Solana mint" asOf={as} csv={(h as Record<string, string>).csv_per_mint_ex}>
+            <Figure title="Top-10 share before and after exclusions" source="CoinGecko onchain top_holders per Solana mint" asOf={as} csv={(h as Record<string, string>).csv_per_mint_ex}>
               <TableWrap>
                 <table className="data-table">
                   <thead>
@@ -352,7 +351,7 @@ export default function HoldersPage() {
                 </table>
               </TableWrap>
             </Figure>
-            <Figure title="Excluded addresses" sub="The largest, by how many Solana stock tokens they appear in." source="CoinGecko onchain top_holders labels; our pool list" asOf={as} csv={(h as Record<string, string>).csv_exclusions}>
+            <Figure title="Excluded addresses" sub="By how many tokens they appear in." source="CoinGecko onchain top_holders labels; our pool list" asOf={as} csv={(h as Record<string, string>).csv_exclusions}>
               <TableWrap>
                 <table className="data-table">
                   <thead>
@@ -384,7 +383,7 @@ export default function HoldersPage() {
         )}
       </Section>
 
-      <Section id="other-chains" toc="Other chains" kicker="Context" title="Other chains" lead="The same measures across every chain CoinGecko tracks holders for. Solana in purple.">
+      <Section id="other-chains" toc="Other chains" kicker="Context" title="Other chains" lead="Solana in purple.">
         <div className="grid gap-12 lg:grid-cols-2">
           <Figure title="Holder positions by chain" source="CoinGecko onchain token info (holders)" asOf={as} csv={chainsCsv}>
             <HBarChart
@@ -403,11 +402,11 @@ export default function HoldersPage() {
             )}
           </Figure>
           {byNet.length > 0 && (
-            <Figure title="Median top-10 share, by chain" sub="Raw (no exclusions), deployments with 100+ holders." source="CoinGecko onchain token info" asOf={as}>
+            <Figure title="Median top-10 share, by chain" source="CoinGecko onchain token info" asOf={as}>
               <HBarChart data={byNet.map(([network, v]) => ({ network, name: chainName[network] || network, v: pct01(v) }))} x="name" y="v" fmt="pct" highlightKey="network" />
             </Figure>
           )}
-          <Figure title="Most-held tokens on any chain" sub="Bars split each token's supply: top 10 holders, 11 to 20, 21 to 40, everyone else." source="CoinGecko onchain token info" asOf={as} csv={h.csv_top}>
+          <Figure title="Most-held tokens on any chain" sub="Supply held by the top 10, 11–20, 21–40 and the rest." source="CoinGecko onchain token info" asOf={as} csv={h.csv_top}>
             <TableWrap>
               <table className="data-table">
                 <thead>

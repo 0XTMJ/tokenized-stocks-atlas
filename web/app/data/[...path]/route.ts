@@ -6,8 +6,8 @@ import { safeDataPath } from "@/lib/data";
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
+// JSON only: the site offers no CSV downloads.
 const TYPES: Record<string, string> = {
-  ".csv": "text/csv; charset=utf-8",
   ".json": "application/json; charset=utf-8",
 };
 
@@ -35,7 +35,6 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ pat
       "Access-Control-Allow-Origin": "*",
       "X-Content-Type-Options": "nosniff",
     };
-    if (ext === ".csv") headers["Content-Disposition"] = `attachment; filename="${path.basename(real).replace(/"/g, "")}"`;
     return new Response(body, { headers });
   } catch {
     return new Response("Not found", { status: 404 });

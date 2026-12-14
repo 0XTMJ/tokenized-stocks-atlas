@@ -185,6 +185,7 @@ export default function WalletDistribution({ d }: { d: WalletDistData }) {
   const [show, setShow] = useState<Show>("wallets");
   const [log, setLog] = useState(false);
   const [noDust, setNoDust] = useState(false);
+  const [cumulative, setCumulative] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(1000);
   useEffect(() => {
@@ -203,16 +204,28 @@ export default function WalletDistribution({ d }: { d: WalletDistData }) {
   const vsValueOk = grouping === "bands" && valueTotal != null && valueTotal > 0;
   const mode: Show = show === "vsvalue" && !vsValueOk ? "wallets" : show;
 
-  const rows = buckets.map((b) => ({
-    ...b,
-    count: log && b.wallets <= 0 ? null : b.wallets,
-    share: total ? b.wallets / total : null,
-    vshare: valueTotal ? (b.value ?? 0) / valueTotal : null,
-    shareLog: log && b.wallets <= 0 ? null : total ? b.wallets / total : null,
-  }));
+  // cumulative: each bar is everything up to and including its group (a running total from the left)
+  let runValue = 0;
+  const rows = buckets.map((b) => {
+    runValue += b.value ?? 0;
+    const upTo = b.cumBelow + b.wallets;
+    const w = cumulative ? upTo : b.wallets;
+    const vs = valueTotal ? (cumulative ? runValue : (b.value ?? 0)) / valueTotal : null;
+    return {
+      ...b,
+      upTo,
+      count: log && w <= 0 ? null : w,
+      share: total ? w / total : null,
+      vshare: vs,
+      shareLog: log && w <= 0 ? null : total ? w / total : null,
+    };
+  });
 
   const yKey = mode === "wallets" ? "count" : "shareLog";
-  const yFmt = (v: unknown) => (mode === "wallets" ? fmtCount(v) : fmtPct(v, Number(v) > 0 && Number(v) < 0.01 ? 2 : 0));
+  const yFmt = (v: unknown) => {
+    if (mode === "wallets") return fmtCount(v);
+    return pctLabel(v);
+  };
   const perBar = (width - 52) / Math.max(1, rows.length);
   const labelled = perBar >= 52;
   const allTicks = perBar >= 64;
@@ -233,8 +246,7 @@ export default function WalletDistribution({ d }: { d: WalletDistData }) {
   function Tip({ active, payload }: { active?: boolean; payload?: readonly { payload?: (typeof rows)[number] }[] }) {
     const r = active && payload && payload[0]?.payload;
     if (!r) return null;
-    const below = total ? r.cumBelow / total : null;
-    const atOrAbove = total ? (total - r.cumBelow) / total : null;
+    const upToShare = total ? r.upTo / total : null;
     const line = (k: string, v: string, color?: string) => (
       <div className="flex items-center gap-2" key={k}>
         {color && <span className="inline-block h-[3px] w-3" style={{ background: color }} />}
@@ -247,29 +259,27 @@ export default function WalletDistribution({ d }: { d: WalletDistData }) {
     return (
       <div className="border border-rule bg-surface px-3 py-2 text-[12px] leading-snug" style={{ fontFamily: FONT_SANS }}>
         <div className="mb-1 font-medium text-ink">{r.label}</div>
-        {line("Wallets", r.wallets.toLocaleString("en-US"), SOLANA)}
-        {line("Share of wallets", pctTiny(r.share))}
-        {r.vshare !== null && line("Share of value", fmtPct(r.vshare, 1), mode === "vsvalue" ? GREEN : undefined)}
+        {line("Wallets in this group", r.wallets.toLocaleString("en-US"), cumulative ? undefined : SOLANA)}
+        {line("Share of wallets", pctTiny(total ? r.wallets / total : null))}
         {r.value !== null && line("Value held", fmtUsd(r.value))}
-        <div className="mt-1 border-t border-rule pt-1 text-ink-3">
-          {pctTiny(below)} of wallets hold less; {pctTiny(atOrAbove)} hold this or more.
+        {r.vshare !== null && !cumulative && line("Share of value", fmtPct(r.vshare, 1), mode === "vsvalue" ? GREEN : undefined)}
+        <div className="mt-1 border-t border-rule pt-1">
+          {line("Up to and including this group", `${r.upTo.toLocaleString("en-US")} · ${pctTiny(upToShare)}`, cumulative ? SOLANA : undefined)}
+          {cumulative && r.vshare !== null && line("Share of value, cumulative", fmtPct(r.vshare, 1), mode === "vsvalue" ? GREEN : undefined)}
         </div>
       </div>
     );
   }
 
-  const n = d.n;
   const summary =
     measure === "value" ? (
       <>
-        The median wallet holds {d.median != null ? (d.median < 1 ? `${fmtNum(d.median * 100, 0)}¢` : fmtUsd(d.median)) : "n/a"}.{" "}
-        {d.atLeast1 != null && <>{fmtPct((n - d.atLeast1) / n)} of wallets hold under $1, mostly airdrops and leftovers. </>}
-        {d.top1pct != null && <>The largest 1% of wallets hold {fmtPct(d.top1pct)} of the value{d.totalValue != null ? ` (${fmtUsd(d.totalValue)} in all)` : ""}.</>}
+        The median wallet holds {d.median != null ? (d.median < 1 ? `${fmtNum(d.median * 100, 0)}¢` : fmtUsd(d.median)) : "n/a"}
+        {d.top1pct != null && <>; the largest 1% of wallets hold {fmtPct(d.top1pct)} of the value</>}.
       </>
     ) : (
       <>
-        {fmtPct(belowAt(d.cdfStocks, (e) => e.stocks, 2))} of wallets hold a single stock; the mean is {fmtNum(d.meanStocks, 1)} stocks.{" "}
-        {fmtPct(1 - (belowAt(d.cdfStocks, (e) => e.stocks, 10) ?? 1), 1)} hold ten or more. Two issuers&apos; tokens for the same stock count once.
+        {fmtPct(belowAt(d.cdfStocks, (e) => e.stocks, 2))} of wallets hold a single stock; the mean is {fmtNum(d.meanStocks, 1)}.
       </>
     );
 
@@ -295,11 +305,12 @@ export default function WalletDistribution({ d }: { d: WalletDistData }) {
           options={[
             { key: "wallets", label: "Wallets" },
             { key: "share", label: "% of wallets" },
-            { key: "vsvalue", label: "vs share of value", disabled: !vsValueOk, title: vsValueOk ? undefined : "Value held is known per band: pick the bands grouping" },
+            { key: "vsvalue", label: "vs share of value", disabled: !vsValueOk },
           ]}
         />
-        <Check label="Log scale" checked={log} onChange={setLog} disabled={mode === "vsvalue"} title="Makes the few large wallets visible next to the many small ones" />
-        <Check label="Leave out wallets under $1" checked={dust} onChange={setNoDust} disabled={!dustable} title={dustable ? undefined : "Applies to the value view"} />
+        <Check label="Cumulative" checked={cumulative} onChange={setCumulative} />
+        <Check label="Log scale" checked={log} onChange={setLog} disabled={mode === "vsvalue"} />
+        <Check label="Leave out wallets under $1" checked={dust} onChange={setNoDust} disabled={!dustable} />
       </div>
 
       {mode === "vsvalue" && (
@@ -339,10 +350,10 @@ export default function WalletDistribution({ d }: { d: WalletDistData }) {
             {mode === "vsvalue" ? (
               <>
                 <Bar dataKey="share" name="Share of wallets" fill={SOLANA} radius={[3, 3, 0, 0]} maxBarSize={44} isAnimationActive={false}>
-                  <LabelList dataKey="share" position="top" fontSize={11} fontFamily={FONT_MONO} fill={INK} formatter={(v: unknown) => pctTiny(num(v), 0)} />
+                  <LabelList dataKey="share" position="top" fontSize={11} fontFamily={FONT_MONO} fill={INK} formatter={pctLabel} />
                 </Bar>
                 <Bar dataKey="vshare" name="Share of value" fill={GREEN} radius={[3, 3, 0, 0]} maxBarSize={44} isAnimationActive={false}>
-                  <LabelList dataKey="vshare" position="top" fontSize={11} fontFamily={FONT_MONO} fill={INK} formatter={(v: unknown) => pctTiny(num(v), 0)} />
+                  <LabelList dataKey="vshare" position="top" fontSize={11} fontFamily={FONT_MONO} fill={INK} formatter={pctLabel} />
                 </Bar>
               </>
             ) : (
@@ -354,15 +365,17 @@ export default function WalletDistribution({ d }: { d: WalletDistData }) {
         </ResponsiveContainer>
       </div>
 
-      <p className="mt-4 max-w-[80ch] text-[0.875rem] leading-relaxed text-ink-2">{summary}</p>
-      <p className="caption mt-2 max-w-[80ch]">
-        Wallets only. Left out before counting: {fmtCount(d.excluded.program)} program-owned accounts (pools, launchpad bonding curves), {fmtInt0(d.excluded.issuer)} issuer
-        keys and {fmtCount(d.excluded.custodian)} custodians and labelled pools{d.excluded.value != null ? `, which hold ${fmtUsd(d.excluded.value)} between them` : ""}.
-        {dust ? " Shares are of wallets worth $1 or more." : ""}
-        {mode === "vsvalue" && dust ? " Value shares include the under-$1 wallets, which hold well under 1% of the value." : ""}
-      </p>
+      <p className="mt-3 text-[0.875rem] leading-relaxed text-ink-2">{summary}</p>
     </div>
   );
+}
+
+/** Bar label for a share: whole percent, with the digits that tell 0.03% from 0% and 99.7% from 100%. */
+function pctLabel(v: unknown): string {
+  const x = num(v);
+  if (x === null) return "";
+  if (x > 0 && x < 0.0001) return "<0.01%";
+  return fmtPct(x, (x > 0 && x < 0.01) || (x < 1 && x >= 0.999) ? 2 : (x < 1 && x >= 0.99) ? 1 : 0);
 }
 
 /** A share that stays readable when tiny (one wallet in 855k). */
@@ -372,6 +385,3 @@ function pctTiny(x: number | null, digits = 1): string {
   return fmtPct(x, x > 0 && x < 0.01 ? 2 : digits);
 }
 
-function fmtInt0(v: number | null): string {
-  return v == null ? "n/a" : v.toLocaleString("en-US");
-}

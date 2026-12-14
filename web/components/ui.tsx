@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { dataUrl } from "@/lib/data";
 
 export const COINGECKO_API = "https://www.coingecko.com/en/api";
 
@@ -155,22 +154,38 @@ export function Pending({ children, title = "Not available" }: { children: React
   );
 }
 
-/** Source line under every chart and table: source, CoinGecko attribution, as-of, CSV. */
-/** coingecko={false} drops the CoinGecko link, for the few figures built only from other sources (Solana RPC, Archer). */
+/**
+ * Source line under a chart or table. On the site it is one quiet word, "Source", with the full source,
+ * as-of date and CoinGecko attribution in the Source tooltip (the site header and footer carry the attribution).
+ * full: the spelled-out line, for cards and embeds that travel off the site.
+ * No CSV links: the site offers no data downloads (csv is accepted and ignored so callers need not change).
+ * coingecko={false} drops the CoinGecko credit, for the few figures built only from other sources (Solana RPC, Archer).
+ */
 export function SourceFooter({
   source,
   asOf,
-  csv,
   extra,
+  full = false,
   coingecko = true,
 }: {
   source?: string | null;
   asOf?: string | null;
   csv?: string | null;
   extra?: React.ReactNode;
+  full?: boolean;
   coingecko?: boolean;
 }) {
-  const href = dataUrl(csv);
+  if (!full) {
+    const tip = [source ? `Source: ${source}.` : null, coingecko ? "Data: CoinGecko API." : null, asOf ? `As of ${asOf}.` : null].filter(Boolean).join(" ");
+    return (
+      <div className="mt-2 flex flex-wrap items-baseline gap-x-2 text-[11px] leading-snug text-ink-3">
+        <span tabIndex={0} title={tip} aria-label={tip} className="cursor-help underline decoration-dotted decoration-rule-strong underline-offset-2 hover:text-ink-2">
+          Source
+        </span>
+        {extra && <span className="flex gap-2">· {extra}</span>}
+      </div>
+    );
+  }
   return (
     <div className="caption mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-1">
       {source && <span className="min-w-0 break-words">Source: {source}.</span>}
@@ -180,14 +195,6 @@ export function SourceFooter({
         </a>
       )}
       {asOf && <span>· {asOf}</span>}
-      {href && (
-        <>
-          <span>·</span>
-          <a className="underline decoration-rule-strong underline-offset-2 hover:text-ink" href={href} download>
-            CSV
-          </a>
-        </>
-      )}
       {extra && <span className="flex gap-2">· {extra}</span>}
     </div>
   );

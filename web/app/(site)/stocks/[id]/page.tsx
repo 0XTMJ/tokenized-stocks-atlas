@@ -89,8 +89,7 @@ function TradeCell({ t }: { t?: Token }) {
   );
 }
 
-const TRADE_NOTE =
-  "$1k round trip: buy $1,000 of the token with USDC and sell it straight back, at Jupiter's quoted route; the share lost to fees and price impact (hover for $100 and $10,000).";
+const TRADE_NOTE = "$1k round trip: cost to buy and sell straight back via Jupiter.";
 
 /** +0.12% / −0.04% */
 function fmtSigned(v: unknown, digits = 2): string {
@@ -101,13 +100,11 @@ function fmtSigned(v: unknown, digits = 2): string {
   return `${p > 0 ? "+" : "−"}${Math.abs(p).toFixed(digits)}%`;
 }
 
-const CONTROLS_NOTE =
-  "Issuer can: Move = permanent delegate (move or burn tokens in any wallet); Freeze = freeze one wallet; Pause = stop all transfers; Allowlist = new accounts start frozen; fee = charged on every transfer. Every token can also be minted by its issuer.";
+const CONTROLS_NOTE = "Issuer can: Move or burn tokens in any wallet, Freeze a wallet, Pause transfers; Allowlist: new accounts start frozen.";
 
-const PRICE_FLAG_NOTE = "◦ stale: CoinGecko had not updated the price for over 3 hours. ≠ more than 20% from the stock price. Flagged prices are not used for wallet values (hover for detail).";
+const PRICE_FLAG_NOTE = "◦ stale price. ≠ over 20% from the stock.";
 
-const PER_TOKEN_NOTE =
-  "Prices are per share. † CoinGecko quotes this token per raw token, so its price is divided by the token's Token-2022 multiplier (hover for CoinGecko's figure).";
+const PER_TOKEN_NOTE = "Prices per share; † adjusted by the token's multiplier.";
 
 export default async function StockPage({ params }: Props) {
   const { id } = await params;
@@ -123,12 +120,7 @@ export default async function StockPage({ params }: Props) {
   const perps = detail?.perps ?? [];
   const psum = detail?.perp_summary;
   const pg = detail?.price_gap;
-  const gapLine = pg
-    ? `“vs median” is each token's price per share against the median of the ${fmtInt(pg.n)} issuer tokens that traded $10k or more: ` +
-      `${pg.cheapest} is cheapest and ${pg.dearest} dearest, ${fmtPct(pg.gap, 2)} apart` +
-      (num(pg.n_solana) !== null && (num(pg.n_solana) ?? 0) >= 2 ? ` (${fmtPct(pg.gap_solana, 2)} among its ${fmtInt(pg.n_solana)} Solana tokens).` : ".") +
-      " Grey: not counted."
-    : null;
+  const gapLine = pg ? `vs median: ${pg.cheapest} cheapest, ${pg.dearest} dearest, ${fmtPct(pg.gap, 2)} apart. Grey: not counted.` : null;
   const chg = num(s.mcap_chg_24h);
   const solDeps = deps.filter((d) => d.network === "solana").sort((a, b) => (num(b.holders) ?? -1) - (num(a.holders) ?? -1));
   const nSol = num(s.n_solana_tokens) ?? solDeps.length;
@@ -179,8 +171,8 @@ export default async function StockPage({ params }: Props) {
           title={`${s.name} on Solana`}
           lead={
             nSol > 0
-              ? `${fmtInt(nSol)} Solana token${nSol === 1 ? "" : "s"} with ${fmtInt(s.holders_solana)} holder positions between them: ${fmtPct(s.solana_holders_share)} of this stock's holder positions on every chain.`
-              : `${s.name} has no Solana token in this snapshot. Figures for other chains are below as context.`
+              ? `${fmtInt(nSol)} Solana token${nSol === 1 ? "" : "s"}, with ${fmtPct(s.solana_holders_share)} of this stock's holders on every chain.`
+              : `${s.name} has no Solana token in this snapshot.`
           }
         />
       </div>
@@ -202,7 +194,7 @@ export default async function StockPage({ params }: Props) {
 
       {detail && nSol > 0 && (
         <>
-          <Section title="Its Solana tokens" lead="One row per Solana mint. The mint links to Solscan.">
+          <Section title="Its Solana tokens">
             <Figure
               sub={[solDeps.some((d) => tokenById.get(d.token_id)?.price_basis === "token") ? PER_TOKEN_NOTE : null, solDeps.some((d) => { const t = tokenById.get(d.token_id); return t?.price_stale || t?.price_outlier; }) ? PRICE_FLAG_NOTE : null, solDeps.some((d) => tokenById.get(d.token_id)?.trade_quoted) ? TRADE_NOTE : null, solDeps.some((d) => tokenById.get(d.token_id)?.controls) ? CONTROLS_NOTE : null].filter(Boolean).join(" ") || undefined}
               source="CoinGecko /rwas/{id}?tokens=true, onchain token info and tokens/multi"
@@ -254,7 +246,7 @@ export default async function StockPage({ params }: Props) {
             </Figure>
           </Section>
 
-          <Section title="Pools and venues" lead="Solana pools CoinGecko indexes for these mints, including pools quoted in the stock. Manifest order books appear with no reserve figure.">
+          <Section title="Pools and venues">
             {pools.length ? (
               <div className="grid gap-12 lg:grid-cols-[1fr_2fr]">
                 <Figure title="Volume by venue, 24 h" source="CoinGecko onchain pools per Solana mint" asOf={as}>
@@ -304,7 +296,6 @@ export default async function StockPage({ params }: Props) {
           lead={`${(num(psum.tickers) ?? 0) > (num(psum.venues) ?? 0) ? `${fmtInt(psum.tickers)} perps on ${fmtInt(psum.venues)} venues carry` : `${fmtInt(psum.venues)} perp venues carry`} ${fmtUsd(psum.oi)} of open interest.${num(psum.spot_vs_perp) !== null ? ` Its Solana tokens trade ${fmtSigned(psum.spot_vs_perp)} against the OI-weighted perp price.` : ""}`}
         >
           <Figure
-            sub="Perp vs index: each venue's price against its own index. Funding as the venue reports it, per funding interval (intervals differ by venue); Hyperliquid's is also shown a year."
             source="CoinGecko /derivatives/exchanges/{id}"
             asOf={as}
           >
@@ -346,7 +337,7 @@ export default async function StockPage({ params }: Props) {
         </Section>
       )}
 
-      <Section kicker="Context" title="Other chains" lead={`${fmtInt(s.n_tokens)} tokens from ${fmtInt(s.n_issuers)} issuers on ${fmtInt(s.n_chains)} chains. Solana first, then by holders.`}>
+      <Section kicker="Context" title="Other chains" lead={`${fmtInt(s.n_tokens)} tokens from ${fmtInt(s.n_issuers)} issuers on ${fmtInt(s.n_chains)} chains.`}>
         {chains.length ? (
           <Figure source="CoinGecko /rwas/{id}?tokens=true, onchain token info and tokens/multi" asOf={as}>
             <TableWrap>
@@ -376,10 +367,7 @@ export default async function StockPage({ params }: Props) {
               </table>
             </TableWrap>
             {allChains.length > chains.length && (
-              <p className="caption mt-2">
-                Plus {allChains.length - chains.length} chain{allChains.length - chains.length === 1 ? "" : "s"} with tokens but no onchain holder or DEX data:{" "}
-                {allChains.filter((c) => !chains.includes(c)).map(([, v]) => v.name).join(", ")}.
-              </p>
+              <p className="caption mt-2">Also on: {allChains.filter((c) => !chains.includes(c)).map(([, v]) => v.name).join(", ")} (no onchain data).</p>
             )}
           </Figure>
         ) : (

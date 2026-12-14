@@ -44,7 +44,7 @@ export default function ForecastsPage() {
       <PageHeader
         kicker="08 · Forecasts"
         title="Where Solana's tokenized stocks are heading"
-        lead="Two simple models fitted to weekly data: a Bass curve, for adoption that saturates, and a log-linear trend, for steady compounding. Each is tested on the last eight weeks it never saw, and every forecast is a range, not a number."
+        lead="Two simple models on weekly data, each tested on the last eight weeks it never saw. Every forecast is a range."
       />
       {series.length === 0 ? (
         <Pending title="Collecting">The models need at least 16 weeks of history: 8 to fit and 8 to test.</Pending>
@@ -55,14 +55,12 @@ export default function ForecastsPage() {
             <>
               <div className="mb-8 mt-4 border-t border-ink pt-6">
                 <div className="kicker">Context</div>
-                <p className="prose-col mt-2 text-ink-2">The same models on all-chain series, for scale. These are not specific to Solana.</p>
               </div>
               {ctx.map((s, i) => block(s, i, "Context"))}
             </>
           )}
         </>
       )}
-      <p className="caption mt-6">No single-number targets. Ranges are the 10th to 90th percentile of a block bootstrap of the residuals. Research only, not investment advice.</p>
     </div>
   );
 }

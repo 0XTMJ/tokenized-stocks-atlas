@@ -110,10 +110,7 @@ export default function SectorsPage() {
     );
   }
   const chartSec = sec.filter((r) => (num(r.holders_all_share) ?? 0) > 0.003 || (num(r.holders_solana_share) ?? 0) > 0.003 || (num(r.market_cap_share) ?? 0) > 0.01);
-  const it = find(sec, "Information Technology");
   const pre = find(sec, "Pre-IPO / private");
-  const crypto = find(sec, "Crypto-linked");
-  const solTop = [...sec].sort((a, b) => (num(b.holders_solana) ?? 0) - (num(a.holders_solana) ?? 0));
   const overHeld = [...sec]
     .filter((r) => (num(r.holders_all_share) ?? 0) > 0.02)
     .sort((a, b) => (num(b.held_vs_mcap) ?? 0) - (num(a.held_vs_mcap) ?? 0))[0];
@@ -126,8 +123,6 @@ export default function SectorsPage() {
   const bi = find(etfTypes, "Broad index");
   const st = find(etfTypes, "Sector / thematic");
   const fi = find(etfTypes, "Fixed income");
-  const fiAll = find(ft, "Fixed income");
-  const levAll = find(ft, "Leveraged / inverse");
   const cri = find(etfTypes, "Country / region index");
   const etfHolders = num(etf?.holders_all) ?? 0;
   const share = (r?: SectorGroup) => (etfHolders && r ? (num(r.holders_all) ?? 0) / etfHolders : null);
@@ -135,7 +130,6 @@ export default function SectorsPage() {
   const listing = (S.stock_listing ?? []).filter((r) => (num(r.underlyings) ?? 0) > 0);
   const usCo = find(listing, "US-listed, US company");
   const frCo = find(listing, "US-listed, foreign company");
-  const foreign = find(listing, "Foreign-listed (HK, Korea)");
   const countries = (S.countries ?? []).filter((r) => r.group !== "United States").slice(0, 10);
 
   const W = S.wallets;
@@ -146,32 +140,24 @@ export default function SectorsPage() {
   const withStock = wN !== null ? wN - (num(secDim["0"]) ?? 0) : null;
   const oneSector = withStock ? (num(secDim["1"]) ?? 0) / withStock : null;
   const big = num(W?.wallets_1k);
-  const bigPct = (k: string) => (big ? (num(G[k]?.any_1k) ?? 0) / big : null);
-  const cov = S.coverage ?? {};
   const broad = num(t.broad_holders) ?? 0;
   const verdict = broad >= 0.6 ? "Mostly, yes." : broad >= 0.4 ? "About half." : "No: most hold other sectors.";
-  const itRatio = (num(t.it_holders) ?? 0) / (num(t.it_mcap) || 1);
-  const itVsCap = itRatio < 0.95 ? "a little less than" : itRatio > 1.05 ? "more than" : "in line with";
 
   return (
     <div>
       <PageHeader
         kicker="02 · Sectors"
         title="Do holders mostly hold tech?"
-        lead={`${verdict} Tech broadly, the Information Technology sector plus Communication Services (Alphabet, Meta, Netflix, Take-Two), has ${fmtPct(
-          t.broad_holders,
-        )} of holder positions in tokenized single stocks across chains and ${fmtPct(t.broad_solana)} on Solana. The Information Technology sector alone has ${fmtPct(
-          t.it_holders,
-        )}, ${itVsCap} its ${fmtPct(t.it_mcap)} of market cap; on Solana it is ${fmtPct(t.it_solana)}, because pre-IPO names take ${fmtPct(
-          pre?.holders_solana_share,
-        )} of Solana positions.`}
+        lead={`${verdict} Tech broadly (IT plus Communication Services) has ${fmtPct(t.broad_holders)} of single-stock holder positions across chains and ${fmtPct(
+          t.broad_solana,
+        )} on Solana.`}
       />
 
-      <HeroBlock cols={4} lead={<LeadFigure value={fmtPct(t.broad_solana)} label="of Solana holder positions in single stocks are in tech broadly (IT + Communication Services)" />}>
+      <HeroBlock cols={4} lead={<LeadFigure value={fmtPct(t.broad_solana)} label="of Solana single-stock holder positions are in tech (IT + Communication Services)" />}>
           <Stat label="Information Technology, Solana" value={fmtPct(t.it_solana)} sub={`${fmtPct(t.it_holders)} on all chains · ${fmtPct(t.it_mcap)} of market cap`} solana />
           <Stat label="Pre-IPO, Solana" value={fmtPct(pre?.holders_solana_share)} sub={`${fmtPct(pre?.holders_all_share)} on all chains · ${fmtPct(pre?.market_cap_share)} of market cap`} solana />
           <Stat label="ETFs' share of holder positions" value={fmtPct(etf?.holders_all_share)} sub={`${fmtPct(etf?.holders_solana_share)} on Solana · ${fmtPct(etf?.market_cap_share)} of market cap`} />
-          <Stat label="US companies, US-listed" value={fmtPct(usCo?.holders_all_share)} sub={`of single-stock positions · foreign companies ${fmtPct(frCo?.holders_all_share)}`} />
+          <Stat label="US companies, US-listed" value={fmtPct(usCo?.holders_all_share)} sub="of single-stock positions" />
       </HeroBlock>
 
       <Section
@@ -185,16 +171,11 @@ export default function SectorsPage() {
                 {fmtPct(overHeld.market_cap_share)} of market cap.{" "}
               </>
             )}
-            {num(t.spacex_holders_share) !== null && (
-              <>
-                SpaceX, listed on Nasdaq and filed here under Industrials (aerospace), alone has {fmtPct(t.spacex_holders_share)} of single-stock positions; counted as tech, tech broadly would be {fmtPct((num(t.broad_holders) ?? 0) + (num(t.spacex_holders_share) ?? 0))}.
-              </>
-            )}
           </>
         }
       >
         <div className="grid gap-12 lg:grid-cols-2">
-          <Figure title="Solana: share of holder positions and of DEX volume" sub="Single stocks, by the company's sector." source={SRC} asOf={as} csv={S.csv_sectors}>
+          <Figure title="Solana: share of holder positions and of DEX volume" source={SRC} asOf={as} csv={S.csv_sectors}>
             <HBarPair
               fmt="share"
               data={chartSec as unknown as Row[]}
@@ -205,7 +186,7 @@ export default function SectorsPage() {
               ]}
             />
           </Figure>
-          <Figure title="All chains: share of holder positions and of market cap" sub="Above its market-cap bar, a sector has more holders than its value suggests." source={SRC} asOf={as} csv={S.csv_sectors}>
+          <Figure title="All chains: share of holder positions and of market cap" source={SRC} asOf={as} csv={S.csv_sectors}>
             <HBarPair
               fmt="share"
               data={chartSec as unknown as Row[]}
@@ -221,7 +202,7 @@ export default function SectorsPage() {
         <div className="mt-10">
           <Figure
             title="Every sector"
-            sub="Held vs value = share of holder positions ÷ share of market cap; above 1× means more holders than the sector's value would suggest. Positions count a wallet once per token."
+            sub="Held vs value: share of positions ÷ share of market cap."
             source={SRC}
             asOf={as}
             csv={S.csv_sectors}
@@ -229,13 +210,6 @@ export default function SectorsPage() {
             <GroupTable rows={sec} top={S.top_by_sector} first="Sector" />
           </Figure>
         </div>
-        {crypto && it && (
-          <p className="caption mt-4">
-            Value and holders part ways at the extremes: crypto-linked companies (Strategy, Circle, Coinbase, miners and token treasuries) are {fmtPct(crypto.market_cap_share)} of market cap but{" "}
-            {fmtPct(crypto.holders_all_share)} of holder positions; pre-IPO tokens are {fmtPct(pre?.market_cap_share)} of market cap but {fmtPct(pre?.holders_all_share)} of positions. Solana&apos;s most-held sector is{" "}
-            {solTop[0]?.group}, then {solTop[1]?.group}.
-          </p>
-        )}
       </Section>
 
       <Section title={etfCard?.title ?? "ETFs against single stocks"} lead={etfCard?.sentence ?? undefined}>
@@ -247,7 +221,7 @@ export default function SectorsPage() {
           <Stat label="Fixed income" value={fmtUsd(fi?.market_cap)} sub={`market cap · ${fmtInt(fi?.holders_all)} positions in ${fmtInt(fi?.underlyings)} funds`} />
         </StatRow>
         <div className="grid gap-12 lg:grid-cols-2">
-          <Figure title="By fund type: holder positions against market cap" sub="All chains. Single stocks are one type; ETFs split by what they hold." source="CoinGecko /rwas/markets and onchain token info; fund types hand-checked" asOf={as} csv={S.csv_fund_types}>
+          <Figure title="By fund type: holder positions against market cap" sub="All chains." source="CoinGecko /rwas/markets and onchain token info; fund types hand-checked" asOf={as} csv={S.csv_fund_types}>
             <HBarPair
               fmt="share"
               data={ft as unknown as Row[]}
@@ -259,7 +233,7 @@ export default function SectorsPage() {
               tone="context"
             />
           </Figure>
-          <Figure title="ETFs only: holder positions against 24 h volume" sub="Leveraged funds trade far more than they are held; fixed income is held for value, not by many wallets." source="CoinGecko /rwas/markets and onchain token info; fund types hand-checked" asOf={as} csv={S.csv_etf_types}>
+          <Figure title="ETFs only: holder positions against 24 h volume" source="CoinGecko /rwas/markets and onchain token info; fund types hand-checked" asOf={as} csv={S.csv_etf_types}>
             <HBarPair
               fmt="share"
               data={etfTypes as unknown as Row[]}
@@ -273,24 +247,17 @@ export default function SectorsPage() {
           </Figure>
         </div>
         <div className="mt-10">
-          <Figure title="Every fund type" sub="Shares are of all tokenized stocks and ETFs." source="CoinGecko /rwas/markets and onchain token info; fund types hand-checked" asOf={as} csv={S.csv_fund_types}>
+          <Figure title="Every fund type" source="CoinGecko /rwas/markets and onchain token info; fund types hand-checked" asOf={as} csv={S.csv_fund_types}>
             <GroupTable rows={ft} top={S.top_by_fund_type} first="Fund type" />
           </Figure>
         </div>
-        {fiAll && bi && st && (
-          <p className="caption mt-4">
-            Index against sector funds: the {fmtInt(bi.underlyings)} broad index ETFs have {fmtInt(bi.holders_per_underlying)} positions each on average, the {fmtInt(st.underlyings)} sector and thematic ETFs{" "}
-            {fmtInt(st.holders_per_underlying)}. Fixed income ({fmtInt(fiAll.underlyings)} funds: Treasury bills, Treasuries, corporate and high-yield bonds, CLOs) is {fmtPct(fiAll.market_cap_share, 1)} of all tokenized value and{" "}
-            {fmtPct(fiAll.holders_all_share, 1)} of holder positions{levAll ? `; leveraged and inverse ETFs are ${fmtPct(levAll.volume_share)} of all volume.` : "."}
-          </p>
-        )}
       </Section>
 
       <Section
         title="US-listed or foreign"
-        lead={`${fmtPct(usCo?.holders_all_share)} of single-stock holder positions are in US companies listed in the US. Foreign companies listed in the US (ADRs such as Alibaba, SK Hynix and TSMC) have ${fmtPct(
+        lead={`${fmtPct(usCo?.holders_all_share)} of single-stock holder positions are in US companies listed in the US; foreign companies listed in the US (ADRs) have ${fmtPct(
           frCo?.holders_all_share,
-        )}, and shares listed abroad (Hong Kong, Korea) ${fmtPct(foreign?.holders_all_share, 2)}. Pre-IPO companies are not listed anywhere.`}
+        )}.`}
       >
         <div className="grid gap-12 lg:grid-cols-2">
           <Figure title="Single stocks by listing: holder positions on Solana and all chains" source={SRC} asOf={as} csv={S.csv_stock_listing}>
@@ -304,7 +271,7 @@ export default function SectorsPage() {
               ]}
             />
           </Figure>
-          <Figure title="Foreign companies by country" sub="Single stocks whose company is outside the US, wherever listed." source={SRC} asOf={as} csv={S.csv_countries}>
+          <Figure title="Foreign companies by country" source={SRC} asOf={as} csv={S.csv_countries}>
             <TableWrap>
               <table className="data-table">
                 <thead>
@@ -334,7 +301,7 @@ export default function SectorsPage() {
           </Figure>
         </div>
         <div className="mt-10">
-          <Figure title="Every listing group" sub="ETFs are grouped by where their exposure is." source={SRC} asOf={as} csv={S.csv_listing}>
+          <Figure title="Every listing group" source={SRC} asOf={as} csv={S.csv_listing}>
             <GroupTable rows={(S.listing ?? []).filter((r) => (num(r.underlyings) ?? 0) > 0)} top={S.top_by_listing} first="Listing" />
           </Figure>
         </div>
@@ -342,23 +309,16 @@ export default function SectorsPage() {
 
       <Section
         title="Wallets on Solana, by what they hold"
-        lead="Holder positions count a wallet once per token. The daily wallet scan reads every Solana stock-token account and keeps, per wallet, which groups it holds, then stores only the counts."
       >
         {W && wN ? (
           <>
             <StatRow className="mb-6">
               <Stat label="Hold any tech stock (IT + Comm.)" value={fmtPct(wpct("exposure:Tech (IT + Communication)"))} sub={`${fmtInt(G["exposure:Tech (IT + Communication)"]?.any)} wallets`} solana />
-              <Stat label="Hold any ETF" value={fmtPct(wpct("kind:ETF"))} sub={`${fmtInt(G["kind:ETF"]?.any)} wallets · ${fmtPct(wpct("kind:ETF", "only"))} hold only ETFs`} solana />
+              <Stat label="Hold any ETF" value={fmtPct(wpct("kind:ETF"))} sub={`${fmtInt(G["kind:ETF"]?.any)} wallets`} solana />
               <Stat label="Hold any fixed-income fund" value={fmtPct(wpct("type:Fixed income"), 2)} sub={`${fmtInt(G["type:Fixed income"]?.any)} wallets`} solana />
               <Stat label="Hold stocks from one sector only" value={fmtPct(oneSector)} sub="of wallets holding any single stock" solana />
               <Stat label="Hold pre-IPO tokens" value={fmtPct(wpct("sector:Pre-IPO / private"))} sub={`${fmtInt(G["sector:Pre-IPO / private"]?.any)} wallets`} solana />
             </StatRow>
-            {big ? (
-              <p className="caption mb-8">
-                Among the {fmtInt(big)} wallets worth $1,000 or more: {fmtPct(bigPct("exposure:Tech (IT + Communication)"))} hold a tech stock, {fmtPct(bigPct("kind:ETF"))} hold an ETF and{" "}
-                {fmtPct(bigPct("type:Fixed income"), 1)} a fixed-income fund. Scan of {String(W.as_of ?? "").slice(0, 10)}; {fmtInt(wN)} wallets.
-              </p>
-            ) : null}
             <TableWrap>
               <table className="data-table">
                 <thead>
@@ -387,17 +347,17 @@ export default function SectorsPage() {
                 </tbody>
               </table>
             </TableWrap>
-            <p className="caption mt-3">Source: Helius getProgramAccountsV2 (every token account of every Solana stock mint), aggregated daily; no wallet address is stored. A wallet can hold several sectors, so shares add up to more than 100%.</p>
+            <p className="caption mt-3">A wallet can hold several sectors, so shares add up to more than 100%.</p>
           </>
         ) : (
-          <Pending title="Next scan">The daily wallet scan adds these counts from its next run. Holder positions above are already live.</Pending>
+          <Pending title="Next scan">Added by the next daily wallet scan.</Pending>
         )}
       </Section>
 
-      <Section title="The most-held underlyings and their labels" lead={`All ${fmtInt(cov.rwas)} stocks and ETFs are classified (${fmtInt(cov.unclassified)} unclassified): ${fmtInt(cov.by_source?.["Nasdaq industry"])} from Nasdaq.com's industry labels mapped to GICS-style sectors, ${fmtInt(cov.by_source?.["hand-checked"])} hand-checked (every ETF, pre-IPO and foreign listing, crypto-linked companies and GICS corrections). How: `}>
-        <p className="-mt-4 mb-6 text-[0.95rem]">
+      <Section title="The most-held underlyings and their labels">
+        <p className="-mt-2 mb-6 text-[0.95rem]">
           <Link className="link" href="/method#sectors-fund-types-and-listings" prefetch={false}>
-            Method → sectors, fund types and listings
+            How they are classified →
           </Link>
         </p>
         <Figure source={SRC} asOf={as} csv={S.csv_classification}>

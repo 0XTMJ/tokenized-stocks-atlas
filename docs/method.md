@@ -1,6 +1,6 @@
 # Method
 
-This is an atlas of tokenized stocks **on Solana**: who holds them, where and when they trade, which issuers lead, and where it is heading. Other chains appear only as context, so Solana's figures have a baseline. Everything is computed from public data by the code in this repository. CoinGecko's API is the main source; every chart names the endpoint it comes from and links to its CSV.
+This is an atlas of tokenized stocks **on Solana**: who holds them, where and when they trade, which issuers lead, and where it is heading. Other chains appear only as context, so Solana's figures have a baseline. Everything is computed from public data by the code in this repository. CoinGecko's API is the main source; every chart names the endpoint it comes from.
 
 ## Universe
 
@@ -112,7 +112,7 @@ Raw "top-10 share" counts pools, issuer treasuries and exchanges as if they were
 2. pool addresses we know from CoinGecko's pool data for the same token;
 3. addresses that appear in the top 40 of five or more different tokens. A wallet that is a top holder of many tokenized stocks at once is almost always a custodian, exchange or protocol, not an end owner.
 
-We publish the full exclusion list (address, reason, how many tokens) as a CSV, and show the top-10 share both before and after. Rule 3 is a heuristic: it can exclude a genuine large investor who holds many names, which would make concentration look lower than it is.
+We list the excluded addresses (address, reason, how many tokens) on the Holders page, and show the top-10 share both before and after. Rule 3 is a heuristic: it can exclude a genuine large investor who holds many names, which would make concentration look lower than it is.
 
 ## Wallet concentration on Solana
 
@@ -212,4 +212,4 @@ The collector logs how many requests each run made (`collector_runs.detail.calls
 
 ## Attribution
 
-Market data provided by [CoinGecko](https://www.coingecko.com/en/api). Company market caps, US listings and industry labels from Nasdaq.com (dated in the CSVs). Solana prices and Token-2022 multipliers from Jupiter's Price API.
+Market data provided by [CoinGecko](https://www.coingecko.com/en/api). Company market caps, US listings and industry labels from Nasdaq.com (dated in `reference/`). Solana prices and Token-2022 multipliers from Jupiter's Price API.

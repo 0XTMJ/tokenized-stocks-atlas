@@ -155,8 +155,8 @@ export function Pending({ children, title = "Not available" }: { children: React
 }
 
 /**
- * Source line under a chart or table. On the site it is one quiet word, "Source", with the full source,
- * as-of date and CoinGecko attribution in the Source tooltip (the site header and footer carry the attribution).
+ * Source line under a chart or table. On the site it shows nothing but `extra` (a note such as excluded outliers);
+ * the sources live on /method and in the footer.
  * full: the spelled-out line, for cards and embeds that travel off the site.
  * No CSV links: the site offers no data downloads (csv is accepted and ignored so callers need not change).
  * coingecko={false} drops the CoinGecko credit, for the few figures built only from other sources (Solana RPC, Archer).
@@ -175,17 +175,7 @@ export function SourceFooter({
   full?: boolean;
   coingecko?: boolean;
 }) {
-  if (!full) {
-    const tip = [source ? `Source: ${source}.` : null, coingecko ? "Data: CoinGecko API." : null, asOf ? `As of ${asOf}.` : null].filter(Boolean).join(" ");
-    return (
-      <div className="mt-2 flex flex-wrap items-baseline gap-x-2 text-[11px] leading-snug text-ink-3">
-        <span tabIndex={0} title={tip} aria-label={tip} className="cursor-help underline decoration-dotted decoration-rule-strong underline-offset-2 hover:text-ink-2">
-          Source
-        </span>
-        {extra && <span className="flex gap-2">· {extra}</span>}
-      </div>
-    );
-  }
+  if (!full) return extra ? <div className="mt-2 text-[11px] leading-snug text-ink-3">{extra}</div> : null;
   return (
     <div className="caption mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-1">
       {source && <span className="min-w-0 break-words">Source: {source}.</span>}

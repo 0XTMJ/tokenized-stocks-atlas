@@ -33,7 +33,10 @@ function collect(): Item[] {
     const target = h.closest("section") ?? h;
     if (seen.has(target)) return;
     seen.add(target);
-    const label = (target.getAttribute("data-toc") || h.textContent || "").replace(/\s+/g, " ").trim();
+    // A section's data-toc is its short label; a bare heading is cut to its first two words.
+    const own = target.getAttribute("data-toc");
+    const text = (own || h.textContent || "").replace(/\s+/g, " ").trim();
+    const label = own || text.split(" ").length <= 2 ? text : text.split(" ").slice(0, 2).join(" ").replace(/[,:;.]$/, "");
     if (!label) return;
     let id = target.id;
     if (!id) {
@@ -131,9 +134,9 @@ export default function PageToc() {
       }}
       className={`toc-rail fixed left-0 top-1/2 z-30 hidden -translate-y-1/2 lg:block ${open ? "is-open" : ""} ${awake || open ? "is-awake" : ""}`}
     >
-      <div className="toc-panel py-5 pl-4 pr-10">
-        <div className="toc-title kicker mb-3">On this page</div>
-        <ol className="space-y-[3px]">
+      <div className="toc-panel py-5 pl-4 pr-6">
+        <div className="toc-title kicker mb-3 !text-ink-2">On this page</div>
+        <ol className="space-y-1">
           {items.map((it) => {
             const on = it.id === active;
             return (
@@ -143,10 +146,10 @@ export default function PageToc() {
                   onClick={(e) => go(e, it.id)}
                   aria-current={on ? "location" : undefined}
                   title={it.label}
-                  className={`toc-link group flex items-center gap-3 py-[3px] text-[13px] leading-snug focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solana ${on ? "text-solana" : "text-ink-2 hover:text-ink"}`}
+                  className={`toc-link group flex items-center gap-2.5 py-[3px] text-[14px] leading-snug focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solana ${on ? "font-semibold text-solana" : "text-ink hover:text-solana"}`}
                 >
-                  <span aria-hidden className={`toc-tick block h-[2px] shrink-0 rounded-full transition-all duration-200 ${on ? "w-5 bg-solana" : "w-3 bg-rule-strong group-hover:w-4 group-hover:bg-ink-3"}`} />
-                  <span className="toc-label max-w-[15rem] truncate">{it.label}</span>
+                  <span aria-hidden className={`toc-tick block h-[3px] shrink-0 rounded-full transition-all duration-200 ${on ? "w-6 bg-solana" : "w-4 bg-ink-3 group-hover:w-5 group-hover:bg-solana"}`} />
+                  <span className="toc-label">{it.label}</span>
                 </a>
               </li>
             );

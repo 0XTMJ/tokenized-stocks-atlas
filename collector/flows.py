@@ -5,9 +5,10 @@ CoinGecko's onchain data sums the volume of pools it indexes. Three kinds of tra
 * jupiter_stats: Jupiter's own 24 h buy and sell volume per token (Tokens API v2), which counts trades on venues
   Jupiter indexes but CoinGecko does not (prop AMMs, order books such as Archer). A second measure of the same
   market, not an addition to it.
-* ondo_flow: Ondo's Solana tokens trade by request for quote (Jupiter Z): Ondo mints the token when a buyer is filled
-  (MintWithUsdc) and burns it when a seller is (RedeemForUsdc). No pool is involved, so neither CoinGecko nor
-  Jupiter's quote API sees it. We read every transaction of Ondo's mint program and keep hourly totals per token.
+* ondo_flow: Ondo's Solana tokens trade by request for quote (Jupiter Z, Titan): Ondo mints the token when a buyer is
+  filled (MintWithUsdc) and burns it when a seller is (RedeemForUsdc). No pool is involved, so neither CoinGecko nor
+  Jupiter's quote API sees it. We read every transaction of Ondo's mint program and keep hourly totals per token and
+  router (see _router).
 * archer: Archer, an onchain order book that CoinGecko does not index. Its markets are read from the chain (base mint
   at byte 40 and quote mint at byte 72 of each market account); its protocol volume comes from its public stats
   endpoint. Per-market volume needs an Archer API key (ARCHER_API_KEY), so without one only the totals are kept.
@@ -81,6 +82,38 @@ MAX_TX_VERSION = 1          # Ondo's fills include version-1 transactions; askin
 MAX_FAILED_SHARE = 0.01     # a run with more failed reads than this keeps no totals and is read again next time
 
 
+# Which router brought an Ondo fill. Jupiter Z settles through Jupiter's order engine (documented); Titan has no
+# settlement program of its own, so its fills are known by its co-signing key and its fee wallet (inferred from the
+# chain and Titan's RFQ docs, not confirmed by Titan). Checked in this order; anything else is a direct mint/redeem.
+JUPITER_Z = "61DFfeTKM7trxYcPQCM78bJ794ddZprZpAwAnLiwTpYH"
+JUPITER_ROUTE = {"fd3nMFYTQjX1yr5ER8u7tPdHJB7qt8RpDpNtLQX2Br5", "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4"}
+TITAN_SIGNER = "6J6ESRyAdJ9oUoeVs8GrVQz2DsupcGrueWEGjbQMneeU"
+TITAN_FEE_OWNER = "FdTEHJ9f7v2CmUph93TK1wn1obpSY4vKvSQvZoxuskKs"
+OTHER_RFQ = {"sKrfqqbScLzZF3e1sbCfccPFEbCvofnQUGixEAgUGbs"}
+
+
+def _router(tx: dict) -> str:
+    msg = (tx.get("transaction") or {}).get("message") or {}
+    progs = {ix.get("programId") for ix in msg.get("instructions") or []}
+    keys = msg.get("accountKeys") or []
+    signers = {k.get("pubkey") for k in keys if isinstance(k, dict) and k.get("signer")}
+    if JUPITER_Z in progs:
+        return "Jupiter Z"
+    if progs & JUPITER_ROUTE:
+        return "Jupiter route"
+    meta = tx.get("meta") or {}
+    pre = {b["accountIndex"]: float(b["uiTokenAmount"].get("uiAmount") or 0) for b in meta.get("preTokenBalances") or []
+           if b.get("owner") == TITAN_FEE_OWNER and b.get("mint") in STABLES}
+    fee = any(b.get("owner") == TITAN_FEE_OWNER and b.get("mint") in STABLES
+              and float(b["uiTokenAmount"].get("uiAmount") or 0) > pre.get(b["accountIndex"], 0.0)
+              for b in meta.get("postTokenBalances") or [])
+    if TITAN_SIGNER in signers or fee:
+        return "Titan"
+    if progs & OTHER_RFQ:
+        return "Other RFQ"
+    return "Direct"
+
+
 def _ondo_tx(tx: dict, ondo_mints: set[str]) -> dict | None:
     """One Ondo mint-program transaction -> {mint, kind, usd, tokens}, or None if it is not a mint or redeem."""
     meta = tx.get("meta") or {}
@@ -105,7 +138,7 @@ def _ondo_tx(tx: dict, ondo_mints: set[str]) -> dict | None:
     for m, d in stock.values():
         by_mint[m] = max(by_mint[m], abs(d))
     mint = max(by_mint, key=by_mint.get)
-    return {"mint": mint, "kind": kind, "ix": ixs[0], "usd": usd, "tokens": by_mint[mint]}
+    return {"mint": mint, "kind": kind, "ix": ixs[0], "usd": usd, "tokens": by_mint[mint], "router": _router(tx)}
 
 
 async def ondo_flow(rpc, ondo_mints: set[str], last_sig: str | None) -> dict:
@@ -148,7 +181,8 @@ async def ondo_flow(rpc, ondo_mints: set[str], last_sig: str | None) -> dict:
         if f["usd"] <= 0:
             no_usd += 1
         h = dt.datetime.fromtimestamp(tx.get("blockTime") or s.get("blockTime") or 0, dt.timezone.utc).strftime("%Y-%m-%dT%H:00:00Z")
-        r = hours.setdefault((h, f["mint"], f["kind"]), {"h": h, "mint": f["mint"], "kind": f["kind"], "n": 0, "usd": 0.0, "tokens": 0.0})
+        r = hours.setdefault((h, f["mint"], f["kind"], f["router"]),
+                             {"h": h, "mint": f["mint"], "kind": f["kind"], "router": f["router"], "n": 0, "usd": 0.0, "tokens": 0.0})
         r["n"] += 1
         r["usd"] += f["usd"]
         r["tokens"] += f["tokens"]

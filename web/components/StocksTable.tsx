@@ -24,18 +24,24 @@ export type SlimStock = {
   solHoldersN: number | null;
   solVol: number | null;
   solLiq: number | null;
+  holdersAll: number | null;
+  sector: string | null;
+  fundType: string | null;
+  listing: string | null;
 };
 
-type Key = "name" | "solTokens" | "solHoldersN" | "solHolders" | "solVol" | "solLiq" | "mcap" | "issuers" | "chains" | "perpX";
+type Key = "name" | "sector" | "solTokens" | "solHoldersN" | "solHolders" | "solVol" | "solLiq" | "holdersAll" | "mcap" | "issuers" | "chains" | "perpX";
 
 // Solana columns first; all-chain columns after the rule are context.
 const COLS: { key: Key; label: string; num: boolean; ctx?: boolean }[] = [
   { key: "name", label: "Stock", num: false },
+  { key: "sector", label: "Sector / holds", num: false },
   { key: "solTokens", label: "Solana tokens", num: true },
   { key: "solHoldersN", label: "Solana holders", num: true },
   { key: "solHolders", label: "Share of all holders", num: true },
   { key: "solVol", label: "Solana DEX vol 24 h", num: true },
   { key: "solLiq", label: "Solana DEX liquidity", num: true },
+  { key: "holdersAll", label: "Holders, all chains", num: true, ctx: true },
   { key: "mcap", label: "Market cap, all chains", num: true, ctx: true },
   { key: "issuers", label: "Issuers", num: true, ctx: true },
   { key: "chains", label: "Chains", num: true, ctx: true },
@@ -48,6 +54,8 @@ export default function StocksTable({ rows }: { rows: SlimStock[] }) {
   const [q, setQ] = useState("");
   const [type, setType] = useState<"all" | "stock" | "etf" | "preipo">("all");
   const [solOnly, setSolOnly] = useState(true);
+  const [sector, setSector] = useState("");
+  const sectors = useMemo(() => [...new Set(rows.map((r) => r.sector).filter((x): x is string => !!x))].sort(), [rows]);
   const [sort, setSort] = useState<{ key: Key; dir: 1 | -1 }>({ key: "solHoldersN", dir: -1 });
   const [limit, setLimit] = useState(PAGE);
 
@@ -58,6 +66,7 @@ export default function StocksTable({ rows }: { rows: SlimStock[] }) {
       if (type === "etf" && r.type !== "etf") return false;
       if (type === "preipo" && !r.preIpo) return false;
       if (solOnly && !(r.solTokens && r.solTokens > 0)) return false;
+      if (sector && r.sector !== sector) return false;
       if (s && !r.name.toLowerCase().includes(s) && !r.symbol.toLowerCase().includes(s)) return false;
       return true;
     });
@@ -65,14 +74,14 @@ export default function StocksTable({ rows }: { rows: SlimStock[] }) {
     out.sort((a, b) => {
       const av = a[key];
       const bv = b[key];
-      if (key === "name") return dir * String(av).localeCompare(String(bv));
+      if (key === "name" || key === "sector") return dir * String(av ?? "~").localeCompare(String(bv ?? "~"));
       if (av == null && bv == null) return 0;
       if (av == null) return 1;
       if (bv == null) return -1;
       return dir * ((av as number) - (bv as number));
     });
     return out;
-  }, [rows, q, type, solOnly, sort]);
+  }, [rows, q, type, solOnly, sector, sort]);
 
   const counts = useMemo(
     () => ({
@@ -85,7 +94,7 @@ export default function StocksTable({ rows }: { rows: SlimStock[] }) {
   );
 
   function clickSort(key: Key) {
-    setSort((s) => (s.key === key ? { key, dir: s.dir === 1 ? -1 : 1 } : { key, dir: key === "name" ? 1 : -1 }));
+    setSort((s) => (s.key === key ? { key, dir: s.dir === 1 ? -1 : 1 } : { key, dir: key === "name" || key === "sector" ? 1 : -1 }));
   }
 
   return (
@@ -136,6 +145,22 @@ export default function StocksTable({ rows }: { rows: SlimStock[] }) {
             </button>
           ))}
         </div>
+        <select
+          value={sector}
+          onChange={(e) => {
+            setSector(e.target.value);
+            setLimit(PAGE);
+          }}
+          aria-label="Sector"
+          className="h-8 border-0 border-b border-ink-3 bg-transparent pr-6 text-[0.875rem] text-ink outline-none focus:border-solana"
+        >
+          <option value="">Every sector</option>
+          {sectors.map((x) => (
+            <option key={x} value={x}>
+              {x}
+            </option>
+          ))}
+        </select>
         <span className="figure ml-auto text-[0.8125rem] text-ink-3">{filtered.length} rows</span>
       </div>
       <div className="pin-first overflow-x-auto">
@@ -145,7 +170,7 @@ export default function StocksTable({ rows }: { rows: SlimStock[] }) {
               {COLS.map((c) => (
                 <th
                   key={c.key}
-                  className={`${c.num ? "num" : ""} ${c.key === "mcap" ? "border-l border-rule pl-3" : ""} ${c.ctx ? "!text-ink-3" : "!text-ink-2"}`}
+                  className={`${c.num ? "num" : ""} ${c.key === "holdersAll" ? "border-l border-rule pl-3" : ""} ${c.ctx ? "!text-ink-3" : "!text-ink-2"}`}
                   aria-sort={sort.key === c.key ? (sort.dir === 1 ? "ascending" : "descending") : "none"}
                 >
                   <button type="button" onClick={() => clickSort(c.key)} className="whitespace-nowrap hover:text-ink">
@@ -175,12 +200,21 @@ export default function StocksTable({ rows }: { rows: SlimStock[] }) {
                     {r.type === "etf" && <span className="text-[0.75rem] text-ink-3">ETF</span>}
                   </div>
                 </td>
+                <td className="whitespace-nowrap text-[0.8125rem]">
+                  <span className="text-ink">{r.sector ?? <span className="text-ink-3">n/a</span>}</span>
+                  {(r.fundType || r.listing) && (
+                    <div className="text-[0.6875rem] leading-tight text-ink-3">
+                      {[r.fundType && r.fundType !== "Single stock" ? r.fundType : null, r.listing].filter(Boolean).join(" · ")}
+                    </div>
+                  )}
+                </td>
                 <td className="num">{r.solTokens ? fmtCount(r.solTokens) : <span className="text-ink-3">0</span>}</td>
                 <td className="num">{fmtCount(r.solHoldersN)}</td>
                 <td className="num text-ink-2">{fmtPct(r.solHolders)}</td>
                 <td className="num">{fmtUsd(r.solVol)}</td>
                 <td className="num">{fmtUsd(r.solLiq)}</td>
-                <td className="num border-l border-rule pl-3 text-ink-2">
+                <td className="num border-l border-rule pl-3 text-ink-2">{fmtCount(r.holdersAll)}</td>
+                <td className="num text-ink-2">
                   {fmtUsd(r.mcap)}
                   {r.chg != null && (
                     <span className={`ml-1.5 text-[0.6875rem] ${r.chg > 0 ? "text-positive" : r.chg < 0 ? "text-negative" : "text-ink-3"}`}>{fmtChange(r.chg)}</span>

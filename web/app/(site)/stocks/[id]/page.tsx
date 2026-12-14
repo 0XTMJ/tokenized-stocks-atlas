@@ -194,7 +194,7 @@ export default async function StockPage({ params }: Props) {
 
       {detail && nSol > 0 && (
         <>
-          <Section title="Its Solana tokens">
+          <Section toc="Solana tokens" title="Its Solana tokens">
             <Figure
               sub={[solDeps.some((d) => tokenById.get(d.token_id)?.price_basis === "token") ? PER_TOKEN_NOTE : null, solDeps.some((d) => { const t = tokenById.get(d.token_id); return t?.price_stale || t?.price_outlier; }) ? PRICE_FLAG_NOTE : null, solDeps.some((d) => tokenById.get(d.token_id)?.trade_quoted) ? TRADE_NOTE : null, solDeps.some((d) => tokenById.get(d.token_id)?.controls) ? CONTROLS_NOTE : null].filter(Boolean).join(" ") || undefined}
               source="CoinGecko /rwas/{id}?tokens=true, onchain token info and tokens/multi"
@@ -246,7 +246,7 @@ export default async function StockPage({ params }: Props) {
             </Figure>
           </Section>
 
-          <Section title="Pools and venues">
+          <Section toc="Pools" title="Pools and venues">
             {pools.length ? (
               <div className="grid gap-12 lg:grid-cols-[1fr_2fr]">
                 <Figure title="Volume by venue, 24 h" source="CoinGecko onchain pools per Solana mint" asOf={as}>
@@ -292,6 +292,7 @@ export default async function StockPage({ params }: Props) {
       {perps.length > 0 && psum && (
         <Section
           kicker="Context"
+          toc="Perps"
           title="Perps on this stock"
           lead={`${(num(psum.tickers) ?? 0) > (num(psum.venues) ?? 0) ? `${fmtInt(psum.tickers)} perps on ${fmtInt(psum.venues)} venues carry` : `${fmtInt(psum.venues)} perp venues carry`} ${fmtUsd(psum.oi)} of open interest.${num(psum.spot_vs_perp) !== null ? ` Its Solana tokens trade ${fmtSigned(psum.spot_vs_perp)} against the OI-weighted perp price.` : ""}`}
         >
@@ -337,7 +338,7 @@ export default async function StockPage({ params }: Props) {
         </Section>
       )}
 
-      <Section kicker="Context" title="Other chains" lead={`${fmtInt(s.n_tokens)} tokens from ${fmtInt(s.n_issuers)} issuers on ${fmtInt(s.n_chains)} chains.`}>
+      <Section kicker="Context" toc="Other chains" title="Other chains" lead={`${fmtInt(s.n_tokens)} tokens from ${fmtInt(s.n_issuers)} issuers on ${fmtInt(s.n_chains)} chains.`}>
         {chains.length ? (
           <Figure source="CoinGecko /rwas/{id}?tokens=true, onchain token info and tokens/multi" asOf={as}>
             <TableWrap>

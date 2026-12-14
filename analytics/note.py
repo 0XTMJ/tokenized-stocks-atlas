@@ -117,11 +117,11 @@ def build_note(c: dict, now: dt.datetime) -> dict:
             K.m("asof", str(g.index[-1].date()), "date")
             verb = "grew" if ch7 > 0 else "shrank"
             K.add("All chains: size", f"Tokenized stocks and ETFs {verb} {t7} in the week to {{{{metric:asof}}}}, to {lvl}.",
-                  lambda: (g.iloc[-1] / g.iloc[-8] - 1 > 0) == (ch7 > 0), 3 + abs(z7 or 0), "growth", "/forecasts")
+                  lambda: (g.iloc[-1] / g.iloc[-8] - 1 > 0) == (ch7 > 0), 3 + abs(z7 or 0), "growth", "/stocks")
         if ch30 is not None:
             t30 = K.m("mcap_30d", ch30, "spct")
             K.m("window30", "thirty", "text")
-            K.add("All chains: size", f"Over {{{{metric:window30}}}} days the change is {t30}.", lambda: True, 1.5, "growth", "/forecasts")
+            K.add("All chains: size", f"Over {{{{metric:window30}}}} days the change is {t30}.", lambda: True, 1.5, "growth", "/stocks")
         if rec == "high":
             K.m("record_days", back, "int")
             K.add("All chains: size", "That is the highest level in the {{metric:record_days}} days of history we hold.",
@@ -227,31 +227,8 @@ def build_note(c: dict, now: dt.datetime) -> dict:
         K.add("All chains: the tail", "The ten most traded names take {{metric:top10_share}} of volume; the bottom {{metric:tail_n}} have a "
               "median of {{metric:tail_median}} a day.", lambda: tail["top10_share"] > 0.5, 2, "markets", "/#long-tail")
 
-    # --- forecast
-    for s in [x for x in fc.get("series", []) if x.get("scope") == "solana"][:1]:
-        if s.get("status") == "ok" and s.get("preferred"):
-            mm = s["models"][s["preferred"]]
-            bt = mm.get("backtest", {})
-            last = mm["forecast"][11] if len(mm.get("forecast", [])) > 11 else None
-            if last and bt:
-                unit = "num" if s.get("unit") == "count" else "usd"
-                K.m("fc_low", last["p10"], unit)
-                K.m("fc_high", last["p90"], unit)
-                K.m("fc_date", last["d"], "date")
-                K.m("bt_mape", bt["mape"], "pct")
-                K.m("bt_cov", bt["coverage_80"], "pct")
-                K.m("fc_model", "Bass diffusion" if s["preferred"] == "bass" else "log-linear trend", "text")
-                K.m("band", 0.8, "pct")
-                K.m("cal_k", mm.get("calibration", {}).get("factor", 1.0), "x")
-                tail_txt = (" and the raw band caught only {{metric:bt_cov}} of actuals, so we widened it {{metric:cal_k}}."
-                            if bt["coverage_80"] < 0.8 else " and the band caught {{metric:bt_cov}} of actuals.")
-                K.add("Outlook", "The {{metric:fc_model}} model puts Solana holder positions between {{metric:fc_low}} and {{metric:fc_high}} by "
-                      "{{metric:fc_date}} ({{metric:band}} band); over the last eight weeks its forecasts missed by {{metric:bt_mape}} "
-                      "on average," + tail_txt, lambda: last["p10"] <= last["p50"] <= last["p90"], 2.8,
-                      "forecast", "/forecasts")
-
     items = sorted(K.items, key=lambda x: -x["score"])
-    order = ["Holders on Solana", "Trading on Solana", "When it trades", "Outlook", "All chains: size", "All chains: movers",
+    order = ["Holders on Solana", "Trading on Solana", "When it trades", "All chains: size", "All chains: movers",
              "All chains: perps vs spot", "All chains: the tail"]
     sections = []
     for sec in order:

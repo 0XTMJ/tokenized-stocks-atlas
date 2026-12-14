@@ -15,6 +15,9 @@ import {
   Tooltip,
   XAxis,
   YAxis,
+  Scatter,
+  ScatterChart,
+  ZAxis,
 } from "recharts";
 import {
   FONT_MONO,
@@ -173,6 +176,7 @@ export function HBarChart({
   maxLabel = 18,
   tone = "solana",
   log,
+  colorKey,
 }: {
   data: Record<string, unknown>[];
   x: string;
@@ -183,19 +187,22 @@ export function HBarChart({
   maxLabel?: number;
   tone?: Tone;
   log?: boolean;
+  /** a row field holding each bar's colour (issuer or chain colours); overrides tone and highlightKey */
+  colorKey?: string;
 }) {
   const rows = data.filter((r) => num(r[y]) !== null).map((r) => ({ ...r, [y]: num(r[y]) }));
   if (!rows.length) return <Empty />;
   const f = fmt ?? inferFmt(y);
   const h = Math.max(110, rows.length * 26 + 16);
   const across = rows.some((r) => isSolana(r[highlightKey || x]));
-  const color = (r: Record<string, unknown>) => (across ? (isSolana(r[highlightKey || x]) ? SOLANA : GREY) : TONE_1[tone]);
+  const color = (r: Record<string, unknown>) =>
+    colorKey && typeof r[colorKey] === "string" ? (r[colorKey] as string) : across ? (isSolana(r[highlightKey || x]) ? SOLANA : GREY) : TONE_1[tone];
   return (
     <div style={{ height: h }} className="w-full">
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={rows} layout="vertical" margin={{ top: 0, right: 64, bottom: 0, left: 4 }} barCategoryGap={6}>
           <XAxis type="number" hide scale={log ? "log" : "auto"} domain={log ? ["auto", "auto"] : [0, "auto"]} allowDataOverflow={!!log} />
-          <YAxis type="category" dataKey={x} {...axisProps} width={Math.min(7.5 * maxLabel, 140)} interval={0} tick={catTick(maxLabel)} />
+          <YAxis type="category" dataKey={x} {...axisProps} width={Math.min(7.3 * maxLabel + 8, 200)} interval={0} tick={catTick(maxLabel)} />
           <Tooltip cursor={cursorFill} content={makeTip(f)} />
           <Bar dataKey={y} name={label || y} maxBarSize={14} isAnimationActive={false}>
             {rows.map((r, i) => (
@@ -216,6 +223,8 @@ export function HBarPair({
   log,
   fmt,
   tone = "solana",
+  colors: colorsIn,
+  maxLabel = 16,
 }: {
   data: Record<string, unknown>[];
   x: string;
@@ -223,6 +232,9 @@ export function HBarPair({
   log?: boolean;
   fmt?: Fmt;
   tone?: Tone;
+  /** one colour per series, in order (defaults to the tone's pair) */
+  colors?: string[];
+  maxLabel?: number;
 }) {
   if (!data.length || !series.length) return <Empty />;
   const keys = series.map((s) => s[0]);
@@ -238,7 +250,7 @@ export function HBarPair({
   const positives = rows.flatMap((r) => keys.map((k) => num(r[k]))).filter((v): v is number => v !== null && v > 0);
   const lo = positives.length ? Math.pow(10, Math.floor(Math.log10(Math.min(...positives)))) : 1;
   const h = Math.max(130, rows.length * 38 + 20);
-  const colors = [TONE_1[tone], TONE_2[tone]];
+  const colors = colorsIn ?? [TONE_1[tone], TONE_2[tone]];
   return (
     <div className="w-full">
       <Key items={series.map(([, name], i) => ({ label: name, color: colors[i] ?? OTHER }))} />
@@ -246,7 +258,7 @@ export function HBarPair({
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={rows} layout="vertical" margin={{ top: 0, right: 56, bottom: 0, left: 4 }} barCategoryGap={8} barGap={2}>
             <XAxis type="number" hide scale={log ? "log" : "auto"} domain={log ? [lo, "dataMax"] : [0, "auto"]} allowDataOverflow={!!log} />
-            <YAxis type="category" dataKey={x} {...axisProps} width={118} interval={0} tick={catTick(16)} />
+            <YAxis type="category" dataKey={x} {...axisProps} width={Math.min(7.5 * maxLabel, 150)} interval={0} tick={catTick(maxLabel)} />
             <Tooltip cursor={cursorFill} content={makeTip(f)} />
             {series.map(([k, name], i) => (
               <Bar key={k} dataKey={k} name={name} fill={colors[i] ?? OTHER} maxBarSize={11} isAnimationActive={false}>
@@ -272,8 +284,13 @@ export function StackedShare({
   fmtValue = "pct",
   normalize = true,
   neutral = false,
+  palette,
+  maxCats = 7,
 }: {
   neutral?: boolean;
+  /** colour per stack key (issuer colours); with it, up to maxCats categories keep their own colour */
+  palette?: Record<string, string>;
+  maxCats?: number;
   rows: Record<string, unknown>[];
   groupKey: string;
   stackKey: string;
@@ -287,7 +304,16 @@ export function StackedShare({
   const totals = new Map<string, number>();
   for (const r of valid) totals.set(String(r[stackKey]), (totals.get(String(r[stackKey])) ?? 0) + (num(r[valueKey]) ?? 0));
   const order = [...totals.entries()].sort((a, b) => b[1] - a[1]).map((e) => e[0]);
-  const { colors, kept } = colorMap(order, neutral);
+  let colors: Record<string, string>;
+  let kept: string[];
+  if (palette) {
+    kept = order.slice(0, maxCats);
+    const greys = ["#8A8F98", "#B8B4AC", "#A39F97", "#CFCBC3"];
+    colors = Object.fromEntries(kept.map((k, i) => [k, palette[k] ?? greys[i % greys.length]]));
+    colors[OTHER_KEY] = OTHER;
+  } else {
+    ({ colors, kept } = colorMap(order, neutral));
+  }
   const keptSet = new Set(kept);
   const groups = new Map<string, Record<string, number>>();
   for (const r of valid) {
@@ -602,3 +628,94 @@ export function BacktestChart({
   );
 }
 
+
+// ------------------------------------------------------------------ scatter (log-log)
+
+export type ScatterPoint = { label: string; x: number; y: number; color?: string; href?: string; sub?: string };
+
+/** Points on log axes (holders against volume and the like), each with its own colour; a key names the groups. */
+export function LogScatter({
+  points,
+  xLabel,
+  yLabel,
+  xFmt = "int",
+  yFmt = "usd",
+  groups,
+  height = 340,
+}: {
+  points: ScatterPoint[];
+  xLabel: string;
+  yLabel: string;
+  xFmt?: Fmt;
+  yFmt?: Fmt;
+  groups?: { label: string; color: string }[];
+  height?: number;
+}) {
+  const pts = points.filter((p) => p.x > 0 && p.y > 0);
+  if (!pts.length) return <Empty />;
+  const lo = (v: number[]) => Math.pow(10, Math.floor(Math.log10(Math.min(...v))));
+  const hi = (v: number[]) => Math.pow(10, Math.ceil(Math.log10(Math.max(...v))));
+  const xs = pts.map((p) => p.x);
+  const ys = pts.map((p) => p.y);
+  const decades = (v: number[]) => {
+    const out: number[] = [];
+    for (let t = lo(v); t <= hi(v) * 1.0001; t *= 10) out.push(t);
+    return out;
+  };
+  return (
+    <div className="w-full">
+      {groups && groups.length > 0 && (
+        <div className="mb-3 flex flex-wrap gap-x-5 gap-y-1 text-[12px] text-ink-2">
+          {groups.map((g) => (
+            <span key={g.label} className="flex items-center gap-1.5">
+              <span className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: g.color }} />
+              {g.label}
+            </span>
+          ))}
+        </div>
+      )}
+      <div style={{ height }} className="w-full">
+        <ResponsiveContainer width="100%" height="100%">
+          <ScatterChart margin={{ top: 8, right: 16, bottom: 26, left: 4 }}>
+            <CartesianGrid {...grid} />
+            <XAxis
+              type="number"
+              dataKey="x"
+              scale="log"
+              domain={[lo(xs), hi(xs)]}
+              ticks={decades(xs)}
+              {...axisProps}
+              tickFormatter={(v) => fmtBy(xFmt, v)}
+              label={{ value: xLabel, position: "insideBottom", offset: -16, fontSize: 11, fill: INK_3, fontFamily: FONT_SANS }}
+            />
+            <YAxis type="number" dataKey="y" scale="log" domain={[lo(ys), hi(ys)]} ticks={decades(ys)} {...axisProps} width={56} tickFormatter={(v) => fmtBy(yFmt, v)} />
+            <ZAxis range={[46, 46]} />
+            <Tooltip
+              cursor={{ strokeDasharray: "3 3", stroke: RULE }}
+              content={({ active, payload }) => {
+                const p = payload?.[0]?.payload as ScatterPoint | undefined;
+                if (!active || !p) return null;
+                return (
+                  <TipBox
+                    title={p.label}
+                    items={[
+                      { name: xLabel, value: fmtBy(xFmt, p.x), color: p.color },
+                      { name: yLabel, value: fmtBy(yFmt, p.y) },
+                      ...(p.sub ? [{ name: p.sub, value: "" }] : []),
+                    ]}
+                  />
+                );
+              }}
+            />
+            <Scatter data={pts} isAnimationActive={false}>
+              {pts.map((p, i) => (
+                <Cell key={i} fill={p.color ?? SOLANA} fillOpacity={0.75} stroke="#FAF8F4" strokeWidth={1} />
+              ))}
+            </Scatter>
+          </ScatterChart>
+        </ResponsiveContainer>
+      </div>
+      <div className="caption -mt-1 text-right">{yLabel} (vertical) · log scales</div>
+    </div>
+  );
+}

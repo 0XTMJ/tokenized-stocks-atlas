@@ -138,6 +138,8 @@ export interface StockRow {
   /** GICS-style sector and fund type (from analytics/sectors.py); absent in older snapshots. */
   sector?: Str;
   fund_type?: Str;
+  listing_group?: Str;
+  country?: Str;
 }
 
 export interface Overview {
@@ -546,11 +548,15 @@ export interface OndoFlow {
   summary?: {
     from?: Str; as_of?: Str; usd_24h?: Num; fills_24h?: Num; buy_24h?: Num; sell_24h?: Num; days_7d?: Num; usd_7d?: Num;
     usd_7d_daily?: Num; usd_weekday_avg?: Num; weekdays?: Num; tokens_7d?: Num; fills_7d?: Num; median_fill_7d?: Num;
+    /** when router tagging (Jupiter Z, Titan...) starts, and how many hours it covers */
+    routers_from?: Str; routers_hours?: Num;
   };
   daily?: { d: string; buy?: Num; sell?: Num; usd?: Num; fills?: Num }[];
   tokens?: { mint?: Str; symbol?: Str; rwa_id?: Str; fills?: Num; usd?: Num }[];
+  routers?: { router?: Str; fills?: Num; usd?: Num; tokens?: Num; fill_share?: Num; usd_share?: Num }[];
   csv?: Str;
   csv_tokens?: Str;
+  csv_routers?: Str;
 }
 
 /** Archer's order-book markets on stock tokens (collector task archer). */
@@ -979,6 +985,8 @@ export interface PerpStock {
   hl_funding_apr?: Num;
   onchain_oi_share?: Num;
   funding_live_share?: Num;
+  /** Solana venues listing a perp on this stock. */
+  solana_venues?: Num;
   pre_ipo?: boolean | null;
 }
 

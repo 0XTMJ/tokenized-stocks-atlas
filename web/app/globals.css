@@ -382,10 +382,12 @@
 
 /* ---------------------------------------------------------------- page table of contents (PageToc) */
 .toc-rail {
-  opacity: 0.35;
-  transition: opacity 400ms ease;
+  opacity: 0.9;
+  transition: opacity 300ms ease;
 }
-.toc-rail.is-awake {
+.toc-rail.is-awake,
+.toc-rail:hover,
+.toc-rail:focus-within {
   opacity: 1;
   transition-duration: 150ms;
 }
@@ -408,12 +410,30 @@
   transition: max-width 220ms ease, opacity 160ms ease;
 }
 .toc-rail.is-open .toc-panel {
-  background: linear-gradient(to right, var(--paper) 0%, var(--paper) 78%, rgba(250, 248, 244, 0));
+  background: linear-gradient(to right, var(--paper) 0%, var(--paper) 82%, rgba(250, 248, 244, 0));
 }
 .toc-rail.is-open .toc-title,
 .toc-rail.is-open .toc-label {
-  max-width: 15rem;
+  max-width: 11rem;
   opacity: 1;
+}
+/* Wide screens have room in the margin: the labels stay open. */
+@media (min-width: 1440px) {
+  .toc-rail .toc-title,
+  .toc-rail .toc-label {
+    max-width: 7.25rem;
+    opacity: 1;
+    text-overflow: ellipsis;
+  }
+  .toc-rail.is-open .toc-panel {
+    background: transparent;
+  }
+}
+@media (min-width: 1600px) {
+  .toc-rail .toc-title,
+  .toc-rail .toc-label {
+    max-width: 10rem;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .toc-rail,

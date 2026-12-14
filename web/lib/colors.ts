@@ -26,10 +26,12 @@ export const WITHIN = [SOLANA, GREEN, GREY_2, GREY];
 export const ACROSS = [GREY_2, GREY, "#A39F97", "#CFCBC3"];
 export const MAX_CATS = 4;
 
-/** "solana" charts lead with purple; "context" charts (not about Solana) stay grey. */
+/** "solana" charts lead with purple and green; "context" charts (not about Solana) use blue and amber, never purple. */
 export type Tone = "solana" | "context";
-export const TONE_1: Record<Tone, string> = { solana: SOLANA, context: GREY_2 };
-export const TONE_2: Record<Tone, string> = { solana: GREEN, context: GREY };
+export const CONTEXT_1 = "#2F6FDE";
+export const CONTEXT_2 = "#F2A541";
+export const TONE_1: Record<Tone, string> = { solana: SOLANA, context: CONTEXT_1 };
+export const TONE_2: Record<Tone, string> = { solana: GREEN, context: CONTEXT_2 };
 
 export function isSolana(key: unknown): boolean {
   if (typeof key !== "string") return false;
@@ -69,4 +71,61 @@ export function colorMap(keys: string[], neutral = false): { colors: Record<stri
 
 export function barColor(label: unknown, tone: Tone = "solana"): string {
   return isSolana(label) ? SOLANA : tone === "solana" ? SOLANA : GREY_2;
+}
+
+// ------------------------------------------------------------------ named categories with their own colours
+// Issuers and chains keep one colour everywhere they appear, so a reader can follow xStocks or BNB Chain
+// from chart to chart. Solana stays purple; nothing else uses purple.
+
+const ISSUER_COLORS: [RegExp, string][] = [
+  [/^xstocks/i, "#2F6FDE"],
+  [/^backpack/i, "#E4572E"],
+  [/^ondo/i, "#12A4B6"],
+  [/^prestocks/i, "#F2A541"],
+  [/^btech|^bstocks/i, "#9A7B4F"],
+  [/^robinhood/i, "#3FA34D"],
+  [/^coinbase/i, "#1F4E9C"],
+  [/^tessera/i, "#D96BA0"],
+  [/^dinari/i, "#5C946E"],
+  [/^securitize/i, "#6B7280"],
+  [/^republic/i, "#A3A3A3"],
+];
+
+/** A stable colour for an issuer, by name ("xStocks", "Backpack Securities", "Ondo Finance"...). */
+export function issuerColor(name: unknown, i = 0): string {
+  const s = String(name ?? "");
+  for (const [re, c] of ISSUER_COLORS) if (re.test(s)) return c;
+  return [GREY_2, GREY, "#A39F97", "#CFCBC3"][i % 4];
+}
+
+const CHAIN_COLORS: Record<string, string> = {
+  solana: SOLANA,
+  bsc: "#E0A21B",
+  robinhood: "#3FA34D",
+  base: "#2F6FDE",
+  eth: "#4A5A8C",
+  ethereum: "#4A5A8C",
+  ton: "#12A4B6",
+  arbitrum: "#6FA8DC",
+  monad: "#D96BA0",
+  "x-layer": "#16181D",
+  hyperevm: "#5C946E",
+  hyperliquid: "#5C946E",
+  ink: "#E4572E",
+  avax: "#C0392B",
+  polygon_pos: "#9A7B4F",
+  mantle: "#7F8C8D",
+};
+
+/** A stable colour for a chain, by CoinGecko onchain network id. */
+export function chainColor(network: unknown): string {
+  return CHAIN_COLORS[String(network ?? "").toLowerCase()] ?? GREY;
+}
+
+/** Perp venues: Solana venues purple, Hyperliquid green, other onchain venues blue, centralised exchanges grey. */
+export function venueColor(v: { solana?: unknown; onchain?: unknown; ex?: unknown; venue?: unknown }): string {
+  if (v.solana) return SOLANA;
+  if (/hyperliquid/i.test(String(v.ex ?? v.venue ?? ""))) return "#3FA34D";
+  if (v.onchain) return "#2F6FDE";
+  return GREY;
 }

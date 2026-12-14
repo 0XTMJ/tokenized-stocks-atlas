@@ -43,7 +43,8 @@ export default async function NotePage({ params }: Props) {
   const dropped = Array.isArray(n.dropped) ? n.dropped : [];
   const thread = Array.isArray(n.thread) ? n.thread.filter((t) => typeof t === "string") : [];
   const polished = typeof n.polished === "string" ? n.polished : null;
-  const sections = n.sections ?? [];
+  // Forecasts were retired; older notes still carry their "Outlook" section, which is no longer shown.
+  const sections = (n.sections ?? []).filter((s) => s.heading !== "Outlook");
   const claims = sections.reduce((a, s) => a + (s.sentences?.length ?? 0), 0);
   return (
     <article className="max-w-[46rem]">
@@ -53,7 +54,7 @@ export default async function NotePage({ params }: Props) {
 
       <header className="mt-6 pb-10">
         <div className="kicker mb-4">
-          Weekly note <span className="mx-2 text-rule-strong">·</span>
+          Newsletter <span className="mx-2 text-rule-strong">·</span>
           <span className="figure num">{n.week}</span>
         </div>
         <h1 className="display text-[2.5rem] text-ink [text-wrap:balance] sm:text-[3.25rem]">{n.title || n.week}</h1>

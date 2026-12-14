@@ -2,23 +2,16 @@ import Link from "next/link";
 import CardView from "@/components/CardView";
 import Heatmap from "@/components/Heatmap";
 import Leaders from "@/components/Leaders";
-import StockSpotlight from "@/components/StockSpotlight";
 import { DrillArea, DrillButton } from "@/components/HeroDrill";
 import VenueShare from "@/components/VenueShare";
-import { CardChart, ForecastChart, HBarChart, HBarPair, TimeSeries, type CardChartSpec } from "@/components/charts";
+import { CardChart, HBarChart, HBarPair, TimeSeries, type CardChartSpec } from "@/components/charts";
 import { Chapter, Figure, Pending, ShareBars, Stat, StatRow, TableWrap } from "@/components/ui";
-import { asOf, getCards, getChains, getForecasts, getLiquidity, getNote, getNoteWeeks, getOverview, getSolana, getStocks, getWallets, type Card } from "@/lib/data";
+import { asOf, getCards, getChains, getLiquidity, getNote, getNoteWeeks, getOverview, getSectors, getSolana, getStocks, getWallets, type Card } from "@/lib/data";
 import { leaderScopes } from "@/lib/leaders";
-import { forecastPoints, unitFmt } from "@/lib/forecast";
 import { VENUE_SOURCE, venuePeriods } from "@/lib/venuePeriods";
 import { fmtCount, fmtInt, fmtPct, fmtUsd, fmtX, fracWords, num, ordinalWord, signedPct } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
-
-const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-function fmtMonth(d: string) {
-  return `${MONTHS[Number(d.slice(5, 7)) - 1] ?? ""} ${d.slice(0, 4)}`;
-}
 
 function Lead({ card }: { card?: Card }) {
   return card?.sentence ? <>{card.sentence}</> : null;
@@ -32,9 +25,7 @@ export default function Home() {
   const card = (id: string) => cards.find((c) => c.id === id && c.status !== "pending" && c.sentence);
   const as = asOf();
   const liq = getLiquidity();
-  const F = getForecasts();
-  const solFc = (F.series ?? []).filter((s) => s.scope === "solana" && s.status === "ok");
-  const holdFc = solFc.find((s) => /holder/i.test(s.name ?? ""));
+  const tech = getSectors().tech ?? {};
   const weeks = getNoteWeeks();
   const note = weeks[0] ? getNote(weeks[0]) : null;
   const usedIds = new Set(["sector-mix", "etfs-vs-stocks", "solana-holder-growth", "solana-venues", "amm-gap", "weekend-market", "solana-issuers", "stocks-as-quote", "holders-vs-volume", "perps-eat-spot"]);
@@ -49,16 +40,14 @@ export default function Home() {
       : issuers.length
         ? `${issuers[0].issuer_name} leads Solana on holders and trading.`
         : "Issuers on Solana";
-  const hb = holdFc ? holdFc.models?.[holdFc.preferred ?? ""]?.backtest : null;
-  const hEnd = holdFc ? holdFc.models?.[holdFc.preferred ?? ""]?.forecast?.slice(-1)[0] : null;
   const stocks = getStocks();
   const leaders = leaderScopes(stocks.rows);
-  const allLead = leaders[0]?.metrics.map((m) => m.rows[0]?.label) ?? [];
+  const allLead = (leaders.find((l) => l.key === "solana") ?? leaders[0])?.metrics.map((m) => m.rows[0]?.label) ?? [];
   const leadersHeadline =
     allLead.length === 3 && allLead.every((x) => x && x === allLead[0])
-      ? `${allLead[0]} leads on volume, liquidity and holders, across every chain.`
+      ? `On Solana, ${allLead[0]} leads on volume, liquidity and holders.`
       : allLead.length === 3 && allLead[0]
-        ? `${allLead[0]} leads on volume${allLead[1] === allLead[0] ? " and liquidity" : `, ${allLead[1]} on liquidity`}${allLead[2] === allLead[0] ? " and holders" : `, ${allLead[2]} on holders`}.`
+        ? `On Solana, ${allLead[0]} leads on volume${allLead[1] === allLead[0] ? " and liquidity" : `, ${allLead[1]} on liquidity`}${allLead[2] === allLead[0] ? " and holders" : `, ${allLead[2]} on holders`}.`
         : "The biggest tokenized stocks";
 
   // ---------------------------------------------------------------- hero drill-down panels
@@ -237,7 +226,7 @@ export default function Home() {
       <header className="pb-12 sm:pb-16">
         <div className="kicker mb-5">BasisPoint Atlas · Snapshot {as ?? "n/a"}</div>
         <h1 className="display max-w-[16ch] text-[2.75rem] text-ink sm:text-[4.25rem]">Tokenized stocks on Solana</h1>
-        <p className="standfirst prose-col mt-5">Who holds them, where and when they trade, which issuers lead, and where it is heading.</p>
+        <p className="standfirst prose-col mt-5">Who holds them, which issuers lead, and where and when they trade.</p>
 
         <DrillArea panels={panels}>
           <div className="mt-12 grid gap-10 border-t border-ink pt-8 md:grid-cols-[1.1fr_1fr] md:gap-16">
@@ -293,6 +282,7 @@ export default function Home() {
       <Chapter
         n="01"
         kicker="Who holds them"
+        toc="Holders"
         headline={k.wallets ? `${fmtInt(k.wallets)} wallets hold tokenized stocks on Solana.` : k.holders_30d_change != null ? `Holder positions on Solana ${(num(k.holders_30d_change) ?? 0) >= 0 ? "rose" : "fell"} ${fmtPct(Math.abs(num(k.holders_30d_change) ?? 0))} in thirty days.` : "Who holds them"}
         lead={k.wallets ? `${fmtCount(k.wallets_2plus)} hold two or more different stocks; ${fmtCount(k.wallets_1k)} hold $1,000 or more.` : `${fmtInt(S.tokens_over_1k_holders)} tokens have more than a thousand holders.`}
         more={{ href: "/holders", label: "Holders" }}
@@ -320,112 +310,11 @@ export default function Home() {
         </div>
       </Chapter>
 
-      {/* ------------------------------------------------------------ 02 leaders */}
+      {/* ------------------------------------------------------------ 02 issuers */}
       <Chapter
         n="02"
-        kicker="The biggest names"
-        toc="Leaders"
-        headline={leadersHeadline}
-        lead="The five tokenized stocks and ETFs with the most trading, the deepest pools and the most holders, on every chain or on Solana alone. Commodity and bond funds are left out."
-        more={{ href: "/stocks", label: "Every stock" }}
-      >
-        <Figure source="CoinGecko /rwas/markets and /rwas/{id}, onchain token info and pools per deployment" asOf={stocks.as_of ?? as} csv={stocks.csv}>
-          <Leaders scopes={leaders} />
-        </Figure>
-        <div className="mt-14 border-t border-rule pt-8">
-          <StockSpotlight rows={stocks.rows} listed="anthropic" preIpo="anthropic-pre-ipo" />
-        </div>
-      </Chapter>
-
-      {/* ------------------------------------------------------------ 03 sectors */}
-      <Chapter
-        n="03"
-        kicker="What they hold"
-        headline={sectorCard?.title ?? "What holders hold, by sector"}
-        lead={sectorCard?.sentence ?? undefined}
-        more={{ href: "/sectors", label: "Sectors" }}
-      >
-        {sectorCard || etfCard ? (
-          <div className="grid gap-12 lg:grid-cols-2">
-            {sectorCard && (
-              <Figure title="Holders against value, by sector" source={sectorCard.source} asOf={as} csv={sectorCard.csv}>
-                <CardChart chart={sectorCard.chart as CardChartSpec} />
-              </Figure>
-            )}
-            {etfCard && (
-              <Figure title={etfCard.title ?? "ETFs against single stocks"} source={etfCard.source} asOf={as} csv={etfCard.csv}>
-                <CardChart chart={etfCard.chart as CardChartSpec} />
-              </Figure>
-            )}
-          </div>
-        ) : (
-          <Pending>Needs sector labels.</Pending>
-        )}
-      </Chapter>
-
-      {/* ------------------------------------------------------------ 03 where */}
-      <Chapter
-        n="04"
-        kicker="Where they trade"
-        headline={`${fmtPct(1 - (num(S.n_mints_10k) ?? 0) / (num(S.n_mints) || 1))} of Solana stock tokens have no pool with over $10k in it.`}
-        lead={<Lead card={card("solana-venues")} />}
-        more={{ href: "/liquidity", label: "Trading on Solana" }}
-      >
-        <div className="grid gap-12 lg:grid-cols-2">
-          <Figure
-            title="Share of volume by venue"
-            source={VENUE_SOURCE}
-            asOf={as}
-            csv={S.csv_by_dex_stock_pairs}
-          >
-            <VenueShare periods={venuePeriodsList} />
-          </Figure>
-          <Figure
-            title="Most Solana stock tokens have no usable pool"
-            sub="Tokens by the liquidity of their deepest pool."
-            source="CoinGecko onchain pools per Solana mint"
-            asOf={as}
-            csv={S.csv_depth}
-          >
-            <HBarChart data={depth as Record<string, unknown>[]} x="bucket" y="mints" fmt="int" maxLabel={16} />
-          </Figure>
-        </div>
-        {card("amm-gap") && (
-          <p className="display mt-10 max-w-[44ch] border-l-2 border-solana pl-5 text-[1.375rem] leading-snug text-ink">{card("amm-gap")!.sentence}</p>
-        )}
-      </Chapter>
-
-      {/* ------------------------------------------------------------ 04 when */}
-      <Chapter
-        n="05"
-        kicker="When they trade"
-        headline={k.offhours_share != null ? `${fmtPct(k.offhours_share)} of Solana stock-token volume trades while the NYSE is closed.` : "When they trade"}
-        lead={
-          liq.offhours
-            ? `The NYSE is open ${fmtPct(openHours)} of the week, yet those hours carry ${fmtPct(openVol)} of the volume.`
-            : undefined
-        }
-        more={{ href: "/liquidity#when", label: "Hour by hour" }}
-      >
-        {liq.offhours_profile?.length ? (
-          <Figure
-            title="Volume by hour of the week, US Eastern time"
-            sub="Outlined: NYSE regular session."
-            source={`CoinGecko onchain pool OHLCV (hourly), top ${fmtInt(liq.offhours?.pools)} Solana pools by volume; NYSE calendar`}
-            asOf={as}
-            csv={liq.csv_offhours}
-          >
-            <Heatmap cells={liq.offhours_profile} />
-          </Figure>
-        ) : (
-          <Pending>Needs hourly pool OHLCV.</Pending>
-        )}
-      </Chapter>
-
-      {/* ------------------------------------------------------------ 05 issuers */}
-      <Chapter
-        n="06"
         kicker="Issuers on Solana"
+        toc="Issuers"
         headline={issuerHeadline}
         lead={<Lead card={card("solana-issuers")} />}
         more={{ href: "/issuers", label: "Issuers" }}
@@ -466,10 +355,112 @@ export default function Home() {
         </Figure>
       </Chapter>
 
+      {/* ------------------------------------------------------------ 02 leaders */}
+      <Chapter
+        n="03"
+        kicker="The biggest names"
+        toc="Top five"
+        headline={leadersHeadline}
+        lead="The five stocks and ETFs with the most trading, the deepest pools and the most holders, on Solana or every chain."
+        more={{ href: "/stocks", label: "Stocks and Sectors" }}
+      >
+        <Figure source="CoinGecko /rwas/markets and /rwas/{id}, onchain token info and pools per deployment" asOf={stocks.as_of ?? as} csv={stocks.csv}>
+          <Leaders scopes={leaders} initial="solana" />
+        </Figure>
+      </Chapter>
+
+      {/* ------------------------------------------------------------ 03 sectors */}
+      <Chapter
+        n="04"
+        kicker="What they hold"
+        toc="Sectors"
+        headline={num(tech.broad_solana) !== null ? `Tech has ${fmtPct(tech.broad_solana)} of Solana single-stock holders.` : "What holders hold, by sector"}
+        more={{ href: "/stocks#sectors", label: "Stocks and Sectors" }}
+      >
+        {sectorCard || etfCard ? (
+          <div className="grid gap-12 lg:grid-cols-2">
+            {sectorCard && (
+              <Figure title="Holders against value, by sector" source={sectorCard.source} asOf={as} csv={sectorCard.csv}>
+                <CardChart chart={sectorCard.chart as CardChartSpec} />
+              </Figure>
+            )}
+            {etfCard && (
+              <Figure title={etfCard.title ?? "ETFs against single stocks"} source={etfCard.source} asOf={as} csv={etfCard.csv}>
+                <CardChart chart={etfCard.chart as CardChartSpec} />
+              </Figure>
+            )}
+          </div>
+        ) : (
+          <Pending>Needs sector labels.</Pending>
+        )}
+      </Chapter>
+
+      {/* ------------------------------------------------------------ 05 where */}
+      <Chapter
+        n="05"
+        kicker="Where they trade"
+        toc="Trading"
+        headline={`${fmtPct(1 - (num(S.n_mints_10k) ?? 0) / (num(S.n_mints) || 1))} of Solana stock tokens have no pool with over $10k in it.`}
+        lead={<Lead card={card("solana-venues")} />}
+        more={{ href: "/liquidity", label: "Trading on Solana" }}
+      >
+        <div className="grid gap-12 lg:grid-cols-2">
+          <Figure
+            title="Share of volume by venue"
+            source={VENUE_SOURCE}
+            asOf={as}
+            csv={S.csv_by_dex_stock_pairs}
+          >
+            <VenueShare periods={venuePeriodsList} />
+          </Figure>
+          <Figure
+            title="Most Solana stock tokens have no usable pool"
+            sub="Tokens by the liquidity of their deepest pool."
+            source="CoinGecko onchain pools per Solana mint"
+            asOf={as}
+            csv={S.csv_depth}
+          >
+            <HBarChart data={depth as Record<string, unknown>[]} x="bucket" y="mints" fmt="int" maxLabel={16} />
+          </Figure>
+        </div>
+        {card("amm-gap") && (
+          <p className="display mt-10 max-w-[44ch] border-l-2 border-solana pl-5 text-[1.375rem] leading-snug text-ink">{card("amm-gap")!.sentence}</p>
+        )}
+      </Chapter>
+
+      {/* ------------------------------------------------------------ 06 when */}
+      <Chapter
+        n="06"
+        kicker="When they trade"
+        toc="Hours"
+        headline={k.offhours_share != null ? `${fmtPct(k.offhours_share)} of Solana stock-token volume trades while the NYSE is closed.` : "When they trade"}
+        lead={
+          liq.offhours
+            ? `The NYSE is open ${fmtPct(openHours)} of the week, yet those hours carry ${fmtPct(openVol)} of the volume.`
+            : undefined
+        }
+        more={{ href: "/liquidity#when", label: "Hour by hour" }}
+      >
+        {liq.offhours_profile?.length ? (
+          <Figure
+            title="Volume by hour of the week, US Eastern time"
+            sub="Outlined: NYSE regular session."
+            source={`CoinGecko onchain pool OHLCV (hourly), top ${fmtInt(liq.offhours?.pools)} Solana pools by volume; NYSE calendar`}
+            asOf={as}
+            csv={liq.csv_offhours}
+          >
+            <Heatmap cells={liq.offhours_profile} />
+          </Figure>
+        ) : (
+          <Pending>Needs hourly pool OHLCV.</Pending>
+        )}
+      </Chapter>
+
       {/* ------------------------------------------------------------ 06 native */}
       <Chapter
         n="07"
         kicker="Solana-native behaviour"
+        toc="Native"
         headline={k.n_quote_pools ? `${fmtInt(k.n_quote_pools)} pools use a tokenized stock as their quote currency.` : "Stocks as quote currency"}
         lead={card("stocks-as-quote")?.sentence ?? undefined}
         more={{ href: "/liquidity#quote", label: "The pools" }}
@@ -482,10 +473,17 @@ export default function Home() {
       </Chapter>
 
       {/* ------------------------------------------------------------ 07 context */}
-      <Chapter n="08" kicker="Solana in context" headline={`Across every chain, perps on the same stocks trade ${fmtX(ov.perp_spot_ratio)} their tokenized spot volume.`} more={{ href: "/chains", label: "Solana vs other chains" }}>
+      <Chapter n="08" kicker="Solana in context" toc="Context" headline={`Across every chain, perps on the same stocks trade ${fmtX(ov.perp_spot_ratio)} their tokenized spot volume.`} more={{ href: "/chains", label: "Solana vs." }}>
         <div className="grid gap-14 lg:grid-cols-2">
           {card("holders-vs-volume") && <CardView card={card("holders-vs-volume")!} asOf={as} />}
-          {card("perps-eat-spot") && <CardView card={card("perps-eat-spot")!} asOf={as} />}
+          {card("perps-eat-spot") && (
+            <div>
+              <CardView card={card("perps-eat-spot")!} asOf={as} />
+              <Link href="/perps" prefetch={false} className="mt-3 inline-block text-[0.875rem] text-ink-2 hover:text-solana">
+                Perps →
+              </Link>
+            </div>
+          )}
         </div>
         {moreContext.length > 0 && (
           <div className="mt-14">
@@ -504,34 +502,9 @@ export default function Home() {
         )}
       </Chapter>
 
-      {/* ------------------------------------------------------------ 08 forecasts */}
-      <Chapter
-        n="09"
-        kicker="Forecasts"
-        headline={
-          holdFc && hEnd
-            ? `By ${fmtMonth(hEnd.d)}, Solana holder positions land between ${fmtCount(hEnd.p10)} and ${fmtCount(hEnd.p90)} in four cases out of five.`
-            : "Forecasts"
-        }
-        lead={
-          hb ? (
-            <>Tested on the last {hb.weeks ?? 8} weeks it never saw, the median path was off by {fmtPct(hb.mape, 1)}.</>
-          ) : undefined
-        }
-        more={{ href: "/forecasts", label: "Forecasts and backtests" }}
-      >
-        {holdFc ? (
-          <Figure source="CoinGecko onchain holders_chart per Solana mint, weekly" asOf={as}>
-            <ForecastChart points={forecastPoints(holdFc)} fmt={unitFmt(holdFc.unit)} />
-          </Figure>
-        ) : (
-          <Pending>Needs at least 16 weeks of holder history.</Pending>
-        )}
-      </Chapter>
-
       {/* ------------------------------------------------------------ note */}
       <section className="mt-6 border-t border-ink pt-8">
-        <div className="kicker mb-3">Weekly note · {note?.week ?? "pending"}</div>
+        <div className="kicker mb-3">Newsletter · {note?.week ?? "pending"}</div>
         {note ? (
           <div className="grid gap-4 md:grid-cols-[1fr_auto] md:items-end">
             <div>
@@ -539,11 +512,11 @@ export default function Home() {
               {note.summary && <p className="prose-col mt-2 text-ink-2">{note.summary}</p>}
             </div>
             <Link href={`/notes/${note.week}`} prefetch={false} className="text-[0.9375rem] text-ink underline decoration-rule-strong underline-offset-4 hover:text-solana">
-              Read the note →
+              Read the newsletter →
             </Link>
           </div>
         ) : (
-          <Pending>The first weekly note is generated after the next ETL run.</Pending>
+          <Pending>The first newsletter is generated after the next ETL run.</Pending>
         )}
       </section>
     </div>

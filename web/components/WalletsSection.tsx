@@ -68,7 +68,7 @@ export default function WalletsSection({ w, showLead = true }: { w: Wallets; sho
   return (
     <Section
       id="wallets"
-      toc="Wallets and holdings"
+      toc="Wallets"
       kicker="Wallets, not positions"
       title="How many wallets, and how much each holds"
       lead="Each wallet counts once, however many stocks it holds. Pools, programs, issuer keys and custodians are left out."

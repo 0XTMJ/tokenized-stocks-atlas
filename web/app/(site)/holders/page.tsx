@@ -237,7 +237,7 @@ export default function HoldersPage() {
         </HeroBlock>
       </DrillArea>
 
-      <Section id="growth" toc="Growth in holder positions" title="How holder positions have grown" lead="Holders summed over every Solana stock token, so a wallet in five tokens counts five times.">
+      <Section id="growth" toc="Growth" title="How holder positions have grown" lead="Holders summed over every Solana stock token, so a wallet in five tokens counts five times.">
         <div className="grid gap-12 lg:grid-cols-2">
           <Figure title="Holder positions on Solana" source="CoinGecko onchain holders_chart per Solana mint" asOf={as} csv={h.csv_series}>
             {(S.holder_series ?? []).length > 1 ? (
@@ -258,7 +258,7 @@ export default function HoldersPage() {
 
       {wallets && <WalletsSection w={wallets} showLead={false} />}
 
-      <Section id="most-held" toc="Most-held tokens" title="The most-held Solana stock tokens">
+      <Section id="most-held" toc="Most held" title="The most-held Solana stock tokens">
         <Figure source="CoinGecko onchain token info and tokens/multi" asOf={as} csv={S.csv_top_tokens}>
           {top.length ? (
             <TableWrap maxHeight={680}>

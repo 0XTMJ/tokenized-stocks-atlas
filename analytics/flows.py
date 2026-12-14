@@ -48,7 +48,7 @@ def jupiter(d, tok: pd.DataFrame, sol_dep: pd.DataFrame) -> dict:
 
 def ondo(d, tok: pd.DataFrame, now: dt.datetime) -> dict:
     """Ondo's RFQ fills on Solana (mint = buy, redeem = sell), from hourly totals: last 24 h, by UTC day, by token."""
-    empty = {"daily": pd.DataFrame(), "tokens": pd.DataFrame(), "summary": {}}
+    empty = {"daily": pd.DataFrame(), "tokens": pd.DataFrame(), "summary": {}, "routers": pd.DataFrame()}
     if d.ondo_flow.empty:
         return empty
     rows, starts = [], []
@@ -61,7 +61,9 @@ def ondo(d, tok: pd.DataFrame, now: dt.datetime) -> dict:
         return {**empty, "summary": {"from": min(starts) if starts else None, "fills": 0}}
     h = pd.DataFrame(rows)
     h["h"] = pd.to_datetime(h.h, utc=True)
-    h = h.groupby(["h", "mint", "kind"], as_index=False)[["n", "usd", "tokens"]].sum()
+    # fills collected before routers were tagged have none
+    h["router"] = h["router"].fillna("") if "router" in h else ""
+    h = h.groupby(["h", "mint", "kind", "router"], as_index=False)[["n", "usd", "tokens"]].sum()
     sym = dict(zip(tok.solana_mint, tok.token_symbol))
     rid = dict(zip(tok.solana_mint, tok.rwa_id))
     now = pd.Timestamp(now)
@@ -91,8 +93,21 @@ def ondo(d, tok: pd.DataFrame, now: dt.datetime) -> dict:
         "tokens_7d": int((toks.fills > 0).sum()), "fills_7d": int(w7.n.sum()),
         "median_fill_7d": float((w7.usd.sum() / w7.n.sum())) if w7.n.sum() else None,
     }
+    # by router, over the hours that carry a router tag (all fills from the first tagged run on)
+    tagged = h[h.router != ""]
+    routers = pd.DataFrame()
+    if len(tagged):
+        t_from = tagged.h.min()
+        span = h[h.h >= t_from]
+        routers = (span.assign(router=span.router.replace("", "Not tagged"))
+                   .groupby("router").agg(fills=("n", "sum"), usd=("usd", "sum"), tokens=("mint", "nunique")).reset_index()
+                   .sort_values("fills", ascending=False))
+        routers["fill_share"] = routers.fills / routers.fills.sum()
+        routers["usd_share"] = routers.usd / routers.usd.sum() if routers.usd.sum() else np.nan
+        summary["routers_from"] = t_from.isoformat()
+        summary["routers_hours"] = float((now - t_from) / pd.Timedelta(hours=1))
     daily["d"] = daily.d.dt.date.astype(str)
-    return {"daily": daily, "tokens": toks, "summary": summary}
+    return {"daily": daily, "tokens": toks, "summary": summary, "routers": routers}
 
 
 def archer(d, tok: pd.DataFrame) -> dict:

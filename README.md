@@ -8,7 +8,6 @@
 - **Sectors:** what holders hold, by GICS-style sector (plus crypto-linked and pre-IPO), fund type (index, sector, fixed income, leveraged…) and listing (US vs foreign), against market cap and volume.
 - **Issuers on Solana:** xStocks, Backpack, Ondo, PreStocks and the rest, by tokens, holders, volume and liquidity.
 - **Solana-native behaviour:** launchpad memecoins priced in tokenized stocks.
-- **Forecasts:** Solana holder positions and DEX volume, with prediction ranges and an open 8-week backtest.
 - **Context:** Solana against the other 20 chains, and perps against tokenized spot.
 
 Every chart names its source, with CoinGecko attribution; every sentence in the weekly note is generated from data and machine-checked.
@@ -28,8 +27,6 @@ Built for the CoinGecko API × Superteam **Long Tail** hackathon (Analytics, Dat
 | ![Cost to trade](docs/screenshots/cost.png) | ![Issuer control powers](docs/screenshots/controls.png) |
 | **Off-hours, the token sets the price (premium by NYSE session)** | **Perps on the same stocks: open interest, basis, funding** |
 | ![Premium by NYSE session](docs/screenshots/premium.png) | ![Perps on the same stocks](docs/screenshots/perps.png) |
-| **Forecasts: ranges and backtest** | |
-| ![Forecasts](docs/screenshots/forecasts.png) | |
 
 ## What the data says (snapshot of 13 Dec 2026)
 
@@ -54,23 +51,21 @@ Every figure below is on the site. The site updates hourly and the wallet scan d
 - **Solana-native: stocks as money.** 1,550 Solana pools, mostly launchpad memecoins, use a tokenized stock as their quote currency.
 - **Gold on Solana: the ETF token beats the bullion** (context; commodities stay out of the headline figures). xStocks' gold-ETF token GLDx has about 46,000 Solana holders and $1.7M of 24 h DEX volume, against about 11,000 holders and $235k across all six physical-gold tokens (XAUt0, PAXG, VNXAU and others). Physical-gold tokens are a $5.2B market across chains, but Solana has 4% of their holders.
 - **Holder concentration is mostly plumbing.** The median Solana stock token's top 10 addresses hold 99% of supply; excluding pools, labelled accounts and multi-token custodians, the top 10 *owners* hold 19%.
-- **Forecasts, honestly.** A Bass curve fits Solana holder positions with a 7.5% error over the 8 held-out weeks. Weekly Solana DEX volume misses by 76% on the same test, so its range is wide and shown only as a trend.
 - **Context.** Across every chain, perps on the same stocks traded $8.6B in 24 h on 14 Dec, **35×** their tokenized spot volume (44× on Sunday 13 Dec, before Backpack's Anthropic token was counted).
 
 ## What you can see
 
 | Page | What it answers |
 | --- | --- |
-| `/` | Solana headline numbers (click any for its charts) and nine numbered chapters: holders, the biggest names (top five by volume, liquidity and holders, plus Anthropic across issuers), sectors, where, when, issuers, Solana-native behaviour, Solana in context, and forecasts |
+| `/` | Solana headline numbers (click any for its charts) and eight numbered chapters: holders, issuers, the top five by volume, liquidity and holders, sectors, where, when, Solana-native behaviour, and Solana in context |
 | `/holders` | Unique wallets on Solana (stocks held, value bands, concentration, daily history), holder positions and Solana's share over time, the most-held tokens (with Solscan links), concentration before and after excluding pools and custodians; other chains as context |
 | `/liquidity` | Trading on Solana: venues, depth per token and issuer, AMM coverage, what a $100 / $1k / $10k round trip costs per issuer and token (Jupiter quotes), the hour-of-week heatmap, how far tokens drift from the stock price in each NYSE session, daily volume by venue, stock-quoted pools, the largest pools |
-| `/sectors` | Do holders mostly hold tech? Holder positions on Solana and all chains by sector, fund type (ETFs vs single stocks, index vs sector funds, fixed income) and listing (US vs foreign), against market cap and volume; wallets by what they hold |
 | `/issuers` | Issuers on Solana by tokens, holders, volume and liquidity; what each issuer can do to holders (freeze, move or burn, pause, transfer fees, and who holds the keys); how far apart issuers price the same stock, which issuer is usually cheapest, and the gap over time; all issuers on all chains as context |
-| `/stocks`, `/stocks/[id]` | The top five tokenized equities by volume, liquidity and holders (every chain or Solana), Anthropic across its issuers and chains, then every stock with a Solana token, sorted by Solana holders; each stock page leads with its Solana mints, pools and venues, with other chains as one comparison table, every issuer token's price per share against the stock's median, what a $1k round trip costs on each Solana token, what its issuer can do to holders, and its perps by venue |
-| `/forecasts` | Solana holder and DEX-volume forecasts with 10–90% ranges, parameters and the backtest; all-chain series as context |
+| `/stocks`, `/stocks/[id]` | Stocks and Sectors: the top five by volume, liquidity and holders (Solana first), any stock across its issuers (NVDAx, NVDAon, Backpack…: holders, volume, liquidity, most-held token), what holders hold by sector (what "tech" is made of), ETFs, US vs foreign listings, holders against volume (turnover), and every stock with its sector; each stock page leads with its Solana mints, pools and venues, with other chains as context |
 | `/defi` | Tokenized stocks in Solana lending: how much is deposited on Kamino, Jupiter Lend and Loopscale, how much is borrowed against them and borrowed outright, the rates borrowers pay and lenders earn per market and vault, and daily history |
-| `/chains` | Solana vs other chains: holders, volume, liquidity, deployments, issuer mix, perps on the same stocks (open interest by venue, basis, funding, Solana spot vs perp), and the all-chain context findings |
-| `/notes/[week]` | The weekly note (Solana first), with every number traced to its metric and an X-thread draft |
+| `/chains` | Solana vs. other chains: holders, volume, liquidity, deployments, issuers by chain, and the all-chain context findings |
+| `/perps` | Perps on the same stocks: perp volume against tokenized spot, Solana's perp venues against Hyperliquid, open interest by venue, basis and funding |
+| `/notes/[week]` | The weekly newsletter (Solana first), with every number traced to its metric and an X-thread draft |
 | `/wallet` | "Where do I sit?": paste or connect a Solana wallet (read-only) to see your tokenized stocks, where you sit in each holder distribution, and your percentile among all Solana stock wallets by value and by stocks held |
 | `/card/[id]`, `/embed/[id]` | Shareable story cards and live iframes for newsletters and blogs, with attribution |
 | `/method` | Definitions, sources, coverage gaps and live collector status |
@@ -101,7 +96,7 @@ Without a key the collector still runs: RWA endpoints use the public API and onc
 
 - **Onchain data is the core of the Solana view:** SPL and Token-2022 mints for every tokenized stock on Solana, their pools on every Solana DEX, hourly and daily pool volume, holder counts and holder concentration, and Token-2022 scaled-UI multipliers (from Jupiter's Price API) so per-token amounts match shares.
 - **Solana's share is measured three ways** (holder positions, DEX volume, DEX liquidity) against every other chain the same tokens live on.
-- **Solana-only analysis:** venue share across Raydium, Meteora, Orca, ZeroFi, Manifest and others; pool depth for every Solana stock token; which issuers' Solana tokens have real pool liquidity (and which trade only on order books, which CoinGecko lists without a reserve figure); memecoin pools that use tokenized stocks as their quote currency; off-hours trading; holder growth and forecasts.
+- **Solana-only analysis:** venue share across Raydium, Meteora, Orca, ZeroFi, Manifest and others; pool depth for every Solana stock token; which issuers' Solana tokens have real pool liquidity (and which trade only on order books, which CoinGecko lists without a reserve figure); memecoin pools that use tokenized stocks as their quote currency; off-hours trading; holder growth.
 - **Unique wallets:** once a day the collector lists every token account of every Solana stock mint through Helius `getProgramAccountsV2` (about 1,600 calls, five minutes), groups them by owner in memory, and stores only totals: wallets by stocks held and by value, concentration, and a daily history. Program-derived owners (pools, launchpad curves), issuer authority keys and known custodians are left out. No wallet address is logged or stored. Needs `HELIUS_API_KEY`; without it the task falls back to plain RPC, which the public endpoint rate-limits hard.
 - **Premium by NYSE session:** every hour the collector reads each Solana stock token's price per share and the issuer's stock price from Jupiter, so the site can show how far tokens drift from the stock in regular hours, pre-market, after-hours, overnight and at weekends.
 - **DeFi lending:** every six hours the collector reads Kamino's lending markets, Jupiter Lend's borrow vaults and Loopscale's collateral stats and rate history, and keeps every market holding a Solana stock mint: stocks deposited, debt borrowed against them, stock tokens borrowed, and supply and borrow APYs.

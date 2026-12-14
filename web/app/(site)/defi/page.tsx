@@ -71,7 +71,7 @@ export default function DefiPage() {
   return (
     <div>
       <PageHeader
-        kicker="Solana DeFi"
+        kicker="05 · Solana DeFi"
         title="Tokenized stocks as collateral in Solana lending"
         lead={`${fmtUsd(s.supplied_usd)} of tokenized stocks sit in Kamino, Jupiter Lend and Loopscale, and ${fmtUsd(
           s.borrowed_against_usd,
@@ -92,6 +92,7 @@ export default function DefiPage() {
 
       <Section
         id="protocols"
+        toc="Protocols"
         title="Where the stocks are deposited"
         lead={
           <>
@@ -149,6 +150,7 @@ export default function DefiPage() {
 
       <Section
         id="stocks"
+        toc="Stocks used"
         title="Which stocks are used"
         lead={
           tokens.length > 0 ? (
@@ -221,6 +223,7 @@ export default function DefiPage() {
 
       <Section
         id="rates"
+        toc="Rates"
         title="What borrowers pay and lenders earn"
         lead={
           <>
@@ -302,7 +305,8 @@ export default function DefiPage() {
       {hasHist && (
         <Section
           id="history"
-          title="Over time"
+          toc="Growth"
+          title="Deposits, debt and rates since launch"
           lead={
             <>
               Daily, from each protocol&apos;s own history: Kamino from {fmtDate(s.kamino_history_from)}, Loopscale from {fmtDate(s.loopscale_history_from)}. Jupiter Lend
@@ -357,7 +361,7 @@ export default function DefiPage() {
         </Section>
       )}
 
-      <Section id="method" title="How this is measured">
+      <Section id="method" toc="Method" title="How this is measured">
         <ul className="prose-col list-disc space-y-2 pl-5 text-[0.9rem] leading-relaxed text-ink-2">
           <li>
             Every six hours Atlas reads each protocol&apos;s public API and keeps the markets, vaults and collateral that hold a Solana tokenized-stock mint (matched against

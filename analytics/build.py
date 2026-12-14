@@ -491,8 +491,13 @@ def build(out_dir: pathlib.Path) -> dict:
                                     "csv_issuers": w.csv("premium_by_session_issuer", ps["issuers"]),
                                     "csv_series": w.csv("premium_hourly", ps["series"]),
                                     "csv_latest": w.csv("premium_latest_by_stock", ps["latest"])})
+    def _top_and_onchain(v, n):
+        """The n venues with most open interest, plus every onchain venue (Solana's sit far down the list)."""
+        v = v.reset_index(drop=True)
+        return v[(v.index < n) | v.onchain.fillna(False).astype(bool)] if "onchain" in v else v.head(n)
+
     if len(pf["stocks"]):
-        w.json("perp_funding", {"summary": pf["summary"], "stocks": pf["stocks"].head(60), "venues": pf["venues"].head(40),
+        w.json("perp_funding", {"summary": pf["summary"], "stocks": pf["stocks"].head(60), "venues": _top_and_onchain(pf["venues"], 40),
                                 "history": pf["history"],
                                 "csv": w.csv("perp_funding_by_stock", pf["stocks"]),
                                 "csv_venues": w.csv("perp_venues", pf["venues"]),
@@ -627,6 +632,8 @@ def build(out_dir: pathlib.Path) -> dict:
         sk["jup_volume_ratio"] = jf["summary"]["ratio"]
     if of["summary"]:
         sblock["ondo_flow"] = {"summary": of["summary"], "daily": of["daily"], "tokens": of["tokens"].head(25),
+                               "routers": of["routers"],
+                               "csv_routers": w.csv("ondo_rfq_by_router", of["routers"]) if len(of["routers"]) else None,
                                "csv": w.csv("ondo_rfq_daily", of["daily"]) if len(of["daily"]) else None,
                                "csv_tokens": w.csv("ondo_rfq_tokens_7d", of["tokens"]) if len(of["tokens"]) else None}
         sk["ondo_rfq_24h"] = of["summary"].get("usd_24h")

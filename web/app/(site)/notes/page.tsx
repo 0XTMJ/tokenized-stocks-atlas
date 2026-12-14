@@ -5,14 +5,14 @@ import { getNote, getNoteWeeks } from "@/lib/data";
 import { fmtDate } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Weekly notes", description: "A short weekly note on tokenized stocks, Solana first, with every claim checked against the data." };
+export const metadata: Metadata = { title: "Newsletter", description: "A short weekly newsletter on tokenized stocks, Solana first, with every claim checked against the data." };
 
 export default function NotesPage() {
   const weeks = getNoteWeeks();
   return (
     <div>
       <PageHeader
-        kicker="Weekly notes"
+        kicker="Newsletter"
         title="The week in tokenized stocks"
         lead="Each week the pipeline writes a short note from templates filled with computed metrics. Every sentence is re-checked against the data before it is published; claims that fail are dropped and listed."
       />

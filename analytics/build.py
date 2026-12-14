@@ -16,6 +16,7 @@ import tempfile
 import numpy as np
 import pandas as pd
 
+from . import defi as DEFI
 from . import flows as FL
 from . import forecast as F
 from . import metrics as M
@@ -277,6 +278,21 @@ def sectors_block(w, secb: dict, wc: dict | None) -> dict:
     return out
 
 
+def defi_inputs(d, rwas: pd.DataFrame) -> tuple:
+    """(latest DeFi payload, Kamino reserve histories merged per reserve, Jupiter totals per scan, Solana mint info)."""
+    payload = d.defi_latest.payload.iloc[0] if len(d.defi_latest) else None
+    hist: dict[str, dict] = {}
+    for r in d.kamino_hist.itertuples():   # ordered by ts: later payloads overwrite overlapping days
+        h = hist.setdefault(r.key, {**{k: r.payload[k] for k in ("market", "reserve", "mint")}, "points": {}})
+        h["points"].update({p["t"]: p for p in r.payload.get("points") or []})
+    kh = [{**h, "points": [h["points"][t] for t in sorted(h["points"])]} for h in hist.values()]
+    tok = d.tokens[d.tokens.solana_mint.notna()].merge(d.token_mkt[["token_id", "market_cap"]], on="token_id", how="left")
+    tok = tok.merge(rwas[["rwa_id", "name", "asset_type"]], on="rwa_id", how="left")
+    info = {r.solana_mint: {"rwa_id": r.rwa_id, "token_symbol": r.token_symbol, "name": r.name, "issuer": r.issuer_name,
+                            "asset_type": r.asset_type, "market_cap": r.market_cap} for r in tok.itertuples()}
+    return payload, kh, d.defi_jup_hist, info
+
+
 def build(out_dir: pathlib.Path) -> dict:
     d = load()
     now = dt.datetime.now(dt.timezone.utc)
@@ -480,6 +496,16 @@ def build(out_dir: pathlib.Path) -> dict:
                                 "csv_venues": w.csv("perp_venues", pf["venues"]),
                                 "csv_tickers": w.csv("perp_tickers", pf["tickers"].drop(columns=["ts"], errors="ignore")),
                                 "csv_history": w.csv("perp_history", pf["history"]) if pf["history"] else None})
+
+    # ---------------------------------------------------------------- DeFi lending (Kamino, Jupiter Lend, Loopscale)
+    try:
+        dsum = DEFI.write(w, DEFI.build(*defi_inputs(d, rwas)))
+    except Exception:  # noqa: BLE001  (a new source must not take the site down)
+        log.exception("defi build failed")
+        dsum = None
+    if dsum:
+        kpis.update({"defi_supplied_usd": dsum["supplied_usd"], "defi_borrowed_against_usd": dsum["borrowed_against_usd"],
+                     "defi_borrow_apy": dsum["borrow_apy"], "defi_tokens": dsum["tokens"]})
     if len(tc["mints"]):
         tv = tc["venues"]
         w.json("trade_costs", {"summary": tc["summary"], "issuers": tc["issuers"],

@@ -9,6 +9,7 @@ export const NAV = [
   ["/holders", "Holders"],
   ["/sectors", "Sectors"],
   ["/liquidity", "Trading"],
+  ["/defi", "DeFi"],
   ["/issuers", "Issuers"],
   ["/stocks", "Stocks"],
   ["/chains", "vs other chains"],

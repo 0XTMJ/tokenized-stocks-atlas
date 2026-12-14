@@ -88,6 +88,22 @@ Pool reserves say how much liquidity sits in an AMM, not what a trade costs: con
 - **One snapshot a day.** Costs move with the hour: pools widen and prop AMMs pull quotes when the NYSE is closed, so a snapshot taken in market hours flatters the weekend.
 - Jupiter's route labels name the venue (Raydium CLMM, Meteora DLMM, Manifest, prop AMMs such as GoonFi or Scorch); the venue chart counts how many tokens' $1,000 buy route touches each one.
 
+## Tokenized stocks in DeFi lending
+
+Every six hours the collector reads three Solana lending protocols' public APIs and keeps every market, vault and collateral holding a Solana tokenized-stock mint (matched against the mints CoinGecko lists for each tokenized stock, so new listings appear without a code change):
+
+- **Kamino:** every lending market (`/v2/kamino-market`) and its reserves (`/kamino-market/{market}/reserves/metrics`): supply, borrow, APYs and max LTV per token. Kamino keeps tokenized stocks in markets of their own (xStocks, Sentora xStocks, Backpack, STRCx). Its daily reserve history (`.../reserves/{reserve}/metrics/history`) is backfilled once from July 2025, then topped up.
+- **Jupiter Lend:** borrow vaults (`/lend/v1/borrow/vaults`) whose collateral is a stock token, one stock and one debt token per vault, and the Earn rates of the debt tokens (`/lend/v1/earn/tokens`). Jupiter publishes no history, so its series starts when Atlas began reading it.
+- **Loopscale:** collateral deposited per principal (`/markets/stats`) and, for each principal lent against a stock, the daily history per stock collateral of principal lent, collateral deposited and the weighted rate of active loans (`/markets/rates/principal_collateral/history`).
+
+Definitions:
+
+- **Deposited:** the value of stock tokens in the protocol. On Kamino a stock reserve can also be borrowed, so this is the reserve's total supply; on Jupiter Lend and Loopscale stocks are collateral only. Jupiter vaults are valued at the vault's own oracle (which applies the Token-2022 multiplier).
+- **Borrowed against:** the debt backed by stocks. Jupiter Lend and Loopscale report it per stock. Kamino reports borrowing per market, so each market's debt (its non-stock reserves' borrowing) is split across the market's collateral by borrowing power, deposits × max LTV; reserves more than 20% borrowed count as lending assets, not collateral. Almost all collateral in these markets is stocks, so market totals are close to exact and per-token figures are estimates.
+- **Stock borrowed:** stock tokens themselves borrowed, for example to short. Only Kamino allows it.
+- **Rates** are APYs at the snapshot, weighted by the debt they apply to. Borrow APY is what borrowers pay; lend APY is what lenders of the debt asset earn: on Kamino the debt reserve's supply APY in the same market, on Jupiter Lend its Earn rate including rewards, on Loopscale the loan rate (fixed per loan; lenders receive it before Loopscale's fee). Kamino rates are interest only, without incentives. In the history charts rates are 7-day averages, shown once $50k or more is borrowed on the protocol.
+- **Share of market cap** compares a token's deposits with its CoinGecko market cap, which spans every chain the token is on.
+
 ## Issuer control powers
 
 Every Solana stock token is a Token-2022 mint, and the mint account says what its issuer can do to holders. Once a day the collector reads every stock mint account (Solana RPC `getMultipleAccounts`, jsonParsed) and records which powers are held:
@@ -207,6 +223,7 @@ Read-only. The site reads a Solana address's token accounts (SPL Token and Token
 | Jupiter volume | every 6 h | Jupiter Tokens API v2 (about 11 calls) |
 | Ondo RFQ fills | every 6 h | Solana RPC: Ondo mint program signatures, then each transaction (about 1,000 a weekday) |
 | Archer markets | daily | Solana RPC `getProgramAccounts` (Archer market accounts); Archer `/v1/stats/dimensions` |
+| DeFi lending | every 6 h | Kamino markets and reserves (about 55 calls) and reserve history; Jupiter Lend vaults and Earn; Loopscale stats and rate history |
 
 The collector logs how many requests each run made (`collector_runs.detail.calls`); the total is about 8,000 a day.
 

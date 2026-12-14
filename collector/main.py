@@ -14,6 +14,7 @@ Tasks (snapshots into Postgres):
   jup_stats   6 h      Jupiter's own 24 h volume per Solana stock mint (venues CoinGecko's pools miss)
   ondo_flow   6 h      Ondo's request-for-quote fills on Solana: every mint/redeem of its mint program, hourly per token
   archer      daily    Archer order-book markets on stock tokens (from the chain) and its public volume totals
+  defi        6 h      stock tokens in Solana lending: Kamino reserves, Jupiter Lend vaults, Loopscale collateral, with rates
   + collector/sources.py: networks, token_markets, chain_tokens, holder_snaps, pool_ohlcv, token_history
 
 Run: python -m collector.main            (needs DATABASE_URL)
@@ -45,6 +46,8 @@ def make_http() -> Http:
     http.limit("jupiter", float(os.getenv("JUP_RPS", "0.5")))
     http.limit("jupiter_quote", float(os.getenv("JUP_QUOTE_RPS", "0.8")))
     http.limit("archer", 0.5)
+    http.limit("kamino", 2.0)
+    http.limit("loopscale", 1.0)
     return http
 
 
@@ -330,6 +333,37 @@ async def task_archer(pool, http: Http) -> tuple[int, dict]:
                                        "per_market_volume": res["per_market_volume"]}
 
 
+# ------------------------------------------------------------------------------------------------- DeFi lending
+async def task_defi(pool, http: Http) -> tuple[int, dict]:
+    """Stock tokens lent, borrowed and borrowed against on Kamino, Jupiter Lend and Loopscale (raw_payloads kind
+    defi_lending), plus Kamino's daily history per reserve (kind kamino_reserve_history, key market:reserve)."""
+    from . import defi as DF
+    mints = {m for m, _ in await solana_mints(pool)}
+    res = await DF.scan(http, mints)
+    await _save(pool, "defi_lending", "solana", res)
+    async with pool.connection() as conn:
+        cur = await conn.execute("""select key, max(payload->>'last') from raw_payloads
+                                    where kind = 'kamino_reserve_history' group by key""")
+        last = {r[0]: r[1] for r in await cur.fetchall()}
+    n_hist = 0
+    for market, reserve, mint in DF.kamino_reserves(res):
+        key = f"{market}:{reserve}"
+        start = (dt.date.fromisoformat(last[key]) - dt.timedelta(days=3)) if last.get(key) else DF.KAMINO_HISTORY_START
+        try:
+            pts = await DF.kamino_history(http, market, reserve, start)
+        except Exception as e:  # noqa: BLE001
+            log.warning("kamino history %s failed: %s", key, type(e).__name__)
+            continue
+        if pts:
+            await _save(pool, "kamino_reserve_history", key, {"market": market, "reserve": reserve, "mint": mint,
+                                                              "last": pts[-1]["t"], "points": pts})
+            n_hist += 1
+    k, jv, ls = res.get("kamino") or {}, res.get("jupiter") or {}, res.get("loopscale") or {}
+    return len(k.get("markets") or []) + len(jv.get("vaults") or []) + len(ls.get("deposited") or {}), {
+        "kamino_markets": len(k.get("markets") or []), "jupiter_vaults": len(jv.get("vaults") or []),
+        "loopscale_principals": len(ls.get("deposited") or {}), "kamino_histories": n_hist, "errors": res["errors"]}
+
+
 # ------------------------------------------------------------------------------------------------- publish
 async def task_publish() -> tuple[int, dict]:
     """Rebuild the site's JSON/CSV (analytics.build) into OUT_DIR; runs in a thread (pandas is CPU-bound)."""
@@ -385,6 +419,7 @@ async def main() -> None:
         every(pool, "jup_stats", 6 * 3600, lambda: task_jup_stats(pool, http), initial_delay_s=420),
         every(pool, "ondo_flow", 6 * 3600, lambda: task_ondo_flow(pool, http), initial_delay_s=540),
         every(pool, "archer", 24 * 3600, lambda: task_archer(pool, http), initial_delay_s=660),
+        every(pool, "defi", 6 * 3600, lambda: task_defi(pool, http), initial_delay_s=180),
         every(pool, "publish", 3600, task_publish, initial_delay_s=120),
         every(pool, "usage", 6 * 3600, lambda: task_usage(cg), initial_delay_s=60),
     )
@@ -410,6 +445,7 @@ async def run_once(name: str) -> None:
         "jup_stats": lambda: task_jup_stats(pool, http),
         "ondo_flow": lambda: task_ondo_flow(pool, http),
         "archer": lambda: task_archer(pool, http),
+        "defi": lambda: task_defi(pool, http),
     }
     print(name, await tasks[name]())
     await pool.close()

@@ -86,6 +86,16 @@ Q = {
                      where p.kind = 'perp_tickers' and p.ts > now() - interval '60 days'
                        and (t->>'oi')::float > 0 and (t->>'last')::float > 0 and (t->>'index')::float > 0
                      group by p.ts, t->>'rwa_id'""",
+    # DeFi lending (collector/defi.py): latest scan, Kamino reserve histories, and Jupiter Lend totals per scan
+    "defi_latest": """select ts, payload from raw_payloads where kind = 'defi_lending' order by ts desc limit 1""",
+    "kamino_hist": """select key, ts, payload from raw_payloads where kind = 'kamino_reserve_history' order by ts""",
+    "defi_jup_hist": """select p.ts,
+                               sum((v->>'collateral')::float * (v->>'oracle_price')::float * (v->'borrow_token'->>'price')::float) as supplied_usd,
+                               sum((v->>'debt')::float * (v->'borrow_token'->>'price')::float) as debt_usd,
+                               sum((v->>'debt')::float * (v->'borrow_token'->>'price')::float * (v->>'borrow_rate')::float) as debt_x_rate
+                        from raw_payloads p, jsonb_array_elements(p.payload->'jupiter'->'vaults') v
+                        where p.kind = 'defi_lending' and jsonb_typeof(p.payload->'jupiter'->'vaults') = 'array'
+                        group by p.ts""",
 }
 
 

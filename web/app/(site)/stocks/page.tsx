@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { HBarChart, HBarPair, LogScatter, type ScatterPoint } from "@/components/charts";
+import { HBarChart, HBarPair } from "@/components/charts";
+import TurnoverView from "@/components/TurnoverView";
 import Leaders from "@/components/Leaders";
 import StockExplorer, { type StockOption } from "@/components/StockExplorer";
 import StocksTable, { type SlimStock } from "@/components/StocksTable";
 import { Figure, HeroBlock, LeadFigure, PageHeader, Pending, Section, SourceFooter, Stat, StatRow, TableWrap } from "@/components/ui";
 import { asOf, getSectors, getStocks, type Row, type SectorGroup, type StockRow } from "@/lib/data";
 import { GREEN, SOLANA } from "@/lib/colors";
-import { fmtCount, fmtInt, fmtShare as fmtPct, fmtUsd, fmtX, num } from "@/lib/format";
+import { fmtInt, fmtShare as fmtPct, fmtUsd, fmtX, num } from "@/lib/format";
 import { isEquity, leaderScopes } from "@/lib/leaders";
 import { stockTokens } from "@/lib/stockTokens";
+import { medianPerHolder, turnoverPoints } from "@/lib/turnover";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
@@ -150,39 +152,9 @@ export default function StocksPage() {
   const wN = num(W?.wallets);
   const big = num(W?.wallets_1k);
 
-  // ---------------------------------------------------------------- turnover: holders against volume, Solana
-  const turnRows = eq
-    .map((r) => {
-      const h = num(r.holders_solana) ?? 0;
-      const v = num(r.dex_volume_solana) ?? 0;
-      const l = num(r.dex_liquidity_solana) ?? 0;
-      return { r, h, v, l, perHolder: h > 0 ? v / h : 0, perLiq: l > 0 ? v / l : null };
-    })
-    .filter((x) => x.h >= 500 && x.v >= 1000);
-  const groupOf = (r: StockRow) =>
-    r.pre_ipo || r.sector === "Pre-IPO / private"
-      ? "Pre-IPO"
-      : r.asset_type === "etf"
-        ? "ETF"
-        : TECH.includes(r.sector ?? "")
-          ? "Tech"
-          : r.sector === "Crypto-linked"
-            ? "Crypto-linked"
-            : "Other stocks";
-  const GROUP_COLORS: Record<string, string> = { Tech: SOLANA, "Pre-IPO": "#F2A541", ETF: "#2F6FDE", "Crypto-linked": "#E4572E", "Other stocks": "#8A8F98" };
-  const points: ScatterPoint[] = turnRows.map((x) => ({
-    label: `${x.r.symbol ?? x.r.rwa_id} · ${x.r.name ?? ""}`,
-    x: x.h,
-    y: x.v,
-    color: GROUP_COLORS[groupOf(x.r)],
-    sub: `${fmtUsd(x.perHolder)} traded per holder`,
-  }));
-  const medPerHolder = (() => {
-    const v = turnRows.map((x) => x.perHolder).sort((a, b) => a - b);
-    return v.length ? v[Math.floor(v.length / 2)] : null;
-  })();
-  const hot = [...turnRows].sort((a, b) => b.perHolder - a.perHolder).slice(0, 10);
-  const cold = [...turnRows].filter((x) => x.h >= 10000).sort((a, b) => a.perHolder - b.perHolder).slice(0, 10);
+  // ---------------------------------------------------------------- turnover: held against traded, stock by stock
+  const turn = turnoverPoints(rows);
+  const medPerHolder = medianPerHolder(turn);
 
   // ---------------------------------------------------------------- every stock
   const slim: SlimStock[] = rows.map((r) => ({
@@ -253,7 +225,7 @@ export default function StocksPage() {
             <Stat label="ETFs" value={fmtPct(etf?.holders_solana_share)} sub={`of Solana positions · ${fmtPct(etf?.market_cap_share)} of value`} />
             <Stat label="US companies" value={fmtPct(usCo?.holders_all_share)} sub="of single-stock positions" />
           </HeroBlock>
-          <div className="grid gap-12 lg:grid-cols-2">
+          <div className="grid gap-8 lg:grid-cols-2">
             <Figure title="What tech is made of on Solana" sub="Solana holders of each underlying, all issuers together." source={SRC} asOf={as} csv={S.csv_classification}>
               <div className="mb-3 flex gap-5 text-[12px] text-ink-2">
                 <span className="flex items-center gap-1.5">
@@ -294,7 +266,7 @@ export default function StocksPage() {
             <GroupTable rows={sec} first="Sector" top={solTop} />
           </Figure>
           {W && wN ? (
-            <Figure className="mt-10" title="Wallets on Solana holding each sector" sub="A wallet can hold several sectors." source="Solana token accounts via Helius; sectors as above" asOf={as}>
+            <Figure className="mt-7" title="Wallets on Solana holding each sector" sub="A wallet can hold several sectors." source="Solana token accounts via Helius; sectors as above" asOf={as}>
               <TableWrap>
                 <table className="data-table">
                   <thead>
@@ -336,13 +308,13 @@ export default function StocksPage() {
           title="ETFs against single stocks"
           lead={`ETFs are ${fmtPct(etf?.market_cap_share)} of tokenized value but ${fmtPct(etf?.holders_all_share)} of holder positions.`}
         >
-          <StatRow className="mb-10">
+          <StatRow className="mb-6">
             <Stat label="Single stocks" value={fmtPct(single?.holders_all_share)} sub={`of positions · ${fmtInt(single?.underlyings)} companies`} />
             <Stat label="Broad index ETFs" value={fmtPct(etfShare(bi))} sub={`of ETF positions · ${topSol(rows, (r) => r.fund_type === "Broad index", 2)}`} />
             <Stat label="Sector / thematic ETFs" value={fmtPct(etfShare(st))} sub={`of ETF positions · ${fmtInt(st?.underlyings)} funds`} />
             <Stat label="Fixed income" value={fmtUsd(fi?.market_cap)} sub={`market cap · ${fmtInt(fi?.holders_all)} positions`} />
           </StatRow>
-          <div className="grid gap-12 lg:grid-cols-2">
+          <div className="grid gap-8 lg:grid-cols-2">
             <Figure title="By fund type: holders against market cap" sub="All chains." source="CoinGecko /rwas/markets and onchain token info; fund types hand-checked" asOf={as} csv={S.csv_fund_types}>
               <HBarPair
                 fmt="share"
@@ -370,7 +342,7 @@ export default function StocksPage() {
               />
             </Figure>
           </div>
-          <Figure className="mt-10" title="Every fund type" source="CoinGecko /rwas/markets and onchain token info; fund types hand-checked" asOf={as} csv={S.csv_fund_types}>
+          <Figure className="mt-7" title="Every fund type" source="CoinGecko /rwas/markets and onchain token info; fund types hand-checked" asOf={as} csv={S.csv_fund_types}>
             <GroupTable rows={ft} first="Fund type" top={(g) => topSol(rows, (r) => r.fund_type === g)} />
           </Figure>
         </Section>
@@ -384,7 +356,7 @@ export default function StocksPage() {
           title="US-listed or foreign"
           lead={`US companies listed in the US have ${fmtPct(usCo?.holders_all_share)} of single-stock positions; US-listed foreign companies (ADRs) ${fmtPct(frCo?.holders_all_share)}.`}
         >
-          <div className="grid gap-12 lg:grid-cols-2">
+          <div className="grid gap-8 lg:grid-cols-2">
             <Figure title="Single stocks by listing" source={SRC} asOf={as} csv={S.csv_stock_listing}>
               <HBarPair
                 fmt="share"
@@ -427,32 +399,17 @@ export default function StocksPage() {
         </Section>
       )}
 
-      {/* turnover ------------------------------------------------------ holders against volume */}
-      {turnRows.length > 5 && (
+      {/* turnover ------------------------------------------------------ held against traded */}
+      {turn.length > 5 && (
         <Section
           id="turnover"
           toc="Turnover"
           title="Held against traded"
-          lead={`The typical Solana stock token trades ${fmtUsd(medPerHolder)} a day per holder. Points above the cloud trade far more than their holder count suggests.`}
+          lead={`The typical Solana stock token trades ${fmtUsd(medPerHolder)} a day per holder. Switch to market cap to see which tokens churn the most of their value.`}
         >
-          <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr]">
-            <Figure title="Solana holders against 24 h Solana DEX volume" sub="Underlyings with 500+ Solana holders and $1k+ volume; all issuers together." source="CoinGecko onchain token info and tokens/multi per Solana mint" asOf={as} csv={csv}>
-              <LogScatter
-                points={points}
-                xLabel="Solana holders"
-                yLabel="DEX volume, 24 h"
-                groups={Object.entries(GROUP_COLORS).map(([label, color]) => ({ label, color }))}
-              />
-            </Figure>
-            <div className="grid content-start gap-10">
-              <Figure title="Highest turnover" sub="24 h volume per holder.">
-                <TurnTable rows={hot} />
-              </Figure>
-              <Figure title="Widely held, rarely traded" sub="10,000+ holders, lowest volume per holder.">
-                <TurnTable rows={cold} />
-              </Figure>
-            </div>
-          </div>
+          <Figure source="CoinGecko onchain token info and tokens/multi per Solana mint; /coins/markets for token market caps" asOf={as} csv={csv}>
+            <TurnoverView points={turn} tables />
+          </Figure>
         </Section>
       )}
 
@@ -470,37 +427,3 @@ export default function StocksPage() {
   );
 }
 
-function TurnTable({ rows }: { rows: { r: StockRow; h: number; v: number; perHolder: number }[] }) {
-  return (
-    <TableWrap>
-      <table className="data-table">
-        <thead>
-          <tr>
-            <th>Stock</th>
-            <th className="num">Holders</th>
-            <th className="num">Volume</th>
-            <th className="num">Per holder</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map(({ r, h, v, perHolder }) => (
-            <tr key={r.rwa_id}>
-              <td className="max-w-[10rem] truncate" title={r.name ?? ""}>
-                {r.has_detail ? (
-                  <Link className="hover:text-solana hover:underline" href={`/stocks/${r.rwa_id}`} prefetch={false}>
-                    {r.symbol ?? r.rwa_id}
-                  </Link>
-                ) : (
-                  (r.symbol ?? r.rwa_id)
-                )}
-              </td>
-              <td className="num">{fmtCount(h)}</td>
-              <td className="num">{fmtUsd(v)}</td>
-              <td className="num text-solana">{fmtUsd(perHolder)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </TableWrap>
-  );
-}

@@ -178,7 +178,7 @@ export default async function StockPage({ params }: Props) {
       </div>
 
       {nSol > 0 && (
-        <StatRow className="mb-14">
+        <StatRow className="mb-8">
           <Stat label="Holders on Solana" value={fmtCount(s.holders_solana)} sub={`${fmtPct(s.solana_holders_share)} of all chains`} solana />
           <Stat label="Solana DEX volume, 24 h" value={fmtUsd(s.dex_volume_solana)} sub={`${fmtPct(s.solana_dex_volume_share)} of onchain volume`} />
           <Stat label="Solana DEX liquidity" value={fmtUsd(s.dex_liquidity_solana)} sub={`${fmtPct(s.solana_dex_liquidity_share)} of onchain liquidity`} />
@@ -187,7 +187,7 @@ export default async function StockPage({ params }: Props) {
       )}
 
       {!detail && (
-        <div className="mb-10">
+        <div className="mb-6">
           <Pending>This name is not in the per-stock detail set, so only its market data is shown.</Pending>
         </div>
       )}
@@ -248,7 +248,7 @@ export default async function StockPage({ params }: Props) {
 
           <Section toc="Pools" title="Pools and venues">
             {pools.length ? (
-              <div className="grid gap-12 lg:grid-cols-[1fr_2fr]">
+              <div className="grid gap-8 lg:grid-cols-[1fr_2fr]">
                 <Figure title="Volume by venue, 24 h" source="CoinGecko onchain pools per Solana mint" asOf={as}>
                   <ShareBars allSolana rows={venues.map(([k, v]) => ({ label: k, value: v.vol, display: fmtUsd(v.vol) }))} />
                 </Figure>
@@ -375,7 +375,7 @@ export default async function StockPage({ params }: Props) {
           <Pending>No deployments in this snapshot.</Pending>
         )}
 
-        <StatRow className="mt-12">
+        <StatRow className="mt-8">
           <Stat label="Tokenized market cap, all chains" value={fmtUsd(s.market_cap)} sub={chg != null ? `${fmtChange(chg)} in 24 h` : undefined} />
           <Stat label="Volume, all venues, 24 h" value={fmtUsd(s.volume)} />
           <Stat label="Perps ÷ tokenized spot" value={fmtX(s.perp_x_spot)} sub={`perps ${fmtUsd(s.perp_volume)} in 24 h`} />
@@ -383,7 +383,7 @@ export default async function StockPage({ params }: Props) {
         </StatRow>
 
         {history.length > 1 && (
-          <div className="mt-12 grid gap-12 lg:grid-cols-2">
+          <div className="mt-8 grid gap-8 lg:grid-cols-2">
             <Figure title="Tokenized market cap, all chains" source={detail?.history_source || "CoinGecko RWA market chart"} asOf={as}>
               <TimeSeries data={history as Record<string, unknown>[]} series={[{ key: "market_cap", name: "Market cap" }]} tone="context" months />
             </Figure>
@@ -395,7 +395,7 @@ export default async function StockPage({ params }: Props) {
 
         {tokens.length > 0 && (
           <Figure
-            className="mt-12"
+            className="mt-8"
             title="Every issuer token"
             sub={[gapLine, tokens.some((t) => t.price_basis === "token") ? PER_TOKEN_NOTE : null, tokens.some((t) => t.price_stale || t.price_outlier) ? PRICE_FLAG_NOTE : null].filter(Boolean).join(" ") || undefined}
             source="CoinGecko /rwas/{id}?tokens=true, /coins/markets"

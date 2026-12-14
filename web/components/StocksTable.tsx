@@ -48,7 +48,7 @@ const COLS: { key: Key; label: string; num: boolean; ctx?: boolean }[] = [
   { key: "perpX", label: "Perps ÷ spot", num: true, ctx: true },
 ];
 
-const PAGE = 100;
+const PAGE = 10;
 
 export default function StocksTable({ rows }: { rows: SlimStock[] }) {
   const [q, setQ] = useState("");
@@ -235,10 +235,24 @@ export default function StocksTable({ rows }: { rows: SlimStock[] }) {
           </tbody>
         </table>
       </div>
-      {filtered.length > limit && (
-        <button type="button" onClick={() => setLimit((l) => l + 200)} className="mt-4 text-[0.875rem] text-ink underline decoration-rule-strong underline-offset-4 hover:text-solana">
-          Show more ({filtered.length - limit} left)
-        </button>
+      {(filtered.length > limit || limit > PAGE) && (
+        <div className="mt-3 flex flex-wrap gap-x-5 text-[0.875rem]">
+          {filtered.length > limit && (
+            <button type="button" onClick={() => setLimit((l) => (l < 50 ? 50 : l + 200))} className="text-ink underline decoration-rule-strong underline-offset-4 hover:text-solana">
+              Show {Math.min(filtered.length - limit, limit < 50 ? 50 - limit : 200)} more
+            </button>
+          )}
+          {filtered.length > limit && (
+            <button type="button" onClick={() => setLimit(filtered.length)} className="text-ink-2 underline decoration-rule-strong underline-offset-4 hover:text-solana">
+              Show all {filtered.length}
+            </button>
+          )}
+          {limit > PAGE && (
+            <button type="button" onClick={() => setLimit(PAGE)} className="text-ink-2 underline decoration-rule-strong underline-offset-4 hover:text-solana">
+              Top {PAGE} only
+            </button>
+          )}
+        </div>
       )}
     </div>
   );

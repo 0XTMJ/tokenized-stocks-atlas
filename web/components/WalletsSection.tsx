@@ -73,7 +73,7 @@ export default function WalletsSection({ w, showLead = true }: { w: Wallets; sho
       title="How many wallets, and how much each holds"
       lead="Each wallet counts once, however many stocks it holds. Pools, programs, issuer keys and custodians are left out."
     >
-      <div className={`mb-12 grid gap-10 md:gap-16 ${showLead ? "md:grid-cols-[1fr_1.4fr]" : ""}`}>
+      <div className={`mb-8 grid gap-7 md:gap-10 ${showLead ? "md:grid-cols-[1fr_1.4fr]" : ""}`}>
         {showLead && (
         <LeadFigure
           value={fmtCount(n)}
@@ -99,7 +99,7 @@ export default function WalletsSection({ w, showLead = true }: { w: Wallets; sho
         <WalletDistribution d={distData(w)} />
       </Figure>
 
-      <div className="mt-12 grid gap-12 lg:grid-cols-2">
+      <div className="mt-8 grid gap-8 lg:grid-cols-2">
         <Figure title="Few wallets hold most of the value" source={source} asOf={date} csv={w.csv}>
           <TableWrap>
             <table className="data-table">
@@ -154,7 +154,7 @@ export default function WalletsSection({ w, showLead = true }: { w: Wallets; sho
         </Figure>
       </div>
 
-      <div className="mt-12 grid gap-12 lg:grid-cols-2">
+      <div className="mt-8 grid gap-8 lg:grid-cols-2">
         <Figure title="Left out of the wallet counts" source={source} asOf={date}>
           <TableWrap>
             <table className="data-table">

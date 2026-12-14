@@ -103,7 +103,7 @@ export default function DefiPage() {
           </>
         }
       >
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.5fr]">
+        <div className="grid gap-8 lg:grid-cols-[1fr_1.5fr]">
           <Figure title="Deposited and borrowed against, by protocol" source={SOURCE_ALL} asOf={as} csv={D.csv_markets} coingecko={false}>
             <HBarPair
               data={protoBars}
@@ -163,7 +163,7 @@ export default function DefiPage() {
           ) : undefined
         }
       >
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.6fr]">
+        <div className="grid gap-8 lg:grid-cols-[1fr_1.6fr]">
           <Figure title="Deposited and borrowed against, by stock token" source={SOURCE_ALL} asOf={as} csv={D.csv} coingecko={false}>
             <HBarPair
               data={topTokens}
@@ -285,7 +285,7 @@ export default function DefiPage() {
         </Figure>
         {shorts.length > 0 && (
           <Figure
-            className="mt-12"
+            className="mt-8"
             title="Borrowing the stock itself"
             sub="Kamino's stock reserves can be borrowed, for example to short the stock; Jupiter Lend and Loopscale take stocks as collateral only."
             source={SOURCE_KAMINO}
@@ -314,7 +314,7 @@ export default function DefiPage() {
             </>
           }
         >
-          <div className="grid gap-12 lg:grid-cols-2">
+          <div className="grid gap-8 lg:grid-cols-2">
             <Figure title="Stocks deposited" source={SOURCE_ALL} asOf={as} csv={D.csv_history} coingecko={false}>
               <TimeSeries
                 data={hist}

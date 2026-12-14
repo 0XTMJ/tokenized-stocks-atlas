@@ -22,7 +22,7 @@ export default function WalletPage() {
         lead={`Paste a Solana address or connect Phantom (public key only). We match its token accounts against ${mints.length} tokenized-stock mints on Solana and show what it holds, what that is worth, where it ranks in each token's holder base, and how it compares with every other Solana wallet holding stock tokens.`}
       />
       <WalletLookup ranks={ranks} />
-      <div className="mt-14 rule-top pt-1">
+      <div className="mt-9 rule-top pt-1">
         <SourceFooter
           source={`Solana JSON-RPC getTokenAccountsByOwner (SPL Token + Token-2022); mints, prices and holder distribution from CoinGecko.${note ? " " + note.replace(/\.+$/, "") : ""}`}
           asOf={asOf()}

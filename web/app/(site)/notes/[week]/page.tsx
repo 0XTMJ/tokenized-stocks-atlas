@@ -52,7 +52,7 @@ export default async function NotePage({ params }: Props) {
         ← All notes
       </Link>
 
-      <header className="mt-6 pb-10">
+      <header className="mt-4 pb-6">
         <div className="kicker mb-4">
           Newsletter <span className="mx-2 text-rule-strong">·</span>
           <span className="figure num">{n.week}</span>
@@ -67,7 +67,7 @@ export default async function NotePage({ params }: Props) {
       </header>
 
       {sections.map((sec, i) => (
-        <section key={i} className="rule-top pb-6 pt-6 sm:pt-8">
+        <section key={i} className="rule-top pb-4 pt-5 sm:pt-6">
           <h2 className="display text-[1.5rem] text-ink sm:text-[1.75rem]">{sec.heading}</h2>
           <div className="prose-col mt-4 space-y-5">
             {(sec.sentences ?? []).map((s, j) => (
@@ -95,14 +95,14 @@ export default async function NotePage({ params }: Props) {
       ))}
 
       {polished && (
-        <section className="rule-top pb-6 pt-6 sm:pt-8">
+        <section className="rule-top pb-4 pt-5 sm:pt-6">
           <h2 className="display text-[1.5rem] text-ink sm:text-[1.75rem]">Edited version</h2>
           <p className="prose-col mt-4 whitespace-pre-line text-[1rem] leading-[1.65] text-ink">{polished}</p>
         </section>
       )}
 
       {thread.length > 0 && (
-        <section className="rule-top pb-6 pt-6 sm:pt-8">
+        <section className="rule-top pb-4 pt-5 sm:pt-6">
           <div className="flex items-baseline justify-between gap-4">
             <h2 className="kicker">Thread draft for X</h2>
             <CopyButton label="Copy thread" text={thread.join("\n\n")} className="text-[0.8125rem] text-ink-2" />

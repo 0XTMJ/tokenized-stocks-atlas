@@ -131,6 +131,8 @@ export interface StockRow {
   solana_dex_volume_share?: Num;
   dex_liquidity_all?: Num;
   dex_liquidity_solana?: Num;
+  /** Market cap of the stock's issuer tokens that have a Solana mint (CoinGecko token figures, all chains). */
+  mcap_solana?: Num;
   solana_dex_liquidity_share?: Num;
   chain_hhi_holders?: Num;
   pre_ipo?: boolean | null;

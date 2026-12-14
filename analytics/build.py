@@ -384,11 +384,16 @@ def build(out_dir: pathlib.Path) -> dict:
         kpis["mcap_30d_change"] = float(g.iloc[-1] / g.iloc[-31] - 1) if g.iloc[-31] else None
 
     # ---------------------------------------------------------------- stocks table + drilldowns
+    # market cap of each stock's issuer tokens that have a Solana mint (CoinGecko's token figure, all chains)
+    smc = (d.tokens[d.tokens.solana_mint.notna()].drop_duplicates("token_id")
+           .merge(d.token_mkt[["token_id", "market_cap"]].drop_duplicates("token_id"), on="token_id", how="left")
+           .groupby("rwa_id").market_cap.sum(min_count=1))
+    rwas["mcap_solana"] = rwas.rwa_id.map(smc)
     cols = ["rwa_id", "symbol", "name", "asset_type", "image", "market_cap", "volume", "mcap_chg_24h", "perp_volume",
             "perp_oi", "perp_x_spot", "turnover", "n_tokens", "n_issuers", "n_chains", "n_solana_tokens", "issuer_hhi",
             "top_issuer", "top_issuer_share", "holders_all", "holders_solana", "solana_holders_share", "dex_volume_all",
             "dex_volume_solana", "solana_dex_volume_share", "dex_liquidity_all", "dex_liquidity_solana",
-            "solana_dex_liquidity_share", "chain_hhi_holders", "n_venues", "dex_share", "venue_hhi", "pre_ipo", "has_detail",
+            "solana_dex_liquidity_share", "mcap_solana", "chain_hhi_holders", "n_venues", "dex_share", "venue_hhi", "pre_ipo", "has_detail",
             "sector", "fund_type", "listing_group", "exchange", "country"]
     cols = [c for c in cols if c in rwas.columns]
     w.json("stocks", {"rows": rwas[cols], "csv": w.csv("stocks", rwas[cols]), "as_of": coverage["markets_snapshot"]})

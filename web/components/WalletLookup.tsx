@@ -291,7 +291,7 @@ export default function WalletLookup({ ranks }: { ranks?: WalletRanks | null }) 
       )}
 
       {res && (
-        <div className="mt-12 border-t border-ink pt-8">
+        <div className="mt-8 border-t border-ink pt-8">
           <div className="kicker mb-3">
             Wallet <span className="figure normal-case tracking-normal text-ink-2">{shortAddr(looked)}</span>
           </div>
@@ -352,7 +352,7 @@ export default function WalletLookup({ ranks }: { ranks?: WalletRanks | null }) 
 
           {res.holdings.length > 0 && (
             <>
-              <h3 className="display mt-10 text-[1.2rem] text-ink">Your positions, and where they rank</h3>
+              <h3 className="display mt-7 text-[1.2rem] text-ink">Your positions, and where they rank</h3>
               <ul className="mt-4 md:hidden" aria-label="Your positions">
                 {res.holdings.map((h) => (
                   <PositionCard key={h.mint} h={h} />
@@ -410,7 +410,7 @@ export default function WalletLookup({ ranks }: { ranks?: WalletRanks | null }) 
               </p>
 
               {res.holdings.length > 1 && (
-                <div className="mt-12 grid gap-10 md:grid-cols-2 md:gap-16">
+                <div className="mt-8 grid gap-7 md:grid-cols-2 md:gap-10">
                   <div className="rule-top pt-5">
                     <h3 className="display text-[1.2rem] text-ink">Your issuer mix</h3>
                     <p className="mt-1 text-[0.8125rem] text-ink-2">Share of your tokenized-stock value by issuer.</p>

@@ -57,13 +57,13 @@ export default function MethodPage() {
   return (
     <div>
       <PageHeader kicker={`Method · Snapshot ${as ?? "n/a"}`} title={title} lead="Sources, definitions and caveats for every number on the site, with the live data coverage alongside." />
-      <div className="grid gap-14 border-t border-ink pt-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,340px)] lg:gap-16">
+      <div className="grid gap-9 border-t border-ink pt-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,340px)] lg:gap-10">
         <div className="prose-method min-w-0 [&_code]:[overflow-wrap:anywhere] [&>h2:first-child]:mt-0 [&>h2:first-child]:border-t-0 [&>h2:first-child]:pt-0">
           <ReactMarkdown remarkPlugins={[remarkGfm]} components={{ h2: ({ children }) => <h2 id={slug(children)}>{children}</h2> }}>
             {body}
           </ReactMarkdown>
         </div>
-        <aside className="min-w-0 space-y-10 lg:sticky lg:top-6 lg:self-start">
+        <aside className="min-w-0 space-y-7 lg:sticky lg:top-6 lg:self-start">
           <div className="kicker">Live coverage</div>
           <Block title="Snapshot">
             <table className="data-table">

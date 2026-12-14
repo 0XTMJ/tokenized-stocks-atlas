@@ -631,7 +631,7 @@ export function BacktestChart({
 
 // ------------------------------------------------------------------ scatter (log-log)
 
-export type ScatterPoint = { label: string; x: number; y: number; color?: string; href?: string; sub?: string };
+export type ScatterPoint = { label: string; x: number; y: number; color?: string; href?: string; sub?: string; tag?: string };
 
 /** Points on log axes (holders against volume and the like), each with its own colour; a key names the groups. */
 export function LogScatter({
@@ -711,6 +711,7 @@ export function LogScatter({
               {pts.map((p, i) => (
                 <Cell key={i} fill={p.color ?? SOLANA} fillOpacity={0.75} stroke="#FAF8F4" strokeWidth={1} />
               ))}
+              {pts.some((p) => p.tag) && <LabelList dataKey="tag" position="right" offset={6} style={{ fontSize: 10.5, fill: INK_2, fontFamily: FONT_SANS }} />}
             </Scatter>
           </ScatterChart>
         </ResponsiveContainer>

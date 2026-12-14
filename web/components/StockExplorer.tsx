@@ -226,7 +226,7 @@ export default function StockExplorer({ options, initial, quick }: { options: St
               </div>
 
               {/* the split by issuer */}
-              <div className="mt-10">
+              <div className="mt-7">
                 <div className="kicker mb-3">Split by issuer</div>
                 <div className="space-y-3">
                   {METRICS.map((m) => {
@@ -273,7 +273,7 @@ export default function StockExplorer({ options, initial, quick }: { options: St
               </div>
 
               {/* per token */}
-              <div className="mt-10 grid gap-10 md:grid-cols-3 md:gap-8">
+              <div className="mt-7 grid gap-7 md:grid-cols-3 md:gap-8">
                 {METRICS.map((m) => {
                   const rows = lines
                     .map((l) => ({ l, v: value(l, m.key, scope) }))
@@ -308,7 +308,7 @@ export default function StockExplorer({ options, initial, quick }: { options: St
                 })}
               </div>
 
-              <div className="pin-first mt-10 overflow-x-auto">
+              <div className="pin-first mt-7 overflow-x-auto">
                 <table className="data-table">
                   <thead>
                     <tr>

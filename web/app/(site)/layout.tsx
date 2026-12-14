@@ -11,7 +11,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
     <div className="flex min-h-screen flex-col">
       <Nav />
       <PageToc />
-      <main className="mx-auto w-full max-w-[1200px] flex-1 px-5 pb-16 pt-8 sm:px-8 sm:pt-12">{children}</main>
+      <main className="mx-auto w-full max-w-[1200px] flex-1 px-5 pb-12 pt-6 sm:px-8 sm:pt-8">{children}</main>
       <footer className="border-t border-rule">
         <div className="mx-auto grid max-w-[1200px] gap-3 px-5 py-8 text-[12px] leading-relaxed text-ink-2 sm:grid-cols-[1fr_auto] sm:px-8">
           <div className="space-y-1">

@@ -62,7 +62,7 @@ export default function ChainsPage() {
         lead={`Tokenized stocks live on ${fmtInt(rows.length)} chains. Measured by who holds them, Solana ${rank("holders") === 1 ? "leads" : `ranks ${ord(rank("holders"))}`}; measured by where they trade onchain, ${rank("dex_volume") === 1 ? "it leads too" : rank("holders") === 1 ? "it does not" : `it ranks ${ord(rank("dex_volume"))}`}.`}
       />
 
-      <div className="mb-14 grid grid-cols-2 gap-x-6 gap-y-10 border-t border-ink pt-8 md:grid-cols-4">
+      <div className="mb-8 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-ink pt-5 md:grid-cols-4">
         {measures.map((m) => (
           <div key={m.key}>
             <div className="figure text-[2.25rem] leading-none text-solana sm:text-[2.5rem]">{fmtPct(m.share)}</div>
@@ -83,7 +83,7 @@ export default function ChainsPage() {
       )}
 
       <Section toc="Four measures" title="Four ways to measure a chain" lead="Solana in purple; each other chain keeps its colour across the page.">
-        <div className="grid gap-x-12 gap-y-14 lg:grid-cols-2">
+        <div className="grid gap-x-8 gap-y-9 lg:grid-cols-2">
           {measures.map((m) => (
             <Figure key={m.key} title={m.title} source={m.source} asOf={as} csv={csv}>
               {rows.some((r) => (num(r[m.key]) ?? 0) > 0) ? (
@@ -168,7 +168,7 @@ export default function ChainsPage() {
 
       {ctx.length > 0 && (
         <Section kicker="Context" toc="Beyond Solana" title="Beyond Solana" lead="Findings across every chain, for scale.">
-          <div className="grid gap-x-12 gap-y-16 lg:grid-cols-2">
+          <div className="grid gap-x-8 gap-y-10 lg:grid-cols-2">
             {ctx.map((c) => (
               <CardView key={c!.id} card={c!} asOf={as} />
             ))}

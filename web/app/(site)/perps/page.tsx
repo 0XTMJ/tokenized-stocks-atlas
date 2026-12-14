@@ -109,7 +109,7 @@ export default function PerpsPage() {
         title="Onchain perps: Hyperliquid leads, Solana trails"
         lead={`${fmtPct(ps.onchain_oi_share)} of stock-perp open interest sits on ${fmtInt(ps.onchain_venues)} onchain venues. Solana's ${fmtInt(sol.length)} venues list ${fmtInt(ps.solana_tickers)} stock perps with ${fmtUsd(solOi)} of open interest; Hyperliquid alone has ${fmtUsd(hlOi)}.`}
       >
-        <div className="grid gap-12 lg:grid-cols-2">
+        <div className="grid gap-8 lg:grid-cols-2">
           <Figure title="Onchain venues: open interest and 24 h volume" source={SRC} asOf={as} csv={P.csv_venues}>
             <HBarPair
               data={onchainChart as Row[]}
@@ -157,7 +157,7 @@ export default function PerpsPage() {
       </Section>
 
       <Section id="scale" toc="Perps vs spot" title="Perps against spot, 24 hours" lead="The same stocks, by where they trade.">
-        <div className="grid gap-12 lg:grid-cols-2">
+        <div className="grid gap-8 lg:grid-cols-2">
           <Figure title="24 h volume" sub="Solana spot: Jupiter's count of Solana stock-token trading." source={`${SRC}; Jupiter Tokens API v2`} asOf={as}>
             <HBarChart data={scale as Row[]} x="label" y="volume" fmt="usd" colorKey="color" maxLabel={18} log />
           </Figure>
@@ -173,7 +173,7 @@ export default function PerpsPage() {
       </Section>
 
       <Section id="stocks" toc="Stocks" title="The stocks with the most perp open interest" lead={perpCard?.sentence ?? undefined}>
-        <StatRow className="mb-10">
+        <StatRow className="mb-6">
           <Stat solana label="Solana spot vs perp, typical gap" value={fmtPct(ps.spot_vs_perp_abs_median, 2)} sub={`median over ${fmtInt(ps.spot_vs_perp_n)} stocks`} />
           <Stat label="Open interest paying funding now" value={fmtPct(ps.funding_live_share)} sub={ps.nyse_open ? "NYSE open at this snapshot" : "NYSE closed at this snapshot"} />
           <Stat label="Hyperliquid funding, a year" value={fmtSigned(ps.hl_funding_apr, 1)} sub={`OI-weighted, ${fmtInt(ps.hl_stocks)} stocks`} />

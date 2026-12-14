@@ -98,7 +98,7 @@ export default function HoldersPage() {
     wallets: {
       title: wallets ? `${fmtCount(wallets.wallets)} wallets hold Solana stock tokens` : "Holders on Solana",
       body: wallets ? (
-        <div className="grid gap-12 lg:grid-cols-2">
+        <div className="grid gap-8 lg:grid-cols-2">
           <Figure title="Wallets by number of different stocks held" source="Solana token accounts via Helius" asOf={as} csv={wallets.csv}>
             <ShareBars allSolana rows={(wallets.by_stocks ?? []).map((b) => ({ label: `${b.label} ${b.label === "1" ? "stock" : "stocks"}`, value: num(b.wallets), display: fmtCount(b.wallets) }))} />
           </Figure>
@@ -113,7 +113,7 @@ export default function HoldersPage() {
     positions: {
       title: `${fmtCount(k.holder_positions)} holder positions on Solana`,
       body: (
-        <div className="grid gap-12 lg:grid-cols-2">
+        <div className="grid gap-8 lg:grid-cols-2">
           <Figure title="Holder positions on Solana, daily" sub="One wallet in one token is one position." source={positionsSrc} asOf={as} csv={h.csv_series}>
             <TimeSeries data={hs as unknown as Record<string, unknown>[]} series={[{ key: "holders", name: "Holder positions" }]} fmt="int" height={240} months />
           </Figure>
@@ -132,7 +132,7 @@ export default function HoldersPage() {
     d30: {
       title: `Holder positions ${signedPct(S.holders_30d_change)} in 30 days`,
       body: (
-        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr]">
+        <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr]">
           <Figure title="Holder positions, last 30 days" source={positionsSrc} asOf={as} csv={h.csv_series}>
             <TimeSeries data={lastN(30)} series={[{ key: "holders", name: "Holder positions" }]} fmt="int" height={240} zero={false} />
           </Figure>
@@ -145,7 +145,7 @@ export default function HoldersPage() {
     d90: {
       title: `Holder positions ${signedPct(S.holders_90d_change)} in 90 days`,
       body: (
-        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr]">
+        <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr]">
           <Figure title="Holder positions, last 90 days" source={positionsSrc} asOf={as} csv={h.csv_series}>
             <TimeSeries data={lastN(90)} series={[{ key: "holders", name: "Holder positions" }]} fmt="int" height={240} zero={false} />
           </Figure>
@@ -158,7 +158,7 @@ export default function HoldersPage() {
     over1k: {
       title: `${fmtInt(S.tokens_over_1k_holders)} Solana stock tokens have more than 1,000 holders`,
       body: (
-        <div className="grid gap-12 lg:grid-cols-2">
+        <div className="grid gap-8 lg:grid-cols-2">
           <Figure title="Solana stock tokens by number of holders" source="CoinGecko onchain token info per Solana mint" asOf={as}>
             <HBarChart data={holderBands} x="band" y="tokens" fmt="int" maxLabel={14} />
           </Figure>
@@ -171,7 +171,7 @@ export default function HoldersPage() {
     top10: {
       title: `The ten most-held tokens take ${fmtPct(S.holders_top10_tokens_share)} of all positions`,
       body: (
-        <div className="grid gap-12 lg:grid-cols-2">
+        <div className="grid gap-8 lg:grid-cols-2">
           <Figure title="Share of Solana holder positions, ten most-held tokens" source="CoinGecko onchain token info per Solana mint" asOf={as} csv={S.csv_top_tokens}>
             <ShareBars
               allSolana
@@ -238,7 +238,7 @@ export default function HoldersPage() {
       </DrillArea>
 
       <Section id="growth" toc="Growth" title="How holder positions have grown" lead="Holders summed over every Solana stock token, so a wallet in five tokens counts five times.">
-        <div className="grid gap-12 lg:grid-cols-2">
+        <div className="grid gap-8 lg:grid-cols-2">
           <Figure title="Holder positions on Solana" source="CoinGecko onchain holders_chart per Solana mint" asOf={as} csv={h.csv_series}>
             {(S.holder_series ?? []).length > 1 ? (
               <TimeSeries data={(S.holder_series ?? []) as Record<string, unknown>[]} series={[{ key: "holders", name: "Holder positions" }]} fmt="int" months />
@@ -324,7 +324,7 @@ export default function HoldersPage() {
         }
       >
         {perMintTop.length ? (
-          <div className="grid gap-12 lg:grid-cols-[1.6fr_1fr]">
+          <div className="grid gap-8 lg:grid-cols-[1.6fr_1fr]">
             <Figure title="Top-10 share before and after exclusions" source="CoinGecko onchain top_holders per Solana mint" asOf={as} csv={(h as Record<string, string>).csv_per_mint_ex}>
               <TableWrap>
                 <table className="data-table">
@@ -384,7 +384,7 @@ export default function HoldersPage() {
       </Section>
 
       <Section id="other-chains" toc="Other chains" kicker="Context" title="Other chains" lead="Solana in purple.">
-        <div className="grid gap-12 lg:grid-cols-2">
+        <div className="grid gap-8 lg:grid-cols-2">
           <Figure title="Holder positions by chain" source="CoinGecko onchain token info (holders)" asOf={as} csv={chainsCsv}>
             <HBarChart
               data={[...chains].filter((c) => (num(c.holders) ?? 0) > 0).sort((a, b) => (num(b.holders) ?? 0) - (num(a.holders) ?? 0)) as unknown as Record<string, unknown>[]}

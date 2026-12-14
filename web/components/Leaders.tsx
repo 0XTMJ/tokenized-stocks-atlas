@@ -16,10 +16,10 @@ export default function Leaders({ scopes, initial = "all" }: { scopes: LeaderSco
   const sol = scope.key === "solana";
   return (
     <div>
-      <div className="mb-6">
+      <div className="mb-4">
         <Seg label="Scope" value={scope.key} options={scopes.map((s) => ({ key: s.key, label: s.label }))} onChange={setKey} />
       </div>
-      <div className="grid gap-10 md:grid-cols-3 md:gap-8">
+      <div className="grid gap-7 md:grid-cols-3 md:gap-8">
         {scope.metrics.map((m) => {
           const max = Math.max(0, ...m.rows.map((r) => r.value));
           return (
@@ -27,7 +27,7 @@ export default function Leaders({ scopes, initial = "all" }: { scopes: LeaderSco
               <h3 className="display text-[1.2rem] leading-snug text-ink">{m.title}</h3>
               <p className="mt-1 min-h-[2.5em] text-[0.8125rem] leading-snug text-ink-2">{m.sub}</p>
               {m.rows.length ? (
-                <ol className="mt-4 space-y-3">
+                <ol className="mt-3 space-y-3">
                   {m.rows.map((r, i) => (
                     <li key={r.id} className="text-[0.875rem]">
                       <div className="flex items-baseline gap-2">

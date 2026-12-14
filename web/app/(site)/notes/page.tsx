@@ -24,7 +24,7 @@ export default function NotesPage() {
             const n = getNote(w);
             return (
               <li key={w} className="border-b border-rule py-6 sm:py-8">
-                <div className="grid gap-2 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-10">
+                <div className="grid gap-2 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-7">
                   <div className="kicker pt-1">
                     <span className="figure num">{w}</span>
                     <span className="mx-2 text-rule-strong">·</span>

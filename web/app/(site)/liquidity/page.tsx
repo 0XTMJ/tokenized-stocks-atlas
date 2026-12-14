@@ -208,7 +208,7 @@ export default function TradingPage() {
           </>
         }
       >
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.25fr]">
+        <div className="grid gap-8 lg:grid-cols-[1fr_1.25fr]">
           <Figure title="24 h volume by issuer and source" sub="Jupiter's count includes the pools; only what it adds is stacked." source="CoinGecko onchain tokens/multi per Solana mint; Jupiter Tokens API v2 (stats24h); Solana RPC (Ondo mint program)" asOf={js.as_of ? String(js.as_of).slice(0, 10) : as}>
             {overviewStack.length ? (
               <StackedShare rows={overviewStack} groupKey="issuer" stackKey="source" valueKey="usd" normalize={false} fmtValue="usd" palette={SOURCE_COLORS} />
@@ -255,132 +255,6 @@ export default function TradingPage() {
         </div>
       </Section>
 
-      {O && (
-        <Section
-          id="rfq"
-          toc="RFQ"
-          title="Request for quote: Jupiter Z and Titan"
-          lead={
-            <>
-              An RFQ trade is priced by a market maker on request and settled straight to the wallet; no pool is touched, so pool data never sees it. Ondo&apos;s Solana tokens trade
-              almost only this way: {fmtInt(os.fills_7d)} fills worth {fmtUsd(os.usd_7d)} in 7 days, a median fill of {fmtUsd(os.median_fill_7d)}.
-            </>
-          }
-        >
-          <StatRow className="mb-10">
-            <Stat label="RFQ fills, last 24 h" value={fmtUsd(os.usd_24h)} sub={`${fmtInt(os.fills_24h)} fills`} solana />
-            <Stat label="Average weekday" value={num(os.usd_weekday_avg) !== null ? fmtUsd(os.usd_weekday_avg) : "n/a"} sub={num(os.weekdays) ? `over ${fmtInt(os.weekdays)} weekdays` : undefined} solana />
-            <Stat label="Ondo's pool volume, 24 h" value={fmtUsd(overview.find((r) => r.issuer.startsWith("Ondo"))?.cg)} sub="the same tokens, in pools" />
-            <Stat label="Tokens filled, 7 days" value={fmtInt(os.tokens_7d)} sub={`of ${fmtInt(overview.find((r) => r.issuer.startsWith("Ondo"))?.tokens)} Ondo tokens`} />
-          </StatRow>
-          <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr]">
-            <Figure
-              title="Ondo's Solana RFQ fills by day"
-              sub="Bought (minted) and sold (redeemed), UTC days."
-              source="Solana RPC: every transaction of Ondo's mint program (XzTT4XB8…ondogm)"
-              coingecko={false}
-              asOf={os.as_of ? String(os.as_of).slice(0, 10) : as}
-              csv={O.csv ?? undefined}
-            >
-              {oDaily.length > 1 ? (
-                <TimeSeries data={oDaily} series={[{ key: "buy", name: "Bought (minted)" }, { key: "sell", name: "Sold (redeemed)" }]} stacked />
-              ) : (
-                <Pending>The daily series fills in over the coming days.</Pending>
-              )}
-            </Figure>
-            <Figure title="Most-filled tokens, 7 days" source="Solana RPC: Ondo mint program" coingecko={false} asOf={os.as_of ? String(os.as_of).slice(0, 10) : as} csv={O.csv_tokens ?? undefined}>
-              <TableWrap>
-                <table className="data-table">
-                  <thead>
-                    <tr>
-                      <th>Token</th>
-                      <th className="num">Fills</th>
-                      <th className="num">USD</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {(O.tokens ?? []).slice(0, 10).map((r) => (
-                      <tr key={r.mint ?? ""}>
-                        <td>{r.rwa_id ? <Link className="hover:text-solana hover:underline" href={`/stocks/${r.rwa_id}`} prefetch={false}>{r.symbol ?? r.rwa_id}</Link> : (r.symbol ?? r.mint)}</td>
-                        <td className="num">{fmtInt(r.fills)}</td>
-                        <td className="num">{fmtUsd(r.usd)}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </TableWrap>
-            </Figure>
-          </div>
-          <Figure
-            className="mt-12"
-            title="Who routed the fills: Jupiter Z or Titan"
-            sub={
-              rfqRouters.length && os.routers_from
-                ? `Dollars filled since ${String(os.routers_from).slice(0, 16).replace("T", " ")} UTC (${fmtInt(os.routers_hours)} hours), ranked by value; fill counts alongside.`
-                : "A sample of 67 fills on 14 Dec 2026, 02:26 to 09:12 UTC, by number of fills; the live split by dollars starts with the next collection run."
-            }
-            source="Solana RPC: Ondo mint program transactions; router from the Jupiter Z order engine (61DF…) or Titan's co-signing key and fee wallet"
-            coingecko={false}
-            asOf={as}
-            csv={O.csv_routers ?? undefined}
-          >
-            <div className="grid gap-10 lg:grid-cols-[1fr_1fr]">
-              <HBarChart data={routerRows as Row[]} x="router" y={byUsd ? "usd" : "fills"} fmt={byUsd ? "usd" : "int"} colorKey="color" maxLabel={14} />
-              <TableWrap>
-                <table className="data-table">
-                  <thead>
-                    <tr>
-                      <th>Router</th>
-                      {byUsd ? (
-                        <>
-                          <th className="num">USD</th>
-                          <th className="num">Share of USD</th>
-                          <th className="num">Fills</th>
-                          <th className="num">Avg fill</th>
-                        </>
-                      ) : (
-                        <>
-                          <th className="num">Fills</th>
-                          <th className="num">Share</th>
-                        </>
-                      )}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {routerRows.map((r) => (
-                      <tr key={r.router}>
-                        <td className="whitespace-nowrap">
-                          <span className="mr-2 inline-block h-2.5 w-2.5 align-[1px]" style={{ background: r.color }} />
-                          {r.router}
-                        </td>
-                        {byUsd ? (
-                          <>
-                            <td className="num">{fmtUsd(r.usd)}</td>
-                            <td className="num">{fmtPct(r.share)}</td>
-                            <td className="num">{fmtInt(r.fills)}</td>
-                            <td className="num">{fmtUsd(r.avg)}</td>
-                          </>
-                        ) : (
-                          <>
-                            <td className="num">{fmtInt(r.fills)}</td>
-                            <td className="num">{fmtPct(r.share)}</td>
-                          </>
-                        )}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </TableWrap>
-            </div>
-            <p className="caption mt-3 max-w-[72ch]">
-              Jupiter Z fills settle through Jupiter&apos;s order engine. Titan runs no settlement program of its own: its fills are identified by the key that co-signs them
-              and the wallet that takes its fee, inferred from the chain and Titan&apos;s RFQ docs, not confirmed by Titan. Jupiter Z also fills xStocks and Backpack tokens; in a
-              sample of 150 order-engine fills on 14 Dec, 7% were stock tokens (8 xStocks, 2 Ondo, 1 Backpack), roughly 900 stock fills a day.
-            </p>
-          </Figure>
-        </Section>
-      )}
-
       <Section
         id="venues"
         toc="Venues"
@@ -392,7 +266,7 @@ export default function TradingPage() {
           </>
         }
       >
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr]">
+        <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr]">
           <Figure
             title="Share of volume and of liquidity"
             sub="Volume over the period you pick; liquidity is reserves now."
@@ -440,7 +314,7 @@ export default function TradingPage() {
         title="Most tokens have no usable pool"
         lead={`${fmtPct(noPool != null ? noPool / (num(S.n_mints) || 1) : null)} of Solana stock tokens have no pool at all; ${fmtInt(S.n_mints_10k)} of ${fmtInt(S.n_mints)} have one with $10k or more.`}
       >
-        <div className="grid gap-12">
+        <div className="grid gap-8">
           <Figure className="max-w-[640px]" title="Solana stock tokens by deepest pool" source="CoinGecko onchain pools per Solana mint" asOf={as} csv={S.csv_depth}>
             <HBarChart data={depth as Row[]} x="bucket" y="mints" fmt="int" maxLabel={16} />
           </Figure>
@@ -484,7 +358,7 @@ export default function TradingPage() {
           csv={L.csv_coverage}
         >
           {cov.length ? (
-            <div className="grid gap-12 lg:grid-cols-2">
+            <div className="grid gap-8 lg:grid-cols-2">
               <HBarPair
                 data={cov as Row[]}
                 x="issuer"
@@ -528,9 +402,133 @@ export default function TradingPage() {
       </Section>
 
 
+      <Section
+        id="when"
+        toc="Hours"
+        title="When they trade"
+        lead="Most dollars trade while the NYSE is closed, though less than the share of hours it is closed."
+      >
+        {num(off.closed_share) !== null ? (
+          <div className="grid gap-8 lg:grid-cols-[1fr_2.2fr]">
+            <Figure title="Volume against hours" source="CoinGecko onchain pool OHLCV (hourly); NYSE calendar" asOf={off.window_end ?? as} csv={L.csv_offhours}>
+              <div className="space-y-4 text-[0.875rem]">
+                {(
+                  [
+                    ["Volume while the NYSE is closed", off.closed_share, "var(--solana)"],
+                    ["Hours the NYSE is closed", off.closed_hours_share, "var(--grey)"],
+                    ["Volume on weekends", off.weekend_share, "var(--solana)"],
+                    ["Hours that are weekend", off.weekend_hours_share, "var(--grey)"],
+                  ] as const
+                ).map(([l, v, c]) => (
+                  <div key={l}>
+                    <div className="flex justify-between gap-3">
+                      <span className="text-ink-2">{l}</span>
+                      <span className="figure">{fmtPct(v)}</span>
+                    </div>
+                    <div className="mt-1.5 h-2 bg-wash">
+                      <div className="h-full" style={{ width: `${Math.min(100, (num(v) ?? 0) * 100)}%`, background: c }} />
+                    </div>
+                  </div>
+                ))}
+                {buckets.length > 0 && (
+                  <table className="data-table mt-2">
+                    <tbody>
+                      {buckets.map(([b, v]) => (
+                        <tr key={b}>
+                          <td className="text-ink-2">{b}</td>
+                          <td className="num">{fmtUsd(v)}</td>
+                          <td className="num">{fmtPct(bucketTot ? (num(v) ?? 0) / bucketTot : null)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                )}
+              </div>
+            </Figure>
+            <Figure title="Volume by hour of the week, US Eastern time" sub="Outlined cells are the NYSE regular session." source="CoinGecko onchain pool OHLCV (hourly)" asOf={off.window_end ?? as} csv={L.csv_offhours}>
+              {prof.length ? <Heatmap cells={prof} /> : <Pending>Hourly profile not available.</Pending>}
+            </Figure>
+          </div>
+        ) : (
+          <Pending>Needs hourly pool OHLCV for the top Solana pools.</Pending>
+        )}
+      </Section>
+
+
+      {pss && sesRows.length > 0 && (
+        <Section id="premium" toc="Off-hours price" title="Off-hours, the token sets the price" lead={premCard?.sentence ?? undefined}>
+          <StatRow className="mb-6">
+            <Stat label="Distance from the stock, regular hours" value={fmtPct(pss.regular_abs, 2)} />
+            <Stat solana label="Distance from the stock, weekends" value={fmtPct(pss.weekend_abs, 2)} sub={num(pss.weekend_x_regular) !== null ? `${fmtX(pss.weekend_x_regular)} regular hours` : undefined} />
+            <Stat label="Right now" value={fmtSigned(pss.latest_median)} sub={pss.latest_session ?? undefined} />
+            <Stat label="Token-hours measured" value={fmtInt(pss.obs)} sub={`${fmtInt(pss.tokens)} tokens`} />
+          </StatRow>
+          <div className="grid gap-8 lg:grid-cols-[1fr_1.4fr]">
+            <Figure
+              title="Median distance from the stock price, by NYSE session"
+              source="Jupiter Price API v3, hourly"
+              asOf={as}
+              csv={PS.csv}
+            >
+              <HBarChart data={sesRows} x="session" y="abs_median" fmt="pct2" maxLabel={12} />
+            </Figure>
+            <Figure
+              title="By issuer and session"
+              sub="Median distance; signed median underneath."
+              source="Jupiter Price API v3, hourly"
+              asOf={as}
+              csv={PS.csv_issuers}
+            >
+              <TableWrap>
+                <table className="data-table">
+                  <thead>
+                    <tr>
+                      <th>Issuer</th>
+                      {SESSION_ORDER.filter((x) => (pss.sessions_seen ?? []).includes(x)).map((x) => (
+                        <th key={x} className="num">
+                          {x}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {premIssuers.map((iss) => (
+                      <tr key={iss}>
+                        <td className="max-w-[12rem] truncate" title={iss}>
+                          {iss}
+                        </td>
+                        {SESSION_ORDER.filter((x) => (pss.sessions_seen ?? []).includes(x)).map((x) => {
+                          const c = premCell(iss, x);
+                          return (
+                            <td key={x} className="num">
+                              {c ? fmtPct(c.abs_median, 2) : <span className="text-ink-3">n/a</span>}
+                              {c && <div className="text-[0.6875rem] leading-tight text-ink-3">{fmtSigned(c.median)}</div>}
+                            </td>
+                          );
+                        })}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </TableWrap>
+            </Figure>
+          </div>
+          {(PS.series ?? []).length >= 12 && (
+            <Figure className="mt-8" title="Median premium to the stock, hour by hour" sub="Signed: above zero, tokens trade above the stock price." source="Jupiter Price API v3, hourly" asOf={as} csv={PS.csv_series}>
+              <TimeSeries
+                data={(PS.series ?? []) as Row[]}
+                xKey="t"
+                fmt="pct2"
+                series={[{ key: "median", name: "All Solana stock tokens" }, ...premSeriesKeys.map((k) => ({ key: k, name: k }))]}
+              />
+            </Figure>
+          )}
+        </Section>
+      )}
+
       {ts && (
         <Section id="cost" toc="Cost" title="What a trade costs" lead={costCard?.sentence ?? undefined}>
-          <StatRow className="mb-10">
+          <StatRow className="mb-6">
             {[100, 1000, 10000].map((usd) => (
               <Stat
                 key={usd}
@@ -542,7 +540,7 @@ export default function TradingPage() {
             ))}
             <Stat label="No route at $10,000" value={fmtPct(num(tsz(10000).routed) !== null ? 1 - (num(tsz(10000).routed) as number) : null)} sub={`of ${fmtInt(ts.mints)} tokens quoted`} />
           </StatRow>
-          <div className="grid gap-12 lg:grid-cols-[1fr_1.6fr]">
+          <div className="grid gap-8 lg:grid-cols-[1fr_1.6fr]">
             <Figure
               title="$1,000 round-trip cost of the typical holder's token, by issuer"
               sub="Buy with USDC and sell straight back: the share lost. Ondo fills by request for quote, so routers find no route."
@@ -589,7 +587,7 @@ export default function TradingPage() {
               </TableWrap>
             </Figure>
           </div>
-          <div className="mt-12 grid gap-12 lg:grid-cols-[1.6fr_1fr]">
+          <div className="mt-8 grid gap-8 lg:grid-cols-[1.6fr_1fr]">
             <Figure
               title="The most-held tokens"
               source="Jupiter swap quotes; pools from CoinGecko onchain"
@@ -648,110 +646,55 @@ export default function TradingPage() {
         </Section>
       )}
 
-      <Section
-        id="when"
-        toc="Hours"
-        title="When they trade"
-        lead="Most dollars trade while the NYSE is closed, though less than the share of hours it is closed."
-      >
-        {num(off.closed_share) !== null ? (
-          <div className="grid gap-12 lg:grid-cols-[1fr_2.2fr]">
-            <Figure title="Volume against hours" source="CoinGecko onchain pool OHLCV (hourly); NYSE calendar" asOf={off.window_end ?? as} csv={L.csv_offhours}>
-              <div className="space-y-4 text-[0.875rem]">
-                {(
-                  [
-                    ["Volume while the NYSE is closed", off.closed_share, "var(--solana)"],
-                    ["Hours the NYSE is closed", off.closed_hours_share, "var(--grey)"],
-                    ["Volume on weekends", off.weekend_share, "var(--solana)"],
-                    ["Hours that are weekend", off.weekend_hours_share, "var(--grey)"],
-                  ] as const
-                ).map(([l, v, c]) => (
-                  <div key={l}>
-                    <div className="flex justify-between gap-3">
-                      <span className="text-ink-2">{l}</span>
-                      <span className="figure">{fmtPct(v)}</span>
-                    </div>
-                    <div className="mt-1.5 h-2 bg-wash">
-                      <div className="h-full" style={{ width: `${Math.min(100, (num(v) ?? 0) * 100)}%`, background: c }} />
-                    </div>
-                  </div>
-                ))}
-                {buckets.length > 0 && (
-                  <table className="data-table mt-2">
-                    <tbody>
-                      {buckets.map(([b, v]) => (
-                        <tr key={b}>
-                          <td className="text-ink-2">{b}</td>
-                          <td className="num">{fmtUsd(v)}</td>
-                          <td className="num">{fmtPct(bucketTot ? (num(v) ?? 0) / bucketTot : null)}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                )}
-              </div>
-            </Figure>
-            <Figure title="Volume by hour of the week, US Eastern time" sub="Outlined cells are the NYSE regular session." source="CoinGecko onchain pool OHLCV (hourly)" asOf={off.window_end ?? as} csv={L.csv_offhours}>
-              {prof.length ? <Heatmap cells={prof} /> : <Pending>Hourly profile not available.</Pending>}
-            </Figure>
-          </div>
-        ) : (
-          <Pending>Needs hourly pool OHLCV for the top Solana pools.</Pending>
-        )}
-      </Section>
-
-
-      {pss && sesRows.length > 0 && (
-        <Section id="premium" toc="Off-hours price" title="Off-hours, the token sets the price" lead={premCard?.sentence ?? undefined}>
-          <StatRow className="mb-10">
-            <Stat label="Distance from the stock, regular hours" value={fmtPct(pss.regular_abs, 2)} />
-            <Stat solana label="Distance from the stock, weekends" value={fmtPct(pss.weekend_abs, 2)} sub={num(pss.weekend_x_regular) !== null ? `${fmtX(pss.weekend_x_regular)} regular hours` : undefined} />
-            <Stat label="Right now" value={fmtSigned(pss.latest_median)} sub={pss.latest_session ?? undefined} />
-            <Stat label="Token-hours measured" value={fmtInt(pss.obs)} sub={`${fmtInt(pss.tokens)} tokens`} />
+      {O && (
+        <Section
+          id="rfq"
+          toc="RFQ"
+          title="Request for quote: Jupiter Z and Titan"
+          lead={
+            <>
+              An RFQ trade is priced by a market maker on request and settled straight to the wallet; no pool is touched, so pool data never sees it. Ondo&apos;s Solana tokens trade
+              almost only this way: {fmtInt(os.fills_7d)} fills worth {fmtUsd(os.usd_7d)} in 7 days, a median fill of {fmtUsd(os.median_fill_7d)}.
+            </>
+          }
+        >
+          <StatRow className="mb-6">
+            <Stat label="RFQ fills, last 24 h" value={fmtUsd(os.usd_24h)} sub={`${fmtInt(os.fills_24h)} fills`} solana />
+            <Stat label="Average weekday" value={num(os.usd_weekday_avg) !== null ? fmtUsd(os.usd_weekday_avg) : "n/a"} sub={num(os.weekdays) ? `over ${fmtInt(os.weekdays)} weekdays` : undefined} solana />
+            <Stat label="Ondo's pool volume, 24 h" value={fmtUsd(overview.find((r) => r.issuer.startsWith("Ondo"))?.cg)} sub="the same tokens, in pools" />
+            <Stat label="Tokens filled, 7 days" value={fmtInt(os.tokens_7d)} sub={`of ${fmtInt(overview.find((r) => r.issuer.startsWith("Ondo"))?.tokens)} Ondo tokens`} />
           </StatRow>
-          <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr]">
+          <div className="grid gap-8 lg:grid-cols-[1.3fr_1fr]">
             <Figure
-              title="Median distance from the stock price, by NYSE session"
-              source="Jupiter Price API v3, hourly"
-              asOf={as}
-              csv={PS.csv}
+              title="Ondo's Solana RFQ fills by day"
+              sub="Bought (minted) and sold (redeemed), UTC days."
+              source="Solana RPC: every transaction of Ondo's mint program (XzTT4XB8…ondogm)"
+              coingecko={false}
+              asOf={os.as_of ? String(os.as_of).slice(0, 10) : as}
+              csv={O.csv ?? undefined}
             >
-              <HBarChart data={sesRows} x="session" y="abs_median" fmt="pct2" maxLabel={12} />
+              {oDaily.length > 1 ? (
+                <TimeSeries data={oDaily} series={[{ key: "buy", name: "Bought (minted)" }, { key: "sell", name: "Sold (redeemed)" }]} stacked />
+              ) : (
+                <Pending>The daily series fills in over the coming days.</Pending>
+              )}
             </Figure>
-            <Figure
-              title="By issuer and session"
-              sub="Median distance; signed median underneath."
-              source="Jupiter Price API v3, hourly"
-              asOf={as}
-              csv={PS.csv_issuers}
-            >
+            <Figure title="Most-filled tokens, 7 days" source="Solana RPC: Ondo mint program" coingecko={false} asOf={os.as_of ? String(os.as_of).slice(0, 10) : as} csv={O.csv_tokens ?? undefined}>
               <TableWrap>
                 <table className="data-table">
                   <thead>
                     <tr>
-                      <th>Issuer</th>
-                      {SESSION_ORDER.filter((x) => (pss.sessions_seen ?? []).includes(x)).map((x) => (
-                        <th key={x} className="num">
-                          {x}
-                        </th>
-                      ))}
+                      <th>Token</th>
+                      <th className="num">Fills</th>
+                      <th className="num">USD</th>
                     </tr>
                   </thead>
                   <tbody>
-                    {premIssuers.map((iss) => (
-                      <tr key={iss}>
-                        <td className="max-w-[12rem] truncate" title={iss}>
-                          {iss}
-                        </td>
-                        {SESSION_ORDER.filter((x) => (pss.sessions_seen ?? []).includes(x)).map((x) => {
-                          const c = premCell(iss, x);
-                          return (
-                            <td key={x} className="num">
-                              {c ? fmtPct(c.abs_median, 2) : <span className="text-ink-3">n/a</span>}
-                              {c && <div className="text-[0.6875rem] leading-tight text-ink-3">{fmtSigned(c.median)}</div>}
-                            </td>
-                          );
-                        })}
+                    {(O.tokens ?? []).slice(0, 10).map((r) => (
+                      <tr key={r.mint ?? ""}>
+                        <td>{r.rwa_id ? <Link className="hover:text-solana hover:underline" href={`/stocks/${r.rwa_id}`} prefetch={false}>{r.symbol ?? r.rwa_id}</Link> : (r.symbol ?? r.mint)}</td>
+                        <td className="num">{fmtInt(r.fills)}</td>
+                        <td className="num">{fmtUsd(r.usd)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -759,16 +702,73 @@ export default function TradingPage() {
               </TableWrap>
             </Figure>
           </div>
-          {(PS.series ?? []).length >= 12 && (
-            <Figure className="mt-12" title="Median premium to the stock, hour by hour" sub="Signed: above zero, tokens trade above the stock price." source="Jupiter Price API v3, hourly" asOf={as} csv={PS.csv_series}>
-              <TimeSeries
-                data={(PS.series ?? []) as Row[]}
-                xKey="t"
-                fmt="pct2"
-                series={[{ key: "median", name: "All Solana stock tokens" }, ...premSeriesKeys.map((k) => ({ key: k, name: k }))]}
-              />
-            </Figure>
-          )}
+          <Figure
+            className="mt-8"
+            title="Who routed the fills: Jupiter Z or Titan"
+            sub={
+              rfqRouters.length && os.routers_from
+                ? `Dollars filled since ${String(os.routers_from).slice(0, 16).replace("T", " ")} UTC (${fmtInt(os.routers_hours)} hours), ranked by value; fill counts alongside.`
+                : "A sample of 67 fills on 14 Dec 2026, 02:26 to 09:12 UTC, by number of fills; the live split by dollars starts with the next collection run."
+            }
+            source="Solana RPC: Ondo mint program transactions; router from the Jupiter Z order engine (61DF…) or Titan's co-signing key and fee wallet"
+            coingecko={false}
+            asOf={as}
+            csv={O.csv_routers ?? undefined}
+          >
+            <div className="grid gap-7 lg:grid-cols-[1fr_1fr]">
+              <HBarChart data={routerRows as Row[]} x="router" y={byUsd ? "usd" : "fills"} fmt={byUsd ? "usd" : "int"} colorKey="color" maxLabel={14} />
+              <TableWrap>
+                <table className="data-table">
+                  <thead>
+                    <tr>
+                      <th>Router</th>
+                      {byUsd ? (
+                        <>
+                          <th className="num">USD</th>
+                          <th className="num">Share of USD</th>
+                          <th className="num">Fills</th>
+                          <th className="num">Avg fill</th>
+                        </>
+                      ) : (
+                        <>
+                          <th className="num">Fills</th>
+                          <th className="num">Share</th>
+                        </>
+                      )}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {routerRows.map((r) => (
+                      <tr key={r.router}>
+                        <td className="whitespace-nowrap">
+                          <span className="mr-2 inline-block h-2.5 w-2.5 align-[1px]" style={{ background: r.color }} />
+                          {r.router}
+                        </td>
+                        {byUsd ? (
+                          <>
+                            <td className="num">{fmtUsd(r.usd)}</td>
+                            <td className="num">{fmtPct(r.share)}</td>
+                            <td className="num">{fmtInt(r.fills)}</td>
+                            <td className="num">{fmtUsd(r.avg)}</td>
+                          </>
+                        ) : (
+                          <>
+                            <td className="num">{fmtInt(r.fills)}</td>
+                            <td className="num">{fmtPct(r.share)}</td>
+                          </>
+                        )}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </TableWrap>
+            </div>
+            <p className="caption mt-3 max-w-[72ch]">
+              Jupiter Z fills settle through Jupiter&apos;s order engine. Titan runs no settlement program of its own: its fills are identified by the key that co-signs them
+              and the wallet that takes its fee, inferred from the chain and Titan&apos;s RFQ docs, not confirmed by Titan. Jupiter Z also fills xStocks and Backpack tokens; in a
+              sample of 150 order-engine fills on 14 Dec, 7% were stock tokens (8 xStocks, 2 Ondo, 1 Backpack), roughly 900 stock fills a day.
+            </p>
+          </Figure>
         </Section>
       )}
 
@@ -796,7 +796,7 @@ export default function TradingPage() {
       </Section>
 
       <Section id="pools" toc="Largest pools" title="The largest Solana stock-token pools" lead="By 24 h volume.">
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr]">
+        <div className="grid gap-8 lg:grid-cols-[1fr_1.4fr]">
         <Figure title="Top twelve by volume" source="CoinGecko onchain pools per Solana mint" asOf={as}>
           <div className="mb-3 flex flex-wrap gap-x-4 gap-y-1 text-[12px] text-ink-2">
             {[...new Map(tp.slice(0, 12).map((p) => [venueColor(p.dex), dexName(p.dex).split(" ")[0]])).entries()].map(([c, n]) => (
@@ -854,7 +854,7 @@ export default function TradingPage() {
           </>
         }
       >
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr]">
+        <div className="grid gap-8 lg:grid-cols-[1fr_1.4fr]">
         <Figure title="Quote stocks by 24 h volume" sub="Summed over the largest stock-quoted pools." source="CoinGecko onchain pools per Solana mint" asOf={as} csv={quoteCard?.csv}>
           <HBarChart data={quoteByStock as unknown as Row[]} x="quote" y="volume_h24" fmt="usd" maxLabel={10} />
         </Figure>

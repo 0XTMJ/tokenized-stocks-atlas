@@ -2,6 +2,7 @@ import Link from "next/link";
 import CardView from "@/components/CardView";
 import Heatmap from "@/components/Heatmap";
 import Leaders from "@/components/Leaders";
+import TurnoverView from "@/components/TurnoverView";
 import { DrillArea, DrillButton } from "@/components/HeroDrill";
 import VenueShare from "@/components/VenueShare";
 import { CardChart, HBarChart, HBarPair, TimeSeries, type CardChartSpec } from "@/components/charts";
@@ -9,6 +10,7 @@ import { Chapter, Figure, Pending, ShareBars, Stat, StatRow, TableWrap } from "@
 import { asOf, getCards, getChains, getLiquidity, getMeta, getNote, getNoteWeeks, getPerpFunding, getPerps, getSectors, getSolana, getStocks, getWallets, type Card } from "@/lib/data";
 import { PROTOCOL_NAMES, getDefi } from "@/lib/defi";
 import { leaderScopes } from "@/lib/leaders";
+import { turnoverPoints } from "@/lib/turnover";
 import { VENUE_SOURCE, venuePeriods } from "@/lib/venuePeriods";
 import { fmtCount, fmtInt, fmtPct, fmtUsd, fmtX, fracWords, num, ordinalWord, signedPct } from "@/lib/format";
 
@@ -56,6 +58,7 @@ export default function Home() {
         : "Issuers on Solana";
   const stocks = getStocks();
   const leaders = leaderScopes(stocks.rows);
+  const turn = turnoverPoints(stocks.rows);
   const allLead = (leaders.find((l) => l.key === "solana") ?? leaders[0])?.metrics.map((m) => m.rows[0]?.label) ?? [];
   const leadersHeadline =
     allLead.length === 3 && allLead.every((x) => x && x === allLead[0])
@@ -115,7 +118,7 @@ export default function Home() {
     holders: {
       title: `Where tokenized-stock holders are: ${fmtPct(k.holder_share)} on Solana`,
       body: (
-        <div className="grid gap-12 lg:grid-cols-2">
+        <div className="grid gap-8 lg:grid-cols-2">
           <Figure
             title="Share of tokenized-stock holders, by chain"
             source="CoinGecko onchain token info per deployment"
@@ -137,7 +140,7 @@ export default function Home() {
     volume: {
       title: `Where tokenized stocks trade onchain: ${fmtPct(k.dex_volume_share)} on Solana`,
       body: (
-        <div className="grid gap-12 lg:grid-cols-2">
+        <div className="grid gap-8 lg:grid-cols-2">
           <Figure title="Share of onchain DEX volume, 24 h, by chain" sub={`Solana ranks ${ordinalWord(k.volume_rank)} on volume.`} source="CoinGecko onchain token info per deployment" asOf={as} csv={ch.csv}>
             <ShareBars rows={chainShare("dex_volume_share")} />
           </Figure>
@@ -150,7 +153,7 @@ export default function Home() {
     wallets: {
       title: k.wallets ? `${fmtCount(k.wallets)} wallets hold Solana stock tokens` : "Holders on Solana",
       body: (
-        <div className="grid gap-12 lg:grid-cols-2">
+        <div className="grid gap-8 lg:grid-cols-2">
           {walletHist.length >= 7 ? (
             <Figure title="Unique wallets holding Solana stock tokens, daily" source="Solana token accounts via Helius" asOf={as} csv={W?.csv_history}>
               <TimeSeries data={walletHist as Record<string, unknown>[]} series={[{ key: "wallets", name: "Wallets" }]} fmt="int" height={240} />
@@ -165,7 +168,7 @@ export default function Home() {
               <TimeSeries data={(S.holder_series ?? []) as Record<string, unknown>[]} series={[{ key: "holders", name: "Holder positions" }]} fmt="int" height={240} months />
             </Figure>
           )}
-          <div className="grid gap-10">
+          <div className="grid gap-7">
             <Figure title="Wallets by number of different stocks held" source="Solana token accounts via Helius" asOf={as} csv={W?.csv}>
               <ShareBars
                 allSolana
@@ -182,7 +185,7 @@ export default function Home() {
     dexvol: {
       title: `Solana DEX volume in stock tokens: ${fmtUsd(k.dex_volume_24h)} in the last 24 hours`,
       body: (
-        <div className="grid gap-12 lg:grid-cols-[1.5fr_1fr]">
+        <div className="grid gap-8 lg:grid-cols-[1.5fr_1fr]">
           <Figure title="Solana DEX volume in stock tokens, by week" sub="Complete weeks." source="CoinGecko onchain pool OHLCV (daily), Solana stock-token pools" asOf={as} csv={liq.csv_venue_daily}>
             <TimeSeries data={(S.weekly_volume ?? []) as Record<string, unknown>[]} series={[{ key: "volume", name: "Weekly volume" }]} fmt="usd" height={240} months />
           </Figure>
@@ -195,7 +198,7 @@ export default function Home() {
     stocks: {
       title: `${fmtInt(k.stocks_with_token)} of ${fmtInt(k.n_stocks)} tokenized stocks have a Solana token`,
       body: (
-        <div className="grid gap-12 lg:grid-cols-2">
+        <div className="grid gap-8 lg:grid-cols-2">
           <Figure title="Solana tokens, by issuer" source="CoinGecko /rwas/{id} tokens" asOf={as} csv={S.csv_issuers}>
             <ShareBars
               allSolana
@@ -211,7 +214,7 @@ export default function Home() {
     pools: {
       title: `${fmtInt(k.pools_10k)} Solana pools hold $10k or more`,
       body: (
-        <div className="grid gap-12 lg:grid-cols-2">
+        <div className="grid gap-8 lg:grid-cols-2">
           <Figure title="Solana stock tokens by the liquidity of their deepest pool" source="CoinGecko onchain pools per Solana mint" asOf={as} csv={S.csv_depth}>
             <HBarChart data={depth as Record<string, unknown>[]} x="bucket" y="mints" fmt="int" maxLabel={16} />
           </Figure>
@@ -231,7 +234,7 @@ export default function Home() {
     offhours: {
       title: `${fmtPct(k.offhours_share)} of Solana stock-token volume trades while the NYSE is closed`,
       body: (
-        <div className="grid gap-12 lg:grid-cols-[1fr_1fr]">
+        <div className="grid gap-8 lg:grid-cols-[1fr_1fr]">
           <Figure
             title="Share of volume against share of the week's hours"
             source={`CoinGecko onchain pool OHLCV (hourly), top ${fmtInt(liq.offhours?.pools)} Solana pools by volume, ${liq.offhours?.window_start ?? ""} to ${liq.offhours?.window_end ?? ""}; NYSE calendar`}
@@ -251,26 +254,26 @@ export default function Home() {
   return (
     <div>
       {/* ------------------------------------------------------------ hero */}
-      <header className="pb-12 sm:pb-16">
-        <div className="kicker mb-5">BasisPoint Atlas · Snapshot {as ?? "n/a"}</div>
-        <h1 className="display max-w-[16ch] text-[2.75rem] text-ink sm:text-[4.25rem]">Tokenized stocks on Solana</h1>
-        <p className="standfirst prose-col mt-5">Who holds them, which issuers lead, and where and when they trade.</p>
+      <header className="pb-6 sm:pb-8">
+        <div className="kicker mb-3">BasisPoint Atlas · Snapshot {as ?? "n/a"}</div>
+        <h1 className="display max-w-[20ch] text-[2.5rem] text-ink sm:text-[3.5rem]">Tokenized stocks on Solana</h1>
+        <p className="standfirst prose-col mt-3">Who holds them, which issuers lead, and where and when they trade.</p>
 
         <DrillArea panels={panels}>
-          <div className="mt-12 grid gap-10 border-t border-ink pt-8 md:grid-cols-[1.1fr_1fr] md:gap-16">
+          <div className="mt-6 grid gap-7 border-t border-ink pt-6 md:grid-cols-[1.1fr_1fr] md:gap-10">
             <div>
-              <div className="flex items-start gap-6 sm:gap-10">
+              <div className="flex items-start gap-6 sm:gap-7">
                 <DrillButton id="holders" className="max-w-[12rem]">
-                  <div className="display text-[4rem] leading-none text-solana sm:text-[5.5rem]">{fmtPct(k.holder_share)}</div>
+                  <div className="display text-[3.5rem] leading-none text-solana sm:text-[4.5rem]">{fmtPct(k.holder_share)}</div>
                   <div className="mt-2 text-[0.875rem] leading-snug text-ink-2">of all tokenized-stock holders, on every chain, are on Solana</div>
                 </DrillButton>
-                <div className="pt-10 text-[1.5rem] text-ink-3 display italic sm:pt-14">vs</div>
+                <div className="pt-8 text-[1.5rem] text-ink-3 display italic sm:pt-11">vs</div>
                 <DrillButton id="volume" className="max-w-[12rem]">
-                  <div className="display text-[4rem] leading-none text-green sm:text-[5.5rem]">{fmtPct(k.dex_volume_share)}</div>
+                  <div className="display text-[3.5rem] leading-none text-green sm:text-[4.5rem]">{fmtPct(k.dex_volume_share)}</div>
                   <div className="mt-2 text-[0.875rem] leading-snug text-ink-2">of all onchain DEX trading in tokenized stocks happens on Solana</div>
                 </DrillButton>
               </div>
-              <p className="display mt-6 max-w-[34ch] text-[1.375rem] leading-snug text-ink">
+              <p className="display mt-4 max-w-[34ch] text-[1.375rem] leading-snug text-ink">
                 {k.holders_rank === 1
                   ? "Solana holds more tokenized-stock holders than any other chain"
                   : `Solana has the ${ordinalWord(k.holders_rank)}-largest share of tokenized-stock holders`}
@@ -315,7 +318,7 @@ export default function Home() {
         lead={k.wallets ? `${fmtCount(k.wallets_2plus)} hold two or more different stocks; ${fmtCount(k.wallets_1k)} hold $1,000 or more.` : `${fmtInt(S.tokens_over_1k_holders)} tokens have more than a thousand holders.`}
         more={{ href: "/holders", label: "Holders" }}
       >
-        <div className="grid gap-12 lg:grid-cols-[1.5fr_1fr]">
+        <div className="grid gap-8 lg:grid-cols-[1.5fr_1fr]">
           <Figure title="Holder positions on Solana, daily" source="CoinGecko onchain holders_chart per Solana mint" asOf={as} csv={card("solana-holder-growth")?.csv}>
             <TimeSeries data={(S.holder_series ?? []) as Record<string, unknown>[]} series={[{ key: "holders", name: "Holder positions" }]} fmt="int" height={260} months />
           </Figure>
@@ -416,7 +419,7 @@ export default function Home() {
         more={{ href: "/stocks#sectors", label: "Stocks and Sectors" }}
       >
         {sectorCard || etfCard ? (
-          <div className="grid gap-12 lg:grid-cols-2">
+          <div className="grid gap-8 lg:grid-cols-2">
             {sectorCard && (
               <Figure title="Holders against value, by sector" source={sectorCard.source} asOf={as} csv={sectorCard.csv}>
                 <CardChart chart={sectorCard.chart as CardChartSpec} />
@@ -431,6 +434,11 @@ export default function Home() {
         ) : (
           <Pending>Needs sector labels.</Pending>
         )}
+        {turn.length > 5 && (
+          <Figure className="mt-8" source="CoinGecko onchain token info and tokens/multi per Solana mint; /coins/markets for token market caps" asOf={as} csv={stocks.csv}>
+            <TurnoverView points={turn} height={320} />
+          </Figure>
+        )}
       </Chapter>
 
       {/* ------------------------------------------------------------ 05 where */}
@@ -442,7 +450,7 @@ export default function Home() {
         lead={<Lead card={card("solana-venues")} />}
         more={{ href: "/liquidity", label: "Trading on Solana" }}
       >
-        <div className="grid gap-12 lg:grid-cols-2">
+        <div className="grid gap-8 lg:grid-cols-2">
           <Figure
             title="Share of volume by venue"
             source={VENUE_SOURCE}
@@ -550,7 +558,7 @@ export default function Home() {
         }
         more={{ href: "/perps", label: "Perps" }}
       >
-        <div className="grid gap-14 lg:grid-cols-[1.2fr_1fr]">
+        <div className="grid gap-9 lg:grid-cols-[1.2fr_1fr]">
           {card("perps-eat-spot") ? <CardView card={card("perps-eat-spot")!} asOf={as} /> : <Pending>No perp data in this snapshot yet.</Pending>}
           {pf && (
             <StatRow className="content-start sm:!grid-cols-2">
@@ -565,7 +573,7 @@ export default function Home() {
 
       {/* ------------------------------------------------------------ 10 context */}
       <Chapter n="10" kicker="Solana in context" toc="Context" headline={contextHeadline} lead={card("holders-vs-volume")?.sentence ?? undefined} more={{ href: "/chains", label: "Solana vs." }}>
-        <div className="grid gap-12 lg:grid-cols-2">
+        <div className="grid gap-8 lg:grid-cols-2">
           <Figure title="Share of tokenized-stock holders, by chain" source="CoinGecko onchain token info per deployment" asOf={as} csv={ch.csv}>
             <ShareBars rows={chainShare("holders_share")} />
           </Figure>
@@ -574,7 +582,7 @@ export default function Home() {
           </Figure>
         </div>
         {moreContext.length > 0 && (
-          <div className="mt-14">
+          <div className="mt-9">
             <h3 className="kicker mb-2">More context</h3>
             <ul>
               {moreContext.map((c) => (

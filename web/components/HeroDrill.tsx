@@ -30,7 +30,7 @@ export function DrillArea({ panels, children }: { panels: Record<string, Panel>;
     <DrillCtx.Provider value={{ open, toggle: (id) => setOpen((o) => (o === id ? null : id)), base }}>
       {children}
       {panel && (
-        <div ref={ref} id={`${base}-panel`} role="region" aria-label={panel.title} className="mt-10 scroll-mt-6 border-t border-ink pt-6">
+        <div ref={ref} id={`${base}-panel`} role="region" aria-label={panel.title} className="mt-7 scroll-mt-6 border-t border-ink pt-6">
           <div className="mb-6 flex items-baseline justify-between gap-4">
             <h2 className="display text-[1.5rem] leading-snug text-ink sm:text-[1.75rem]">{panel.title}</h2>
             <button

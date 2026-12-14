@@ -77,6 +77,8 @@ ONDO_PROGRAM = "XzTT4XB8m7sLD2xi6snefSasaswsKCxx5Tifjondogm"
 ONDO_IX = re.compile(r"Program log: Instruction: ((?:Mint|Redeem)\w*)")
 FIRST_RUN_DAYS = float(os.getenv("ONDO_FIRST_RUN_DAYS", "7"))
 MAX_SIGS = 30_000
+MAX_TX_VERSION = 1          # Ondo's fills include version-1 transactions; asking for 0 makes the RPC refuse them
+MAX_FAILED_SHARE = 0.01     # a run with more failed reads than this keeps no totals and is read again next time
 
 
 def _ondo_tx(tx: dict, ondo_mints: set[str]) -> dict | None:
@@ -130,7 +132,8 @@ async def ondo_flow(rpc, ondo_mints: set[str], last_sig: str | None) -> dict:
     failed = no_usd = 0
     for s in sigs:
         try:
-            tx = await rpc.call("getTransaction", [s["signature"], {"encoding": "jsonParsed", "maxSupportedTransactionVersion": 0}])
+            tx = await rpc.call("getTransaction", [s["signature"], {"encoding": "jsonParsed",
+                                                                     "maxSupportedTransactionVersion": MAX_TX_VERSION}], tries=3)
         except Exception as e:  # noqa: BLE001
             failed += 1
             log.warning("ondo tx failed: %s", str(e)[:80])
@@ -150,15 +153,16 @@ async def ondo_flow(rpc, ondo_mints: set[str], last_sig: str | None) -> dict:
         r["usd"] += f["usd"]
         r["tokens"] += f["tokens"]
     newest = sigs[0] if sigs else None
-    if failed:
-        # the cursor stays put, so the next run reads this range again: keep no totals from it (no double counting)
+    # A few unreadable transactions are dropped (a small undercount, reported in "failed"); more than that and the
+    # run keeps no totals and leaves the cursor where it was, so the next run reads the range again (no double count).
+    usable = failed <= MAX_FAILED_SHARE * max(len(sigs), 1)
+    if not usable:
         hours = {}
     return {"as_of": _iso(time.time()), "program": ONDO_PROGRAM,
-            # the cursor only moves when every transaction was read, so a failed read is retried next run
-            "newest_sig": (newest["signature"] if newest and not failed else last_sig),
+            "newest_sig": (newest["signature"] if newest and usable else last_sig),
             "since_sig": last_sig, "from": _iso(sigs[-1].get("blockTime")) if sigs else None,
             "to": _iso(newest.get("blockTime")) if newest else None,
-            "complete": not failed and len(sigs) < MAX_SIGS,
+            "complete": usable and len(sigs) < MAX_SIGS, "usable": usable,
             "transactions": len(sigs), "fills": sum(r["n"] for r in hours.values()), "fills_no_usd": no_usd,
             "failed": failed, "instructions": dict(ix_counts), "hours": sorted(hours.values(), key=lambda r: r["h"]),
             "seconds": round(time.monotonic() - t0)}

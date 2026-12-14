@@ -31,7 +31,8 @@ services:
     deploy: { resources: { limits: { cpus: "1", memory: 2g } } }
     logging: { driver: json-file, options: { max-size: 20m, max-file: "5" } }
   web:
-    build: ./web
+    # docs/ is a second build context so the image takes method.md from docs/method.md, the only copy
+    build: { context: ./web, additional_contexts: { docs: ./docs } }
     environment:
       DATA_DIR: /data
       SOLANA_RPC_URL: ${SOLANA_RPC_URL:-https://api.mainnet-beta.solana.com}

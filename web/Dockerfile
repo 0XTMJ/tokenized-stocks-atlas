@@ -27,7 +27,8 @@ RUN addgroup -S -g 1001 nodejs && adduser -S -u 1001 -G nodejs nextjs
 COPY --from=build --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=build --chown=nextjs:nodejs /app/.next/static ./.next/static
 COPY --from=build --chown=nextjs:nodejs /app/public ./public
-COPY --from=build --chown=nextjs:nodejs /app/content ./content
+# method.md comes from the repo's docs/ (compose passes it as the "docs" build context)
+COPY --from=docs --chown=nextjs:nodejs method.md ./content/method.md
 COPY --from=build --chown=nextjs:nodejs /app/assets ./assets
 COPY --from=build --chown=nextjs:nodejs /app/data /data
 USER nextjs

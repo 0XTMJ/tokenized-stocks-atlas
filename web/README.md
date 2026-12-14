@@ -23,7 +23,7 @@ Raw files are served at `/data/<file>` (e.g. `/data/csv/stocks.csv`).
 | Variable | Default | Purpose |
 |---|---|---|
 | `DATA_DIR` | `./data` | ETL output directory |
-| `CONTENT_DIR` | `./content` | Where `method.md` lives |
+| `CONTENT_DIR` | `../docs` | Where `method.md` lives (the repo's `docs/method.md`; the image copies it to `/app/content`) |
 | `SOLANA_RPC_URL` | `https://api.mainnet-beta.solana.com` | Server-side RPC for `/wallet` (never sent to the browser) |
 | `SITE_URL` | `http://localhost:3000` | Absolute base for OpenGraph URLs |
 

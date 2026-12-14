@@ -11,7 +11,8 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Method", description: "Sources, definitions, caveats and live data coverage." };
 
 function readMethod(): string {
-  const dirs = [process.env.CONTENT_DIR, path.join(process.cwd(), "content")].filter(Boolean) as string[];
+  // the image copies docs/method.md into CONTENT_DIR; in dev it is read from the repo's docs/
+  const dirs = [process.env.CONTENT_DIR, path.join(process.cwd(), "..", "docs")].filter(Boolean) as string[];
   for (const d of dirs) {
     try {
       return fs.readFileSync(path.join(d, "method.md"), "utf8");

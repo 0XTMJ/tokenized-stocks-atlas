@@ -7,6 +7,8 @@ from dataclasses import dataclass, field
 import pandas as pd
 import psycopg
 
+from common.extra_tokens import extra_token_ids
+
 Q = {
     # latest markets snapshot (all RWAs)
     "markets": """select m.rwa_id, m.symbol, m.name, m.asset_type, m.price, m.market_cap, m.volume, m.snap_date,
@@ -126,4 +128,27 @@ def load(dsn: str | None = None) -> Data:
         f = out.frames[name]
         if len(f):
             f["d"] = pd.to_datetime(f["d"])
+    _extra_token_markets(out)
     return out
+
+
+def _extra_token_markets(out: Data) -> None:
+    """Tokens from reference/extra_tokens.csv have no /coins/markets row: derive one from their onchain token data
+    (price, supply x price as market cap, 24 h DEX volume), so issuer shares and price gaps count them."""
+    ids = extra_token_ids()
+    ch, tm = out.frames.get("chain", pd.DataFrame()), out.frames.get("token_mkt", pd.DataFrame())
+    if not ids or not len(ch):
+        return
+    have = set(tm.token_id) if len(tm) else set()
+    rows = []
+    for tid, g in ch[ch.token_id.isin(ids - have)].groupby("token_id"):
+        price = pd.to_numeric(g.price, errors="coerce")
+        supply = pd.to_numeric(g.supply, errors="coerce")
+        ts = g.ts.max()
+        rows.append({"token_id": tid, "price": float(price.dropna().iloc[0]) if price.notna().any() else None,
+                     "market_cap": float((supply * price).sum(min_count=1)) if (supply * price).notna().any() else None,
+                     "fdv": None, "volume": float(pd.to_numeric(g.volume_h24, errors="coerce").sum()),
+                     "circ_supply": None, "total_supply": float(supply.sum()) if supply.notna().any() else None,
+                     "ts": ts, "name": None, "last_updated": pd.Timestamp(ts).isoformat() if pd.notna(ts) else None})
+    if rows:
+        out.frames["token_mkt"] = pd.concat([tm, pd.DataFrame(rows)], ignore_index=True) if len(tm) else pd.DataFrame(rows)

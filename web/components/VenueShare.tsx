@@ -14,7 +14,7 @@ import { fmtPct, fmtUsd } from "@/lib/format";
 export type VenueRow = { dex: string; name?: string | null; volume: number };
 export type VenuePeriod = { key: string; label: string; rows: VenueRow[]; note?: string };
 
-function Seg<T extends string>({ value, options, onChange, label }: { value: T; options: { key: T; label: string }[]; onChange: (v: T) => void; label: string }) {
+export function Seg<T extends string>({ value, options, onChange, label }: { value: T; options: { key: T; label: string }[]; onChange: (v: T) => void; label: string }) {
   return (
     <div role="group" aria-label={label} className="inline-flex overflow-hidden rounded-[3px] border border-rule-strong text-[12px]">
       {options.map((o) => {

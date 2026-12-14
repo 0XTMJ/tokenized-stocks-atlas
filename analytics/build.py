@@ -16,6 +16,8 @@ import tempfile
 import numpy as np
 import pandas as pd
 
+from common.extra_tokens import extra_token_ids
+
 from . import defi as DEFI
 from . import flows as FL
 from . import forecast as F
@@ -430,6 +432,7 @@ def build(out_dir: pathlib.Path) -> dict:
         col = f"cost_{usd}"
         tok[f"trade_{col}"] = tok.solana_mint.map(tcm[col]) if len(tcm) and col in tcm.columns else None
     tok["trade_quoted"] = tok.solana_mint.isin(set(tcm.index)) if len(tcm) else False
+    tok["coingecko_listed"] = ~tok.token_id.isin(extra_token_ids())  # False: mapped by hand (reference/extra_tokens.csv)
     pools = sol.get("pools", pd.DataFrame())
     hist_tok = d.token_history
     for r in rwas[rwas.has_detail].itertuples():
@@ -449,7 +452,7 @@ def build(out_dir: pathlib.Path) -> dict:
                          "price_basis", "price_multiplier", "price_vs_median", "price_counted", "price_age_h",
                          "price_stale", "price_outlier", "market_cap", "volume",
                          "solana_mint", "perp_volume", "perp_oi", "controls", "trade_cost_100", "trade_cost_1000",
-                         "trade_cost_10000", "trade_quoted"]],
+                         "trade_cost_10000", "trade_quoted", "coingecko_listed"]],
             "perps": (pf["tickers"][pf["tickers"].rwa_id == r.rwa_id]
                       .sort_values("oi", ascending=False)[["venue", "symbol", "last", "index", "premium", "funding",
                                                             "funding_apr", "oi", "volume", "onchain", "solana"]].head(25)

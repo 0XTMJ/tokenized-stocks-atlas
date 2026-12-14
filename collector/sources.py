@@ -15,6 +15,7 @@ import logging
 
 from common.coingecko import CoinGecko
 from common.db import insert_many, j
+from common.extra_tokens import extra_token_ids
 
 log = logging.getLogger("collector.sources")
 
@@ -89,7 +90,8 @@ async def deployments(pool) -> list[tuple[str, str, str, str, float]]:
 
 # ------------------------------------------------------------------------------------------------- token markets
 async def task_token_markets(pool, cg: CoinGecko) -> tuple[int, dict]:
-    ids = [r[0] for r in await _rows(pool, "select distinct token_id from rwa_tokens")]
+    extra = extra_token_ids()  # no /coins id: their market data comes from the onchain token data instead
+    ids = [r[0] for r in await _rows(pool, "select distinct token_id from rwa_tokens") if r[0] not in extra]
     n = 0
     for i in range(0, len(ids), 200):
         try:

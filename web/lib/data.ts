@@ -135,6 +135,9 @@ export interface StockRow {
   chain_hhi_holders?: Num;
   pre_ipo?: boolean | null;
   has_detail?: boolean | null;
+  /** GICS-style sector and fund type (from analytics/sectors.py); absent in older snapshots. */
+  sector?: Str;
+  fund_type?: Str;
 }
 
 export interface Overview {
@@ -206,6 +209,8 @@ export interface Token {
   trade_cost_10000?: Num;
   /** Whether this mint was in the quote sample (so a null cost means no route). */
   trade_quoted?: boolean | null;
+  /** false: an issuer token CoinGecko's /rwas does not list, mapped by hand (reference/extra_tokens.csv). */
+  coingecko_listed?: boolean | null;
 }
 
 export interface MintControls {

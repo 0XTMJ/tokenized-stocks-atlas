@@ -31,6 +31,7 @@ import pathlib
 
 from common.coingecko import CoinGecko
 from common.db import insert_many, j, migrate, open_pool
+from common.extra_tokens import extra_tokens
 from common.http import Http
 from common.jupiter_meta import token_meta
 from common.runner import every
@@ -110,7 +111,19 @@ async def task_rwa_daily(pool, cg: CoinGecko) -> tuple[int, dict]:
                                              issuer_name, platforms, solana_mint, perps) values (%s,%s,%s,%s,%s,%s,%s,%s,%s)
                                              on conflict (snap_date, token_id) do nothing""", toks)
         n_tok += len(toks)
-    return len(markets), {"markets": len(markets), "details_fetched": len(todo), "tokens": n_tok, "cg_tier": cg.tier}
+    # issuer tokens CoinGecko's /rwas detail misses (reference/extra_tokens.csv), for RWAs it lists
+    ids = {m["id"] for m in markets}
+    extra = [(d, r["rwa_id"], r["token_id"], r["token_symbol"].upper(), r["issuer_id"], r["issuer_name"],
+              j({r["network"]: r["address"]}), r["address"] if r["network"] == "solana" else None, None)
+             for r in extra_tokens() if r["rwa_id"] in ids]
+    if extra:
+        async with pool.connection() as conn:
+            async with conn.cursor() as cur:
+                await cur.executemany("""insert into rwa_tokens (snap_date, rwa_id, token_id, token_symbol, issuer_id,
+                                         issuer_name, platforms, solana_mint, perps) values (%s,%s,%s,%s,%s,%s,%s,%s,%s)
+                                         on conflict (snap_date, token_id) do nothing""", extra)
+    return len(markets), {"markets": len(markets), "details_fetched": len(todo), "tokens": n_tok, "extra_tokens": len(extra),
+                          "cg_tier": cg.tier}
 
 
 async def solana_mints(pool) -> list[tuple[str, str]]:

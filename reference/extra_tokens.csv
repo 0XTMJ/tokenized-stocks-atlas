@@ -1,0 +1,2 @@
+rwa_id,token_id,token_symbol,issuer_id,issuer_name,network,address,evidence
+anthropic,anthropic-backpack-securities,ANT,backpack-securities-ecosystem,Backpack Securities,solana,ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe,"Token-2022 metadata 'Anthropic - Backpack Securities' (uri metadata.backpack.exchange/stocks/ant.us.json); freeze and permanent-delegate authority 2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a is the same key as Backpack's AMD mint; checked 2026-12-14. Not listed by CoinGecko /rwas or /coins."

@@ -11,7 +11,7 @@ import math
 import numpy as np
 import pandas as pd
 
-from .load import manual_token_ids
+from .load import manual_token_ids, merged_pre_ipo_tokens
 from .reference import NYSE_HOLIDAYS, NYSE_EARLY_CLOSE, PRE_IPO, STABLE_OR_MAJOR_SOLANA
 
 TYPES = ("stock", "etf")
@@ -532,6 +532,7 @@ def share_prices(d, now: dt.datetime | None = None, pre_ipo: set | None = None) 
     cols = ["mint", "token_id", "rwa_id", "multiplier", "price_quoted", "ref", "ref_source", "basis", "price_cg_share",
             "price", "price_source", "cg_age_h", "cg_stale", "cg_outlier"]
     pre_ipo = pre_ipo or set()
+    own = merged_pre_ipo_tokens(d)   # folded in from a pre-IPO asset (reference/rwa_merges.csv): own price scale
     if d.tokens.empty:
         return pd.DataFrame(columns=cols)
     tok = d.tokens[d.tokens.solana_mint.notna()][["token_id", "rwa_id", "solana_mint"]]
@@ -557,7 +558,7 @@ def share_prices(d, now: dt.datetime | None = None, pre_ipo: set | None = None) 
     allt = d.tokens[["token_id", "rwa_id", "solana_mint"]].copy()
     allt["p"] = allt.token_id.map(cg)
     allt["m"] = allt.solana_mint.map(lambda x: eff.get(x, 1.0) if isinstance(x, str) else 1.0)
-    peers = allt[allt.p.map(_pos).notna() & (allt.m.map(lambda m: abs(math.log(m))) < 0.01)]
+    peers = allt[allt.p.map(_pos).notna() & (allt.m.map(lambda m: abs(math.log(m))) < 0.01) & ~allt.token_id.isin(own)]
 
     rows = []
     for r in tok.itertuples():
@@ -576,7 +577,7 @@ def share_prices(d, now: dt.datetime | None = None, pre_ipo: set | None = None) 
             else:
                 basis = "unknown"
         cg_share = (p / m if basis == "token" else p) if p is not None else None
-        listed = r.rwa_id not in pre_ipo
+        listed = r.rwa_id not in pre_ipo and r.token_id not in own
         band = BAND_STOCK if (src == "stock" and listed) else BAND_WIDE
         a = cg_age.get(r.token_id)
         a = float(a) if a is not None and pd.notna(a) else None
@@ -663,7 +664,7 @@ def issuer_gap(d, sp: pd.DataFrame, rwas: pd.DataFrame, min_volume: float = GAP_
     tok = d.tokens[["token_id", "rwa_id", "issuer_name", "solana_mint"]].merge(
         d.token_mkt[["token_id", "price", "volume"] + (["last_updated"] if "last_updated" in d.token_mkt.columns else [])],
         on="token_id", how="inner")
-    tok = tok[tok.rwa_id.isin(meta.index)]
+    tok = tok[tok.rwa_id.isin(meta.index) & ~tok.token_id.isin(merged_pre_ipo_tokens(d))]   # own price scale
     if "last_updated" not in tok.columns:
         tok["last_updated"] = None
     tok["px"] = tok.price * tok.token_id.map(fac).fillna(1.0)
@@ -1168,7 +1169,8 @@ def premium_sessions(d, rwas: pd.DataFrame) -> dict:
     h = getattr(d, "meta_hist", None)
     if h is None or h.empty:
         return empty
-    tok = d.tokens[d.tokens.solana_mint.notna() & d.tokens.rwa_id.isin(rwas.rwa_id)][["solana_mint", "rwa_id", "issuer_name"]]
+    tok = d.tokens[d.tokens.solana_mint.notna() & d.tokens.rwa_id.isin(rwas.rwa_id)
+                   & ~d.tokens.token_id.isin(merged_pre_ipo_tokens(d))][["solana_mint", "rwa_id", "issuer_name"]]
     tok = tok.drop_duplicates("solana_mint")
     pi = set(rwas[rwas.pre_ipo.astype(bool)].rwa_id) if "pre_ipo" in rwas else set()
     f = h.merge(tok, left_on="mint", right_on="solana_mint", how="inner")

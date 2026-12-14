@@ -5,8 +5,8 @@ import { fmtCount, fmtInt, fmtUsd, num } from "@/lib/format";
 
 /**
  * One company across every issuer and chain: its rank among tokenized equities, then each issuer's
- * token with chains, holders, volume and liquidity. Built for Anthropic, whose listed stock (eight
- * issuers, fifteen chains) and PreStocks pre-IPO token are separate CoinGecko assets.
+ * token with chains, holders, volume and liquidity. Built for Anthropic. A pre-IPO token can sit inside
+ * the stock (folded in by reference/rwa_merges.csv, flagged per token) or, unmerged, be passed as `preIpo`.
  */
 
 function ord(n: number): string {
@@ -62,6 +62,7 @@ export default function StockSpotlight({ rows, listed, preIpo }: { rows: StockRo
   const holdRank = rankOf(rows, listed, "holders_all");
   const pSolRank = P ? rankOf(rows, P.rwa_id, "holders_solana") : null;
   const solVolRank = rankOf(rows, listed, "dex_volume_solana");
+  const solHoldRank = rankOf(rows, listed, "holders_solana");
 
   // Token lines from the per-stock detail files (absent in thin snapshots: the table is then left out).
   const lines: TokenLine[] = [];
@@ -81,7 +82,7 @@ export default function StockSpotlight({ rows, listed, preIpo }: { rows: StockRo
         issuer: short(t.issuer_name),
         rwaId: s.rwa_id,
         hasDetail: !!s.has_detail,
-        preIpo: !!s.pre_ipo,
+        preIpo: !!s.pre_ipo || !!t.pre_ipo,
         chains: deps.length,
         holders: sum("holders"),
         solHolders: sol ? num(sol.holders) : null,
@@ -105,6 +106,14 @@ export default function StockSpotlight({ rows, listed, preIpo }: { rows: StockRo
   const solRest = solanaListed.slice(1);
   const solRestHolders = solRest.reduce((s, l) => s + (l.solHolders ?? 0), 0);
   const combinedHolders = (num(L.holders_all) ?? 0) + (num(P?.holders_all) ?? 0);
+  // the pre-IPO token: its own CoinGecko asset (P), else the biggest Solana pre-IPO token folded into the stock
+  const preLine = lines.filter((l) => l.preIpo && (l.solHolders ?? 0) > 0).sort((a, b) => (b.solHolders ?? 0) - (a.solHolders ?? 0))[0];
+  const pre = P
+    ? { issuer: short(P.top_issuer), symbol: P.symbol, solHolders: num(P.holders_solana), liquidity: num(P.dex_liquidity_solana) }
+    : preLine
+      ? { issuer: preLine.issuer, symbol: preLine.symbol, solHolders: preLine.solHolders, liquidity: preLine.liquidity }
+      : null;
+  const solHolders = num(L.holders_solana);
   const handMapped = lines.filter((l) => l.handMapped);
 
   return (
@@ -133,7 +142,7 @@ export default function StockSpotlight({ rows, listed, preIpo }: { rows: StockRo
             )
           )}
         </p>
-        {(solVol > 0 || P) && (
+        {(solVol > 0 || pre) && (
           <p>
             {solVol > 0 && solVolRank && (
               <>
@@ -146,10 +155,10 @@ export default function StockSpotlight({ rows, listed, preIpo }: { rows: StockRo
                 .{" "}
               </>
             )}
-            {P && (
+            {pre && (
               <>
-                {poss(short(P.top_issuer))} pre-IPO {P.symbol} has {(num(P.holders_solana) ?? 0) > Math.max(0, ...solanaListed.map((l) => l.solHolders ?? 0)) ? "the most holders" : "holders"}: {fmtCount(P.holders_solana)}
-                {pSolRank ? <>, the {ord(pSolRank.rank)}-most-held tokenized equity on Solana,</> : null} with {fmtUsd(P.dex_liquidity_solana)} of pool liquidity.{" "}
+                {poss(pre.issuer)} pre-IPO {pre.symbol} has {(pre.solHolders ?? 0) > Math.max(0, ...solanaListed.map((l) => l.solHolders ?? 0)) ? "the most holders" : "holders"}: {fmtCount(pre.solHolders)}
+                {pSolRank ? <>, the {ord(pSolRank.rank)}-most-held tokenized equity on Solana,</> : null} with {fmtUsd(pre.liquidity)} of pool liquidity.{" "}
               </>
             )}
             {solRest.length > 0 && (
@@ -158,6 +167,12 @@ export default function StockSpotlight({ rows, listed, preIpo }: { rows: StockRo
               </>
             )}
             {P && <>Counting every token, {name} has {fmtCount(combinedHolders)} holder positions across chains.</>}
+            {!P && pre && solHolders && (
+              <>
+                Counting both, {name} has {fmtCount(solHolders)} holder positions on Solana
+                {solHoldRank ? <>, the {ord(solHoldRank.rank)}-most of any tokenized equity</> : null}, and {fmtCount(L.holders_all)} across chains.
+              </>
+            )}
           </p>
         )}
       </div>

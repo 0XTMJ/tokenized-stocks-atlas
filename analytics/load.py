@@ -1,7 +1,9 @@
 """Load the latest snapshots and histories from Postgres into pandas frames."""
 from __future__ import annotations
 
+import csv
 import os
+import pathlib
 from dataclasses import dataclass, field
 
 import pandas as pd
@@ -135,7 +137,82 @@ def load(dsn: str | None = None) -> Data:
         manual = tok.source.eq("manual") if "source" in tok else pd.Series(False, index=tok.index)
         out.frames["tokens"] = tok[~manual | tok.token_id.isin(extra_token_ids())].reset_index(drop=True)
     _extra_token_markets(out)
+    _merge_rwas(out)
     return out
+
+
+MERGES_PATH = pathlib.Path(__file__).resolve().parents[1] / "reference" / "rwa_merges.csv"
+
+
+def rwa_merges() -> dict[str, str]:
+    """CoinGecko assets folded into another underlying (reference/rwa_merges.csv): {from_rwa_id: to_rwa_id}."""
+    if not MERGES_PATH.exists():
+        return {}
+    with MERGES_PATH.open(newline="") as f:
+        return {r["from_rwa_id"]: r["to_rwa_id"] for r in csv.DictReader(f)
+                if r.get("from_rwa_id") and r.get("to_rwa_id") and r["from_rwa_id"] != r["to_rwa_id"]}
+
+
+def _merge_rwas(out: Data) -> None:
+    """Count a CoinGecko asset's issuer tokens under another underlying (e.g. PreStocks' pre-IPO Anthropic token under
+    Anthropic). Tokens keep their own rows, marked with merged_from; the asset's market cap and volume are added to the
+    target's; its perps are dropped (they track the merged asset's own price, not the target's). Applied only while the
+    target is in the same markets snapshot, so a missing target never makes the merged tokens disappear."""
+    mg = rwa_merges()
+    mk = out.frames.get("markets", pd.DataFrame())
+    if mg and len(mk):
+        live = set(mk.rwa_id)
+        mg = {a: b for a, b in mg.items() if a in live and b in live}
+    tok = out.frames.get("tokens", pd.DataFrame())
+    if len(tok):
+        tok["merged_from"] = tok.rwa_id.where(tok.rwa_id.isin(mg)) if mg else None
+        if mg:
+            tok["rwa_id"] = tok.rwa_id.replace(mg)
+    if not mg:
+        return
+
+    def fold(name: str, keys: list[str], sums: list[str]) -> None:
+        f = out.frames.get(name, pd.DataFrame())
+        if not len(f):
+            return
+        f = f.copy()
+        src = f.rwa_id.isin(mg)
+        f["rwa_id"] = f.rwa_id.replace(mg)
+        for c in sums:
+            f[c] = pd.to_numeric(f[c], errors="coerce")
+        # target's own row first, so its non-summed columns (price, name, symbol...) win
+        f = f.assign(_src=src).sort_values("_src", kind="stable")
+        agg = {c: (lambda s: s.sum(min_count=1)) if c in sums else "first" for c in f.columns if c not in keys + ["_src"]}
+        out.frames[name] = f.groupby(keys, as_index=False, sort=False).agg(agg)
+
+    fold("markets", ["rwa_id"], ["market_cap", "volume"])
+    fold("markets_hist", ["snap_date", "rwa_id"], ["market_cap", "volume"])
+    fold("rwa_history", ["rwa_id", "d"], ["market_cap", "volume"])
+    for name in ("detail", "perps_hist", "perps_runs"):
+        f = out.frames.get(name, pd.DataFrame())
+        if len(f) and "rwa_id" in f:
+            out.frames[name] = f[~f.rwa_id.isin(mg)].reset_index(drop=True)
+    rt = out.frames.get("raw_tickers", pd.DataFrame())
+    if len(rt):   # key is "<rwa_id>:<page>": spot tickers count under the target
+        rt = rt.copy()
+        rt["key"] = [(mg.get(k.rsplit(":", 1)[0], k.rsplit(":", 1)[0]) + ":" + k.rsplit(":", 1)[1]) if ":" in str(k) else k
+                     for k in rt.key]
+        out.frames["raw_tickers"] = rt
+    pl = out.frames.get("perps_latest", pd.DataFrame())
+    if len(pl):   # perp tickers carry rwa_id inside the payload: drop the merged asset's
+        pl = pl.copy()
+        pl["payload"] = [{**(p or {}), "tickers": [t for t in (p or {}).get("tickers") or [] if t.get("rwa_id") not in mg]}
+                         for p in pl.payload]
+        out.frames["perps_latest"] = pl
+
+
+def merged_pre_ipo_tokens(d: Data) -> set[str]:
+    """Tokens folded in from a pre-IPO asset: they keep their own price scale, so price comparisons leave them out."""
+    tok = d.frames.get("tokens", pd.DataFrame())
+    if not len(tok) or "merged_from" not in tok:
+        return set()
+    m = tok.merged_from.map(lambda r: isinstance(r, str) and any(k in r.lower() for k in ("pre-ipo", "pre ipo", "preipo")))
+    return set(tok.token_id[m.astype(bool)])
 
 
 def manual_token_ids(d: Data) -> set[str]:

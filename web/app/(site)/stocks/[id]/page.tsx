@@ -416,14 +416,17 @@ export default async function StockPage({ params }: Props) {
                 <tbody>
                   {tokens.map((t, i) => (
                     <tr key={`${t.token_id}-${i}`} className={t.solana_mint ? "solana-row" : ""}>
-                      <td>{t.token_id ? <ExtLink href={`https://www.coingecko.com/en/coins/${t.token_id}`}>{t.token_symbol || t.name || t.token_id}</ExtLink> : t.token_symbol || "n/a"}</td>
+                      <td>
+                        {t.token_id ? <ExtLink href={`https://www.coingecko.com/en/coins/${t.token_id}`}>{t.token_symbol || t.name || t.token_id}</ExtLink> : t.token_symbol || "n/a"}
+                        {t.pre_ipo && <span className="ml-2 text-[0.75rem] text-ink-3">pre-IPO</span>}
+                      </td>
                       <td>{t.issuer_name ?? "n/a"}</td>
                       <PriceCell t={t} />
                       <td
                         className={`num ${t.price_counted ? "" : "text-ink-3"}`}
-                        title={t.price_counted ? undefined : "Not counted in the gap: under $10k traded in 24 h, a stale price, or no price"}
+                        title={t.pre_ipo ? "Pre-IPO token: priced on its own scale, so it is left out of the gap" : t.price_counted ? undefined : "Not counted in the gap: under $10k traded in 24 h, a stale price, or no price"}
                       >
-                        {fmtDev(t.price_vs_median)}
+                        {t.pre_ipo ? "–" : fmtDev(t.price_vs_median)}
                       </td>
                       <td className="num">{fmtUsd(t.market_cap)}</td>
                       <td className="num">{fmtUsd(t.volume)}</td>

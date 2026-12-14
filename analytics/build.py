@@ -23,7 +23,7 @@ from . import metrics as M
 from . import sectors as SEC
 from .reference import DEX_NAMES
 from .cards import build_cards
-from .load import load, manual_token_ids
+from .load import load, manual_token_ids, merged_pre_ipo_tokens
 from .note import build_note
 
 log = logging.getLogger("analytics.build")
@@ -431,6 +431,7 @@ def build(out_dir: pathlib.Path) -> dict:
         tok[f"trade_{col}"] = tok.solana_mint.map(tcm[col]) if len(tcm) and col in tcm.columns else None
     tok["trade_quoted"] = tok.solana_mint.isin(set(tcm.index)) if len(tcm) else False
     tok["coingecko_listed"] = ~tok.token_id.isin(manual_token_ids(d))  # False: mapped by hand (reference/extra_tokens.csv)
+    tok["pre_ipo"] = tok.token_id.isin(merged_pre_ipo_tokens(d))  # folded in from a pre-IPO asset (reference/rwa_merges.csv)
     pools = sol.get("pools", pd.DataFrame())
     hist_tok = d.token_history
     for r in rwas[rwas.has_detail].itertuples():
@@ -450,7 +451,7 @@ def build(out_dir: pathlib.Path) -> dict:
                          "price_basis", "price_multiplier", "price_vs_median", "price_counted", "price_age_h",
                          "price_stale", "price_outlier", "market_cap", "volume",
                          "solana_mint", "perp_volume", "perp_oi", "controls", "trade_cost_100", "trade_cost_1000",
-                         "trade_cost_10000", "trade_quoted", "coingecko_listed"]],
+                         "trade_cost_10000", "trade_quoted", "coingecko_listed", "pre_ipo"]],
             "perps": (pf["tickers"][pf["tickers"].rwa_id == r.rwa_id]
                       .sort_values("oi", ascending=False)[["venue", "symbol", "last", "index", "premium", "funding",
                                                             "funding_apr", "oi", "volume", "onchain", "solana"]].head(25)

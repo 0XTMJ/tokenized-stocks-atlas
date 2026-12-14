@@ -1,0 +1,2 @@
+from_rwa_id,to_rwa_id,evidence
+anthropic-pre-ipo,anthropic,"CoinGecko lists PreStocks' pre-IPO Anthropic token (ANTHROPIC, mint Pren1FvFX6J3E4kXhJuCiAD5aDmGEb7qJRncwA8Lkhw) as its own asset 'Anthropic (Pre-IPO)'. It is exposure to the same company, so the Atlas counts it under Anthropic as one more issuer token. It keeps its own price scale (about $80 against $118 for the listed tokens on 2026-12-14), so it stays out of issuer price gaps, NYSE-session premiums and perp comparisons, and its pre-IPO perps are left out. Decided 2026-12-14."

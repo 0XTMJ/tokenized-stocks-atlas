@@ -211,6 +211,8 @@ export interface Token {
   trade_quoted?: boolean | null;
   /** false: an issuer token CoinGecko's /rwas does not list, mapped by hand (reference/extra_tokens.csv). */
   coingecko_listed?: boolean | null;
+  /** true: a pre-IPO token folded into this stock (reference/rwa_merges.csv); own price scale, left out of price gaps. */
+  pre_ipo?: boolean | null;
 }
 
 export interface MintControls {

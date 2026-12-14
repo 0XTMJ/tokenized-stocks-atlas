@@ -46,7 +46,10 @@ export default function IssuersPage() {
   const card = getCards().find((c) => c.id === "solana-issuers");
   const sol = (S.issuers ?? []).filter((r) => (num(r.n_solana) ?? 0) > 0);
   const ondo = sol.find((r) => (r.issuer_name ?? "").startsWith("Ondo"));
-  const chartRows = sol.filter((r) => (num(r.holders_share) ?? 0) > 0.005 || (num(r.dex_volume_share) ?? 0) > 0.005);
+  // all Solana trading (pools, venues CoinGecko misses, Ondo's RFQ fills) when the build has it; else pool volume
+  const hasVol = sol.some((r) => num(r.volume_solana) !== null);
+  const volShareKey = hasVol ? "volume_share" : "dex_volume_share";
+  const chartRows = sol.filter((r) => (num(r.holders_share) ?? 0) > 0.005 || (num(r[volShareKey]) ?? 0) > 0.005);
   const lead = sol[0];
   const hasJup = sol.some((r) => num(r.jup_volume_solana) !== null);
   const hasRfq = sol.some((r) => num(r.rfq_volume_24h) !== null);
@@ -97,7 +100,7 @@ export default function IssuersPage() {
                 key={r.issuer_name ?? ""}
                 label={r.issuer_name ?? ""}
                 value={fmtInt(r.n_solana)}
-                sub={`tokens · ${fmtPct(r.dex_volume_share)} of volume`}
+                sub={`tokens · ${fmtPct(r[volShareKey])} of volume`}
               />
             ))}
         </HeroBlock>
@@ -106,13 +109,18 @@ export default function IssuersPage() {
       <Section toc="Holders vs trading" title="Holders against trading" lead={card?.sentence ?? undefined}>
         {sol.length ? (
           <div className="grid gap-12 lg:grid-cols-2">
-            <Figure title="Share of Solana holder positions and of DEX volume" source="CoinGecko onchain token info and tokens/multi per Solana mint" asOf={as} csv={S.csv_issuers}>
+            <Figure
+              title={`Share of Solana holder positions and of ${hasVol ? "trading" : "DEX volume"}`}
+              source={`CoinGecko onchain token info and tokens/multi per Solana mint${hasVol ? "; Jupiter Tokens API; Ondo's mint program" : ""}`}
+              asOf={as}
+              csv={S.csv_issuers}
+            >
               <HBarPair
                 data={chartRows as Row[]}
                 x="issuer_name"
                 series={[
                   ["holders_share", "Share of holder positions"],
-                  ["dex_volume_share", "Share of DEX volume (24 h)"],
+                  [volShareKey, hasVol ? "Share of Solana trading (24 h)" : "Share of DEX volume (24 h)"],
                 ]}
                 fmt="pct"
               />
@@ -177,8 +185,10 @@ export default function IssuersPage() {
                   <th className="num">Solana tokens</th>
                   <th className="num">Holder positions</th>
                   <th className="num">Share</th>
-                  <th className="num">DEX volume 24 h</th>
-                  <th className="num">Share</th>
+                  {hasVol && <th className="num">Volume 24 h</th>}
+                  {hasVol && <th className="num">Share</th>}
+                  <th className="num">{hasVol ? "In pools 24 h" : "DEX volume 24 h"}</th>
+                  {!hasVol && <th className="num">Share</th>}
                   <th className="num">DEX liquidity</th>
                   <th className="num">Share</th>
                   <th className="num">Any pool</th>
@@ -195,8 +205,10 @@ export default function IssuersPage() {
                     <td className="num">{fmtInt(r.n_solana)}</td>
                     <td className="num">{fmtInt(r.holders_solana)}</td>
                     <td className="num text-ink-2">{fmtPct(r.holders_share)}</td>
+                    {hasVol && <td className="num">{fmtUsd(r.volume_solana)}</td>}
+                    {hasVol && <td className="num text-ink-2">{fmtPct(r.volume_share)}</td>}
                     <td className="num">{fmtUsd(r.dex_volume_solana)}</td>
-                    <td className="num text-ink-2">{fmtPct(r.dex_volume_share)}</td>
+                    {!hasVol && <td className="num text-ink-2">{fmtPct(r.dex_volume_share)}</td>}
                     <td className="num">{fmtUsd(r.dex_liquidity_solana)}</td>
                     <td className="num text-ink-2">{fmtPct(r.dex_liquidity_share)}</td>
                     <td className="num">{fmtInt(r.with_any_pool)}</td>
@@ -212,7 +224,10 @@ export default function IssuersPage() {
         </Figure>
         {(hasJup || hasRfq) && (
           <p className="caption mt-4 max-w-[70ch]">
-            DEX volume is CoinGecko&apos;s pool volume; Jupiter 24 h also counts prop AMMs and order books.
+            {hasVol
+              ? "Volume 24 h is all Solana trading: the larger of Jupiter's count and pool volume plus RFQ fills, so nothing is counted twice. "
+              : ""}
+            {hasVol ? "In pools" : "DEX volume"} is CoinGecko&apos;s pool volume; Jupiter 24 h also counts prop AMMs and order books.
             {hasRfq &&
               ` Ondo's RFQ fills are counted from its mint program${num(ondo?.rfq_volume_weekday_avg) !== null ? `: about ${fmtUsd(ondo?.rfq_volume_weekday_avg)} on an average weekday` : ""}.`}
           </p>

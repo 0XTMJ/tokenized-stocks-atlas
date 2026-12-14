@@ -105,17 +105,20 @@ def build_cards(c: dict, w) -> list[dict]:
     iss = sb.get("issuers")
     if iss is not None and len(iss):
         i0 = iss.iloc[0]
-        vlead = iss.sort_values("dex_volume_share", ascending=False).iloc[0]
+        # all Solana trading (pools, venues CoinGecko misses, Ondo's RFQ fills) when the build has it; else pool volume
+        vcol, vname = (("volume_share", "Solana trading") if "volume_share" in iss and iss.volume_share.notna().any()
+                       else ("dex_volume_share", "DEX volume"))
+        vlead = iss.sort_values(vcol, ascending=False).iloc[0]
         sentence = (f"On Solana, {i0.issuer_name} holds {pct(i0.holders_share)} of holder positions across {int(i0.n_solana):,} tokens; "
-                    f"{vlead.issuer_name} has {int(vlead.n_solana):,} tokens but takes {pct(vlead.dex_volume_share)} of DEX volume.")
+                    f"{vlead.issuer_name} has {int(vlead.n_solana):,} tokens but takes {pct(vlead[vcol])} of {vname}.")
         if vlead.issuer_name == i0.issuer_name:
-            sentence = f"On Solana, {i0.issuer_name} holds {pct(i0.holders_share)} of holder positions and {pct(i0.dex_volume_share)} of DEX volume."
+            sentence = f"On Solana, {i0.issuer_name} holds {pct(i0.holders_share)} of holder positions and {pct(i0[vcol])} of {vname}."
         top = iss[iss.holders_share.fillna(0) > 0.005]
         cards.append(_card(
             "solana-issuers", "Who issues on Solana", sentence,
             {"type": "bar_pair", "x": "issuer_name", "series": [["holders_share", "Share of Solana holder positions"],
-                                                                ["dex_volume_share", "Share of Solana DEX volume (24 h)"]],
-             "data": top[["issuer_name", "holders_share", "dex_volume_share"]]},
+                                                                [vcol, f"Share of {vname} (24 h)"]],
+             "data": top[["issuer_name", "holders_share", vcol]]},
             sb.get("csv_issuers"), "CoinGecko /rwas/{id} tokens + onchain token info per Solana mint",
             caveat="Issuers with under 0.5% of Solana holder positions are left off the chart; they are in the CSV."))
 

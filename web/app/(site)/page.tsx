@@ -33,7 +33,11 @@ export default function Home() {
   const depth = (S.depth ?? []).map((r) => ({ bucket: r.bucket, mints: num(r.mints) }));
   const issuers = (S.issuers ?? []).filter((r) => (num(r.n_solana) ?? 0) > 0);
   const top = (S.top_tokens ?? []).slice(0, 8);
-  const volLead = [...issuers].sort((a, b) => (num(b.dex_volume_share) ?? 0) - (num(a.dex_volume_share) ?? 0))[0];
+  // all Solana trading (pools, venues CoinGecko misses, Ondo's RFQ fills) when the build has it; else pool volume
+  const hasVol = issuers.some((r) => num(r.volume_solana) !== null);
+  const issVol = (r: (typeof issuers)[number]) => (hasVol ? r.volume_solana : r.dex_volume_solana);
+  const issVolShare = (r: (typeof issuers)[number]) => (hasVol ? r.volume_share : r.dex_volume_share);
+  const volLead = [...issuers].sort((a, b) => (num(issVolShare(b)) ?? 0) - (num(issVolShare(a)) ?? 0))[0];
   const issuerHeadline =
     issuers.length > 1 && volLead && volLead.issuer_name !== issuers[0].issuer_name
       ? `${issuers[0].issuer_name} has the holders; ${volLead.issuer_name} has the trading.`
@@ -319,7 +323,11 @@ export default function Home() {
         lead={<Lead card={card("solana-issuers")} />}
         more={{ href: "/issuers", label: "Issuers" }}
       >
-        <Figure source="CoinGecko /rwas/{id} tokens, onchain token info and pools per Solana mint" asOf={as} csv={S.csv_issuers}>
+        <Figure
+          source={`CoinGecko /rwas/{id} tokens, onchain token info and pools per Solana mint${hasVol ? "; Jupiter Tokens API; Ondo's mint program" : ""}`}
+          asOf={as}
+          csv={S.csv_issuers}
+        >
           <TableWrap>
             <table className="data-table">
               <thead>
@@ -328,7 +336,7 @@ export default function Home() {
                   <th className="num">Solana tokens</th>
                   <th className="num">Holder positions</th>
                   <th className="num">Share of holders</th>
-                  <th className="num">DEX volume 24 h</th>
+                  <th className="num">{hasVol ? "Volume 24 h" : "DEX volume 24 h"}</th>
                   <th className="num">Share of volume</th>
                   <th className="num">DEX liquidity</th>
                   <th className="num">Tokens with a $10k pool</th>
@@ -341,8 +349,8 @@ export default function Home() {
                     <td className="num">{fmtInt(r.n_solana)}</td>
                     <td className="num">{fmtInt(r.holders_solana)}</td>
                     <td className="num">{fmtPct(r.holders_share)}</td>
-                    <td className="num">{fmtUsd(r.dex_volume_solana)}</td>
-                    <td className="num">{fmtPct(r.dex_volume_share)}</td>
+                    <td className="num">{fmtUsd(issVol(r))}</td>
+                    <td className="num">{fmtPct(issVolShare(r))}</td>
                     <td className="num">{fmtUsd(r.dex_liquidity_solana)}</td>
                     <td className="num">
                       {fmtInt(r.with_10k_pool)} <span className="text-ink-3">of {fmtInt(r.mints)}</span>
@@ -353,6 +361,12 @@ export default function Home() {
             </table>
           </TableWrap>
         </Figure>
+        {hasVol && (
+          <p className="caption mt-4 max-w-[72ch]">
+            Volume is all Solana trading, not only CoinGecko&apos;s pools: the larger of Jupiter&apos;s count across venues (prop AMMs and order books included)
+            and pool volume plus Ondo&apos;s request-for-quote fills, so nothing is counted twice. Liquidity is pool liquidity.
+          </p>
+        )}
       </Chapter>
 
       {/* ------------------------------------------------------------ 02 leaders */}

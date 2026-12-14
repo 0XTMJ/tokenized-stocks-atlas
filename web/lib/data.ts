@@ -533,6 +533,9 @@ export interface SolanaIssuer {
   rfq_volume_24h?: Num;
   rfq_volume_weekday_avg?: Num;
   archer_markets?: Num;
+  /** All Solana trading, 24 h: the larger of Jupiter's count and pools + RFQ fills (falls back to pool volume). */
+  volume_solana?: Num;
+  volume_share?: Num;
 }
 
 /** Jupiter's own 24 h volume against CoinGecko's pool volume (collector task jup_stats). */

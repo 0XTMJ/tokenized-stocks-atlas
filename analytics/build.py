@@ -650,6 +650,13 @@ def build(out_dir: pathlib.Path) -> dict:
         si["rfq_volume_24h"] = np.where(si.issuer_name.str.startswith("Ondo"), of["summary"].get("usd_24h") if of["summary"] else np.nan, np.nan)
         si["rfq_volume_weekday_avg"] = np.where(si.issuer_name.str.startswith("Ondo"),
                                                 of["summary"].get("usd_weekday_avg") if of["summary"] else np.nan, np.nan)
+        # all Solana trading per issuer: CoinGecko's pools miss prop AMMs, order books and Ondo's RFQ fills. Jupiter's
+        # count may already include RFQ fills (Jupiter Z), so take the larger of Jupiter and pools + RFQ, never the sum.
+        pools = si.dex_volume_solana.fillna(0.0)
+        tot = pd.concat([pools, si.jup_volume_solana.fillna(0.0), pools + si.rfq_volume_24h.fillna(0.0)], axis=1).max(axis=1)
+        known = si[["dex_volume_solana", "jup_volume_solana", "rfq_volume_24h"]].notna().any(axis=1)
+        si["volume_solana"] = tot.where(known)
+        si["volume_share"] = si.volume_solana / si.volume_solana.sum() if si.volume_solana.sum() else np.nan
         ai = af["issuers"].set_index("issuer") if len(af["issuers"]) else pd.DataFrame()
         si["archer_markets"] = si.issuer_name.map(ai.markets).fillna(0).astype(int) if len(ai) else 0
         sblock["issuers"] = si

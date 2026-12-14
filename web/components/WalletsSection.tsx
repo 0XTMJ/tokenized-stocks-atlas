@@ -1,4 +1,5 @@
-import { HBarChart, TimeSeries } from "@/components/charts";
+import { TimeSeries } from "@/components/charts";
+import WalletDistribution, { type WalletDistData } from "@/components/WalletDistribution";
 import { Figure, LeadFigure, Section, Stat, StatRow, TableWrap } from "@/components/ui";
 import type { Wallets } from "@/lib/data";
 import { fmtCount, fmtInt, fmtNum, fmtPct, fmtUsd, num } from "@/lib/format";
@@ -13,6 +14,32 @@ function share(n: unknown, d: unknown): string {
   const a = num(n),
     b = num(d);
   return a !== null && b ? pctFine(a / b) : "n/a";
+}
+
+function distData(w: Wallets): WalletDistData {
+  const nn = (x: unknown) => num(x);
+  const band = (b: NonNullable<Wallets["value_bands"]>[number]) => ({
+    label: String(b.label ?? ""),
+    lo: Number(b.lo ?? 0),
+    hi: b.hi == null ? null : Number(b.hi),
+    wallets: Number(num(b.wallets) ?? 0),
+    value: nn(b.value),
+  });
+  const ex = w.excluded;
+  const exValue = ex ? (["program", "issuer", "custodian"] as const).reduce((s, k) => s + (num(ex[k]?.value) ?? 0), 0) : null;
+  return {
+    n: Number(num(w.wallets) ?? 0),
+    cdfValue: (w.cdf_value ?? []).map((e) => ({ usd: e.usd, below: Number(num(e.below) ?? 0) })),
+    cdfStocks: (w.cdf_stocks ?? []).map((e) => ({ stocks: e.stocks, below: Number(num(e.below) ?? 0) })),
+    valueBands: (w.value_bands ?? []).map(band),
+    stockBands: (w.by_stocks ?? []).map(band),
+    atLeast1: nn(w.at_least_value?.["1"]),
+    median: nn(w.value?.median),
+    meanStocks: nn(w.mean_stocks),
+    top1pct: nn(w.value?.top1pct),
+    totalValue: nn(w.value?.total),
+    excluded: { program: nn(ex?.program?.owners), issuer: nn(ex?.issuer?.owners), custodian: nn(ex?.custodian?.owners), value: exValue },
+  };
 }
 
 const EXCLUDED: [keyof NonNullable<Wallets["excluded"]>, string, string][] = [
@@ -36,7 +63,6 @@ export default function WalletsSection({ w, showLead = true }: { w: Wallets; sho
   const ps = w.program_sample;
   const maybeShare = ps ? (num(ps.groups.maybe_wallet) ?? 0) + (num(ps.groups.smart_wallet) ?? 0) : 0;
   const maybe = maybeShare && num(w.excluded?.program?.owners) ? Math.round(maybeShare * (num(w.excluded?.program?.owners) as number)) : 0;
-  const dust = num(n) !== null && num(lv["1"]) !== null ? (num(n) as number) - (num(lv["1"]) as number) : null;
   const crossRows: [string, string][] = [
     ["0", "Every wallet"],
     ["500", "Worth $500+"],
@@ -45,6 +71,8 @@ export default function WalletsSection({ w, showLead = true }: { w: Wallets; sho
   ];
   return (
     <Section
+      id="wallets"
+      toc="Wallets and holdings"
       kicker="Wallets, not positions"
       title="How many wallets, and how much each holds"
       lead="We read every token account of every Solana stock mint from the chain and group them by the wallet that owns them, so a wallet holding five stocks counts once. Pools, programs, issuer keys and known custodians are left out. Only totals are kept, never wallet addresses."
@@ -70,24 +98,15 @@ export default function WalletsSection({ w, showLead = true }: { w: Wallets; sho
         </StatRow>
       </div>
 
-      <div className="grid gap-12 lg:grid-cols-2">
-        <Figure title="Wallets by number of different stocks held" sub="Two issuers' tokens for the same stock count as one stock." source={source} asOf={date} csv={w.csv}>
-          <HBarChart
-            data={(w.by_stocks ?? []).map((b) => ({ name: b.lo === 1 && b.hi === 1 ? "1 stock" : `${b.label} stocks`, wallets: b.wallets }))}
-            x="name"
-            y="wallets"
-            fmt="int"
-          />
-        </Figure>
-        <Figure title="Wallets by value held" sub="Each wallet's priced Solana stock tokens, summed." source={source} asOf={date} csv={w.csv}>
-          <HBarChart data={(w.value_bands ?? []).map((b) => ({ name: b.label, wallets: b.wallets }))} x="name" y="wallets" fmt="int" />
-          {dust !== null && (
-            <p className="caption mt-3">
-              {fmtCount(dust)} wallets ({share(dust, n)}) hold less than $1 in stock tokens: mostly airdrops and leftovers.
-            </p>
-          )}
-        </Figure>
-      </div>
+      <Figure
+        title="How wallets are distributed"
+        sub="Group wallets by the value of their Solana stock tokens or by how many different stocks they hold, then regroup, rescale or set wallet counts against the value each group holds. Hover a bar for the numbers."
+        source={source}
+        asOf={date}
+        csv={w.csv}
+      >
+        <WalletDistribution d={distData(w)} />
+      </Figure>
 
       <div className="mt-12 grid gap-12 lg:grid-cols-2">
         <Figure title="Few wallets hold most of the value" source={source} asOf={date} csv={w.csv}>

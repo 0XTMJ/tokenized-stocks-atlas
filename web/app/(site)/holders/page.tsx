@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { HBarChart, TimeSeries } from "@/components/charts";
 import { DrillArea, DrillButton } from "@/components/HeroDrill";
-import { ChainLabel, DistributionBar, Figure, LeadFigure, PageHeader, Pending, Section, ShareBars, Solscan, Stat, StatRow, TableWrap } from "@/components/ui";
+import { ChainLabel, DistributionBar, Figure, HeroBlock, LeadFigure, PageHeader, Pending, Section, ShareBars, Solscan, Stat, TableWrap } from "@/components/ui";
 import WalletsSection from "@/components/WalletsSection";
 import { asOf, getChains, getHolders, getSolana, getStocks, getWalletMints, getWallets } from "@/lib/data";
 import { fmtCount, fmtInt, fmtPct, fmtUsd, num, signedPct } from "@/lib/format";
@@ -196,50 +196,48 @@ export default function HoldersPage() {
       <PageHeader
         kicker="01 · Holders on Solana"
         title="Who holds tokenized stocks on Solana"
-        lead={
-          wallets
-            ? `CoinGecko counts holders per token, so a wallet with five stock tokens is five holder positions. Reading every token account from the chain, we count the wallets themselves.`
-            : "A holder position is one wallet holding one token. CoinGecko counts holders per token, so a wallet with five stock tokens counts five times."
-        }
+        lead="How many people really hold tokenized stocks on Solana, how much each holds, and how fast that is growing. We count wallets straight from the chain, leaving out pools, programs and custodians, then follow holder positions over time and how concentrated each token is once that plumbing is taken out."
       />
 
       <DrillArea panels={panels}>
-        <div className="mb-14 grid gap-10 border-t border-ink pt-8 md:grid-cols-[1fr_1.4fr] md:gap-16">
-          <DrillButton id={wallets ? "wallets" : "positions"}>
-            {wallets ? (
-              <LeadFigure
-                value={fmtCount(wallets.wallets)}
-                label={`unique wallets hold Solana stock tokens, counted from the chain on ${String(wallets.as_of ?? "").slice(0, 10)}. CoinGecko counts ${fmtCount(k.holder_positions)} holder positions on the same tokens (pools and custodians included), ${fmtPct(k.holder_share)} of all chains.`}
-              />
-            ) : (
-              <LeadFigure value={fmtCount(k.holder_positions)} label={`holder positions across ${fmtInt(S.tokens_with_holders)} Solana stock tokens, ${fmtPct(k.holder_share)} of all chains`} />
-            )}
+        <HeroBlock
+          lead={
+            <DrillButton id={wallets ? "wallets" : "positions"}>
+              {wallets ? (
+                <LeadFigure
+                  value={fmtCount(wallets.wallets)}
+                  label={`unique wallets hold Solana stock tokens, counted from the chain on ${dayMon(String(wallets.as_of ?? ""))} ${String(wallets.as_of ?? "").slice(0, 4)}. Each wallet counts once, however many stocks it holds.`}
+                />
+              ) : (
+                <LeadFigure value={fmtCount(k.holder_positions)} label={`holder positions across ${fmtInt(S.tokens_with_holders)} Solana stock tokens, ${fmtPct(k.holder_share)} of all chains`} />
+              )}
+            </DrillButton>
+          }
+        >
+          {wallets && (
+            <DrillButton id="positions">
+              <Stat label="Holder positions" value={fmtCount(k.holder_positions)} sub={`one wallet in one token; ${fmtInt(S.tokens_with_holders)} tokens (CoinGecko)`} />
+            </DrillButton>
+          )}
+          <DrillButton id="positions">
+            <Stat label="Solana's share, all chains" value={fmtPct(k.holder_share)} sub="of tokenized-stock holder positions" solana />
           </DrillButton>
-          <StatRow className="content-start">
-            {wallets && (
-              <DrillButton id="positions">
-                <Stat label="Holder positions" value={fmtCount(k.holder_positions)} sub={`across ${fmtInt(S.tokens_with_holders)} tokens (CoinGecko)`} />
-              </DrillButton>
-            )}
-            <DrillButton id="d30">
-              <Stat label="Positions, change 30 days" value={signedPct(S.holders_30d_change)} solana />
-            </DrillButton>
-            <DrillButton id="d90">
-              <Stat label="Positions, change 90 days" value={signedPct(S.holders_90d_change)} />
-            </DrillButton>
-            <DrillButton id="over1k">
-              <Stat label="Tokens with 1,000+ holders" value={fmtInt(S.tokens_over_1k_holders)} />
-            </DrillButton>
-            <DrillButton id="top10">
-              <Stat label="Held in the top 10 tokens" value={fmtPct(S.holders_top10_tokens_share)} sub="of all Solana holder positions" />
-            </DrillButton>
-          </StatRow>
-        </div>
+          <DrillButton id="d30">
+            <Stat label="Positions, change 30 days" value={signedPct(S.holders_30d_change)} solana />
+          </DrillButton>
+          <DrillButton id="d90">
+            <Stat label="Positions, change 90 days" value={signedPct(S.holders_90d_change)} />
+          </DrillButton>
+          <DrillButton id="over1k">
+            <Stat label="Tokens with 1,000+ holders" value={fmtInt(S.tokens_over_1k_holders)} />
+          </DrillButton>
+          <DrillButton id="top10">
+            <Stat label="Held in the top 10 tokens" value={fmtPct(S.holders_top10_tokens_share)} sub="of all Solana holder positions" />
+          </DrillButton>
+        </HeroBlock>
       </DrillArea>
 
-      {wallets && <WalletsSection w={wallets} showLead={false} />}
-
-      <Section title="Growth" lead="Daily holder positions summed over every Solana stock token, from CoinGecko's holder history per mint. Steps are tokens entering the sum when their history starts.">
+      <Section id="growth" toc="Growth in holder positions" title="How holder positions have grown" lead="Daily holder positions summed over every Solana stock token, from CoinGecko's holder history per mint. Steps are tokens entering the sum when their history starts.">
         <div className="grid gap-12 lg:grid-cols-2">
           <Figure title="Holder positions on Solana" source="CoinGecko onchain holders_chart per Solana mint" asOf={as} csv={h.csv_series}>
             {(S.holder_series ?? []).length > 1 ? (
@@ -258,7 +256,9 @@ export default function HoldersPage() {
         </div>
       </Section>
 
-      <Section title="The most-held Solana stock tokens" lead="Ranked by holders. Mints link to Solscan; names link to the stock's page.">
+      {wallets && <WalletsSection w={wallets} showLead={false} />}
+
+      <Section id="most-held" toc="Most-held tokens" title="The most-held Solana stock tokens" lead="Ranked by holders. Mints link to Solscan; names link to the stock's page.">
         <Figure source="CoinGecko onchain token info and tokens/multi" asOf={as} csv={S.csv_top_tokens}>
           {top.length ? (
             <TableWrap maxHeight={680}>
@@ -311,6 +311,8 @@ export default function HoldersPage() {
       </Section>
 
       <Section
+        id="concentration"
+        toc="Concentration"
         title="How concentrated, once pools and custodians are taken out"
         lead={
           ex ? (
@@ -382,7 +384,7 @@ export default function HoldersPage() {
         )}
       </Section>
 
-      <Section kicker="Context" title="Other chains" lead="The same measures across every chain CoinGecko tracks holders for. Solana in purple.">
+      <Section id="other-chains" toc="Other chains" kicker="Context" title="Other chains" lead="The same measures across every chain CoinGecko tracks holders for. Solana in purple.">
         <div className="grid gap-12 lg:grid-cols-2">
           <Figure title="Holder positions by chain" source="CoinGecko onchain token info (holders)" asOf={as} csv={chainsCsv}>
             <HBarChart

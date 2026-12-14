@@ -57,7 +57,7 @@ export function DrillButton({ id, children, className = "" }: { id: string; chil
       onClick={() => c?.toggle(id)}
       aria-expanded={active}
       aria-controls={active ? `${c?.base}-panel` : undefined}
-      className={`group block w-full min-w-0 cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-solana ${className}`}
+      className={`group block w-full min-w-0 cursor-pointer self-start text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-solana ${className}`}
     >
       {children}
       <span className={`mt-1.5 inline-flex items-center gap-1 text-[0.75rem] ${active ? "text-solana" : "text-ink-3 group-hover:text-solana"}`}>

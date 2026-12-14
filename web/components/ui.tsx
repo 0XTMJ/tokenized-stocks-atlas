@@ -38,6 +38,7 @@ export function Chapter({
   children,
   id,
   more,
+  toc,
 }: {
   n?: string;
   kicker: string;
@@ -46,9 +47,11 @@ export function Chapter({
   children?: React.ReactNode;
   id?: string;
   more?: { href: string; label: string };
+  /** Short label for the page's table of contents (defaults to the kicker). */
+  toc?: string;
 }) {
   return (
-    <section id={id} className="rule-top scroll-mt-6 pb-4 pt-6 sm:pt-8">
+    <section id={id} data-toc={toc ?? kicker} className="rule-top scroll-mt-6 pb-4 pt-6 sm:pt-8">
       <div className="kicker mb-4 flex items-baseline justify-between gap-4">
         <span>
           {n && <span className="num figure">{n}</span>}
@@ -75,15 +78,18 @@ export function Section({
   children,
   id,
   kicker,
+  toc,
 }: {
   title: React.ReactNode;
   lead?: React.ReactNode;
   children: React.ReactNode;
   id?: string;
   kicker?: string;
+  /** Short label for the page's table of contents (defaults to the title's text). */
+  toc?: string;
 }) {
   return (
-    <section id={id} className="rule-top mb-12 scroll-mt-6 pt-6">
+    <section id={id} data-toc={toc ?? (typeof title === "string" ? title : undefined)} className="rule-top mb-12 scroll-mt-6 pt-6">
       {kicker && <div className="kicker mb-3">{kicker}</div>}
       <h2 className="display text-[1.5rem] text-ink sm:text-[1.75rem]">{title}</h2>
       {lead && <div className="prose-col mt-2 text-[0.95rem] leading-relaxed text-ink-2">{lead}</div>}
@@ -117,6 +123,19 @@ export function Stat({ label, value, sub, solana }: { label: React.ReactNode; va
 /** A quiet row of supporting numbers (not a tile grid). */
 export function StatRow({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return <div className={`grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-[repeat(auto-fit,minmax(10rem,1fr))] ${className}`}>{children}</div>;
+}
+
+/**
+ * A page's headline block: the lead figure in a column sized to its caption, the supporting numbers filling
+ * the rest in an even grid (no empty gutter between them). cols: how many stats per row on wide screens.
+ */
+export function HeroBlock({ lead, children, cols = 3 }: { lead: React.ReactNode; children: React.ReactNode; cols?: 3 | 4 }) {
+  return (
+    <div className="mb-14 grid gap-x-12 gap-y-10 border-t border-ink pt-8 md:grid-cols-[minmax(15rem,20rem)_1fr] lg:gap-x-16">
+      <div className="min-w-0">{lead}</div>
+      <div className={`grid grid-cols-2 content-start gap-x-6 gap-y-7 ${cols === 4 ? "xl:grid-cols-4" : "sm:grid-cols-3"}`}>{children}</div>
+    </div>
+  );
 }
 
 // legacy names

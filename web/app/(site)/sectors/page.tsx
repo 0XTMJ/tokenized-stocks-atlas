@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { HBarPair } from "@/components/charts";
-import { Figure, LeadFigure, PageHeader, Pending, Section, Stat, StatRow, TableWrap } from "@/components/ui";
+import { Figure, LeadFigure, PageHeader, Pending, Section, HeroBlock, Stat, StatRow, TableWrap } from "@/components/ui";
 import { asOf, getCards, getSectors, type Row, type SectorGroup } from "@/lib/data";
 import { fmtInt, fmtShare as fmtPct, fmtUsd, fmtX, num } from "@/lib/format";
 
@@ -167,15 +167,12 @@ export default function SectorsPage() {
         )} of Solana positions.`}
       />
 
-      <div className="mb-14 grid gap-10 border-t border-ink pt-8 md:grid-cols-[1fr_1.4fr] md:gap-16">
-        <LeadFigure value={fmtPct(t.broad_solana)} label="of Solana holder positions in single stocks are in tech broadly (IT + Communication Services)" />
-        <StatRow className="content-start">
+      <HeroBlock cols={4} lead={<LeadFigure value={fmtPct(t.broad_solana)} label="of Solana holder positions in single stocks are in tech broadly (IT + Communication Services)" />}>
           <Stat label="Information Technology, Solana" value={fmtPct(t.it_solana)} sub={`${fmtPct(t.it_holders)} on all chains · ${fmtPct(t.it_mcap)} of market cap`} solana />
           <Stat label="Pre-IPO, Solana" value={fmtPct(pre?.holders_solana_share)} sub={`${fmtPct(pre?.holders_all_share)} on all chains · ${fmtPct(pre?.market_cap_share)} of market cap`} solana />
           <Stat label="ETFs' share of holder positions" value={fmtPct(etf?.holders_all_share)} sub={`${fmtPct(etf?.holders_solana_share)} on Solana · ${fmtPct(etf?.market_cap_share)} of market cap`} />
           <Stat label="US companies, US-listed" value={fmtPct(usCo?.holders_all_share)} sub={`of single-stock positions · foreign companies ${fmtPct(frCo?.holders_all_share)}`} />
-        </StatRow>
-      </div>
+      </HeroBlock>
 
       <Section
         title={secCard?.title ?? "Sectors: held against valued"}

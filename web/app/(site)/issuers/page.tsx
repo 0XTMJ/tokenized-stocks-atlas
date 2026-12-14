@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { HBarChart, HBarPair, TimeSeries } from "@/components/charts";
-import { Figure, LeadFigure, PageHeader, Pending, Section, Stat, StatRow, TableWrap } from "@/components/ui";
+import { Figure, LeadFigure, PageHeader, Pending, Section, HeroBlock, Stat, StatRow, TableWrap } from "@/components/ui";
 import { asOf, getCards, getIssuerControls, getIssuerGap, getIssuers, getSolana, type IssuerControlRow, type Row } from "@/lib/data";
 import { fmtCount, fmtInt, fmtNum, fmtPct, fmtUsd, num } from "@/lib/format";
 
@@ -77,9 +77,7 @@ export default function IssuersPage() {
       />
 
       {lead && (
-        <div className="mb-14 grid gap-10 border-t border-ink pt-8 md:grid-cols-[1fr_1.4fr] md:gap-16">
-          <LeadFigure value={fmtPct(lead.holders_share)} label={`of Solana holder positions are in ${lead.issuer_name} tokens`} />
-          <StatRow className="content-start">
+        <HeroBlock cols={4} lead={<LeadFigure value={fmtPct(lead.holders_share)} label={`of Solana holder positions are in ${lead.issuer_name} tokens`} />}>
             {sol.slice(0, 4).map((r) => (
               <Stat
                 key={r.issuer_name ?? ""}
@@ -88,8 +86,7 @@ export default function IssuersPage() {
                 sub={`tokens · ${fmtPct(r.dex_volume_share)} of volume · ${fmtInt(r.with_10k_pool)} with a $10k pool`}
               />
             ))}
-          </StatRow>
-        </div>
+        </HeroBlock>
       )}
 
       <Section title="Holders against trading" lead={card?.sentence ?? undefined}>

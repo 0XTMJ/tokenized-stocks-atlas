@@ -3,7 +3,7 @@ import Link from "next/link";
 import { HBarChart, HBarPair, TimeSeries } from "@/components/charts";
 import Heatmap from "@/components/Heatmap";
 import VenueShare from "@/components/VenueShare";
-import { ExtLink, Figure, LeadFigure, PageHeader, Pending, Section, Stat, StatRow, TableWrap } from "@/components/ui";
+import { ExtLink, Figure, LeadFigure, PageHeader, Pending, Section, HeroBlock, Stat, StatRow, TableWrap } from "@/components/ui";
 import { asOf, dataUrl, getCards, getLiquidity, getPremiumSessions, getSolana, getTradeCosts, type Row } from "@/lib/data";
 import { dexName } from "@/lib/dex";
 import { fmtInt, fmtPct, fmtUsd, fmtX, num } from "@/lib/format";
@@ -104,15 +104,12 @@ export default function TradingPage() {
         lead={`From the pools CoinGecko indexes for ${fmtInt(S.n_mints)} Solana stock tokens, and hourly candles for the ${fmtInt(off.pools)} busiest of them.`}
       />
 
-      <div className="mb-14 grid gap-10 border-t border-ink pt-8 md:grid-cols-[1fr_1.4fr] md:gap-16">
-        <LeadFigure value={fmtUsd(k.dex_volume_24h)} label="Solana DEX volume in tokenized stocks over 24 hours, summed per token" />
-        <StatRow className="content-start">
+      <HeroBlock cols={4} lead={<LeadFigure value={fmtUsd(k.dex_volume_24h)} label="Solana DEX volume in tokenized stocks over 24 hours, summed per token" />}>
           <Stat label="DEX liquidity" value={fmtUsd(k.dex_liquidity)} />
           <Stat label="Pools trading a stock token" value={fmtInt(S.n_stock_pair_pools)} sub={`${fmtInt(S.n_pools_10k)} with $10k or more`} />
           <Stat label="Tokens with a $10k pool" value={fmtInt(S.n_mints_10k)} sub={`of ${fmtInt(S.n_mints)}`} solana />
           <Stat label="Volume while the NYSE is closed" value={fmtPct(off.closed_share)} sub={`closed for ${fmtPct(off.closed_hours_share)} of hours`} />
-        </StatRow>
-      </div>
+      </HeroBlock>
 
       <Section
         id="venues"

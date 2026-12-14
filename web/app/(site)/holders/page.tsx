@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { HBarChart, TimeSeries } from "@/components/charts";
-import { ChainLabel, DistributionBar, Figure, LeadFigure, PageHeader, Pending, Section, Solscan, Stat, StatRow, TableWrap } from "@/components/ui";
+import { DrillArea, DrillButton } from "@/components/HeroDrill";
+import { ChainLabel, DistributionBar, Figure, LeadFigure, PageHeader, Pending, Section, ShareBars, Solscan, Stat, StatRow, TableWrap } from "@/components/ui";
 import WalletsSection from "@/components/WalletsSection";
-import { asOf, getChains, getHolders, getSolana, getStocks, getWallets } from "@/lib/data";
+import { asOf, getChains, getHolders, getSolana, getStocks, getWalletMints, getWallets } from "@/lib/data";
 import { fmtCount, fmtInt, fmtPct, fmtUsd, num, signedPct } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
@@ -11,6 +12,12 @@ export const metadata: Metadata = {
   title: "Holders on Solana",
   description: "Holder positions in tokenized stocks on Solana: growth, the most-held tokens, and how concentrated they really are. Other chains as context.",
 };
+
+const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+/** "2026-12-05" -> "5 Dec" */
+function dayMon(d: string): string {
+  return `${Number(d.slice(8, 10))} ${MON[Number(d.slice(5, 7)) - 1] ?? ""}`;
+}
 
 function pct01(v: unknown): number | null {
   const n = num(v);
@@ -46,6 +53,144 @@ export default function HoldersPage() {
   const byNet = byNetRaw && !Array.isArray(byNetRaw) ? Object.entries(byNetRaw).filter(([, v]) => num(v) != null) : [];
   const crossTop = (h.top ?? []).filter((t) => t && (num(t.holders) ?? 0) > 0).slice(0, 15);
 
+  // ---------------------------------------------------------------- click-to-chart panels for the headline numbers
+  const hs = (S.holder_series ?? []).filter((r) => num(r.holders) !== null) as { d: string; holders: number }[];
+  const lastN = (n: number) => hs.slice(-n - 1) as unknown as Record<string, unknown>[];
+  const step = (every: number, count: number) => {
+    // net change over consecutive blocks of `every` days, newest last
+    const out: { period: string; change: number }[] = [];
+    for (let i = 0; i < count; i++) {
+      const end = hs.length - 1 - i * every;
+      const start = end - every;
+      if (start < 0) break;
+      out.unshift({ period: `to ${dayMon(hs[end].d)}`, change: (hs[end].holders ?? 0) - (hs[start].holders ?? 0) });
+    }
+    return out;
+  };
+  const mintHolders = getWalletMints()
+    .mints.map((m) => ({ ...m, h: num(m.holders) ?? 0 }))
+    .sort((a, b) => b.h - a.h);
+  const mintTotal = mintHolders.reduce((s2, m) => s2 + m.h, 0);
+  const BANDS: [number, number, string][] = [
+    [0, 1, "No holders"],
+    [1, 100, "1 to 99"],
+    [100, 1000, "100 to 999"],
+    [1000, 10000, "1k to 10k"],
+    [10000, 100000, "10k to 100k"],
+    [100000, Infinity, "100k or more"],
+  ];
+  const holderBands = BANDS.map(([lo, hi, label]) => ({ band: label, tokens: mintHolders.filter((m) => m.h >= lo && m.h < hi).length }));
+  const over1kByIssuer = Object.entries(
+    mintHolders.reduce<Record<string, [number, number]>>((acc, m) => {
+      const k2 = m.issuer ?? "Other";
+      acc[k2] = acc[k2] ?? [0, 0];
+      acc[k2][1] += 1;
+      if (m.h >= 1000) acc[k2][0] += 1;
+      return acc;
+    }, {}),
+  ).sort((a, b) => b[1][0] - a[1][0] || b[1][1] - a[1][1]);
+  const topN = [1, 5, 10, 25, 50, 100].map((n) => ({
+    n: `Top ${n}`,
+    share: mintTotal ? mintHolders.slice(0, n).reduce((s2, m) => s2 + m.h, 0) / mintTotal : null,
+  }));
+  const positionsSrc = "CoinGecko onchain holders_chart per Solana mint";
+  const panels = {
+    wallets: {
+      title: wallets ? `${fmtCount(wallets.wallets)} wallets hold Solana stock tokens` : "Holders on Solana",
+      body: wallets ? (
+        <div className="grid gap-12 lg:grid-cols-2">
+          <Figure title="Wallets by number of different stocks held" source="Solana token accounts via Helius" asOf={as} csv={wallets.csv}>
+            <ShareBars allSolana rows={(wallets.by_stocks ?? []).map((b) => ({ label: `${b.label} ${b.label === "1" ? "stock" : "stocks"}`, value: num(b.wallets), display: fmtCount(b.wallets) }))} />
+          </Figure>
+          <Figure title="Wallets by value held" sub="Most wallets hold a few dollars; a few hundred hold most of the value." source="Solana token accounts via Helius; CoinGecko prices" asOf={as} csv={wallets.csv}>
+            <ShareBars allSolana rows={(wallets.value_bands ?? []).map((b) => ({ label: b.label ?? "", value: num(b.wallets), display: fmtCount(b.wallets) }))} />
+          </Figure>
+        </div>
+      ) : (
+        <Pending>Needs the wallet scan.</Pending>
+      ),
+    },
+    positions: {
+      title: `${fmtCount(k.holder_positions)} holder positions on Solana`,
+      body: (
+        <div className="grid gap-12 lg:grid-cols-2">
+          <Figure title="Holder positions on Solana, daily" sub="One wallet holding one token is one position." source={positionsSrc} asOf={as} csv={h.csv_series}>
+            <TimeSeries data={hs as unknown as Record<string, unknown>[]} series={[{ key: "holders", name: "Holder positions" }]} fmt="int" height={240} months />
+          </Figure>
+          <Figure title="Holder positions by chain" source="CoinGecko onchain token info (holders)" asOf={as} csv={chainsCsv}>
+            <HBarChart
+              data={[...chains].filter((c) => (num(c.holders) ?? 0) > 0).sort((a, b) => (num(b.holders) ?? 0) - (num(a.holders) ?? 0)).slice(0, 8) as unknown as Record<string, unknown>[]}
+              x="network_name"
+              y="holders"
+              fmt="int"
+              highlightKey="network"
+            />
+          </Figure>
+        </div>
+      ),
+    },
+    d30: {
+      title: `Holder positions ${signedPct(S.holders_30d_change)} in 30 days`,
+      body: (
+        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr]">
+          <Figure title="Holder positions, last 30 days" source={positionsSrc} asOf={as} csv={h.csv_series}>
+            <TimeSeries data={lastN(30)} series={[{ key: "holders", name: "Holder positions" }]} fmt="int" height={240} zero={false} />
+          </Figure>
+          <Figure title="Positions added each week" sub="Net change over each of the last 8 weeks, by the day each week ends." source={positionsSrc} asOf={as}>
+            <HBarChart data={step(7, 8)} x="period" y="change" fmt="int" maxLabel={10} />
+          </Figure>
+        </div>
+      ),
+    },
+    d90: {
+      title: `Holder positions ${signedPct(S.holders_90d_change)} in 90 days`,
+      body: (
+        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr]">
+          <Figure title="Holder positions, last 90 days" sub="Steps are tokens entering the sum when their history starts, as well as real growth." source={positionsSrc} asOf={as} csv={h.csv_series}>
+            <TimeSeries data={lastN(90)} series={[{ key: "holders", name: "Holder positions" }]} fmt="int" height={240} zero={false} />
+          </Figure>
+          <Figure title="Positions added every 30 days" sub="Net change over each of the last six 30-day blocks, by the day each ends." source={positionsSrc} asOf={as}>
+            <HBarChart data={step(30, 6)} x="period" y="change" fmt="int" maxLabel={10} />
+          </Figure>
+        </div>
+      ),
+    },
+    over1k: {
+      title: `${fmtInt(S.tokens_over_1k_holders)} Solana stock tokens have more than 1,000 holders`,
+      body: (
+        <div className="grid gap-12 lg:grid-cols-2">
+          <Figure title="Solana stock tokens by number of holders" sub={`All ${fmtInt(mintHolders.length)} Solana stock tokens.`} source="CoinGecko onchain token info per Solana mint" asOf={as}>
+            <HBarChart data={holderBands} x="band" y="tokens" fmt="int" maxLabel={14} />
+          </Figure>
+          <Figure title="Tokens with 1,000+ holders, by issuer" source="CoinGecko onchain token info per Solana mint" asOf={as}>
+            <ShareBars allSolana rows={over1kByIssuer.map(([iss, [n1k, n]]) => ({ label: iss, value: n1k, display: `${fmtInt(n1k)} of ${fmtInt(n)}` }))} />
+          </Figure>
+        </div>
+      ),
+    },
+    top10: {
+      title: `The ten most-held tokens take ${fmtPct(S.holders_top10_tokens_share)} of all positions`,
+      body: (
+        <div className="grid gap-12 lg:grid-cols-2">
+          <Figure title="Share of Solana holder positions, ten most-held tokens" source="CoinGecko onchain token info per Solana mint" asOf={as} csv={S.csv_top_tokens}>
+            <ShareBars
+              allSolana
+              rows={mintHolders.slice(0, 10).map((m) => ({
+                label: `${m.symbol ?? "?"} · ${m.issuer ?? ""}`,
+                value: mintTotal ? m.h / mintTotal : null,
+                display: fmtPct(mintTotal ? m.h / mintTotal : null, 1),
+                href: m.rwa_id ? `/stocks/${m.rwa_id}` : undefined,
+              }))}
+            />
+          </Figure>
+          <Figure title="How much the most-held tokens take together" sub={`Share of all positions held in the N most-held of ${fmtInt(mintHolders.length)} tokens.`} source="CoinGecko onchain token info per Solana mint" asOf={as}>
+            <HBarChart data={topN} x="n" y="share" fmt="pct" maxLabel={10} />
+          </Figure>
+        </div>
+      ),
+    },
+  };
+
   return (
     <div>
       <PageHeader
@@ -58,23 +203,39 @@ export default function HoldersPage() {
         }
       />
 
-      <div className="mb-14 grid gap-10 border-t border-ink pt-8 md:grid-cols-[1fr_1.4fr] md:gap-16">
-        {wallets ? (
-          <LeadFigure
-            value={fmtCount(wallets.wallets)}
-            label={`unique wallets hold Solana stock tokens, counted from the chain on ${String(wallets.as_of ?? "").slice(0, 10)}. CoinGecko counts ${fmtCount(k.holder_positions)} holder positions on the same tokens (pools and custodians included), ${fmtPct(k.holder_share)} of all chains.`}
-          />
-        ) : (
-          <LeadFigure value={fmtCount(k.holder_positions)} label={`holder positions across ${fmtInt(S.tokens_with_holders)} Solana stock tokens, ${fmtPct(k.holder_share)} of all chains`} />
-        )}
-        <StatRow className="content-start">
-          {wallets && <Stat label="Holder positions" value={fmtCount(k.holder_positions)} sub={`across ${fmtInt(S.tokens_with_holders)} tokens (CoinGecko)`} />}
-          <Stat label="Positions, change 30 days" value={signedPct(S.holders_30d_change)} solana />
-          <Stat label="Positions, change 90 days" value={signedPct(S.holders_90d_change)} />
-          <Stat label="Tokens with 1,000+ holders" value={fmtInt(S.tokens_over_1k_holders)} />
-          <Stat label="Held in the top 10 tokens" value={fmtPct(S.holders_top10_tokens_share)} sub="of all Solana holder positions" />
-        </StatRow>
-      </div>
+      <DrillArea panels={panels}>
+        <div className="mb-14 grid gap-10 border-t border-ink pt-8 md:grid-cols-[1fr_1.4fr] md:gap-16">
+          <DrillButton id={wallets ? "wallets" : "positions"}>
+            {wallets ? (
+              <LeadFigure
+                value={fmtCount(wallets.wallets)}
+                label={`unique wallets hold Solana stock tokens, counted from the chain on ${String(wallets.as_of ?? "").slice(0, 10)}. CoinGecko counts ${fmtCount(k.holder_positions)} holder positions on the same tokens (pools and custodians included), ${fmtPct(k.holder_share)} of all chains.`}
+              />
+            ) : (
+              <LeadFigure value={fmtCount(k.holder_positions)} label={`holder positions across ${fmtInt(S.tokens_with_holders)} Solana stock tokens, ${fmtPct(k.holder_share)} of all chains`} />
+            )}
+          </DrillButton>
+          <StatRow className="content-start">
+            {wallets && (
+              <DrillButton id="positions">
+                <Stat label="Holder positions" value={fmtCount(k.holder_positions)} sub={`across ${fmtInt(S.tokens_with_holders)} tokens (CoinGecko)`} />
+              </DrillButton>
+            )}
+            <DrillButton id="d30">
+              <Stat label="Positions, change 30 days" value={signedPct(S.holders_30d_change)} solana />
+            </DrillButton>
+            <DrillButton id="d90">
+              <Stat label="Positions, change 90 days" value={signedPct(S.holders_90d_change)} />
+            </DrillButton>
+            <DrillButton id="over1k">
+              <Stat label="Tokens with 1,000+ holders" value={fmtInt(S.tokens_over_1k_holders)} />
+            </DrillButton>
+            <DrillButton id="top10">
+              <Stat label="Held in the top 10 tokens" value={fmtPct(S.holders_top10_tokens_share)} sub="of all Solana holder positions" />
+            </DrillButton>
+          </StatRow>
+        </div>
+      </DrillArea>
 
       {wallets && <WalletsSection w={wallets} showLead={false} />}
 

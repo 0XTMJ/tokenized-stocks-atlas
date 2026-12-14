@@ -441,6 +441,7 @@ export function TimeSeries({
   height = 240,
   tone = "solana",
   months,
+  zero = true,
 }: {
   data: Record<string, unknown>[];
   xKey?: string;
@@ -450,6 +451,8 @@ export function TimeSeries({
   height?: number;
   tone?: Tone;
   months?: boolean;
+  /** false: fit the y-axis to the data instead of starting at zero (short windows of a growing series). */
+  zero?: boolean;
 }) {
   if (!data.length || !series.length) return <Empty />;
   let colors: Record<string, string>;
@@ -481,7 +484,7 @@ export function TimeSeries({
           <Chart data={rows} margin={{ top: 6, right: 8, bottom: 0, left: 0 }}>
             <CartesianGrid vertical={false} {...grid} />
             <XAxis dataKey={xKey} {...axisProps} tickFormatter={tf} minTickGap={36} />
-            <YAxis {...axisProps} width={52} tickFormatter={(v) => fmtBy(fmt, v)} />
+            <YAxis {...axisProps} width={52} tickFormatter={(v) => fmtBy(fmt, v)} domain={zero || stacked ? [0, "auto"] : ["auto", "auto"]} />
             <Tooltip content={makeTip(fmt, dateLabel)} />
             {shown.map((s) =>
               stacked ? (

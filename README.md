@@ -18,15 +18,27 @@ Built for the CoinGecko API × Superteam **Long Tail** hackathon (Analytics, Dat
 - **Demo video (3 min):** _to be added_ · script in [`docs/demo-script.md`](docs/demo-script.md)
 - **Method and coverage gaps:** [`docs/method.md`](docs/method.md) (also at [`/method`](https://atlas.basispoint.xyz/method))
 
-| Home: Solana first | A stock on Solana (Nvidia): mints, round-trip cost, issuer powers, pools |
+| Home: Solana first | Holders: unique wallets from the chain |
 | --- | --- |
-| ![Home](docs/screenshots/home.png) | ![Nvidia on Solana](docs/screenshots/stock.png) |
-| **Holders: unique wallets from the chain** | **Trading on Solana: venues, depth, hours** |
-| ![Holders on Solana](docs/screenshots/holders.png) | ![Trading on Solana](docs/screenshots/liquidity.png) |
+| ![Home](docs/screenshots/home.png) | ![Holders on Solana](docs/screenshots/holders.png) |
 | **What a $100 / $1k / $10k round trip costs (Jupiter quotes)** | **What the issuer can do to your tokens (Token-2022 powers)** |
 | ![Cost to trade](docs/screenshots/cost.png) | ![Issuer control powers](docs/screenshots/controls.png) |
-| **Off-hours, the token sets the price (premium by NYSE session)** | **Perps on the same stocks: open interest, basis, funding** |
-| ![Premium by NYSE session](docs/screenshots/premium.png) | ![Perps on the same stocks](docs/screenshots/perps.png) |
+
+More screenshots in [`docs/screenshots/`](docs/screenshots/): [a stock page (Nvidia)](docs/screenshots/stock.png), [trading venues and hours](docs/screenshots/liquidity.png), [the premium by NYSE session](docs/screenshots/premium.png) and [perps on the same stocks](docs/screenshots/perps.png).
+
+## Beyond the Builder Kit recipe
+
+The Long Tail Builder Kit has a "Tokenized stocks on Solana" recipe: a live page that shows tokenized share by category, issuers side by side, Solana pools and tickers, holders and recent trades for one token, hourly price by NYSE session, and issuers by market cap. Atlas covers that ground with its own collector, store and analytics layer. Everything below is new and is not in the recipe:
+
+- **Unique wallets from the chain:** a daily scan of every token account of every Solana stock mint, grouped by owner after pools, programs, issuer keys and custodians are taken out (855k wallets, value bands, stocks held, concentration, daily history).
+- **What the issuer can do to holders:** Token-2022 powers read from every mint account (freeze, permanent delegate, pause, transfer fee, allowlist, transfer hook) and who holds each key.
+- **What a trade costs:** Jupiter round-trip quotes at $100, $1k and $10k for about 200 tokens.
+- **Trading CoinGecko's pools miss:** Ondo's request-for-quote fills read from its mint program, Jupiter's own volume for every mint, and Archer's order-book markets.
+- **Prices corrected per share:** Token-2022 multipliers applied before any value is shown, and stale prices flagged and kept out of wallet values.
+- **Solana DeFi:** tokenized stocks as collateral on Kamino, Jupiter Lend and Loopscale.
+- **Perps against spot:** open interest, basis and funding on about 80 venues for the same stocks, with Solana's perp venues set against Hyperliquid.
+- **Hand-checked labels:** sector, fund-type and listing labels, and issuer tokens CoinGecko does not list yet, mapped by hand (Backpack's Anthropic token).
+- **Media:** a weekly note written by code, every number filled from data and every claim machine-checked; shareable story cards and live embeds; and `/wallet`, a holder's percentile among all Solana stock-token wallets.
 
 ## What the data says (snapshot of 13 Dec 2026)
 
@@ -78,7 +90,7 @@ CoinGecko is the core data source. The collector (`collector/`) calls these endp
 | --- | --- | --- |
 | `/rwas/markets` (all pages) | The universe: every tokenized stock, ETF and commodity with tokenized market cap and volume | daily |
 | `/rwas/{id}?tokens=true&tokenized_market_data=true&perps_market_data=true` | Issuer tokens per asset, their chains (`platforms`) and Solana mints; perp volume and open interest on the underlying | daily |
-| `/rwas/{id}/market_chart` | Tokenized market cap and volume history since 1 Jul 2025 (growth charts, forecasts) | backfill + daily |
+| `/rwas/{id}/market_chart` | Tokenized market cap and volume history since 1 Jul 2025 (growth charts) | backfill + daily |
 | `/rwas/{id}/tickers?depth=true` | Venues per asset (CEX and DEX) | daily |
 | `/coins/markets?ids=…` | Market cap and volume of each issuer token (issuer shares, HHI) | 6-hourly |
 | `/coins/{id}/market_chart` | Per-token history (fallback growth series) | backfill + daily |
@@ -144,14 +156,14 @@ OUT_DIR=web/data .venv/bin/python -m analytics.build  # rebuild the site data
 ## Repository layout
 
 - `collector/`: scheduled collection into Postgres (`main.py`: RWA sweep, pools, Jupiter metadata, key-only tasks; `sources.py`: token markets, per-chain deployments, holders, pool OHLCV, history).
-- `analytics/`: `metrics.py` (fragmentation, HHI, Solana shares, perps vs spot, long tail, venues, off-hours), `forecast.py` (Bass + log-linear, bootstrap bands, backtest), `cards.py` (story cards), `note.py` (weekly note with placeholders and claim checks), `build.py` (writes JSON + CSV).
+- `analytics/`: `metrics.py` (fragmentation, HHI, Solana shares, perps vs spot, long tail, venues, off-hours), `forecast.py` (Bass + log-linear with a backtest; still written to `forecasts.json` but no longer shown on the site), `cards.py` (story cards), `note.py` (weekly note with placeholders and claim checks), `build.py` (writes JSON + CSV).
 - `web/`: Next.js site (App Router, Tailwind, Recharts) that reads the JSON at request time. Type: Newsreader, IBM Plex Sans and IBM Plex Mono (OFL, self-hosted).
 - `common/`: CoinGecko client, rate-limited HTTP, Jupiter metadata, Postgres helpers (shared with our Trading-track entry; each repo runs on its own).
 - `migrations/`, `reference/` (company market caps and US listings, dated; hand-checked sector, fund-type and listing labels), `docs/` (method, demo script), `scripts/` (deploy, DB pull, company caps).
 
 ## What's new since 1 Dec
 
-Everything in this repository was written during the hackathon (from 11 Dec 2026): the collector, the analytics layer, the forecasts, the weekly-note generator and the site. Ideas adapted from BasisPoint's own earlier internal work, re-implemented here rather than copied:
+Everything in this repository was written during the hackathon (from 11 Dec 2026): the collector, the analytics layer, the weekly-note generator and the site. Ideas adapted from BasisPoint's own earlier internal work, re-implemented here rather than copied:
 
 - the detector set (change over window against typical moves, record extremes, streaks) and "honest sentence" rules from our research-agents library;
 - the `{{metric:…}}` placeholder pattern with claim verification from our research assistant;

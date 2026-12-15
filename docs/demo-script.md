@@ -1,22 +1,93 @@
 # Demo script (3 minutes)
 
-Record at 1440×900 on https://atlas.basispoint.xyz, browser zoom 100%. The figures below are from 13–14 Dec 2026 (a weekend, so DEX volume is low and the "weekend" premium is live). The site updates hourly, the wallet scan, quotes and issuer-powers scan daily, and perps twice a day, so read the numbers off the screen rather than from here. Anchors (`#cost`, `#controls`…) jump straight to each section.
+Record at 1440×900 on https://atlas.basispoint.xyz with the browser at 100% zoom. The screen recording in `video/atlas-demo.mp4` (outside this repo) follows this script section by section.
 
-| Time | Screen | Say |
-| --- | --- | --- |
-| 0:00–0:15 | Home, hero | "An atlas of tokenized stocks on Solana, built on CoinGecko's RWA and onchain APIs. Solana has 42% of all tokenized-stock holder positions, more than any other chain, but about a sixth of onchain DEX volume. The site explains that gap." |
-| 0:15–0:35 | **Holders →**, then `/sectors` | "We read every token account of every Solana stock mint and grouped them by wallet: 855,000 wallets, 298,000 holding two or more stocks. But only 8,000 hold $1,000 or more, the median holds 27 cents, and the top 1% hold 96% of the value. What they hold: over 40% of the $1,000-plus wallets own an IT stock. We keep totals only, never addresses." |
-| 0:35–1:05 | `/liquidity`, then `#cost`, then `#premium` | "Meteora, Raydium CLMM and Orca carry over 90% of the volume, but only 121 of 1,098 tokens have a $10k pool. So we priced real trades: Jupiter quotes for buying $1,000 and selling straight back. On the typical holder's token that costs 0.19%; for the typical Ondo token there's no route at all, even for $100. And off-hours, the token sets the price: 0.21% from the stock in NYSE hours, 0.41% at weekends, drifting from Friday's close." |
-| 1:05–1:35 | `/issuers`, then `#controls` | "xStocks has the holders, but Backpack, on just 79 tokens, has 70% of the trading, half of it Anthropic, and issuers price the same stock within a median 0.22% of each other. Then we read every mint account: 97% of holdings are in Token-2022 tokens the issuer can move or burn from any wallet, a permanent delegate. Ondo is the big exception. Every token can be frozen; PreStocks takes 1% on every transfer." |
-| 1:35–1:55 | `/stocks` → Nvidia | "Every stock with a Solana token. Nvidia: each mint linked to Solscan, its $1,000 round-trip cost, what its issuer can do to holders, its pools, and perps on the same stock on 75 venues. Stale CoinGecko prices are flagged and kept out of wallet values." |
-| 1:55–2:10 | `/forecasts` | "Forecasts are ranges, never a single number. The holder curve missed by about 7% on eight weeks it never saw; DEX volume missed by 76%, and we show that instead of hiding it." |
-| 2:10–2:25 | `/notes` (latest week) | "The weekly note is written by code: every number filled from data, every claim re-checked, and failed claims dropped and listed. It leads with Solana." |
-| 2:25–2:45 | `/wallet` | "Paste any Solana wallet, read-only: what it holds at a guarded price per share, where it ranks in each token, and its percentile among all 855,000 wallets." |
-| 2:45–3:00 | `/chains#perps` | "Other chains and perps are context. Perps on 611 of these stocks hold $14.7 billion of open interest, four times the tokens themselves; Solana spot sits within a median 0.35% of the perp. Every chart names its source. Data: CoinGecko API." |
+The script is about what we built: the question each page answers. It uses only one figure, on the Overview, and that figure is live, so check it on screen before you say it.
 
-## Backup lines (if a section is slow to load or there's time)
+The tour follows the site's menu from left to right. Within each page, the questions are in the order they appear as the page scrolls.
 
-- **Gold** (`/chains`, Beyond Solana): "The gold-ETF token GLDx has four times the Solana holders of every physical-gold token combined."
-- **Stocks as money** (`/liquidity`): "Something only Solana does: 1,550 launchpad pools, mostly memecoins, use a tokenized stock as their quote currency."
-- **Pre-IPO** (`/issuers`): "OpenAI's four pre-IPO tokens are 24% apart: there's no listed price to anchor them."
-- **Multipliers** (`/method`): "CoinGecko quotes 133 of 186 split-adjusted Token-2022 tokens per raw token, not per share; we convert them before any value is shown."
+The spoken text is 380 words: about 2:45 at a steady 150 words a minute, with a second for each page change. The timings below assume that pace.
+
+## 0:00–0:21 · Introduction
+
+**Screen:** Overview, top of the page.
+
+> Hi, I'm [name] from BasisPoint. This is BasisPoint Atlas, built specifically for the CoinGecko API and Superteam Long Tail hackathon on Solana. We built it to help people navigate Solana's markets for tokenized stocks and RWAs as it is currently very fragmented, where the same stock trades as several unrelated tokens, from different issuers, in different places, and often at different prices. 
+
+## 0:21–0:42 · What we built
+
+**Screen:** stay on the Overview and scroll slowly down its chapters.
+
+> Atlas brings the practical questions into one place: where to buy a tokenized stock, which stocks are actually available and freely trading, which are hot and which are not, and which you can borrow against in DeFi. It combines CoinGecko's RWA and onchain data with our own RPC reads from Solana chain, updating frequently.
+
+## 0:42–0:57 · Overview
+
+**Screen:** back to the top: the two hero figures.
+
+> The Overview look at how big this market is on Solana, and where Solana stands against other chains. The key numbers to remember: Solana has 41% of all tokenized-stock holders, but only 20% of the onchain trading.
+
+## 0:57–1:08 · Holders
+
+**Screen:** `/holders`: the wallet figures, the growth charts, then the wallet distribution.
+
+> Holders answers who actually owns these tokens: how many real wallets hold them, how fast that is growing, and how much each wallet holds.
+
+## 1:08–1:23 · Issuers
+
+**Screen:** `/issuers`: holders against trading, the price gap, then `#controls`.
+
+> Issuers looks at who is behind each token: mainly focusing on Xstocks, Backpack and Ondo, which issuers lead on holders and on trading, how far apart they price the same stock, and what each issuer can do to the tokens in your wallet.
+
+## 1:23–1:35 · Stocks and Sectors
+
+**Screen:** `/stocks`: the top five, click **NVDA** under "One stock, every issuer", then the sectors.
+
+> Stocks and Sectors answers what's available: which stocks and ETFs have a Solana token, every issuer's version of any one stock, side by side, and which sectors holders favour.
+
+## 1:35–1:48 · Trading
+
+**Screen:** `/liquidity`: venues, depth, hours, then `#cost`.
+
+> Trading answers where to buy: which venues carry the volume, which tokens have real liquidity, when in the week they trade, and what a round trip actually costs.
+
+## 1:48–2:00 · DeFi
+
+**Screen:** `/defi`: the headline figures, the stocks used, then the rates.
+
+> DeFi answers what you can borrow against: how much is deposited and borrowed on Kamino, Jupiter Lend and Loopscale, which stock tokens are used, and what borrowers pay.
+
+## 2:00–2:08 · Perps
+
+**Screen:** `/perps`: the headline figures, open interest by venue, then basis and funding.
+
+> Perps answers how the tokens compare with perpetual futures on the same stocks: open interest, basis and funding.
+
+## 2:08–2:15 · Solana vs.
+
+**Screen:** `/chains`: the four ranking figures.
+
+> Solana vs. answers how Solana compares with the other chains these stocks live on.
+
+## 2:15–2:23 · Newsletter
+
+**Screen:** `/notes`: the latest week.
+
+> The Newsletter gives and update in these markets of what changed this week, in a note written from the data drive report. 
+
+## 2:23–2:32 · Wallet
+
+**Screen:** `/wallet`: the address box.
+
+> Wallet answers where you sit: paste any Solana address, read-only, to see your tokenized stocks and how you rank among holders.
+
+## 2:32–2:39 · Method
+
+**Screen:** `/method`: definitions, then the coverage gaps.
+
+> And Method answers how every number is made: each source, definition and coverage gap.
+
+## 2:39–2:45 · Close
+
+**Screen:** back to the Overview.
+
+> BasisPoint Atlas: helping people navigate Solana's RWA markets. Data from the CoinGecko API.
